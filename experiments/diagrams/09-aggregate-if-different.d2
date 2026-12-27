@@ -1,20 +1,59 @@
 ...@style
-title: "Experiment 9: pay for more runs only when two differ" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, calculated from saved runs. Source: compare.py, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: compare.py.
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Two runs first, AggAgent only if they differ" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
 q: "Question" {class: tool}
-r1: "Run 1\nparallel search" {class: llm}
-r2: "Run 2\nparallel search" {class: llm}
-c: "Same answer?\nchecked by code" {class: check}
-y: "Stop: use it" {class: yes}
-r3: "Run 3\nparallel search" {class: llm}
-g: "AggAgent\nreads the 3 runs" {class: llm}
-f: "90.6% for $4.53\nper 1,000 questions" {class: yes}
-q -> r1: {class: e}
-q -> r2: {class: e}
-r1 -> c: {class: e}
-r2 -> c: {class: e}
-c -> y: yes {class: e}
-c -> r3: no {class: e}
-r3 -> g: {class: e}
-y -> f: {class: e}
-g -> f: {class: e}
+r1: "Run 1" {class: llm; style.opacity: 0.2}
+r2: "Run 2" {class: llm; style.opacity: 0.2}
+c: "Same answer?" {class: check; style.opacity: 0.2}
+r3: "Run 3" {class: llm; style.opacity: 0.2}
+g: "AggAgent" {class: llm; style.opacity: 0.2}
+o: "Final answer" {class: out; style.opacity: 0.2}
+q -> r1: "" {class: e; style.opacity: 0.15}
+q -> r2: "" {class: e; style.opacity: 0.15}
+r1 -> c: "" {class: e; style.opacity: 0.15}
+r2 -> c: "" {class: e; style.opacity: 0.15}
+c -> o: "yes" {class: e; style.opacity: 0.15}
+c -> r3: "no" {class: e; style.opacity: 0.15}
+r3 -> g: "" {class: e; style.opacity: 0.15}
+g -> o: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where did the author of a 2019\nbee paper, born in Lima, study?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. Two parallel search runs answer it"
+    r1.style.opacity: 1
+    r2.style.opacity: 1
+    (q -> r1)[0].style: {opacity: 1; animated: true}
+    (q -> r2)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Code compares the two answers"
+    (q -> r1)[0].style.animated: false
+    (q -> r2)[0].style.animated: false
+    c.style.opacity: 1
+    (r1 -> c)[0].style: {opacity: 1; animated: true}
+    (r2 -> c)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. Bogota and Bogota: the same.\nStop here and use that answer"
+    (r1 -> c)[0].style.animated: false
+    (r2 -> c)[0].style.animated: false
+    o.style.opacity: 1
+    (c -> o)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. Bogota and Quito: different.\nMake a third run"
+    (c -> o)[0].style.animated: false
+    r3.style.opacity: 1
+    (c -> r3)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. AggAgent reads the three runs\nand writes the final answer"
+    (c -> r3)[0].style.animated: false
+    g.style.opacity: 1
+    (r3 -> g)[0].style: {opacity: 1; animated: true}
+    (g -> o)[0].style: {opacity: 1; animated: true}
+  }
+}

@@ -1,41 +1,78 @@
 ...@style
-title: "Experiment 3: plan first, decide step by step, or check twice?" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, one run each. Source: agents.py, results/architectures.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
-g: "" {
-  style: {fill: "#ffffff"; stroke: "#ffffff"}
-  grid-columns: 1
-  grid-gap: 24
-  w: "ReWOO: every search is planned before any result" {
-    class: box
-    direction: right
-    a: "Planner" {class: llm}
-    b: "Workers\nrun the searches" {class: tool}
-    c: "Solver" {class: llm}
-    d: "31 of 60\ndropped" {class: no}
-    a -> b: {class: e}
-    b -> c: {class: e}
-    c -> d: {class: e}
+# Source: agents.py.
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Steps of ReWOO, ReAct and ReAct + verifier" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+w: "ReWOO" {class: box; direction: right}
+r: "ReAct" {class: box; direction: right}
+v: "ReAct + verifier" {class: box; direction: right}
+w.a: "Planner" {class: llm; style.opacity: 0.2}
+w.b: "All the searches" {class: tool; style.opacity: 0.2}
+w.c: "Solver" {class: llm; style.opacity: 0.2}
+w.d: "Answer" {class: out; style.opacity: 0.2}
+r.b: "One search" {class: tool; style.opacity: 0.2}
+r.a: "Agent" {class: llm; style.opacity: 0.2}
+r.d: "Answer" {class: out; style.opacity: 0.2}
+v.a: "ReAct" {class: llm; style.opacity: 0.2}
+v.b: "Verifier" {class: llm; style.opacity: 0.2}
+v.c: "ReAct again" {class: llm; style.opacity: 0.2}
+v.d: "Answer" {class: out; style.opacity: 0.2}
+w.a -> w.b: "plan" {class: e; style.opacity: 0.15}
+w.b -> w.c: "results" {class: e; style.opacity: 0.15}
+w.c -> w.d: "" {class: e; style.opacity: 0.15}
+r.a -> r.b: "search" {class: e; style.opacity: 0.15}
+r.b -> r.a: "result" {class: e; style.opacity: 0.15}
+r.a -> r.d: "" {class: e; style.opacity: 0.15}
+v.a -> v.b: "answer" {class: e; style.opacity: 0.15}
+v.b -> v.c: "what is missing" {class: e; style.opacity: 0.15}
+v.c -> v.d: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where did the author of a 2019\nbee paper, born in Lima, study?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. ReWOO plans every search before it sees a result.\nIt must plan the author search without the name"
+    w.a.style.opacity: 1
+    w.b.style.opacity: 1
+    (w.a -> w.b)[0].style: {opacity: 1; animated: true}
   }
-  r: "ReAct: each search depends on the last result" {
-    class: box
-    direction: right
-    b: "search, open" {class: tool}
-    a: "Agent" {class: llm}
-    c: "Checks by code" {class: check}
-    d: "45 of 60\nbaseline" {class: yes}
-    b <-> a: loop {class: e}
-    a -> c: {class: e}
-    c -> d: {class: e}
+  s3: {
+    status: "3. ReWOO reads all the results once and answers"
+    (w.a -> w.b)[0].style.animated: false
+    w.c.style.opacity: 1
+    w.d.style.opacity: 1
+    (w.b -> w.c)[0].style: {opacity: 1; animated: true}
+    (w.c -> w.d)[0].style: {opacity: 1; animated: true}
   }
-  v: "ReAct + verifier: a second look, once" {
-    class: box
-    direction: right
-    a: "ReAct" {class: llm}
-    b: "Verifier\nclean context" {class: llm}
-    c: "ReAct\nfills the gaps" {class: llm}
-    d: "48 of 60\nrepeat to confirm" {class: yes}
-    a -> b: answer {class: e}
-    b -> c: gaps {class: e}
-    c -> d: {class: e}
+  s4: {
+    status: "4. ReAct searches the bee paper first,\nand reads the author's name"
+    (w.b -> w.c)[0].style.animated: false
+    (w.c -> w.d)[0].style.animated: false
+    r.a.style.opacity: 1
+    r.b.style.opacity: 1
+    (r.a -> r.b)[0].style: {opacity: 1; animated: true}
+    (r.b -> r.a)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. ReAct uses that name in the next search,\nand answers when it has enough"
+    r.d.style.opacity: 1
+    (r.a -> r.b)[0].style: {opacity: 1; animated: true}
+    (r.b -> r.a)[0].style: {opacity: 1; animated: true}
+    (r.a -> r.d)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. The verifier reads the ReAct answer\nand lists what is missing"
+    (r.a -> r.b)[0].style.animated: false
+    (r.b -> r.a)[0].style.animated: false
+    (r.a -> r.d)[0].style.animated: false
+    v.a.style.opacity: 1
+    v.b.style.opacity: 1
+    (v.a -> v.b)[0].style: {opacity: 1; animated: true}
+  }
+  s7: {
+    status: "7. ReAct searches what is missing, once,\nand answers again"
+    (v.a -> v.b)[0].style.animated: false
+    v.c.style.opacity: 1
+    v.d.style.opacity: 1
+    (v.b -> v.c)[0].style: {opacity: 1; animated: true}
+    (v.c -> v.d)[0].style: {opacity: 1; animated: true}
   }
 }

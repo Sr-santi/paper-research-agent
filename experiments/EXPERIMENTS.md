@@ -1,29 +1,358 @@
 # Experiments
 
-**Status: partial results, December 27, 2026.** The final test questions are unused, and the part that reads and implements papers is not built yet.
+**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the part that reads papers is not built yet.
 
-Each experiment gives its question, the reason for it, the method, the commands, the results, and the decision. Experiments 0 to 10 ran on December 26, 2026, and 11 to 13 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 13 on December 27 (Pacific time).
 
-- [Common procedure](#common-procedure)
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
-- [Experiment 2: which search finds the evidence](#experiment-2-which-search-finds-the-evidence)
-- [Experiment 3: ReWOO, ReAct and a verifier](#experiment-3-rewoo-react-and-a-verifier)
-- [Experiment 4: skill or luck](#experiment-4-skill-or-luck)
+- [Experiment 2: comparison of search methods](#experiment-2-comparison-of-search-methods)
+- [Experiment 3: ReWOO, ReAct and ReAct + verifier](#experiment-3-rewoo-react-and-react--verifier)
+- [Experiment 4: five runs of the same question](#experiment-4-five-runs-of-the-same-question)
 - [Experiment 5: parallel search](#experiment-5-parallel-search)
-- [Experiment 6: vectors inside the agent](#experiment-6-vectors-inside-the-agent)
+- [Experiment 6: vector search inside the agent](#experiment-6-vector-search-inside-the-agent)
 - [Experiment 7: CodeAct](#experiment-7-codeact)
 - [Experiment 8: AggAgent](#experiment-8-aggagent)
-- [Experiment 9: aggregate only when two runs differ](#experiment-9-aggregate-only-when-two-runs-differ)
-- [Experiment 10: check on fresh questions](#experiment-10-check-on-fresh-questions)
-- [Experiments 11 to 13: fewer and more precise searches](#experiments-11-to-13-fewer-and-more-precise-searches)
-- [Decisions and their reasons](#decisions-and-their-reasons)
+- [Experiment 9: AggAgent only when two runs differ](#experiment-9-aggagent-only-when-two-runs-differ)
+- [Experiment 10: test on new questions](#experiment-10-test-on-new-questions)
+- [Experiment 11: clue list](#experiment-11-clue-list)
+- [Experiment 12: stop rule](#experiment-12-stop-rule)
+- [Experiment 13: two results per search](#experiment-13-two-results-per-search)
+- [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
 - [Limits](#limits)
 
-## Common procedure
+**The designs in one line each:**
 
-Each experiment has a diagram in [`diagrams/`](diagrams), with its D2 source next to it. Blue is a model call, white is data or code, red is a check, green is kept, and dashed grey is not kept.
+| Design | How it works |
+|:--|:--|
+| ReWOO | Plans every search first, then answers |
+| ReAct | Searches, reads, and decides the next step |
+| Verifier | A second look at the answer, once |
+| Parallel search | Sends up to 4 searches in one call |
+| CodeAct | Searches by writing Python code |
+| AggAgent | Reads several finished runs and writes one answer |
+
+**Colours of the diagrams:** blue is a model call, white is data or a tool, red is a check, and green is the answer. The question about bees is invented. The sources are in [`diagrams/`](diagrams).
+
+## Experiment 0: checks before building
+
+**Question.** Which tools and rules should we use, before paying for any run?
+
+**Procedure.** Six small tests on the laptop, in [`checks/`](checks). The price, reward and early-drop tests are models with assumed numbers, so they show a direction, not an exact size.
+
+![checks before building](diagrams/00-checks.svg)
+
+**Results.**
+
+| What we checked | Result |
+|:--|:--|
+| Search engine, 20,000 documents | tantivy: 1.5 s and 529 MB. bm25s: 6.8 s and 769 MB |
+| Reranker, 20 passages | 98 ms on the laptop's GPU |
+| Price of a run with 20 turns | US$0.014 if the prompt only grows, 0.080 if it is rewritten |
+| Reward with a price of 0.10 per search | Accuracy on hard questions falls from 98% to 51% |
+| Dropping a design after 8 questions, if it is 3 behind | The best design is lost 0.9% to 4.3% of the time |
+| LiteLLM | Versions 1.82.7 and 1.82.8 [stole credentials](https://docs.litellm.ai/blog/security-update-march-2026) |
+
+**Observations.**
+
+- We use tantivy, and a prompt that only grows.
+- A price per search makes the agent stop too early. We compare accuracy first, and cost second.
+- LiteLLM is blocked in the project.
+
+## Experiment 1: pilot
+
+**Question.** Does the complete system work, and how much does a run cost?
+
+**Procedure.** 5 questions with ReAct, ReWOO and ReAct + verifier (`python run.py pilot`).
+
+![pilot](diagrams/01-pilot.gif)
+
+**Results.**
+
+| Design | Correct |
+|:--|--:|
+| ReAct | 4 of 5 |
+| ReWOO | 3 of 5 |
+| ReAct + verifier | 5 of 5 |
+
+A run cost US$0.0004 to 0.0012.
+
+**Observations.**
+
+- The system works, and a run costs about 10 times less than we planned. So we use 60 questions, not 8.
+- ReAct and ReAct + verifier had different first runs, so we could not separate the verifier from luck. Now both start from the same saved run.
+
+## Experiment 2: comparison of search methods
+
+**Question.** Which search method puts a needed document in the first 3 results?
+
+**Procedure.** 300 questions, each searched once as written, with no agent (`python data.py vectors`, then `python search.py research`, `news` and `regulatory`). The methods are BM25 (keywords), vectors (meaning, with Qwen3-Embedding-8B), both lists joined, and BM25 with a reranker (MiniLM).
+
+![comparison of search methods](diagrams/02-retrieval.gif)
+
+**Results.**
+
+Questions with a needed document in the first 3 results:
+
+| Questions | BM25 | Vectors | Both | BM25 + reranker |
+|:--|--:|--:|--:|--:|
+| Research (100) | 12% | 33% | 26% | 9% |
+| News (100) | 93% | 89% | 92% | 87% |
+| Regulatory (100) | 76% | 75% | 78% | 75% |
+
+**Observations.**
+
+- Vectors find more on research questions. On the others, the methods are similar.
+- The reranker did not help in any group, so we do not use it.
+
+## Experiment 3: ReWOO, ReAct and ReAct + verifier
+
+**Question.** Is it better to plan all the searches first, or to decide step by step? Does a second look help?
+
+**Procedure.** 60 questions, one run each (`python run.py architectures`). [ReWOO](https://arxiv.org/abs/2305.18323) plans every search first. [ReAct](https://arxiv.org/abs/2210.03629) decides after each result. The [verifier](https://www.anthropic.com/engineering/building-effective-agents) reviews the answer once. As a control, the model also answers without searching (`python run.py no_search no_search`).
+
+![ReWOO, ReAct and ReAct + verifier](diagrams/03-architectures.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| ReAct + verifier | 48/60 | 22/30 | 13/15 | 13/15 | 10.7 | 1.8 |
+| ReAct | 45/60 | 19/30 | 13/15 | 13/15 | 8.6 | 1.2 |
+| ReWOO | 31/60 | 8/30 | 11/15 | 12/15 | 2.8 | 0.4 |
+| No search | – | 0/30 | 10/15 | – | 0 | under 0.1 |
+
+**Observations.**
+
+- ReWOO fails on research questions, because it plans the searches without seeing any result. We dropped it.
+- Without searching, the model answers no research question, but 10 of 15 news questions. So news questions say little about the design.
+- When ReAct was right, it had seen 84% of the needed documents. When it was wrong, 21%.
+
+## Experiment 4: five runs of the same question
+
+**Question.** How much of the result is luck? Does the verifier help? Does voting help?
+
+**Procedure.** ReAct and ReAct + verifier answer the 60 questions 5 times each (`python run.py repeat`, then `python analyze.py`).
+
+![five runs of the same question](diagrams/04-repeats.gif)
+
+**Results.**
+
+| Design | Correct (300 runs) | Research: always right | Sometimes | Never |
+|:--|--:|--:|--:|--:|
+| ReAct | 76.3% | 13 | 13 | 4 |
+| ReAct + verifier | 79.3% | 15 | 11 | 4 |
+
+| ReAct, research and news questions | Correct |
+|:--|--:|
+| One run | 72.4% |
+| Most common answer of 5 runs | 82.2% |
+
+**Observations.**
+
+- Luck matters: ReAct solves 13 of the 30 research questions only sometimes.
+- The verifier fixed 12 answers and broke 3. It probably helps a little (p = 0.06).
+- Voting helps, but costs 5 times more.
+
+## Experiment 5: parallel search
+
+**Question.** Does it help to send several searches at once?
+
+**Procedure.** The agent can send up to 4 searches in one call. We changed only the prompt and the tool; the idea comes from [ParallelSearch](https://arxiv.org/pdf/2508.09303). 60 questions, 3 runs each (`python run.py candidate parallel` and `parallel_verifier`, then `python compare.py`).
+
+![parallel search](diagrams/05-parallel-search.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| Parallel search + verifier | 86.7% | 82.2% | 93.3% | 88.9% | 21.1 | 2.40 |
+| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 8.6 | 1.21 |
+
+**Observations.**
+
+- Parallel search is 9.4 points better than ReAct (95% range +3.3 to +16.1). It became the default design.
+- It makes twice as many searches, with about the same number of model calls (7.6 and 7.0).
+- The verifier adds cost and no accuracy here, so we dropped it.
+- The searches of one call are not always one per clue: the model often mixes or repeats clues.
+
+## Experiment 6: vector search inside the agent
+
+**Question.** Vectors found more research documents in Experiment 2. Does the agent answer better with them?
+
+**Procedure.** The same agents with vectors, or with both methods joined. 60 questions, 3 runs each (`python run.py candidate react_vectors`, `react_both` and `parallel_vectors`).
+
+![vector search inside the agent](diagrams/06-vectors.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 |
+| Parallel search, vectors | 83.9% | 80.0% | 88.9% | 86.7% | 1.96 |
+| ReAct, vectors | 80.0% | 71.1% | 91.1% | 86.7% | 1.18 |
+| ReAct, BM25 + vectors | 80.0% | 72.2% | 91.1% | 84.4% | 1.10 |
+| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 |
+
+**Observations.**
+
+- There is no clear gain, so we keep BM25, which is simpler.
+- A possible reason, not tested: the agent rewrites its searches until the keywords work.
+
+## Experiment 7: CodeAct
+
+**Question.** Is it better if the agent writes Python code to search?
+
+**Procedure.** In [CodeAct](https://arxiv.org/abs/2402.01030), the agent's only tool runs Python in a closed container. The code can search and open documents, 40 times at most. 60 questions, 3 runs each (`python run.py candidate codeact`).
+
+![CodeAct](diagrams/07-codeact.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| CodeAct | 78.3% | 66.7% | 93.3% | 86.7% | 21.1 | 1.99 |
+| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 8.6 | 1.21 |
+
+**Observations.**
+
+- There is no clear gain over ReAct, so we do not use it to search.
+- It searches more than parallel search and is less accurate. More searches alone do not give better answers.
+- We keep the container, to run the code of the papers.
+
+## Experiment 8: AggAgent
+
+**Question.** Can the model combine several finished runs into a better answer?
+
+**Procedure.** [AggAgent](https://arxiv.org/html/2604.11753) receives the answers and quotes of 3 or 5 saved runs, and can look inside each one. 60 questions, 3 times each (`python run.py candidate agg3`, `agg5` and `agg3_parallel`). The price includes the runs it reads.
+
+![AggAgent](diagrams/08-aggagent.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 5.72 |
+| AggAgent, 5 ReAct runs | 85.6% | 84.4% | 86.7% | 86.7% | 6.08 |
+| AggAgent, 3 ReAct runs | 83.3% | 77.8% | 88.9% | 88.9% | 3.82 |
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 |
+| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 |
+
+**Observations.**
+
+- With 3 parallel search runs, it has the best accuracy, at 3 times the price of one run.
+- Better runs matter more than more runs: 3 parallel runs beat 5 ReAct runs.
+
+## Experiment 9: AggAgent only when two runs differ
+
+**Question.** Can we skip AggAgent when two runs already agree?
+
+**Procedure.** Two parallel search runs. If the answers match, stop. If not, make a third run and use AggAgent. We calculated it from the saved runs, at no cost (`python compare.py`).
+
+![AggAgent only when two runs differ](diagrams/09-aggregate-if-different.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 5.72 |
+| 2 parallel runs, AggAgent if they differ | 90.6% | 91.1% | 93.3% | 86.7% | 4.53 |
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 |
+
+**Observations.**
+
+- It costs 21% less than always using AggAgent, and loses 1.6 points.
+- It is the candidate for when accuracy matters most.
+
+## Experiment 10: test on new questions
+
+**Question.** Are the best designs still better on questions we have not used?
+
+**Procedure.** The best designs answer 100 new questions: 60 research, 20 news and 20 regulatory. ReAct and AggAgent have 1 run, parallel search has 3 (`python run.py confirm react 1`, `confirm parallel 3`, `confirm agg3_parallel 1`, then `python compare.py confirm`).
+
+![test on new questions](diagrams/10-fresh-questions.svg)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| 2 parallel runs, AggAgent if they differ | 85.0% | 78.3% | 100.0% | 90.0% | 5.60 |
+| AggAgent, 3 parallel runs | 84.0% | 80.0% | 100.0% | 80.0% | 7.33 |
+| Parallel search | 78.3% | 71.1% | 93.3% | 85.0% | 2.34 |
+| ReAct | 67.0% | 50.0% | 95.0% | 90.0% | 1.42 |
+
+**Observations.**
+
+- Parallel search is still better than ReAct. Comparing first runs, it solved 16 questions that ReAct missed, and lost 3 (p = 0.004).
+- AggAgent solved 6 questions that parallel search missed, and lost 2 (p = 0.29). It is probably better, but this does not prove it.
+- Every design scores lower than on the 60 questions.
+
+## Experiment 11: clue list
+
+**Question.** Can the agent search less if each search looks for one clue?
+
+**Procedure.** The agent first writes a numbered list of clues. A clue is one fact that a single document can confirm or reject. Each search says which clue it looks for. 60 questions, 3 runs each (`python run.py candidate clues`). We accept a change only if accuracy falls 2 points at most and searches fall at least 20%. We fixed this rule before Experiments 11 to 13.
+
+![clue list](diagrams/11-clue-list.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| Clue list | 84.4% | 80.0% | 91.1% | 86.7% | 15.1 | 2.06 |
+
+**Observations.**
+
+- 18% fewer searches and 2.2 points less accuracy: not accepted.
+- The agent still makes about 3 searches per clue.
+- It costs more, because the agent writes more.
+
+## Experiment 12: stop rule
+
+**Question.** Can code tell the agent when to stop searching?
+
+**Procedure.** The same clue list. The agent marks each clue with a quote, or as not found. Code checks the quote, and blocks more searches when no clue is left. 60 questions, 3 runs each (`python run.py candidate clues_stop`).
+
+![stop rule](diagrams/12-stop-rule.gif)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| Clue list + stop rule | 85.6% | 81.1% | 93.3% | 86.7% | 15.7 | 2.25 |
+
+**Observations.**
+
+- 15% fewer searches and 1.1 points less accuracy: not accepted.
+- The agent rarely gives up on a clue: 775 were marked with a quote, and 35 as not found.
+
+## Experiment 13: two results per search
+
+**Question.** Can the agent read less if each search shows 2 documents, not 3?
+
+**Procedure.** Parallel search with 2 results per search. 60 questions, 3 runs each (`python run.py candidate parallel_k2`).
+
+![two results per search](diagrams/13-two-results.svg)
+
+**Results.**
+
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| 2 results per search | 79.4% | 68.9% | 93.3% | 86.7% | 21.8 | 1.91 |
+
+**Observations.**
+
+- 18% more searches and 7.2 points less accuracy: not accepted. The agent misses documents and searches again.
+- Parallel search stays as the default.
+- In parallel search, wrong runs use 42.5 searches on average, and correct runs 14.7. Next idea: recognise early that a run is going badly.
+
+## Common procedure
 
 **Questions.** Three public datasets, at fixed revisions (`fetch_data.sh`):
 
@@ -66,309 +395,7 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 **Files.** `results/*.csv` has one row per run (numbers only). `results/comparison-*.csv` has the summaries, `results/spending.csv` the money, and [PROMPTS.md](PROMPTS.md) the exact prompts.
 
-## Experiment 0: checks before building
-
-![Six checks and what each one decided](diagrams/00-checks.svg)
-
-**Question.** Which tools and rules should the design use, before paying for any run?
-
-**Method and results.** Scripts in [`checks/`](checks). Except for the timings, these are models with assumed numbers: they show the direction, not the size.
-
-| Check | Result | Decision |
-|:--|:--|:--|
-| Search engine: tantivy (Rust) or bm25s (Python), 20,000 synthetic documents (`bench.py`) | Index in 1.5 s and 529 MB, against 6.8 s and 769 MB | tantivy |
-| Reranker MiniLM, 20 passages (`rerank.py`) | 98 ms on the laptop's GPU, 244 ms on its CPU | Fast enough to test |
-| Price of a 20-turn run, at DeepSeek's own prices (`model.py`) | US$0.014 if the prompt only grows, 0.080 if it is rewritten every turn | The prompt only grows |
-| Reward for fewer searches, toy model (`reward.py`, `Gate.lean`) | A price of 0.10 per search lowers hard-question accuracy from 98% to 51% | No price per search. Compare accuracy first, then cost |
-| Dropping a design early, simulation (`race.py`) | With 8 questions and a gap of 3, the best design is lost 0.9% of the time if it is about 25 points better, 4.3% if about 15 points | Drop only designs that are clearly behind |
-| LiteLLM | Versions 1.82.7 and 1.82.8 [stole credentials](https://docs.litellm.ai/blog/security-update-march-2026) | Not used, and blocked in `pyproject.toml` |
-
-## Experiment 1: pilot
-
-![The pilot and the flaw it found](diagrams/01-pilot.svg)
-
-**Question.** Does the whole path work, and what does a run cost?
-
-**Method.** 5 questions with ReAct, ReWOO and ReAct + verifier: `python run.py pilot`.
-
-**Result.** It works. A run cost US$0.0004 to 0.0012, about 10 times less than planned. ReAct got 4 of 5, ReWOO 3 of 5 and ReAct + verifier 5 of 5.
-
-**Conclusion.** These scores are not used. ReAct and ReAct + verifier had separate random first runs, so their difference said nothing about the verifier.
-
-**Decision.** Share the saved answers between designs, and use 60 questions in place of the 8 planned, because runs are cheap.
-
-## Experiment 2: which search finds the evidence
-
-![Four ways to search and how often each finds a needed document](diagrams/02-retrieval.svg)
-
-**Question.** Which search puts a needed document in the first 3 results?
-
-**Why.** The agent cannot answer from documents it never sees.
-
-**Method.** The question is searched as written, once, with no agent. Vectors: Qwen3-Embedding-8B; the research vectors are [published by the authors of the benchmark](https://huggingface.co/datasets/Tevatron/browsecomp-plus-indexes). "Both" joins the two lists by rank (reciprocal rank fusion). Reranker: `ms-marco-MiniLM-L-6-v2` over 20 results. Command: `python data.py vectors`, then `python search.py research` (also `news`, `regulatory`).
-
-**Result.** Share of questions with at least one needed document in the first 3 results:
-
-| Questions | BM25 | vectors | both | BM25 + reranker |
-|:--|--:|--:|--:|--:|
-| research (100) | 12% | 33% | 26% | 9% |
-| news (100) | 93% | 89% | 92% | 87% |
-| regulatory (100) | 76% | 75% | 78% | 75% |
-
-**Conclusion.** The reranker did not help in any group. Vectors help on research questions, and make little difference on the others. In a one-time comparison on the 100 research questions, the first 1,024 numbers of each vector found as much as all 4,096 (33 against 34 questions).
-
-**Decision.** Reranker off. Vectors of 1,024 numbers, to test inside the agent (Experiment 6).
-
-## Experiment 3: ReWOO, ReAct and a verifier
-
-![ReWOO, ReAct, and ReAct with a verifier](diagrams/03-architectures.svg)
-
-**Question.** Should the agent plan every search first, or decide step by step? Does a second look help?
-
-**Why these three.** [ReAct](https://arxiv.org/abs/2210.03629) is the simplest and the baseline. [ReWOO](https://arxiv.org/abs/2305.18323) makes the fewest model calls. The verifier is the [evaluator-optimizer](https://www.anthropic.com/engineering/building-effective-agents) pattern. A lead agent with specialists was left out: [a study](https://arxiv.org/html/2512.08296) found only 0.2% of improvement on BrowseComp-Plus.
-
-**Method.** 60 questions, one run each: `python run.py architectures`. A control answers without any search: `python run.py no_search no_search`.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | Searches | US$ per run |
-|:--|--:|--:|--:|--:|--:|--:|
-| No search | – | 0/30 | 10/15 | – | 0 | under 0.0001 |
-| ReWOO | 31/60 | 8/30 | 11/15 | 12/15 | 2.8 | 0.0004 |
-| ReAct | 45/60 | 19/30 | 13/15 | 13/15 | 8.6 | 0.0012 |
-| ReAct + verifier | 48/60 | 22/30 | 13/15 | 13/15 | 10.7 | 0.0018 |
-
-ReAct solved 15 questions that ReWOO missed, and the opposite happened once (p = 0.001). When ReAct was right it had seen 84% of the needed documents; when wrong, 21%.
-
-**Conclusion.** Planning blind fails on research questions. The research score comes from searching, not from memory. The news questions are too easy to separate designs.
-
-**Decision.** Drop ReWOO. Improve the search step first, because that is where wrong runs differ.
-
-## Experiment 4: skill or luck
-
-![Five runs per question, counted and voted](diagrams/04-repeats.svg)
-
-**Question.** Which questions are solved always, sometimes or never? Is the verifier's gain real? Does voting help?
-
-**Method.** Four more runs per question for ReAct and ReAct + verifier, 5 in total: `python run.py repeat`, then `python analyze.py`. Output in `results/stability.txt`.
-
-**Result.** 300 runs each:
-
-| | Correct | Research: always, sometimes, never |
-|:--|--:|:--|
-| ReAct | 76.3% | 13, 13, 4 of 30 |
-| ReAct + verifier | 79.3% | 15, 11, 4 of 30 |
-
-The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, p = 0.06). On research and news, the most common of 5 ReAct answers is right 82.2% of the time, against 72.4% for one run.
-
-**Conclusion.** The verifier probably helps a little. Almost half of the research questions depend on luck, so combining runs can help.
-
-**Decision.** Test designs that search more broadly (5 to 7) and that combine runs (8 and 9).
-
-## Experiment 5: parallel search
-
-![Parallel search, step by step](diagrams/05-parallel-search.svg)
-
-**Question.** Does searching several clues at once help?
-
-**Why.** Research questions have several clues. [ParallelSearch](https://arxiv.org/pdf/2508.09303) trains a model to split them. Here only the prompt and the tool change.
-
-**Method.** The tool takes up to 4 searches in one call. 60 questions, 3 runs each: `python run.py candidate parallel`, and `parallel_verifier`. Comparison: `python compare.py`.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions | Points against ReAct (95% range) | Searches | Model calls |
-|:--|--:|--:|--:|--:|--:|--:|--:|--:|
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 | +9.4 (+3.3 to +16.1) | 18.4 | 7.6 |
-| Parallel + verifier | 86.7% | 82.2% | 93.3% | 88.9% | 2.40 | +9.4 (+3.3 to +16.1) | 21.1 | 10.4 |
-| ReAct + verifier | 78.9% | 70.0% | 86.7% | 88.9% | 1.84 | +1.7 (-1.7 to +5.6) | 10.6 | 10.3 |
-| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 | baseline | 8.6 | 7.0 |
-
-**Conclusion.** The largest gain of a single run. The searches of one call are not always one per clue: the model often mixes clues or repeats one. It makes twice as many searches with about the same number of model calls. The verifier adds cost and no accuracy on top of it.
-
-**Decision.** Parallel search becomes the default. The verifier is dropped.
-
-## Experiment 6: vectors inside the agent
-
-![The agent searching by meaning and by keywords](diagrams/06-vectors.svg)
-
-**Question.** Vectors find more in one search (Experiment 2). Does the full agent answer better with them?
-
-**Why.** In the [BrowseComp-Plus paper](https://arxiv.org/html/2508.06600v1), changing BM25 for these vectors took GPT-5 from 56% to 70%.
-
-**Method.** `python run.py candidate react_vectors`, `react_both` and `parallel_vectors`, 3 runs each.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions | Points against ReAct (95% range) |
-|:--|--:|--:|--:|--:|--:|--:|
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 | +9.4 (+3.3 to +16.1) |
-| Parallel, vectors | 83.9% | 80.0% | 88.9% | 86.7% | 1.96 | +6.7 (-1.7 to +15.6) |
-| ReAct, vectors | 80.0% | 71.1% | 91.1% | 86.7% | 1.18 | +2.8 (-5.0 to +11.7) |
-| ReAct, BM25 + vectors | 80.0% | 72.2% | 91.1% | 84.4% | 1.10 | +2.8 (-3.9 to +9.4) |
-| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 | baseline |
-
-**Conclusion.** No clear gain: every range includes zero. A likely reason, not tested, is that the agent rewrites its searches until keywords work.
-
-**Decision.** Keep BM25, which is simpler and needs no paid call.
-
-## Experiment 7: CodeAct
-
-![The agent writing Python in a closed container](diagrams/07-codeact.svg)
-
-**Question.** Is it better if the agent writes Python that searches, filters and combines?
-
-**Why.** [CodeAct](https://arxiv.org/abs/2402.01030) reports fewer steps, and [a coding agent](https://arxiv.org/html/2603.20432) reached 88.5% on BrowseComp-Plus, against 72.5% for ReAct (GPT-5).
-
-**Method.** One tool runs Python in a container with no network, no writable files, no privileges and 256 MB of memory (`sandbox.py`). The code can only call `search` and `open_doc`, 40 times at most. `python run.py candidate codeact`, 3 runs each.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions | Points against ReAct (95% range) | Searches | Model calls |
-|:--|--:|--:|--:|--:|--:|--:|--:|--:|
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 | +9.4 (+3.3 to +16.1) | 18.4 | 7.6 |
-| CodeAct | 78.3% | 66.7% | 93.3% | 86.7% | 1.99 | +1.1 (-5.6 to +8.3) | 21.1 | 11.9 |
-| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 | baseline | 8.6 | 7.0 |
-
-**Conclusion.** No clear gain over ReAct, although it searches more than parallel search. So the number of searches alone does not explain the gain of Experiment 5.
-
-**Decision.** Not used for search. The sandbox stays, to run the code of the papers.
-
-## Experiment 8: AggAgent
-
-![AggAgent reading three finished runs](diagrams/08-aggagent.svg)
-
-**Question.** Can one more call combine several finished runs better than one run?
-
-**Why.** [AggAgent](https://arxiv.org/html/2604.11753) reports 49% for one run and 71% after reading 8, on BrowseComp-Plus with GLM-4.7-Flash.
-
-**Method.** The agent receives the answers, quotes and searches of the saved runs, and can look inside each run. `python run.py candidate agg3`, `agg5` and `agg3_parallel`. The price includes the runs it reads.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions | Points against ReAct (95% range) |
-|:--|--:|--:|--:|--:|--:|--:|
-| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 5.72 | +15.0 (+7.8 to +23.3) |
-| AggAgent, 5 runs | 85.6% | 84.4% | 86.7% | 86.7% | 6.08 | +8.3 (+1.7 to +15.6) |
-| AggAgent, 3 runs | 83.3% | 77.8% | 88.9% | 88.9% | 3.82 | +6.1 (+1.7 to +10.6) |
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 | +9.4 (+3.3 to +16.1) |
-| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 | baseline |
-
-**Conclusion.** Better runs matter more than more runs: 3 parallel runs beat 5 ReAct runs.
-
-**Decision.** Combine it with parallel search, and look for a cheaper way (Experiment 9).
-
-## Experiment 9: aggregate only when two runs differ
-
-![Two runs, and a third with AggAgent only if they differ](diagrams/09-aggregate-if-different.svg)
-
-**Question.** Can AggAgent be skipped when two runs already agree?
-
-**Why.** Most of the price is the runs it reads.
-
-**Method.** Two parallel runs. If their answers match, stop. If not, a third run and AggAgent. Calculated from the saved runs of Experiments 5 and 8 (`compare.py`), with no new paid calls. Two answers match when one contains all the words of the other, or, for regulatory questions, when they cite a rule in common.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions | Points against ReAct (95% range) |
-|:--|--:|--:|--:|--:|--:|--:|
-| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 5.72 | +15.0 (+7.8 to +23.3) |
-| Parallel: 2 runs, AggAgent if they differ | 90.6% | 91.1% | 93.3% | 86.7% | 4.53 | +13.3 (+6.1 to +21.7) |
-| react_verifier until 2 agree | 86.2% | 81.8% | 93.3% | 88.0% | 4.65 | +9.0 (+2.6 to +15.9) |
-| react until 2 agree | 81.7% | 73.3% | 92.0% | 88.0% | 3.31 | +4.4 (+0.6 to +9.2) |
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 | +9.4 (+3.3 to +16.1) |
-
-**Conclusion.** Nearly as accurate as always using AggAgent, for less money.
-
-**Decision.** Candidate for the high-accuracy mode. Check it on fresh questions.
-
-## Experiment 10: check on fresh questions
-
-![The leaders run again on fresh questions](diagrams/10-fresh-questions.svg)
-
-**Question.** Do the gains hold on questions that no decision has used?
-
-**Why.** The best of 14 designs on 60 questions is partly luck.
-
-**Method.** The 100 "confirm" questions. ReAct 1 run, parallel search 3 runs, AggAgent 1 run: `python run.py confirm react 1`, `confirm parallel 3`, `confirm agg3_parallel 1`, then `python compare.py confirm`.
-
-**Result.**
-
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions | Points against ReAct (95% range) |
-|:--|--:|--:|--:|--:|--:|--:|
-| Parallel: 2 runs, AggAgent if they differ | 85.0% | 78.3% | 100.0% | 90.0% | 5.60 | +18.0 (+10.0 to +26.0) |
-| AggAgent, 3 parallel runs | 84.0% | 80.0% | 100.0% | 80.0% | 7.33 | +17.0 (+9.0 to +25.0) |
-| Parallel search | 78.3% | 71.1% | 93.3% | 85.0% | 2.34 | +11.3 (+4.7 to +18.3) |
-| ReAct | 67.0% | 50.0% | 95.0% | 90.0% | 1.42 | baseline |
-
-| First run of each design | Only the first is right | Only the second is right | p |
-|:--|--:|--:|--:|
-| Parallel search, ReAct | 16 | 3 | 0.004 |
-| AggAgent, parallel search | 6 | 2 | 0.29 |
-| AggAgent, ReAct | 19 | 2 | under 0.001 |
-
-**Conclusion.** Parallel search beats ReAct. The gain of AggAgent over parallel search is likely, but not proven with these questions. Scores are lower than on the 60 questions for every design, which is why this check was needed.
-
-**Decision.** Default: parallel search. High accuracy: two parallel runs, and AggAgent if they differ.
-
-## Experiments 11 to 13: fewer and more precise searches
-
-**Question.** Can the agent keep the accuracy of parallel search with fewer searches and fewer documents?
-
-**Why.** In correct runs of parallel search, 3.1 of 14.7 searches brought a document that the answer cites, and 3.6 of 24.2 documents seen were cited. Also, nothing defined what a clue is: the model split the question from one line of the prompt.
-
-**Rule, fixed before the runs.** Accept a change only if average accuracy falls 2 points at most and searches fall at least 20%. One change at a time, against the last accepted design.
-
-**Method.** The same 60 questions, 3 runs each.
-
-- **Experiment 11, clue list** (`python run.py candidate clues`). The agent first writes a numbered list. A clue is one fact that a single document can confirm or reject. Each search names its clue.
-- **Experiment 12, clue list + stop rule** (`candidate clues_stop`). The agent settles each clue with a quote, or gives up on it. Code checks the quote, and refuses more searches when every clue is settled.
-- **Experiment 13, 2 results per search** (`candidate parallel_k2`). It changes parallel search, because 11 and 12 were not accepted.
-
-![Every search names its clue](diagrams/11-clue-list.svg)
-
-![Code stops the search when every clue is settled](diagrams/12-stop-rule.svg)
-
-![Two results per search against three](diagrams/13-two-results.svg)
-
-**Result.**
-
-| Design | Correct | Points against parallel search (95% range) | Searches | Difference in searches (95% range) | Documents seen | US$ per 1,000 questions | Accepted |
-|:--|--:|--:|--:|--:|--:|--:|:--|
-| Parallel search | 86.7% | reference | 18.4 | reference | 30.5 | 1.83 | – |
-| Clue list | 84.4% | -2.2 (-5.0 to 0.0) | 15.1 | -3.3 (-5.1 to -1.5) | 26.3 | 2.06 | No |
-| Clue list + stop rule | 85.6% | -1.1 (-4.4 to +2.2) | 15.7 | -2.7 (-4.5 to -1.0) | 28.0 | 2.25 | No |
-| Parallel, 2 results | 79.4% | -7.2 (-11.7 to -3.3) | 21.8 | +3.4 (+1.2 to +5.7) | 25.1 | 1.91 | No |
-
-Searches fell 18% in Experiment 11 and 15% in Experiment 12, and rose 18% in Experiment 13.
-
-**What the runs show.**
-
-- With the clue list, the agent still made about 3 searches per clue.
-- The agent rarely gives up: 775 clues were settled with a quote and 35 were given up.
-- Wrong runs waste the most. In parallel search they average 42.5 searches, against 14.7 in correct runs. They are 13% of the runs and 31% of the searches.
-- A fixed limit is not the answer. Stopping at 20 searches would save 34% of them, but up to 22 points of accuracy (calculated from saved runs, worst case).
-- With 2 results per search, the agent misses documents and searches more.
-
-**Conclusion.** None passes the rule. The clue list does save searches, but not enough, and it costs more because the agent writes more.
-
-**Decision.** Keep parallel search. The check on 100 new questions planned as Experiment 14 is not needed, because no new design was accepted.
-
-## Decisions and their reasons
-
-| Decision | Reason |
-|:--|:--|
-| DeepSeek V4.1 Flash | Low price, tool use and a context of 1M tokens |
-| OpenRouter, one fixed provider | One key for many models. Changing provider would change the served model and lose the cached price |
-| Google ADK with its own Anthropic class | Chosen for compatibility. It connects to OpenRouter without LiteLLM |
-| BM25 with tantivy | Experiments 0, 2 and 6 |
-| Parallel search as default | Experiments 5 and 10 |
-| AggAgent only when two runs differ | Experiments 9 and 10 |
-| No ReWOO, verifier, CodeAct, vectors or reranker in the agent | Experiments 2, 3, 5, 6 and 7 |
-| No clue list, stop rule or 2 results per search | Experiments 11 to 13 |
-| Question text never committed | BrowseComp-Plus asks not to publish it decrypted |
-
-**Spending.** US$4.24 of 8 in all experiments ([detail](../results/spending.csv)).
+**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$4.24 of 8 ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 

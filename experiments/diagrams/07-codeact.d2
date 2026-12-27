@@ -1,14 +1,49 @@
 ...@style
-title: "Experiment 7: the agent writes Python that searches" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, 3 runs each. Source: sandbox.py, results/comparison-architectures.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
-direction: right
-a: "Agent\nwrites Python" {class: llm}
-s: "Docker container\nno network, no files" {class: check}
-h: "Our process\nanswers 2 calls only" {class: tool}
-i: "Documents\nBM25" {class: store}
-r: "78.3%, ReAct 77.2%\nnot used for search" {class: no}
-a -> s: code {class: e}
-s -> a: printed text {class: e}
-s <-> h: "search, open_doc" {class: e}
-h <-> i: {class: e}
-a -> r: {class: e}
+# Source: sandbox.py, agents.py (codeact).
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "CodeAct: the agent searches by writing Python" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+a: "Agent" {class: llm}
+s: "Closed container\nruns the Python" {class: tool; style.opacity: 0.2}
+h: "Our program" {class: tool; style.opacity: 0.2}
+i: "Documents" {class: store; style.opacity: 0.2}
+o: "Answer +\nquotes" {class: out; style.opacity: 0.2}
+a -> s: "Python code" {class: e; style.opacity: 0.15}
+s -> h: "search()" {class: e; style.opacity: 0.15}
+h -> i: "" {class: e; style.opacity: 0.15}
+i -> h: "" {class: e; style.opacity: 0.15}
+h -> s: "results" {class: e; style.opacity: 0.15}
+s -> a: "printed text" {class: e; style.opacity: 0.15}
+a -> o: "" {class: e; style.opacity: 0.15}
+status: "1. The agent writes a Python program\nthat makes several searches" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. The program runs in a closed container,\nwith no internet and no files"
+    s.style.opacity: 1
+    (a -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. The only way out is to ask our program\nto search or to open a document"
+    (a -> s)[0].style.animated: false
+    h.style.opacity: 1
+    i.style.opacity: 1
+    (s -> h)[0].style: {opacity: 1; animated: true}
+    (h -> i)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The results return to the Python code,\nwhich filters and combines them"
+    (s -> h)[0].style.animated: false
+    (h -> i)[0].style.animated: false
+    (i -> h)[0].style: {opacity: 1; animated: true}
+    (h -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The agent reads what the code prints,\nand writes more code or answers"
+    (i -> h)[0].style.animated: false
+    (h -> s)[0].style.animated: false
+    o.style.opacity: 1
+    (s -> a)[0].style: {opacity: 1; animated: true}
+    (a -> o)[0].style: {opacity: 1; animated: true}
+  }
+}

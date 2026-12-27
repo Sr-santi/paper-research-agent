@@ -1,22 +1,57 @@
 ...@style
-title: "Experiment 5: one call carries several searches" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "Source: agents.py in this repository, December 26, 2026. Up to 4 searches per call and 16 calls per run." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: agents.py (parallel).
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Parallel search: several searches in one call" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
 direction: right
-q: "Question with\nseveral clues" {class: tool}
-agent: "Agent\nsplits the question" {class: llm}
-s: "One call" {
-  style: {fill: "#f6f6f6"; stroke: "#5a5a5a"; font-size: 18}
-  grid-columns: 1
-  a: "search 1" {class: tool}
-  b: "search 2" {class: tool}
-  c: "search 3" {class: tool}
+s: "One call" {class: box; grid-columns: 1}
+q: "Question" {class: tool}
+a: "Agent" {class: llm; style.opacity: 0.2}
+s.x: "bee paper 2019" {class: tool; style.opacity: 0.2}
+s.y: "biologist\nborn in Lima" {class: tool; style.opacity: 0.2}
+s.z: "bee researcher\nuniversity" {class: tool; style.opacity: 0.2}
+i: "Documents" {class: store; style.opacity: 0.2}
+c: "Checks by code" {class: check; style.opacity: 0.2}
+o: "Answer +\nquotes" {class: out; style.opacity: 0.2}
+q -> a: "" {class: e; style.opacity: 0.15}
+a -> s: "up to 4 at once" {class: e; style.opacity: 0.15}
+s -> i: "" {class: e; style.opacity: 0.15}
+i -> a: "3 results each" {class: e; style.opacity: 0.15}
+a -> c: "" {class: e; style.opacity: 0.15}
+c -> o: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where did the author of a 2019\nbee paper, born in Lima, study?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. The agent splits the question\nand writes several searches"
+    a.style.opacity: 1
+    s.x.style.opacity: 1
+    s.y.style.opacity: 1
+    s.z.style.opacity: 1
+    (q -> a)[0].style: {opacity: 1; animated: true}
+    (a -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. All the searches run in one call.\nEach one returns its 3 best documents"
+    (q -> a)[0].style.animated: false
+    (a -> s)[0].style.animated: false
+    i.style.opacity: 1
+    (s -> i)[0].style: {opacity: 1; animated: true}
+    (i -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The agent looks at what is missing\nand sends another group of searches"
+    (a -> s)[0].style: {opacity: 1; animated: true}
+    (s -> i)[0].style: {opacity: 1; animated: true}
+    (i -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. When it has enough, it answers,\nand code checks the quotes"
+    (a -> s)[0].style.animated: false
+    (s -> i)[0].style.animated: false
+    (i -> a)[0].style.animated: false
+    c.style.opacity: 1
+    o.style.opacity: 1
+    (a -> c)[0].style: {opacity: 1; animated: true}
+    (c -> o)[0].style: {opacity: 1; animated: true}
+  }
 }
-index: "Documents\nBM25" {class: store}
-check: "Checks by code\nevery quote exists" {class: check}
-report: "Answer +\nquotes" {class: tool}
-q -> agent: {class: e}
-agent -> s: "all at once" {class: e}
-s <-> index: "top 3 each" {class: e}
-s -> agent: "what is missing?" {class: e}
-agent -> check: {class: e}
-check -> report: {class: e}

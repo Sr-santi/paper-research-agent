@@ -1,20 +1,64 @@
 ...@style
-title: "Experiment 8: read three finished runs, then write one answer" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "Source: agents.py in this repository, December 26, 2026. Idea from AggAgent, arXiv 2604.11753." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: agents.py (aggregator).
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "AggAgent: one answer from several finished runs" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
 q: "Question" {class: tool}
-r1: "Run 1\nparallel search" {class: llm}
-r2: "Run 2\nparallel search" {class: llm}
-r3: "Run 3\nparallel search" {class: llm}
-agg: "AggAgent\ncompares answers" {class: llm}
-look: "search_run\nlooks inside a run" {class: tool}
-check: "Checks by code\nevery quote exists" {class: check}
-report: "Answer +\nquotes" {class: tool}
-q -> r1: {class: e}
-q -> r2: {class: e}
-q -> r3: {class: e}
-r1 -> agg: {class: e}
-r2 -> agg: "answers + quotes" {class: e}
-r3 -> agg: {class: e}
-agg <-> look: "only if they differ" {class: e}
-agg -> check: {class: e}
-check -> report: {class: e}
+r1: "Run 1" {class: llm; style.opacity: 0.2}
+r2: "Run 2" {class: llm; style.opacity: 0.2}
+r3: "Run 3" {class: llm; style.opacity: 0.2}
+g: "AggAgent" {class: llm; style.opacity: 0.2}
+l: "Searches and texts\nof each run" {class: tool; style.opacity: 0.2}
+c: "Checks by code" {class: check; style.opacity: 0.2}
+o: "Final answer +\nquotes" {class: out; style.opacity: 0.2}
+q -> r1: "" {class: e; style.opacity: 0.15}
+q -> r2: "" {class: e; style.opacity: 0.15}
+q -> r3: "" {class: e; style.opacity: 0.15}
+r1 -> g: "" {class: e; style.opacity: 0.15}
+r2 -> g: "" {class: e; style.opacity: 0.15}
+r3 -> g: "" {class: e; style.opacity: 0.15}
+g -> l: "look inside" {class: e; style.opacity: 0.15}
+l -> g: "" {class: e; style.opacity: 0.15}
+g -> c: "" {class: e; style.opacity: 0.15}
+c -> o: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where did the author of a 2019\nbee paper, born in Lima, study?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. Three separate runs answer it.\nFor example: Bogota, Bogota and Quito"
+    r1.style.opacity: 1
+    r2.style.opacity: 1
+    r3.style.opacity: 1
+    (q -> r1)[0].style: {opacity: 1; animated: true}
+    (q -> r2)[0].style: {opacity: 1; animated: true}
+    (q -> r3)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. AggAgent receives the three answers\nwith their quotes"
+    (q -> r1)[0].style.animated: false
+    (q -> r2)[0].style.animated: false
+    (q -> r3)[0].style.animated: false
+    g.style.opacity: 1
+    (r1 -> g)[0].style: {opacity: 1; animated: true}
+    (r2 -> g)[0].style: {opacity: 1; animated: true}
+    (r3 -> g)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. It can look inside a run\nto see which answer has better evidence"
+    (r1 -> g)[0].style.animated: false
+    (r2 -> g)[0].style.animated: false
+    (r3 -> g)[0].style.animated: false
+    l.style.opacity: 1
+    (g -> l)[0].style: {opacity: 1; animated: true}
+    (l -> g)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. It writes one final answer,\nand code checks the quotes"
+    (g -> l)[0].style.animated: false
+    (l -> g)[0].style.animated: false
+    c.style.opacity: 1
+    o.style.opacity: 1
+    (g -> c)[0].style: {opacity: 1; animated: true}
+    (c -> o)[0].style: {opacity: 1; animated: true}
+  }
+}

@@ -2,7 +2,7 @@
 
 A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. **Partial results:** reading papers and implementing them comes next. The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
 
-## Result: search several clues at once
+## Results on 100 new questions
 
 The leaders, on 100 fresh questions that no decision had used (60 research, 20 news, 20 regulatory):
 
@@ -17,7 +17,7 @@ The leaders, on 100 fresh questions that no decision had used (60 research, 20 n
 - **AggAgent** reads finished runs and writes one answer. Over a single parallel run it solved 6 more and lost 2 (p = 0.29), so its gain is likely but not proven here.
 - The two-run design is calculated from saved runs, not run live.
 
-![Parallel search](experiments/diagrams/05-parallel-search.svg)
+![Parallel search](experiments/diagrams/05-parallel-search.gif)
 
 ## All designs, 60 questions, 3 runs each
 
@@ -41,7 +41,7 @@ The leaders, on 100 fresh questions that no decision had used (60 research, 20 n
 | CodeAct | 78.3% | 1.99 | +1.1 (-5.6 to +8.3) |
 | ReAct | 77.2% | 1.21 | baseline |
 
-- **Searching less:** a clue list, a stop rule and 2 results per search were tested to save searches. None kept the accuracy and saved at least 20% of them ([Experiments 11 to 13](experiments/EXPERIMENTS.md#experiments-11-to-13-fewer-and-more-precise-searches)).
+- **Searching less:** a clue list, a stop rule and 2 results per search were tested to save searches. None kept the accuracy and saved at least 20% of them ([Experiments 11 to 13](experiments/EXPERIMENTS.md#experiment-11-clue-list)).
 - **CodeAct** ran 21 searches per question, more than parallel search (18), without a clear gain over ReAct. More searches alone do not explain the difference.
 - **Vectors** find a needed research document in the first 3 results 33% of the time, against 12% with BM25. The full agent gained little, because it rewrites its searches.
 
@@ -72,7 +72,7 @@ First round: the same 60 questions for each architecture, one run per question, 
 
 Limits: 44 of the 60 questions were also used to choose the search settings; a regulatory answer counts as correct when it cites at least one right rule. A separate test set stays unused until the end.
 
-## The reranker is off
+## Test of the reranker
 
 Share of questions where the first 3 results hold a needed document, searching the question as written:
 

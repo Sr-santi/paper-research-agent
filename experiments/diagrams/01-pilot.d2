@@ -1,18 +1,56 @@
 ...@style
-title: "Experiment 1: the pilot found a flaw in the comparison" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "Source: run.py, 5 questions. December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
-q: "5 questions" {class: tool}
-a: "ReAct\nown first run" {class: llm}
-b: "ReAct + verifier\nown first run" {class: llm}
-c: "ReWOO" {class: llm}
-s: "Checks by code\nand scoring" {class: check}
-no: "Difference =\nverifier + luck" {class: no}
-yes: "Fix: both start from\nthe same saved run" {class: yes}
-q -> a: {class: e}
-q -> b: {class: e}
-q -> c: {class: e}
-a -> s: {class: e}
-b -> s: {class: e}
-c -> s: {class: e}
-s -> no: {class: e}
-no -> yes: {class: e}
+# Source: run.py, agents.py.
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Path of one question through the system" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "Question" {class: tool}
+a: "Agent" {class: llm; style.opacity: 0.2}
+d: "Documents" {class: store; style.opacity: 0.2}
+c: "Checks by code" {class: check; style.opacity: 0.2}
+s: "Scoring" {class: check; style.opacity: 0.2}
+r: "Correct or not,\nprice, searches" {class: out; style.opacity: 0.2}
+q -> a: "" {class: e; style.opacity: 0.15}
+a -> d: "search" {class: e; style.opacity: 0.15}
+d -> a: "3 results" {class: e; style.opacity: 0.15}
+a -> c: "answer + quotes" {class: e; style.opacity: 0.15}
+c -> a: "fix it, once" {class: e; style.opacity: 0.15}
+c -> s: "" {class: e; style.opacity: 0.15}
+s -> r: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where did the author of a 2019\nbee paper, born in Lima, study?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. The agent searches the documents\nand reads the results"
+    a.style.opacity: 1
+    d.style.opacity: 1
+    (q -> a)[0].style: {opacity: 1; animated: true}
+    (a -> d)[0].style: {opacity: 1; animated: true}
+    (d -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. It repeats until it can answer"
+    (q -> a)[0].style.animated: false
+    (a -> d)[0].style: {opacity: 1; animated: true}
+    (d -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. It writes an answer with quotes.\nCode checks that every quote is in its document"
+    (a -> d)[0].style.animated: false
+    (d -> a)[0].style.animated: false
+    c.style.opacity: 1
+    (a -> c)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. If a quote is wrong,\nthe agent gets one chance to fix it"
+    (a -> c)[0].style.animated: false
+    (c -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. The answer is compared with the correct one,\nand the result is saved"
+    (c -> a)[0].style.animated: false
+    s.style.opacity: 1
+    r.style.opacity: 1
+    (c -> s)[0].style: {opacity: 1; animated: true}
+    (s -> r)[0].style: {opacity: 1; animated: true}
+  }
+}

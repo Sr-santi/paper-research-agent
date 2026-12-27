@@ -1,18 +1,58 @@
 ...@style
-title: "Experiment 12: code stops the search when every clue is settled" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, 3 runs each. Source: agents.py (clues_stop), results/clues_stop.csv, December 27, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: agents.py (clues_stop).
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Stop rule: when the agent can stop searching" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
 a: "Agent with\nits clue list" {class: llm}
-s: "Search the\nmissing clues" {class: tool}
-t: "Settle a clue\nquote, or give up" {class: tool}
-c: "Is the quote in\nthe document?" {class: check}
-m: "Any clue left?" {class: check}
-f: "Search is refused\nanswer now" {class: yes}
-r: "15% fewer searches\n1.1 points less" {class: no}
-a <-> s: {class: e}
-a -> t: {class: e}
-t -> c: {class: e}
-c -> a: no {class: e}
-c -> m: yes {class: e}
-m -> a: yes {class: e}
-m -> f: no {class: e}
-f -> r: not accepted {class: e}
+i: "Documents" {class: store; style.opacity: 0.2}
+t: "Mark the clue:\nquote or not found" {class: tool; style.opacity: 0.2}
+c: "Is the quote in\nthe document?" {class: check; style.opacity: 0.2}
+m: "Any clue left?" {class: check; style.opacity: 0.2}
+o: "No more searches:\nanswer" {class: out; style.opacity: 0.2}
+a -> i: "search a clue" {class: e; style.opacity: 0.15}
+i -> a: "results" {class: e; style.opacity: 0.15}
+a -> t: "" {class: e; style.opacity: 0.15}
+t -> c: "" {class: e; style.opacity: 0.15}
+c -> a: "no" {class: e; style.opacity: 0.15}
+c -> m: "yes" {class: e; style.opacity: 0.15}
+m -> a: "yes" {class: e; style.opacity: 0.15}
+m -> o: "no" {class: e; style.opacity: 0.15}
+status: "1. The agent has 3 clues to confirm" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. It searches the documents for the clues"
+    i.style.opacity: 1
+    (a -> i)[0].style: {opacity: 1; animated: true}
+    (i -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. When a document confirms a clue,\nthe agent marks it with a quote"
+    (a -> i)[0].style.animated: false
+    (i -> a)[0].style.animated: false
+    t.style.opacity: 1
+    (a -> t)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. Code checks that the quote is real.\nIf not, the clue stays open"
+    (a -> t)[0].style.animated: false
+    c.style.opacity: 1
+    (t -> c)[0].style: {opacity: 1; animated: true}
+    (c -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. If a clue is left, the agent keeps searching"
+    (t -> c)[0].style.animated: false
+    (c -> a)[0].style.animated: false
+    m.style.opacity: 1
+    (c -> m)[0].style: {opacity: 1; animated: true}
+    (m -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. If no clue is left, code blocks more searches\nand the agent answers"
+    (c -> m)[0].style.animated: false
+    (m -> a)[0].style.animated: false
+    o.style.opacity: 1
+    (m -> o)[0].style: {opacity: 1; animated: true}
+  }
+}

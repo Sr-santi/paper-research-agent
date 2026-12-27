@@ -1,21 +1,62 @@
 ...@style
-title: "Experiment 4: five runs separate skill from luck" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "ReAct, 30 research questions; voting on research and news. Source: results/stability.txt, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: run.py repeat, analyze.py.
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Five runs of the same question" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+q: "Question" {class: tool}
+r: "ReAct\n5 separate runs" {class: llm; style.opacity: 0.2}
+s: "Score each run" {class: check; style.opacity: 0.2}
+a: "Always right\n5 of 5" {class: tool; style.opacity: 0.2}
+m: "Sometimes right\n1 to 4 of 5" {class: tool; style.opacity: 0.2}
+n: "Never right\n0 of 5" {class: tool; style.opacity: 0.2}
+o: "Most common\nanswer" {class: tool; style.opacity: 0.2}
+f: "Verifier\non each run" {class: llm; style.opacity: 0.2}
+q -> r: "" {class: e; style.opacity: 0.15}
+r -> s: "" {class: e; style.opacity: 0.15}
+s -> a: "" {class: e; style.opacity: 0.15}
+s -> m: "" {class: e; style.opacity: 0.15}
+s -> n: "" {class: e; style.opacity: 0.15}
+r -> o: "" {class: e; style.opacity: 0.15}
+r -> f: "" {class: e; style.opacity: 0.15}
+f -> s: "new answers" {class: e; style.opacity: 0.15}
+o -> s: "vote" {class: e; style.opacity: 0.15}
 direction: right
-q: "60 questions" {class: tool}
-r: "ReAct\n5 runs each" {class: llm}
-v: "Verifier\nsame saved runs" {class: llm}
-k: "Count the\ncorrect runs" {class: check}
-a: "Always: 13 of 30" {class: yes}
-s: "Sometimes: 13 of 30\nroom to improve" {class: tool}
-n: "Never: 4 of 30" {class: no}
-vv: "Fixed 12, broke 3\n+3.0 points" {class: tool}
-m: "Vote of 5 runs\n72% to 82%" {class: yes}
-q -> r: {class: e}
-r -> k: {class: e}
-k -> a: {class: e}
-k -> s: {class: e}
-k -> n: {class: e}
-r -> v: {class: e}
-v -> vv: {class: e}
-r -> m: {class: e}
+status: "1. The same question is asked again,\nbecause the model does not always answer the same" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. ReAct answers it in 5 separate runs,\nand each run is scored"
+    r.style.opacity: 1
+    s.style.opacity: 1
+    (q -> r)[0].style: {opacity: 1; animated: true}
+    (r -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. The number of correct runs\nputs the question in one of three groups"
+    (q -> r)[0].style.animated: false
+    (r -> s)[0].style.animated: false
+    a.style.opacity: 1
+    m.style.opacity: 1
+    n.style.opacity: 1
+    (s -> a)[0].style: {opacity: 1; animated: true}
+    (s -> m)[0].style: {opacity: 1; animated: true}
+    (s -> n)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The verifier corrects the same 5 runs,\nand they are scored again"
+    (s -> a)[0].style.animated: false
+    (s -> m)[0].style.animated: false
+    (s -> n)[0].style.animated: false
+    f.style.opacity: 1
+    (r -> f)[0].style: {opacity: 1; animated: true}
+    (f -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. Vote: the most common of the 5 answers\nis scored as one answer"
+    (r -> f)[0].style.animated: false
+    (f -> s)[0].style.animated: false
+    o.style.opacity: 1
+    (r -> o)[0].style: {opacity: 1; animated: true}
+    (o -> s)[0].style: {opacity: 1; animated: true}
+  }
+}

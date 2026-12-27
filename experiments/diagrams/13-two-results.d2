@@ -1,16 +1,17 @@
 ...@style
-title: "Experiment 13: showing fewer results makes the agent search more" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, 3 runs each. Source: results/comparison-architectures.csv, December 27, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
-direction: right
-a: "Parallel search" {class: llm}
-k3: "3 results\nper search" {class: tool}
-k2: "2 results\nper search" {class: tool}
-r3: "18.4 searches\n86.7% correct" {class: yes}
-m: "Misses documents,\nsearches again" {class: check}
-r2: "21.8 searches\n79.4% correct" {class: no}
-a -> k3: {class: e}
-a -> k2: {class: e}
-k3 -> r3: kept {class: e}
-k2 -> m: {class: e}
-m -> k2: {class: e}
-m -> r2: not accepted {class: e}
+# Source: agents.py (parallel_k2).
+title: "Two or three results per search" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+a: "Agent" {class: llm}
+i: "Documents" {class: store}
+k3: "Parallel search:\ndocuments 1, 2, 3" {class: tool}
+k2: "Experiment 13:\ndocuments 1, 2" {class: tool}
+r: "Agent reads.\nEnough to answer?" {class: llm}
+o: "Answer +\nquotes" {class: out}
+a -> i: "search" {class: e}
+i -> k3: "" {class: e}
+i -> k2: "" {class: e}
+k3 -> r: "" {class: e}
+k2 -> r: "" {class: e}
+r -> a: "no" {class: e}
+r -> o: "yes" {class: e}

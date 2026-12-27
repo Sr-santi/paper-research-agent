@@ -1,20 +1,22 @@
 ...@style
-title: "Experiment 0: six checks before paying for any run" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "Source: experiments/checks. Most are models with assumed numbers. December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
-g: "" {
-  style: {fill: "#ffffff"; stroke: "#ffffff"}
-  grid-columns: 3
-  grid-gap: 24
-  a: "Search engine\nindex time, memory" {class: tool}
-  a2: "tantivy (Rust)" {class: yes}
-  b: "Reranker speed\n20 passages" {class: tool}
-  b2: "Fast enough to test\n98 ms" {class: yes}
-  c: "Price of a run\ncached or not" {class: tool}
-  c2: "The prompt\nonly grows" {class: yes}
-  d: "Price per search\ntoy reward model" {class: tool}
-  d2: "Not used\naccuracy comes first" {class: no}
-  e: "Dropping designs early\nsimulation" {class: tool}
-  e2: "Drop only if\nclearly behind" {class: yes}
-  f: "LiteLLM versions\nsafety" {class: tool}
-  f2: "Blocked" {class: no}
-}
+# Source: experiments/checks.
+title: "Checks made before building" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+g: "" {grid-rows: 3; grid-columns: 4; horizontal-gap: 70; vertical-gap: 30; style: {fill: "#ffffff"; stroke: "#ffffff"}}
+g.a: "Two search engines" {class: tool}
+g.a2: "Time and memory\nto index" {class: check}
+g.b: "Reranker" {class: tool}
+g.b2: "Time to read\n20 passages" {class: check}
+g.c: "Prompt that grows,\nor is rewritten" {class: tool}
+g.c2: "Price of a run" {class: check}
+g.d: "Price per search\nin the reward" {class: tool}
+g.d2: "Accuracy in\na toy model" {class: check}
+g.e: "Dropping designs\nearly" {class: tool}
+g.e2: "Risk of losing\nthe best one" {class: check}
+g.f: "LiteLLM" {class: tool}
+g.f2: "Known security\nproblems" {class: check}
+g.a -> g.a2: "" {class: e}
+g.b -> g.b2: "" {class: e}
+g.c -> g.c2: "" {class: e}
+g.d -> g.d2: "" {class: e}
+g.e -> g.e2: "" {class: e}
+g.f -> g.f2: "" {class: e}

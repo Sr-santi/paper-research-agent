@@ -1,17 +1,65 @@
 ...@style
-title: "Experiment 6: search by meaning inside the agent" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, 3 runs each. Source: search.py, results/comparison-architectures.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: search.py, agents.py.
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Agent with keyword search, vector search, or both" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
 direction: right
 a: "Agent" {class: llm}
-e: "Qwen3-Embedding-8B\nquery to vector" {class: llm}
-v: "Vectors of\nthe documents" {class: store}
-b: "BM25 index" {class: store}
-j: "Join by rank\n(only in 'both')" {class: tool}
-r: "80.0% with vectors\n77.2% with BM25" {class: no}
-a -> e: query {class: e}
-a -> b: query {class: e}
-e -> v: {class: e}
-v -> j: {class: e}
-b -> j: {class: e}
-j -> a: top 3 {class: e}
-a -> r: "no clear gain" {class: e}
+b: "BM25\n(keywords)" {class: store; style.opacity: 0.2}
+e: "Embedding model\ntext to numbers" {class: llm; style.opacity: 0.2}
+v: "Vectors\n(meaning)" {class: store; style.opacity: 0.2}
+j: "Join the two lists" {class: tool; style.opacity: 0.2}
+t: "First 3 documents" {class: tool; style.opacity: 0.2}
+a -> b: "search" {class: e; style.opacity: 0.15}
+b -> t: "" {class: e; style.opacity: 0.15}
+a -> e: "search" {class: e; style.opacity: 0.15}
+e -> v: "" {class: e; style.opacity: 0.15}
+v -> t: "" {class: e; style.opacity: 0.15}
+b -> j: "" {class: e; style.opacity: 0.15}
+v -> j: "" {class: e; style.opacity: 0.15}
+j -> t: "" {class: e; style.opacity: 0.15}
+t -> a: "read" {class: e; style.opacity: 0.15}
+status: "1. The agent writes a search" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. With BM25: finds documents\nthat share its words"
+    b.style.opacity: 1
+    t.style.opacity: 1
+    (a -> b)[0].style: {opacity: 1; animated: true}
+    (b -> t)[0].style: {opacity: 1; animated: true}
+    (t -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. With vectors: the search becomes numbers,\nand finds texts with a similar meaning"
+    (a -> b)[0].style.animated: false
+    (b -> t)[0].style.animated: false
+    e.style.opacity: 1
+    v.style.opacity: 1
+    (a -> e)[0].style: {opacity: 1; animated: true}
+    (e -> v)[0].style: {opacity: 1; animated: true}
+    (v -> t)[0].style: {opacity: 1; animated: true}
+    (t -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. With both: the two lists are joined by position"
+    (v -> t)[0].style.animated: false
+    j.style.opacity: 1
+    (a -> b)[0].style: {opacity: 1; animated: true}
+    (a -> e)[0].style: {opacity: 1; animated: true}
+    (e -> v)[0].style: {opacity: 1; animated: true}
+    (b -> j)[0].style: {opacity: 1; animated: true}
+    (v -> j)[0].style: {opacity: 1; animated: true}
+    (j -> t)[0].style: {opacity: 1; animated: true}
+    (t -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The agent reads, and searches again or answers"
+    (a -> b)[0].style.animated: false
+    (a -> e)[0].style.animated: false
+    (e -> v)[0].style.animated: false
+    (b -> j)[0].style.animated: false
+    (v -> j)[0].style.animated: false
+    (j -> t)[0].style.animated: false
+    (t -> a)[0].style: {opacity: 1; animated: true}
+  }
+}

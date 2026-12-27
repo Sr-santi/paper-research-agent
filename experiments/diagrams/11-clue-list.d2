@@ -1,15 +1,46 @@
 ...@style
-title: "Experiment 11: every search names its clue" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
-note: "60 questions, 3 runs each. Source: agents.py (clues), results/clues.csv, December 27, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+# Source: agents.py (clues).
+vars: {d2-config: {animate-interval: 3800ms; animate-duration: 400ms}}
+title: "Clue list: each search names its clue" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
 q: "Question" {class: tool}
-l: "Agent writes a\nnumbered clue list" {class: llm}
-s: "Up to 4 searches\none clue each" {class: tool}
-i: "Documents\nBM25" {class: store}
-a: "Answer +\nquotes" {class: tool}
-r: "18% fewer searches\n2.2 points less" {class: no}
-q -> l: {class: e}
-l -> s: "clue 1, 2, 3" {class: e}
-s <-> i: {class: e}
-s -> l: "which clues are left?" {class: e}
-l -> a: {class: e}
-a -> r: not accepted {class: e}
+l: "Agent writes a list\nof clues" {class: llm; style.opacity: 0.2}
+s: "Up to 4 searches,\none clue each" {class: tool; style.opacity: 0.2}
+i: "Documents" {class: store; style.opacity: 0.2}
+o: "Answer +\nquotes" {class: out; style.opacity: 0.2}
+q -> l: "" {class: e; style.opacity: 0.15}
+l -> s: "clue 1, clue 2" {class: e; style.opacity: 0.15}
+s -> i: "" {class: e; style.opacity: 0.15}
+i -> l: "results by clue" {class: e; style.opacity: 0.15}
+l -> o: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where did the author of a 2019\nbee paper, born in Lima, study?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. The agent writes the clues. 1: bee paper of 2019.\n2: author born in Lima. 3: where the author studied"
+    l.style.opacity: 1
+    (q -> l)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Each search says which clue it looks for"
+    (q -> l)[0].style.animated: false
+    s.style.opacity: 1
+    i.style.opacity: 1
+    (l -> s)[0].style: {opacity: 1; animated: true}
+    (s -> i)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The agent reads the results\nand searches the clues that are left"
+    (l -> s)[0].style: {opacity: 1; animated: true}
+    (s -> i)[0].style: {opacity: 1; animated: true}
+    (i -> l)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. When it has enough, it answers"
+    (l -> s)[0].style.animated: false
+    (s -> i)[0].style.animated: false
+    (i -> l)[0].style.animated: false
+    o.style.opacity: 1
+    (l -> o)[0].style: {opacity: 1; animated: true}
+  }
+}
