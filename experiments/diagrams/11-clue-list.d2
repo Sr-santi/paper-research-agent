@@ -1,0 +1,15 @@
+...@style
+title: "Experiment 11: every search names its clue" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, 3 runs each. Source: agents.py (clues), results/clues.csv, December 27, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+q: "Question" {class: tool}
+l: "Agent writes a\nnumbered clue list" {class: llm}
+s: "Up to 4 searches\none clue each" {class: tool}
+i: "Documents\nBM25" {class: store}
+a: "Answer +\nquotes" {class: tool}
+r: "18% fewer searches\n2.2 points less" {class: no}
+q -> l: {class: e}
+l -> s: "clue 1, 2, 3" {class: e}
+s <-> i: {class: e}
+s -> l: "which clues are left?" {class: e}
+l -> a: {class: e}
+a -> r: not accepted {class: e}

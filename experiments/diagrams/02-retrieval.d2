@@ -1,0 +1,22 @@
+...@style
+title: "Experiment 2: which search finds a needed document?" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "Share of 100 research questions with a needed document in the first 3 results. Source: results/retrieval-research.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+direction: right
+q: "Question,\nas written" {class: tool}
+b: "BM25\nkeywords" {class: tool}
+v: "Vectors\nmeaning" {class: tool}
+j: "Both lists\njoined by rank" {class: tool}
+r: "Reranker\nreads 20 results" {class: tool}
+rb: "BM25: 12%" {class: tool}
+rv: "Vectors: 33%" {class: yes}
+rj: "Both: 26%" {class: tool}
+rr: "Reranker: 9%" {class: no}
+q -> b: {class: e}
+q -> v: {class: e}
+b -> rb: {class: e}
+v -> rv: {class: e}
+b -> j: {class: e}
+v -> j: {class: e}
+j -> rj: {class: e}
+b -> r: {class: e}
+r -> rr: {class: e}

@@ -1,0 +1,21 @@
+...@style
+title: "Experiment 4: five runs separate skill from luck" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "ReAct, 30 research questions; voting on research and news. Source: results/stability.txt, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+direction: right
+q: "60 questions" {class: tool}
+r: "ReAct\n5 runs each" {class: llm}
+v: "Verifier\nsame saved runs" {class: llm}
+k: "Count the\ncorrect runs" {class: check}
+a: "Always: 13 of 30" {class: yes}
+s: "Sometimes: 13 of 30\nroom to improve" {class: tool}
+n: "Never: 4 of 30" {class: no}
+vv: "Fixed 12, broke 3\n+3.0 points" {class: tool}
+m: "Vote of 5 runs\n72% to 82%" {class: yes}
+q -> r: {class: e}
+r -> k: {class: e}
+k -> a: {class: e}
+k -> s: {class: e}
+k -> n: {class: e}
+r -> v: {class: e}
+v -> vv: {class: e}
+r -> m: {class: e}

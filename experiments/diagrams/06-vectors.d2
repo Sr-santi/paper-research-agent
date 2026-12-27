@@ -1,0 +1,17 @@
+...@style
+title: "Experiment 6: search by meaning inside the agent" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, 3 runs each. Source: search.py, results/comparison-architectures.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+direction: right
+a: "Agent" {class: llm}
+e: "Qwen3-Embedding-8B\nquery to vector" {class: llm}
+v: "Vectors of\nthe documents" {class: store}
+b: "BM25 index" {class: store}
+j: "Join by rank\n(only in 'both')" {class: tool}
+r: "80.0% with vectors\n77.2% with BM25" {class: no}
+a -> e: query {class: e}
+a -> b: query {class: e}
+e -> v: {class: e}
+v -> j: {class: e}
+b -> j: {class: e}
+j -> a: top 3 {class: e}
+a -> r: "no clear gain" {class: e}

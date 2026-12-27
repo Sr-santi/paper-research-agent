@@ -1,0 +1,18 @@
+...@style
+title: "Experiment 12: code stops the search when every clue is settled" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, 3 runs each. Source: agents.py (clues_stop), results/clues_stop.csv, December 27, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+a: "Agent with\nits clue list" {class: llm}
+s: "Search the\nmissing clues" {class: tool}
+t: "Settle a clue\nquote, or give up" {class: tool}
+c: "Is the quote in\nthe document?" {class: check}
+m: "Any clue left?" {class: check}
+f: "Search is refused\nanswer now" {class: yes}
+r: "15% fewer searches\n1.1 points less" {class: no}
+a <-> s: {class: e}
+a -> t: {class: e}
+t -> c: {class: e}
+c -> a: no {class: e}
+c -> m: yes {class: e}
+m -> a: yes {class: e}
+m -> f: no {class: e}
+f -> r: not accepted {class: e}

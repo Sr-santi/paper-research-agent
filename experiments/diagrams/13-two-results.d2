@@ -1,0 +1,16 @@
+...@style
+title: "Experiment 13: showing fewer results makes the agent search more" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, 3 runs each. Source: results/comparison-architectures.csv, December 27, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+direction: right
+a: "Parallel search" {class: llm}
+k3: "3 results\nper search" {class: tool}
+k2: "2 results\nper search" {class: tool}
+r3: "18.4 searches\n86.7% correct" {class: yes}
+m: "Misses documents,\nsearches again" {class: check}
+r2: "21.8 searches\n79.4% correct" {class: no}
+a -> k3: {class: e}
+a -> k2: {class: e}
+k3 -> r3: kept {class: e}
+k2 -> m: {class: e}
+m -> k2: {class: e}
+m -> r2: not accepted {class: e}

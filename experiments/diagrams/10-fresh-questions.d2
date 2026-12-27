@@ -1,0 +1,15 @@
+...@style
+title: "Experiment 10: do the gains hold on new questions?" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "Source: data.py, results/comparison-confirm.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+u: "60 questions\nused to choose" {class: tool}
+p: "Leaders of\n14 designs" {class: check}
+f: "100 fresh questions\nnever used" {class: store}
+a: "ReAct: 67%" {class: tool}
+b: "Parallel search: 78%\ndefault" {class: yes}
+c: "2 runs, AggAgent if they\ndiffer: 85%" {class: yes; width: 270}
+t: "26 test questions\nstill unused" {class: no}
+u -> p: {class: e}
+p -> f: run again {class: e}
+f -> a: {class: e}
+f -> b: {class: e}
+f -> c: {class: e}

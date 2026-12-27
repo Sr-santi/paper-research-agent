@@ -23,6 +23,8 @@ Each experiment gives its question, the reason for it, the method, the commands,
 
 ## Common procedure
 
+Each experiment has a diagram in [`diagrams/`](diagrams), with its D2 source next to it. Blue is a model call, white is data or code, red is a check, green is kept, and dashed grey is not kept.
+
 **Questions.** Three public datasets, at fixed revisions (`fetch_data.sh`):
 
 | Task | Dataset | Documents searched | Why |
@@ -66,6 +68,8 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 ## Experiment 0: checks before building
 
+![Six checks and what each one decided](diagrams/00-checks.svg)
+
 **Question.** Which tools and rules should the design use, before paying for any run?
 
 **Method and results.** Scripts in [`checks/`](checks). Except for the timings, these are models with assumed numbers: they show the direction, not the size.
@@ -81,6 +85,8 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 ## Experiment 1: pilot
 
+![The pilot and the flaw it found](diagrams/01-pilot.svg)
+
 **Question.** Does the whole path work, and what does a run cost?
 
 **Method.** 5 questions with ReAct, ReWOO and ReAct + verifier: `python run.py pilot`.
@@ -92,6 +98,8 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 **Decision.** Share the saved answers between designs, and use 60 questions in place of the 8 planned, because runs are cheap.
 
 ## Experiment 2: which search finds the evidence
+
+![Four ways to search and how often each finds a needed document](diagrams/02-retrieval.svg)
 
 **Question.** Which search puts a needed document in the first 3 results?
 
@@ -112,6 +120,8 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 **Decision.** Reranker off. Vectors of 1,024 numbers, to test inside the agent (Experiment 6).
 
 ## Experiment 3: ReWOO, ReAct and a verifier
+
+![ReWOO, ReAct, and ReAct with a verifier](diagrams/03-architectures.svg)
 
 **Question.** Should the agent plan every search first, or decide step by step? Does a second look help?
 
@@ -136,6 +146,8 @@ ReAct solved 15 questions that ReWOO missed, and the opposite happened once (p =
 
 ## Experiment 4: skill or luck
 
+![Five runs per question, counted and voted](diagrams/04-repeats.svg)
+
 **Question.** Which questions are solved always, sometimes or never? Is the verifier's gain real? Does voting help?
 
 **Method.** Four more runs per question for ReAct and ReAct + verifier, 5 in total: `python run.py repeat`, then `python analyze.py`. Output in `results/stability.txt`.
@@ -154,6 +166,8 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 **Decision.** Test designs that search more broadly (5 to 7) and that combine runs (8 and 9).
 
 ## Experiment 5: parallel search
+
+![Parallel search, step by step](diagrams/05-parallel-search.svg)
 
 **Question.** Does searching several clues at once help?
 
@@ -175,6 +189,8 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 **Decision.** Parallel search becomes the default. The verifier is dropped.
 
 ## Experiment 6: vectors inside the agent
+
+![The agent searching by meaning and by keywords](diagrams/06-vectors.svg)
 
 **Question.** Vectors find more in one search (Experiment 2). Does the full agent answer better with them?
 
@@ -198,6 +214,8 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 
 ## Experiment 7: CodeAct
 
+![The agent writing Python in a closed container](diagrams/07-codeact.svg)
+
 **Question.** Is it better if the agent writes Python that searches, filters and combines?
 
 **Why.** [CodeAct](https://arxiv.org/abs/2402.01030) reports fewer steps, and [a coding agent](https://arxiv.org/html/2603.20432) reached 88.5% on BrowseComp-Plus, against 72.5% for ReAct (GPT-5).
@@ -217,6 +235,8 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 **Decision.** Not used for search. The sandbox stays, to run the code of the papers.
 
 ## Experiment 8: AggAgent
+
+![AggAgent reading three finished runs](diagrams/08-aggagent.svg)
 
 **Question.** Can one more call combine several finished runs better than one run?
 
@@ -240,6 +260,8 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 
 ## Experiment 9: aggregate only when two runs differ
 
+![Two runs, and a third with AggAgent only if they differ](diagrams/09-aggregate-if-different.svg)
+
 **Question.** Can AggAgent be skipped when two runs already agree?
 
 **Why.** Most of the price is the runs it reads.
@@ -261,6 +283,8 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 **Decision.** Candidate for the high-accuracy mode. Check it on fresh questions.
 
 ## Experiment 10: check on fresh questions
+
+![The leaders run again on fresh questions](diagrams/10-fresh-questions.svg)
 
 **Question.** Do the gains hold on questions that no decision has used?
 
@@ -300,6 +324,12 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 - **Experiment 11, clue list** (`python run.py candidate clues`). The agent first writes a numbered list. A clue is one fact that a single document can confirm or reject. Each search names its clue.
 - **Experiment 12, clue list + stop rule** (`candidate clues_stop`). The agent settles each clue with a quote, or gives up on it. Code checks the quote, and refuses more searches when every clue is settled.
 - **Experiment 13, 2 results per search** (`candidate parallel_k2`). It changes parallel search, because 11 and 12 were not accepted.
+
+![Every search names its clue](diagrams/11-clue-list.svg)
+
+![Code stops the search when every clue is settled](diagrams/12-stop-rule.svg)
+
+![Two results per search against three](diagrams/13-two-results.svg)
 
 **Result.**
 

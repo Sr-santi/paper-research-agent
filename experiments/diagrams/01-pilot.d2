@@ -1,0 +1,18 @@
+...@style
+title: "Experiment 1: the pilot found a flaw in the comparison" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "Source: run.py, 5 questions. December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+q: "5 questions" {class: tool}
+a: "ReAct\nown first run" {class: llm}
+b: "ReAct + verifier\nown first run" {class: llm}
+c: "ReWOO" {class: llm}
+s: "Checks by code\nand scoring" {class: check}
+no: "Difference =\nverifier + luck" {class: no}
+yes: "Fix: both start from\nthe same saved run" {class: yes}
+q -> a: {class: e}
+q -> b: {class: e}
+q -> c: {class: e}
+a -> s: {class: e}
+b -> s: {class: e}
+c -> s: {class: e}
+s -> no: {class: e}
+no -> yes: {class: e}

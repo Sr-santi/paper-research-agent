@@ -1,0 +1,14 @@
+...@style
+title: "Experiment 7: the agent writes Python that searches" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, 3 runs each. Source: sandbox.py, results/comparison-architectures.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+direction: right
+a: "Agent\nwrites Python" {class: llm}
+s: "Docker container\nno network, no files" {class: check}
+h: "Our process\nanswers 2 calls only" {class: tool}
+i: "Documents\nBM25" {class: store}
+r: "78.3%, ReAct 77.2%\nnot used for search" {class: no}
+a -> s: code {class: e}
+s -> a: printed text {class: e}
+s <-> h: "search, open_doc" {class: e}
+h <-> i: {class: e}
+a -> r: {class: e}

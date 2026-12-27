@@ -1,0 +1,41 @@
+...@style
+title: "Experiment 3: plan first, decide step by step, or check twice?" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, one run each. Source: agents.py, results/architectures.csv, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+g: "" {
+  style: {fill: "#ffffff"; stroke: "#ffffff"}
+  grid-columns: 1
+  grid-gap: 24
+  w: "ReWOO: every search is planned before any result" {
+    class: box
+    direction: right
+    a: "Planner" {class: llm}
+    b: "Workers\nrun the searches" {class: tool}
+    c: "Solver" {class: llm}
+    d: "31 of 60\ndropped" {class: no}
+    a -> b: {class: e}
+    b -> c: {class: e}
+    c -> d: {class: e}
+  }
+  r: "ReAct: each search depends on the last result" {
+    class: box
+    direction: right
+    b: "search, open" {class: tool}
+    a: "Agent" {class: llm}
+    c: "Checks by code" {class: check}
+    d: "45 of 60\nbaseline" {class: yes}
+    b <-> a: loop {class: e}
+    a -> c: {class: e}
+    c -> d: {class: e}
+  }
+  v: "ReAct + verifier: a second look, once" {
+    class: box
+    direction: right
+    a: "ReAct" {class: llm}
+    b: "Verifier\nclean context" {class: llm}
+    c: "ReAct\nfills the gaps" {class: llm}
+    d: "48 of 60\nrepeat to confirm" {class: yes}
+    a -> b: answer {class: e}
+    b -> c: gaps {class: e}
+    c -> d: {class: e}
+  }
+}

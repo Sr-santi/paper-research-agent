@@ -1,0 +1,20 @@
+...@style
+title: "Experiment 9: pay for more runs only when two differ" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "60 questions, calculated from saved runs. Source: compare.py, December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+q: "Question" {class: tool}
+r1: "Run 1\nparallel search" {class: llm}
+r2: "Run 2\nparallel search" {class: llm}
+c: "Same answer?\nchecked by code" {class: check}
+y: "Stop: use it" {class: yes}
+r3: "Run 3\nparallel search" {class: llm}
+g: "AggAgent\nreads the 3 runs" {class: llm}
+f: "90.6% for $4.53\nper 1,000 questions" {class: yes}
+q -> r1: {class: e}
+q -> r2: {class: e}
+r1 -> c: {class: e}
+r2 -> c: {class: e}
+c -> y: yes {class: e}
+c -> r3: no {class: e}
+r3 -> g: {class: e}
+y -> f: {class: e}
+g -> f: {class: e}

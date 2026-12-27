@@ -17,7 +17,7 @@ The leaders, on 100 fresh questions that no decision had used (60 research, 20 n
 - **AggAgent** reads finished runs and writes one answer. Over a single parallel run it solved 6 more and lost 2 (p = 0.29), so its gain is likely but not proven here.
 - The two-run design is calculated from saved runs, not run live.
 
-![Parallel search](docs/parallel-search.svg)
+![Parallel search](experiments/diagrams/05-parallel-search.svg)
 
 ## All designs, 60 questions, 3 runs each
 

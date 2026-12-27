@@ -1,0 +1,20 @@
+...@style
+title: "Experiment 0: six checks before paying for any run" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "Source: experiments/checks. Most are models with assumed numbers. December 26, 2026." {shape: text; near: bottom-center; style: {font-size: 16}}
+g: "" {
+  style: {fill: "#ffffff"; stroke: "#ffffff"}
+  grid-columns: 3
+  grid-gap: 24
+  a: "Search engine\nindex time, memory" {class: tool}
+  a2: "tantivy (Rust)" {class: yes}
+  b: "Reranker speed\n20 passages" {class: tool}
+  b2: "Fast enough to test\n98 ms" {class: yes}
+  c: "Price of a run\ncached or not" {class: tool}
+  c2: "The prompt\nonly grows" {class: yes}
+  d: "Price per search\ntoy reward model" {class: tool}
+  d2: "Not used\naccuracy comes first" {class: no}
+  e: "Dropping designs early\nsimulation" {class: tool}
+  e2: "Drop only if\nclearly behind" {class: yes}
+  f: "LiteLLM versions\nsafety" {class: tool}
+  f2: "Blocked" {class: no}
+}
