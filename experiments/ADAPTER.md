@@ -116,6 +116,7 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 | **Cut answers and failed tool calls** | Close to 0 | Over 5% | Fix the limits or the format before continuing |
 | **Learning rate** | Follows its plan | – | Shown to explain the other lines |
 | **Imitation loss**, in training and validation | Both fall | Validation goes up | It memorizes: stop the imitation |
+| **Cache in use and text reused** | Under 80%, and over 60% reused | Cache near 100%, less text reused | Fewer runs at a time |
 | **GPU minutes and US$** | Inside the budget | Over the limit | The job stops by itself |
 
 In RL the loss is not a sign of progress by itself: it can go up while the model improves. So accuracy and reward decide, and the loss only helps to find errors. The limits in this table are starting points, and we will adjust them with the small training of 10 runs.
@@ -186,7 +187,8 @@ Each result keeps the commit, model version, settings, seed and job number, so i
 | Same search on both machines | The model must train with the tools of the test | 50 searches give the same results |
 | What counts for the training | The model must not learn to copy documents | Only text written by Qwen counts |
 | Small training, 10 runs | Finds errors for little money | It learns the 10 runs, and with the adapter off the output is the original one |
-| Speed and price | We do not know the real price yet | A measured price per 100 questions, before the full training |
+| Runs at a time | More runs together cost less, until the cache is full | Done: 40 ([Experiment 19](EXPERIMENTS.md#experiment-19-how-many-runs-fit-on-one-gpu)). In training the same GPU may also hold the training, so we measure again |
+| Speed and price | We do not know the real price of the training yet | A measured price per 100 questions, before the full training |
 
 ## Where it runs
 

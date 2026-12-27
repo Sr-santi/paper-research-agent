@@ -2,7 +2,7 @@
 
 **Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 18 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 19 on December 27 (Pacific time).
 
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
@@ -23,6 +23,7 @@ Each experiment has four parts: the question, the procedure, the results and the
 - [Experiment 16: training questions with linked facts](#experiment-16-training-questions-with-linked-facts)
 - [Experiment 17: small models on a rented GPU](#experiment-17-small-models-on-a-rented-gpu)
 - [Experiment 18: Gemma with thinking off and on](#experiment-18-gemma-with-thinking-off-and-on)
+- [Experiment 19: how many runs fit on one GPU](#experiment-19-how-many-runs-fit-on-one-gpu)
 - [Plan of the adapter experiment](ADAPTER.md)
 - [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
@@ -512,6 +513,41 @@ Thinking on, only the 13 runs that both models finished:
 - These 30 questions are harder than the first 20: DeepSeek falls from 80.0% to 66.7%.
 - The server worked on only 10 runs at a time and used about 12% of the memory for the cache. The next jobs can do more at once.
 - The GPU cost about US$0.38, calculated from the time that the job ran.
+
+## Experiment 19: how many runs fit on one GPU
+
+**Question.** How many runs should work at the same time, to finish more work for the same price? Does trying again fix the empty replies of Gemma?
+
+**Procedure.** Gemma E4B, with thinking off, answers with 10, 40 and 80 runs at a time on the same A10G GPU. Every level has 4 runs per question, as in RL, and starts with an empty cache. If a reply is empty, the agent asks again, twice at most (`python gpu.py speed gemma_e4b`).
+
+![How many runs fit on one GPU](diagrams/19-runs-at-a-time.gif)
+
+**Results.**
+
+| Runs at a time | Runs finished | Runs per minute | US$ per 1,000 runs | Seconds per run | Tokens written per second | Cache in use | Text reused from the cache |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| 10 | 40 of 40 | 11.3 | 1.48 | 47 | 336 | 12% | 67% |
+| **40** | 120 of 120 | **27.8** | **0.60** | 70 | **753** | 47% | 65% |
+| 80 | 89 of 160 | 21.0 | 0.79 | 122 | 656 | 96% | 32% |
+
+The price does not include loading the model: 4.6 minutes, about US$0.08 per job.
+
+Trying again, on the same 30 questions with 4 runs each:
+
+| Design | Correct | Runs without an answer | Questions with right and wrong runs |
+|:--|--:|--:|--:|
+| Without trying again (Experiment 18) | 29.2% | 25 of 120 | 9 of 30 |
+| Trying again | 35.0% | 5 of 120 | 7 of 30 |
+
+**Observations.**
+
+- 40 runs at a time finish 2.5 times more work per minute than 10, and each run costs 59% less.
+- With 80, the cache is full. The GPU loses text that it could reuse and has to read it again, so it writes less per second than with 40.
+- The job ended before it finished the level of 80, and before a level of 20. So the runs per minute of 80 are approximate. The best number may be between 40 and 80.
+- "GPU at 100%" does not say that the GPU is well used: it was 100% with 10 runs and with 40.
+- Trying again removes most of the empty replies. Accuracy goes up 5.8 points, but 30 questions do not prove it (95% range -1.7 to +14.2).
+- Gemma still passes the rule to learn with RL: 7 of 30 questions (23%).
+- The GPU cost about US$0.29, calculated from the time that the job ran.
 
 ## Common procedure
 

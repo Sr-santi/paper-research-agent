@@ -25,6 +25,7 @@ A research agent receives a question, searches a collection of documents and ans
 | 16 | [Training questions with linked facts](EXPERIMENTS.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
 | 17 | [Small models on a rented GPU](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu) | Which small model should we train? | Qwen 9B (40%) or Gemma E4B (42.5%, with 3.4 times fewer searches) |
 | 18 | [Gemma with thinking off and on](EXPERIMENTS.md#experiment-18-gemma-with-thinking-off-and-on) | Can Gemma learn with RL? Does thinking help? | Yes: 30% of the questions have right and wrong runs. Thinking on 41.1%, off 29.2% |
+| 19 | [How many runs fit on one GPU](EXPERIMENTS.md#experiment-19-how-many-runs-fit-on-one-gpu) | How many runs at a time give the best price? | 40: 2.5 times more work per minute than 10, at US$0.60 per 1,000 runs |
 
 | File | Content |
 |:--|:--|

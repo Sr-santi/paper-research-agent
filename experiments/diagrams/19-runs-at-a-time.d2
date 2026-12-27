@@ -1,0 +1,52 @@
+...@style
+# Source: gpu.py speed.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "How many runs fit on one GPU" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+q: "4 runs for\neach question" {class: tool}
+a: "10, 40 or 80\nruns at a time" {class: tool; style.opacity: 0.2}
+g: "One GPU:\nGemma E4B" {class: llm; style.opacity: 0.2}
+k: "KV cache:\nnotes of the runs" {class: store; style.opacity: 0.2}
+m: "Measure runs\nper minute" {class: check; style.opacity: 0.2}
+b: "Best number\nof runs" {class: out; style.opacity: 0.2}
+q -> a: "" {class: e; style.opacity: 1}
+a -> g: "" {class: e; style.opacity: 0.15}
+g -> k: "saves" {class: e; style.opacity: 0.15}
+k -> g: "reuses" {class: e; style.opacity: 0.15}
+g -> m: "" {class: e; style.opacity: 0.15}
+m -> b: "" {class: e; style.opacity: 0.15}
+status: "1. The questions wait in a line" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. We choose how many runs work at the same time"
+    a.style.opacity: 1
+    (q -> a)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. The GPU writes a few words for every run,\nagain and again"
+    (q -> a)[0].style.animated: false
+    g.style.opacity: 1
+    (a -> g)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The cache keeps what each run has read.\nWhen it is full, the GPU repeats work"
+    (a -> g)[0].style.animated: false
+    k.style.opacity: 1
+    (g -> k)[0].style: {opacity: 1; animated: true}
+    (k -> g)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. We count the finished runs per minute\nand empty the cache before the next level"
+    (g -> k)[0].style.animated: false
+    (k -> g)[0].style.animated: false
+    m.style.opacity: 1
+    (g -> m)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. We keep the level that finishes the most work\nfor the same price"
+    (g -> m)[0].style.animated: false
+    b.style.opacity: 1
+    (m -> b)[0].style: {opacity: 1; animated: true}
+  }
+}
