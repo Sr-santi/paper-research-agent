@@ -1,0 +1,74 @@
+"""Offline checks with a fake API: no key, no internet, no cost. Run: python test_all.py"""
+import asyncio, json, tempfile, tomllib
+from pathlib import Path
+
+import httpx2 as httpx
+
+import agents, llm
+from agents import Tools, bad_claims, parse
+from llm import RUN, BudgetExceeded, Meter, Transport, model
+from search import one_per_origin
+
+ROOT = Path(__file__).parent
+
+
+class Fake(httpx.AsyncBaseTransport):
+    def __init__(self, reply, status=200): self.reply, self.status, self.sent = reply, status, []
+    async def handle_async_request(self, r):
+        body = json.loads(await r.aread()); self.sent.append((str(r.url), dict(r.headers), body))
+        if self.status != 200: return httpx.Response(self.status, json={"error": {"type": "x", "message": "m"}})
+        c = self.reply(body)
+        return httpx.Response(200, json={"id": "m", "type": "message", "role": "assistant", "model": "m", "content": c, "stop_sequence": None,
+            "stop_reason": "tool_use" if c[0]["type"] == "tool_use" else "end_turn", "usage": {"input_tokens": 10, "cache_read_input_tokens": 5, "output_tokens": 5, "cost": 0.001}})
+
+
+def text(x): return [{"type": "text", "text": x if isinstance(x, str) else json.dumps(x)}]
+def setup(reply, status=200, **k): f = Fake(reply, status); t = Transport(tempfile.mkdtemp(), f, **k); return f, t, model(t)
+
+
+doc = Tools("news").c.get("n0"); quote = " ".join(doc["text"].split()[20:32])
+good = {"answer": "yes", "claims": [{"claim": "c", "doc": "n0", "quote": quote}]}
+Q = {"id": "x", "task": "news", "question": "Is it?"}
+
+
+async def main():
+    # react: one tool call, then the answer; every request goes through the pinned provider
+    def reply(b):
+        if "You check an answer" in json.dumps(b.get("system")): return text({"ok": False, "gaps": ["more"]} )
+        if "You plan how" in json.dumps(b.get("system")): return text({"steps": [{"id": "E1", "tool": "search", "input": "amazon deals"}, {"id": "E2", "tool": "extract", "input": "what is #E1"}]})
+        if not b.get("tools") or any("tool_result" in json.dumps(m) for m in b["messages"]): return text(good)
+        return [{"type": "tool_use", "id": "t1", "name": "search", "input": {"query": "amazon cyber monday deals"}}]
+    for name, calls in (("react", 2), ("react_verifier", 4), ("rewoo", 3)):
+        f, t, m = setup(reply); meter = Meter(name); RUN.set(meter); tools = Tools("news")
+        assert await agents.ARCHITECTURES[name](Q, m, tools) == good, name
+        assert meter.calls == len(f.sent) == calls and tools.seen, (name, meter.calls)
+        url, headers, body = f.sent[0]
+        assert url == "https://openrouter.ai/api/v1/messages" and headers["authorization"] == "Bearer test" and "x-api-key" not in headers
+        assert body["provider"] == llm.PROVIDER and body["thinking"] == {"type": "disabled"}
+        # saved answers: the same run again costs nothing; a second attempt is a new one
+        RUN.set(again := Meter(name)); await agents.ARCHITECTURES[name](Q, m, Tools("news")); assert len(f.sent) == calls and again.paid_usd == 0 and again.usd > 0
+        RUN.set(Meter(name, attempt=2)); await agents.ARCHITECTURES[name](Q, m, Tools("news")); assert len(f.sent) == 2 * calls
+        assert abs(Transport(t.folder).spent - .001 * 2 * calls) < 1e-9  # the ledger survives a restart
+    # both caps stop the run before the money is spent
+    for k, meter in (({"project_cap": .0005}, Meter("a")), ({}, Meter("a", cap=.0005))):
+        f, t, m = setup(reply, **k); RUN.set(meter)
+        try: await agents.react_only(Q, m, Tools("news")); raise AssertionError("no cap")
+        except BudgetExceeded: assert not f.sent
+    # an error is not saved and not charged
+    f, t, m = setup(reply, 400); RUN.set(Meter("a"))
+    try: await agents.react_only(Q, m, Tools("news")); raise AssertionError("no error")
+    except Exception as e: assert "no error" not in str(e)
+    assert t.spent == 0 and not list((t.folder / "llm").glob("*.json"))
+
+
+asyncio.run(main())
+tools = Tools("news")
+assert not bad_claims(good, tools) and bad_claims({"answer": "yes", "claims": [{"claim": "c", "doc": "n0", "quote": "words that are not there at all"}]}, tools)
+assert bad_claims(None, tools) and bad_claims({"answer": "x", "claims": []}, tools) and bad_claims({"answer": "x", "claims": [{"doc": "zzz", "quote": "a b c"}]}, tools)
+assert parse('text {"a": {"ok": 1}} then {"answer": "b"} end') == {"answer": "b"} and parse("none") is None
+long = " ".join(f"word{i}" for i in range(80)); hit = lambda d, t, date: {"doc": d, "title": "", "url": "", "date": date, "text": t}
+merged = one_per_origin([hit("copy", long + " extra", "2023-02-02"), hit("origin", long, "2023-01-01"), hit("other", "a completely different text about something else", "")])
+assert [m["doc"] for m in merged] == ["origin", "other"] and merged[0]["copies"] == 1
+qs = json.loads((ROOT / "data" / "questions.json").read_text()); ids = [q["question"] for q in qs]; assert len(ids) == len(set(ids))  # no question in two splits
+lock = tomllib.loads((ROOT / "uv.lock").read_text()); assert not [p for p in lock["package"] if p["name"] == "litellm"]
+print("all checks passed")

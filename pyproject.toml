@@ -1,0 +1,11 @@
+[project]
+name = "paper-research-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["google-adk", "anthropic", "tantivy", "pyarrow", "sentence-transformers", "python-dotenv"]
+
+[tool.uv]
+# Skip anything published in the last days: malicious uploads are usually caught within hours.
+exclude-newer = "2026-12-19T00:00:00Z"
+# LiteLLM is banned: 1.82.7 and 1.82.8 stole credentials. This makes any install of it fail.
+constraint-dependencies = ["litellm<0"]
