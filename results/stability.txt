@@ -1,0 +1,20 @@
+
+react: 229/300 correct (76.3%), per attempt [45, 50, 44, 45, 45]
+  US$/run 0.0012, tool calls 10.4, errors 0
+  research     65%  always 13  sometimes 13  never  4
+  news         88%  always 11  sometimes  3  never  1
+  regulatory   88%  always 13  sometimes  1  never  1
+
+react_verifier: 238/300 correct (79.3%), per attempt [48, 49, 45, 48, 48]
+  US$/run 0.0018, tool calls 13.0, errors 0
+  research     70%  always 15  sometimes 11  never  4
+  news         89%  always 11  sometimes  3  never  1
+  regulatory   88%  always 13  sometimes  1  never  1
+
+verifier: fixed 12, broke 3; difference +3.0% (95% +0.3% to +5.7%), p = 0.063 (by question)
+react           vote of 1: 72.4%   at least one correct: 72.4%   (research + news, 45 questions)
+react           vote of 3: 77.3%   at least one correct: 85.6%   (research + news, 45 questions)
+react           vote of 5: 82.2%   at least one correct: 88.9%   (research + news, 45 questions)
+react_verifier  vote of 1: 76.4%   at least one correct: 76.4%   (research + news, 45 questions)
+react_verifier  vote of 3: 81.1%   at least one correct: 87.1%   (research + news, 45 questions)
+react_verifier  vote of 5: 86.7%   at least one correct: 88.9%   (research + news, 45 questions)

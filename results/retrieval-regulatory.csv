@@ -1,0 +1,5 @@
+task,search,found_any,share_of_evidence,questions
+regulatory,BM25,0.76,0.6475,100
+regulatory,vectors,0.75,0.6725,100
+regulatory,both,0.78,0.6958,100
+regulatory,BM25 + reranker,0.75,0.6633,100

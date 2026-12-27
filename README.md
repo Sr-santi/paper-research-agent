@@ -1,6 +1,6 @@
 # Paper research agent
 
-A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. Work in progress: reading papers and implementing them comes next.
+A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. **Partial results:** reading papers and implementing them comes next. The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
 
 ## Result: search several clues at once
 
@@ -101,6 +101,7 @@ uv run python compare.py
 | `analyze.py` | Stability, the verifier's effect and voting, from the saved runs |
 | `compare.py` | Every design: accuracy, price and difference with ReAct |
 | `sandbox.py` | Runs the model's Python in a container with no network, no files and limited memory (needs Docker) |
+| `experiments/` | The register of experiments, the prompts and the early checks |
 | `results/` | One row per run |
 
 ## Data and safety

@@ -58,7 +58,7 @@ def main():
         rng = random.Random(1); boot = sorted(sum(rng.choices(d, k=len(d))) / len(d) for _ in range(5000))
         by = {t: mean("correct", [r for r in flat if r["task"] == t]) for t in ("research", "news", "regulatory")}
         table.append({"name": NAMES.get(a, a), "runs": len(flat) if len(runs) <= 5 else 60, "correct": mean("correct"), **by, "usd": mean("usd"), "usd_per_correct": mean("usd") / mean("correct"),
-                      "seconds": mean("seconds"), "evidence": mean("evidence"), "diff": sum(d) / len(d), "low": boot[125], "high": boot[4875], "errors": sum(bool(r["error"]) for r in flat)})
+                      "seconds": mean("seconds"), "searches": mean("searches"), "model_calls": mean("calls"), "input_tokens": mean("input") + mean("cached"), "cached_share": mean("cached") / max(1, mean("input") + mean("cached")), "output_tokens": mean("output"), "evidence": mean("evidence"), "diff": sum(d) / len(d), "low": boot[125], "high": boot[4875], "errors": sum(bool(r["error"]) for r in flat)})
     table.sort(key=lambda r: -r["correct"])
     print(f"{'':42s} correct research  news  regul.  US$/run  US$/1000 correct  evidence   vs ReAct (95%)        errors")
     for r in table:

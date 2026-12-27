@@ -1,0 +1,5 @@
+task,search,found_any,share_of_evidence,questions
+research,BM25,0.12,0.028,100
+research,vectors,0.33,0.0952,100
+research,both,0.26,0.0577,100
+research,BM25 + reranker,0.09,0.0201,100

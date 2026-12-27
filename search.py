@@ -93,15 +93,20 @@ def collection(name): return Collection(name)
 async def _measure(tasks):
     from llm import QUERY, RUN, Meter, embed
     RUN.set(Meter("retrieval")); qs = [q for q in json.loads((OUT / "questions.json").read_text()) if q["split"] == "retrieval"]
+    out = []
     for task in tasks:
         c, rows, mine = collection(task), Counter(), [q for q in qs if q["task"] == task]
         vectors = await embed([QUERY + q["question"] for q in mine])
         for q, v in zip(mine, vectors):
             gold = set(q["gold"])
-            for name, hits in (("BM25", c.search(q["question"])), ("vectors", c.search(q["question"], vector=v, bm25=False)), ("both", c.search(q["question"], vector=v))):
+            for name, hits in (("BM25", c.search(q["question"])), ("vectors", c.search(q["question"], vector=v, bm25=False)), ("both", c.search(q["question"], vector=v)), ("BM25 + reranker", c.search(q["question"], rerank=True))):
                 found = gold & {h["doc"] for h in hits}; rows[name, "any"] += bool(found); rows[name, "share"] += len(found) / len(gold)
-        for name in ("BM25", "vectors", "both"):
-            print(f"{task:11s} {name:8s} found any {rows[name, 'any'] / len(mine):5.0%}   share of evidence {rows[name, 'share'] / len(mine):5.0%}   n={len(mine)}")
+        for name in ("BM25", "vectors", "both", "BM25 + reranker"):
+            out.append({"task": task, "search": name, "found_any": rows[name, "any"] / len(mine), "share_of_evidence": round(rows[name, "share"] / len(mine), 4), "questions": len(mine)})
+            print(f"{task:11s} {name:15s} found any {rows[name, 'any'] / len(mine):5.0%}   share of evidence {rows[name, 'share'] / len(mine):5.0%}   n={len(mine)}")
+
+    import csv
+    with (OUT.parent / "results" / f"retrieval-{'-'.join(tasks)}.csv").open("w", newline="") as f: w = csv.DictWriter(f, out[0]); w.writeheader(); w.writerows(out)
 
 
 if __name__ == "__main__":  # how much of the known evidence does one search find?
