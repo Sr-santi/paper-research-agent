@@ -4,7 +4,7 @@ A low-cost research agent built with [Google ADK](https://github.com/google/adk-
 
 ## Result 1: which architecture (December 26, 2026)
 
-The same 60 questions for each architecture, one run per question, same model, tools and prompts per task.
+First round: the same 60 questions for each architecture, one run per question, same model, tools and prompts per task.
 
 | Architecture | Correct | Research | News | Regulatory | Searches | US$ per run |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -14,10 +14,20 @@ The same 60 questions for each architecture, one run per question, same model, t
 | ReAct + a verifier with a clean context | 48/60 | 22/30 | 13/15 | 13/15 | 10.7 | 0.0018 |
 
 - **ReWOO is dropped.** ReAct alone solved 15 questions that ReWOO missed; the opposite happened once (exact sign test, p = 0.001).
-- **The verifier is promising, not proven.** It fixed 3 answers and broke none (p = 0.25).
 - **News says little here:** the model guesses 10 of 15 without reading anything.
 
-Limits: one run per question; 44 of the 60 questions were also used to choose the search settings; a regulatory answer counts as correct when it cites at least one right rule. A separate test set stays unused until the end.
+### The two best, five runs per question
+
+| 300 runs each | Correct | Research | News | Regulatory | US$ per run |
+|:--|--:|--:|--:|--:|--:|
+| ReAct | 76.3% | 65% | 88% | 88% | 0.0012 |
+| ReAct + verifier | 79.3% | 70% | 89% | 88% | 0.0018 |
+
+- **The verifier probably helps.** Both start from the same saved run, so the difference is only the verifier: it fixed 12 answers and broke 3 (+3.0 points, 95% interval +0.3 to +5.7, p = 0.06 by question).
+- **Research questions are where luck matters.** With ReAct, 13 of 30 are always solved, 13 sometimes and 4 never.
+- **Voting works, at a price.** On research and news, the most common of 5 answers is right 82% of the time with ReAct (72% for one run) and 87% with the verifier (76% for one run), at 5 times the cost.
+
+Limits: 44 of the 60 questions were also used to choose the search settings; a regulatory answer counts as correct when it cites at least one right rule. A separate test set stays unused until the end.
 
 ## Result 2: the reranker is off
 
@@ -37,6 +47,7 @@ uv run python data.py              # builds the search indexes
 uv run python test_all.py          # offline, no key and no cost
 cp .env.example .env               # write your OpenRouter key in it
 uv run python run.py architectures
+uv run python run.py repeat && uv run python analyze.py
 ```
 
 | File | What it does |
@@ -45,6 +56,7 @@ uv run python run.py architectures
 | `search.py` | BM25 search with [tantivy](https://github.com/quickwit-oss/tantivy-py), merging copies of the same text |
 | `agents.py` | The architectures, and the checks that every quote exists in its document |
 | `run.py` | Runs, scores and compares |
+| `analyze.py` | Stability, the verifier's effect and voting, from the saved runs |
 | `results/` | One row per run |
 
 ## Data and safety

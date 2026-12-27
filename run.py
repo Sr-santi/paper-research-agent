@@ -7,6 +7,7 @@ from llm import RUN, BudgetExceeded, Meter, model
 from search import words
 
 CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01}
+KEEP = ["id", "task", "arch", "correct", "verified", "evidence", "searches", "tool_calls", "calls", "input", "cached", "output", "usd", "seconds", "scored_by", "error"]
 ROUNDS = {  # question ids; the test split is never here
     "pilot": ["research-1", "research-2", "research-3", "news-1", "regulatory-1"],
     # runs cost about $0.001, so the 16 "decide" questions are extended with 44 from the retrieval pool
@@ -66,9 +67,8 @@ async def main(name, archs, parallel=10):
     for a in archs:  # one after the other, so react_verifier finds react's saved answers
         rows += await asyncio.gather(*(asyncio.create_task(job(i, a)) for i in ROUNDS[name]))
     (ROOT / "results").mkdir(exist_ok=True)
-    keep = ["id", "task", "arch", "correct", "verified", "evidence", "searches", "tool_calls", "calls", "input", "cached", "output", "usd", "seconds", "scored_by", "error"]
     with (ROOT / "results" / f"{name}.csv").open("w", newline="") as f:  # numbers only: no question or answer text
-        w = csv.DictWriter(f, keep, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, KEEP, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
     print(f"\n{'architecture':15s} correct  verified  evidence  searches  US$/run  seconds")
     for a in archs:
         r = [x for x in rows if x["arch"] == a]; mean = lambda k: sum(x[k] for x in r) / len(r)
@@ -79,5 +79,19 @@ async def main(name, archs, parallel=10):
     print(f"\nspent in the whole project: ${sum(l['usd'] for l in ledger):.4f} of $8; calls without a reported cost: {sum(not l['cost_reported'] for l in ledger)}")
 
 
+async def repeat(archs, first=2, last=5, parallel=20):
+    """New attempts on the same questions, to separate skill from luck. Rows are added to results/repeats.csv."""
+    qs = {q["id"]: q for q in json.loads((OUT / "questions.json").read_text())}; gate = asyncio.Semaphore(parallel)
+    async def job(i, a, n):
+        async with gate: return await one(qs[i], a, n)
+    rows = []
+    for a in archs:
+        rows += await asyncio.gather(*(asyncio.create_task(job(i, a, n)) for n in range(first, last + 1) for i in ROUNDS["architectures"]))
+    with (ROOT / "results" / "repeats.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, ["attempt", *KEEP], extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+    print("done", len(rows))
+
+
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1], sys.argv[2:] or ["react", "rewoo", "react_verifier"]))
+    if sys.argv[1] == "repeat": asyncio.run(repeat(sys.argv[2:] or ["react", "react_verifier"]))
+    else: asyncio.run(main(sys.argv[1], sys.argv[2:] or ["react", "rewoo", "react_verifier"]))
