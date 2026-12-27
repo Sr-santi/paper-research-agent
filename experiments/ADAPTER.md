@@ -108,7 +108,8 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 | **Searches and documents per question** | Fall slowly | Fall fast, with accuracy | It stops too early: lower the bonus |
 | **Answers with real quotes** | Goes up | Falls | Read 10 runs by hand: it may be cheating the check |
 | **Questions with equal rewards in all tries** | Under half | Over 80% | Nothing to compare: change to harder or easier questions |
-| **Entropy** (variety of the text) | Falls slowly | Close to 0 early | The model repeats itself: lower the learning rate |
+| **Entropy** (how much the model doubts) | Falls slowly | Close to 0 early | It always writes the same: lower the learning rate |
+| **Entropy and length of the runs, together** | Both change slowly | Entropy goes up and the runs get much shorter | The model is breaking: stop, go back to the last good adapter, lower the learning rate. [Explained below](#entropy-with-an-example) |
 | **KL** (distance from the starting model) | Small and stable | Jumps | Lower the learning rate |
 | **Size of the gradient** | Stable | Jumps, or is not a number | Stop, lower the learning rate |
 | **Runs without an answer** | Falls | Goes up | The model does not know when to stop: more short examples in the imitation |
@@ -118,6 +119,47 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 | **GPU minutes and US$** | Inside the budget | Over the limit | The job stops by itself |
 
 In RL the loss is not a sign of progress by itself: it can go up while the model improves. So accuracy and reward decide, and the loss only helps to find errors. The limits in this table are starting points, and we will adjust them with the small training of 10 runs.
+
+### The metrics in simple words
+
+| Metric | What it is | Think of it as |
+|:--|:--|:--|
+| **Reward** | The points of each try | The grade of an exam |
+| **Validation accuracy** | Right answers on questions that are not in the training | An exam with new questions |
+| **Loss** | The number that the training tries to make smaller | How wrong the model is, during imitation |
+| **Learning rate** | How big each change of the adapter is | The size of your steps: too small is slow, too big and you fall |
+| **Gradient** | The direction and strength of the next change | How hard you are pushed at each step |
+| **KL** | How different the model is from where it started | The distance from home |
+| **Entropy** | How much the model doubts when it chooses the next word | Sure of the way, or lost |
+
+### Entropy, with an example
+
+The model writes one word at a time. Before each word, it gives a probability to each option. Imagine that it has 4 options for the next search word:
+
+| The model is | Probabilities | Entropy |
+|:--|:--|--:|
+| Very sure | 97%, 1%, 1%, 1% | 0.17 (low) |
+| Lost: all look the same | 25%, 25%, 25%, 25% | 1.39 (high) |
+
+![Reading the health of a training](diagrams/24-training-health.gif)
+
+During a good training, entropy falls slowly: the model learns which searches work, so it doubts less. It can go wrong in two ways:
+
+| | It gets stuck | It breaks |
+|:--|:--|:--|
+| **Entropy** | Falls to almost 0, too early | Goes up |
+| **Length of the runs** | Normal | Gets much shorter |
+| **What happens** | The 4 tries of a question are the same, so there is nothing to compare and it stops learning | It forgets how to work: it writes almost at random and stops before it finds the answer |
+| **Example** | It always searches "museum architect", for any question | It makes one strange search and answers anything |
+| **Usual cause** | It learned one habit too fast | The changes were too big: a high learning rate |
+
+**Why we look at both together.** Short runs alone can be good: we want fewer searches. High entropy alone can be normal at the start. But if entropy goes up **and** the runs get much shorter, the model is not more efficient, it is breaking. Accuracy confirms it: it stays or goes up in a good training, and falls when the model breaks.
+
+**It happened to others.** In [Harness Adapters at Scale](https://huggingface.co/blog/harness-adapters-at-scale), with a learning rate of 1e-4 the runs went from 18 turns to 6 while entropy went up. With 5e-5 the training improved first, and became unstable later. They used 2e-5. We start with 2e-5 too.
+
+### Thinking off and on
+
+We train with thinking off, because the runs are shorter and cheaper. We test with thinking off and on. In the same article, adapters trained with thinking off also helped with thinking on: from 55.5% to 63.5%, average of 6 tests.
 
 **Efficiency.** We also report the accuracy points gained per GPU hour. We do not assume that less computing means a smaller gain: we measure it. Our possible advantages are a narrow task, the same tools in training and test, a start by imitation, and questions chosen because they have right and wrong runs.
 

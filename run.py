@@ -18,7 +18,7 @@ ROUNDS["confirm"] = [f"{t}-c{i + 1}" for t, n in CONFIRM.items() for i in range(
 ROUNDS["small"] = [f"{t}-{i + 1}" for t, n in (("research", 6), ("news", 3), ("regulatory", 3)) for i in range(n)]
 ROUNDS["train"] = [f"{t}-t{i + 1}" for t, n in (("wiki", 40), ("regulatory", 30), ("news", 30)) for i in range(n)]
 ROUNDS["linked"] = [f"linked-t{i + 1}" for i in range(50)]
-ROUNDS["linked_small"] = ROUNDS["linked"][:20]
+ROUNDS["linked_small"], ROUNDS["linked_rest"] = ROUNDS["linked"][:20], ROUNDS["linked"][20:]
 ROUNDS["no_search"] = [i for i in ROUNDS["architectures"] if not i.startswith("regulatory")]  # regulatory is scored by citations
 
 

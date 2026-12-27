@@ -1,0 +1,50 @@
+...@style
+# Source: experiments/ADAPTER.md.
+vars: {d2-config: {animate-interval: 7000ms; animate-duration: 400ms}}
+title: "Reading the health of a training" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+m: "Model after\nsome steps" {class: llm}
+e: "Look at entropy\nand run length" {class: check}
+s: "Entropy near 0:\nstuck" {class: tool; style.opacity: 0.2}
+h: "Entropy falls slowly:\nhealthy" {class: out; style.opacity: 0.2}
+b: "Entropy up, short runs:\nbroken" {class: tool; style.opacity: 0.2}
+c: "Continue" {class: tool; style.opacity: 0.2}
+l: "Go back and use a\nlower learning rate" {class: tool; style.opacity: 0.2}
+m -> e: "" {class: e; style.opacity: 1}
+e -> h: "" {class: e; style.opacity: 0.15}
+e -> s: "" {class: e; style.opacity: 0.15}
+e -> b: "" {class: e; style.opacity: 0.15}
+h -> c: "" {class: e; style.opacity: 0.15}
+s -> l: "" {class: e; style.opacity: 0.15}
+b -> l: "" {class: e; style.opacity: 0.15}
+status: "1. Every few steps we stop and measure" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. Healthy: the model doubts a little less each time,\nand accuracy goes up"
+    h.style.opacity: 1
+    c.style.opacity: 1
+    (e -> h)[0].style: {opacity: 1; animated: true}
+    (h -> c)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Stuck: it has no doubts and always does the same.\nIt cannot find better ways to search"
+    (e -> h)[0].style.animated: false
+    (h -> c)[0].style.animated: false
+    s.style.opacity: 1
+    (e -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. Broken: it doubts about everything and stops early.\nFew searches here are not efficiency"
+    (e -> s)[0].style.animated: false
+    b.style.opacity: 1
+    (e -> b)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. In both bad cases we go back to a good adapter\nand take smaller steps"
+    (e -> b)[0].style.animated: false
+    l.style.opacity: 1
+    (s -> l)[0].style: {opacity: 1; animated: true}
+    (b -> l)[0].style: {opacity: 1; animated: true}
+  }
+}

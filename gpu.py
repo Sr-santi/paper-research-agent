@@ -1,7 +1,7 @@
 """Open models on a rented GPU (Hugging Face Jobs), with the same agent, tools and questions as the rest.
 
-python gpu.py pack           here: writes gpu_in/, the only thing the job receives (code, public paragraphs, questions without answers)
-python gpu.py run NAME ...   in the job: serves the model with vLLM and saves every run in /out
+python gpu.py pack ROUND     here: writes gpu_in/, the only thing the job receives (code, public paragraphs, questions without answers)
+python gpu.py run N NAME ... in the job, N runs per question: serves the model with vLLM and saves every run in /out
 python gpu.py score FOLDER   here: scores the runs that came back and writes results/gpu-models.csv
 """
 import asyncio, csv, json, shutil, subprocess, sys, time, traceback, urllib.request
@@ -18,8 +18,8 @@ QWEN = ["--reasoning-parser", "qwen3", "--tool-call-parser", "qwen3_coder", "--l
 GEMMA = ["--reasoning-parser", "gemma4", "--tool-call-parser", "gemma4", "--limit-mm-per-prompt", '{"image": 0, "audio": 0, "video": 0}']
 MODELS = {  # name: model, thinking, options of the server
     "qwen4b": ("Qwen/Qwen3.5-4B", False, QWEN), "qwen4b_think": ("Qwen/Qwen3.5-4B", True, QWEN), "drtulu4b_think": ("allenai/DR-Tulu2-4B", True, QWEN),
-    "gemma_e4b": ("google/gemma-4-E4B-it", False, GEMMA), "qwen9b": ("Qwen/Qwen3.5-9B", False, QWEN)}
-RUNS, AT_ONCE, USD_PER_HOUR = 2, 10, 1.00  # a10g-small, 2026-12-27
+    "gemma_e4b": ("google/gemma-4-E4B-it", False, GEMMA), "gemma_e4b_think": ("google/gemma-4-E4B-it", True, GEMMA), "qwen9b": ("Qwen/Qwen3.5-9B", False, QWEN)}
+AT_ONCE, USD_PER_HOUR = 10, 1.00  # a10g-small, 2026-12-27
 
 
 class Local(httpx.AsyncBaseTransport):
@@ -42,16 +42,16 @@ def local(name, thinking, inner=None):
     return AnthropicLlm(model=name, max_tokens=4000, client=AsyncAnthropic(auth_token="none", api_key=None, base_url=URL, max_retries=1, http_client=httpx.AsyncClient(transport=Local(thinking, inner), timeout=600)))
 
 
-def pack():
+def pack(name):
     from run import ROUNDS, load
     out = ROOT / "gpu_in"; shutil.rmtree(out, ignore_errors=True); (out / "data" / "index").mkdir(parents=True); qs = load()
     for f in ("agents.py", "data.py", "gpu.py", "gpu_job.sh", "llm.py", "run.py", "sandbox.py", "search.py"): shutil.copy(ROOT / f, out)
     shutil.copytree(ROOT / "data" / "index" / "linked", out / "data" / "index" / "linked")
-    (out / "data" / "train.json").write_text(json.dumps([{**qs[i], "answer": "", "gold": []} for i in ROUNDS["linked_small"]], ensure_ascii=False))
+    (out / "data" / "train.json").write_text(json.dumps([{**qs[i], "answer": "", "gold": []} for i in ROUNDS[name]], ensure_ascii=False))
     (out / "requirements.txt").write_text(subprocess.run(["uv", "export", "--frozen", "--no-hashes", "--no-header", "--no-emit-project", "--prune", "sentence-transformers"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
 
 
-async def answer_all(name, out):
+async def answer_all(name, count, out):
     from agents import Tools, parallel
     model, thinking, _ = MODELS[name]; llm, gate = local(model, thinking), asyncio.Semaphore(AT_ONCE); qs = json.loads((ROOT / "data" / "train.json").read_text()); started = time.time()
     async def job(q, n):
@@ -61,11 +61,11 @@ async def answer_all(name, out):
             except Exception as e: error = "".join(traceback.format_exception_only(e)).strip()[:500]
             (out / f"{name}-{q['id']}-{n}.json").write_text(json.dumps({"id": q["id"], "attempt": n, "result": result, "error": error, "log": tools.log, "seconds": time.time() - t, **{k: getattr(meter, k) for k in ("calls", "input", "cached", "output")}}))
             print(name, q["id"], n, "answer" if result else "NO ANSWER", f"tools {len(tools.log)} {time.time() - t:.0f}s", error or "", flush=True)
-    await asyncio.gather(*(asyncio.create_task(job(q, n)) for n in range(1, RUNS + 1) for q in qs if not (out / f"{name}-{q['id']}-{n}.json").exists()))  # a job that was cut continues here
+    await asyncio.gather(*(asyncio.create_task(job(q, n)) for n in range(1, count + 1) for q in qs if not (out / f"{name}-{q['id']}-{n}.json").exists()))  # a job that was cut continues here
     print(name, f"finished in {time.time() - started:.0f}s", flush=True)
 
 
-def run(names, out=Path("/out")):
+def run(count, names, out=Path("/out")):
     served = server = None
     for name in names:
         model, _, options = MODELS[name]
@@ -77,7 +77,7 @@ def run(names, out=Path("/out")):
                 try: urllib.request.urlopen(f"{URL}/health", timeout=3); break
                 except OSError: time.sleep(3)
             print(model, f"ready in {time.time() - t:.0f}s", flush=True)
-        asyncio.run(answer_all(name, out))
+        asyncio.run(answer_all(name, count, out))
     server.terminate()
 
 
@@ -97,6 +97,6 @@ async def score(folder):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "pack": pack()
-    elif sys.argv[1] == "run": run(sys.argv[2:])
+    if sys.argv[1] == "pack": pack(sys.argv[2])
+    elif sys.argv[1] == "run": run(int(sys.argv[2]), sys.argv[3:])
     else: asyncio.run(score(sys.argv[2]))
