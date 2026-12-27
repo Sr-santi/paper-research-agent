@@ -22,6 +22,13 @@ def small():
                      "deepseek_searches": mean([r["searches"] for r in d]), "small_evidence": s["evidence"], "deepseek_evidence": mean([r["evidence"] for r in d]), "small_usd": s["usd"], "deepseek_usd": mean([r["usd"] for r in d])})
     rows.append({"id": "total", **{k: (sum if k in ("small_alone", "small_searches_deepseek_answers", "deepseek_correct_of_3") else mean)([r[k] for r in rows]) for k in rows[0] if k != "id"}})
     save("small-model.csv", rows)
+    # one run of each design on the same questions; the price of the small model alone is the part of its calls
+    ledger = [json.loads(l) for l in (ROOT / "runs" / "ledger.jsonl").open()]; alone = sum(x["usd"] for x in ledger if x["run"].startswith("small_search/") and x["model"].startswith("qwen/")) / len(ROUNDS["small"])
+    table = []
+    for name, arch, key in (("DeepSeek", "parallel", "correct"), ("Qwen 9B", "small_search", "draft_correct"), ("Qwen 9B searches, DeepSeek answers", "small_search", "correct")):
+        runs = [read(arch, i, 1) for i in ROUNDS["small"]]
+        table.append({"design": name, "questions": len(runs), "correct": mean([r[key] for r in runs]), **{t: mean([r[key] for r in runs if r["task"] == t]) for t in ("research", "news", "regulatory")}, "searches": mean([r["searches"] for r in runs]), "usd": alone if key == "draft_correct" else mean([r["usd"] for r in runs])})
+    save("small-model-designs.csv", table)
 
 
 def training():
@@ -37,12 +44,14 @@ def training():
 
 
 def linked():
-    """The same 20 questions with 3 or 4 linked facts: DeepSeek, the small model without training, and DeepSeek without search."""
+    """Questions with 3 or 4 linked facts. Each group compares designs on the same questions with the same number of runs."""
     facts = {q["id"]: q["facts"] for q in json.loads((ROOT / "data" / "train.json").read_text()) if q["task"] == "linked"}; rows = []
-    for name, arch, ids, n in (("DeepSeek, 50 questions", "parallel", ROUNDS["linked"], 4), ("DeepSeek without search, 50 questions", "no_search", ROUNDS["linked"], 1), ("DeepSeek, 20 questions", "parallel", ROUNDS["linked_small"], 4), ("Qwen 9B, 20 questions", "small_alone", ROUNDS["linked_small"], 2)):
-        v = [[read(arch, i, k) for k in range(1, n + 1)] for i in ids]; runs = [r for x in v for r in x]; right = [sum(r["correct"] for r in x) for x in v]
-        rows.append({"design": name, "runs": len(runs), "correct": mean([r["correct"] for r in runs]), **{f"{k}_facts": mean([r["correct"] for r in runs if facts[r["id"]] == k]) for k in (3, 4)}, "always": sum(r == n for r in right), "sometimes": sum(0 < r < n for r in right), "never": sum(r == 0 for r in right),
-                     "verified": mean([r["verified"] for r in runs]), "searches": mean([r["searches"] for r in runs]), "evidence": mean([r["evidence"] for r in runs]), "usd": mean([r["usd"] for r in runs])})
+    for group, ids, n, designs in (("small or large model", ROUNDS["linked_small"], 2, (("DeepSeek", "parallel"), ("Qwen 9B", "small_alone"))), ("with or without searching", ROUNDS["linked"], 1, (("DeepSeek", "parallel"), ("DeepSeek without searching", "no_search"))),
+                                   ("all the runs", ROUNDS["linked"], 4, (("DeepSeek", "parallel"),))):
+        for name, arch in designs:
+            v = [[read(arch, i, k) for k in range(1, n + 1)] for i in ids]; runs = [r for x in v for r in x]; right = [sum(r["correct"] for r in x) for x in v]
+            rows.append({"group": group, "design": name, "questions": len(ids), "runs_per_question": n, "correct": mean([r["correct"] for r in runs]), **{f"{k}_facts": mean([r["correct"] for r in runs if facts[r["id"]] == k]) for k in (3, 4)}, "always": sum(r == n for r in right), "sometimes": sum(0 < r < n for r in right), "never": sum(r == 0 for r in right),
+                         **{k: mean([r[k] for r in runs]) for k in ("verified", "searches", "evidence", "calls", "input", "cached", "output", "usd")}})
     save("linked-questions.csv", rows)
 
 

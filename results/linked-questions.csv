@@ -1,5 +1,6 @@
-design,runs,correct,3_facts,4_facts,always,sometimes,never,verified,searches,evidence,usd
-"DeepSeek, 50 questions",200,0.725,0.74,0.71,29,14,7,0.725,17.6,0.7316666666666667,0.00081506919
-"DeepSeek without search, 50 questions",50,0.24,0.16,0.32,12,0,38,0.0,0.0,0.0,8.387000000000001e-06
-"DeepSeek, 20 questions",80,0.8125,0.875,0.75,13,6,1,0.8125,18.1875,0.715625,0.00082198475
-"Qwen 9B, 20 questions",40,0.4,0.35,0.45,6,4,10,0.35,22.95,0.5354166666666667,0.008918867475
+group,design,questions,runs_per_question,correct,3_facts,4_facts,always,sometimes,never,verified,searches,evidence,calls,input,cached,output,usd
+small or large model,DeepSeek,20,2,0.8,0.9,0.7,15,2,3,0.8,18.35,0.69375,8.275,8615.35,50403.2,1008.4,0.0008340939
+small or large model,Qwen 9B,20,2,0.4,0.35,0.45,6,4,10,0.35,22.95,0.5354166666666667,14.9,19392.2,93402.4,1001.975,0.008918867475
+with or without searching,DeepSeek,50,1,0.7,0.76,0.64,35,0,15,0.7,17.04,0.7,7.92,8227.62,45250.56,955.54,0.00078854412
+with or without searching,DeepSeek without searching,50,1,0.24,0.16,0.32,12,0,38,0.0,0.0,0.0,1.0,73.9,0.0,15.64,8.387000000000001e-06
+all the runs,DeepSeek,50,4,0.725,0.74,0.71,29,14,7,0.725,17.6,0.7316666666666667,8.21,8415.365,48622.72,990.185,0.00081506919

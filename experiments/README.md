@@ -20,7 +20,7 @@ A research agent receives a question, searches a collection of documents and ans
 | 11 | [Clue list](EXPERIMENTS.md#experiment-11-clue-list) | Fewer searches with one clue each? | 18% fewer, 2.2 points less. Not accepted |
 | 12 | [Stop rule](EXPERIMENTS.md#experiment-12-stop-rule) | Can code say when to stop? | 15% fewer, 1.1 points less. Not accepted |
 | 13 | [Two results per search](EXPERIMENTS.md#experiment-13-two-results-per-search) | Can it read less? | 18% more searches, 7.2 points less. Not accepted |
-| 14 | [Small model without training](EXPERIMENTS.md#experiment-14-small-model-without-training) | Can a small model search? | Qwen 9B: 7 of 12. DeepSeek: 31 of 36 runs |
+| 14 | [Small model without training](EXPERIMENTS.md#experiment-14-small-model-without-training) | Can a small model search? | Same 12 questions: Qwen 9B 58%, DeepSeek 83% |
 | 15 | [Training data pilot](EXPERIMENTS.md#experiment-15-training-data-pilot) | Are there good and bad examples? | 79 of 100 questions are useful, but too easy |
 | 16 | [Training questions with linked facts](EXPERIMENTS.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
 

@@ -26,6 +26,34 @@
 
 All of them use **parallel search**, our default design, with the same tools, prompt and limits. Only the model changes.
 
+## Which small model
+
+The model must have open weights, fit on one cheap GPU, and use our tools. We checked the model cards and files on December 27, 2026.
+
+| Model | Size of the files | License | Tools in its chat format | Decision |
+|:--|--:|:--|:--|:--|
+| [Qwen 3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) | 9.3 GB | Apache 2.0 | Yes | Compare |
+| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | 16.0 GB | Apache 2.0 | Yes | Compare |
+| [Qwen 3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) | 19.3 GB | Apache 2.0 | Yes | Compare |
+| [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it) | 23.9 GB | Apache 2.0 | Yes | Only if the small ones fail: it needs compression on a 24 GB GPU |
+| [Granite 4.2 8B](https://huggingface.co/ibm-granite/granite-4.2-8b) | 17.6 GB | Apache 2.0 | Yes | Backup: the page of [training formats](https://huggingface.co/docs/trl/main/en/chat_templates) of our library does not name it |
+| [DR-Tulu2 4B](https://huggingface.co/allenai/DR-Tulu2-4B) | 9.1 GB | Apache 2.0 | Yes | Reference: it is Qwen 3.5 4B, already trained with RL to search |
+
+**Why not the others.** The smallest versions of DeepSeek, Kimi and GLM that can use tools are too big to train on one 24 GB GPU:
+
+| Model | Parameters | Size of the files | Compressed |
+|:--|--:|--:|--:|
+| [DeepSeek V4 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) | 284B | 160 GB | [83 GB](https://huggingface.co/unsloth/DeepSeek-V4-Flash-GGUF) |
+| [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214), our reference | 763B | 510 GB | [233 GB](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) |
+| [Kimi Linear](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct) | 48B | 98 GB | about 25 GB (estimate, 4 bits) |
+| [GLM 4.7 Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) | 31B | 62 GB | about 16 GB (estimate, 4 bits). It could answer on this GPU, but leaves little memory to train |
+
+The small DeepSeek R1 models (1.5B to 70B) are Qwen or Llama models trained with DeepSeek answers. The ones we checked have no tools in their chat format.
+
+**How we choose.** The three models marked "Compare" answer the 20 questions of Experiment 16, 2 runs each, on the same GPU (`gpu.py`), before any training. We keep those with right and wrong runs on at least 20% of the questions, and take the most accurate. If two are within 10 points, we take the smaller one. DR-Tulu2 was trained with thinking on, so we compare it with Qwen 4B, also with thinking on. The difference shows what RL gave to the same model, with our tools.
+
+In this plan, "Qwen" means the chosen model.
+
 ## The adapter
 
 ![LoRA adapter with dynamic inference](diagrams/22-adapter-layer.svg)
@@ -65,6 +93,43 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 - **We measure** accuracy, answers with real quotes, searches, different documents, and share of documents cited. 3 runs per question.
 - **RL stops** if validation accuracy falls 5 points, or if there is no gain in 3 checks in a row.
 
+## Closed loops
+
+**When the agent answers.** It searches, reads, and gives an answer with quotes. Code checks that each quote is in its document. If a quote fails, the agent gets the error and corrects the answer once. This loop already works, and it is the same one in training.
+
+**When the model trains.** Every few steps we stop, measure on the validation questions, and decide: continue, change something, or go back to the last good adapter. We change one thing at a time.
+
+| We measure | Healthy | Alarm | What we do |
+|:--|:--|:--|:--|
+| **Validation accuracy** | Goes up or stays | Falls 5 points | Stop, go back to the best adapter |
+| **Reward**, and accuracy inside it | Both go up | Reward up, accuracy flat | The model only learned to search less: lower the bonus |
+| **Searches and documents per question** | Fall slowly | Fall fast, with accuracy | It stops too early: lower the bonus |
+| **Answers with real quotes** | Goes up | Falls | Read 10 runs by hand: it may be cheating the check |
+| **Questions with equal rewards in all tries** | Under half | Over 80% | Nothing to compare: change to harder or easier questions |
+| **Entropy** (variety of the text) | Falls slowly | Close to 0 early | The model repeats itself: lower the learning rate |
+| **KL** (distance from the starting model) | Small and stable | Jumps | Lower the learning rate |
+| **Size of the gradient** | Stable | Jumps, or is not a number | Stop, lower the learning rate |
+| **Cut answers and failed tool calls** | Close to 0 | Over 5% | Fix the limits or the format before continuing |
+| **Learning rate** | Follows its plan | – | Shown to explain the other lines |
+| **Imitation loss**, in training and validation | Both fall | Validation goes up | It memorizes: stop the imitation |
+| **GPU minutes and US$** | Inside the budget | Over the limit | The job stops by itself |
+
+In RL the loss is not a sign of progress by itself: it can go up while the model improves. So accuracy and reward decide, and the loss only helps to find errors. The limits in this table are starting points, and we will adjust them with the small training of 10 runs.
+
+**Efficiency.** We also report the accuracy points gained per GPU hour. We do not assume that less computing means a smaller gain: we measure it. Our possible advantages are a narrow task, the same tools in training and test, a start by imitation, and questions chosen because they have right and wrong runs.
+
+## Where the results are saved
+
+| What | Where |
+|:--|:--|
+| Code, plan, tables, plots, metrics of every step (CSV) | This repository |
+| Adapter, with its model card | Hugging Face, model repository. The card links to the commit that made it |
+| Training runs that we imitate | Hugging Face, dataset repository, if the licenses of the sources allow it |
+| Live metrics while it trains | [Trackio](https://huggingface.co/docs/trl/main/en/trackio_integration), then copied here as CSV |
+| Raw files of each job | Hugging Face bucket, temporary |
+
+Each result keeps the commit, model version, settings, seed and job number, so it can be repeated.
+
 ## Validations before paying for the training
 
 | Check | Why | Passes if |
@@ -72,7 +137,7 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 | Answers without searching | The model may know the answer | Done: 24%. Those questions leave the training group |
 | Untrained Qwen on linked questions | RL needs both right and wrong tries | Done: 4 of 20 have both, with 2 runs |
 | Reward | A mistake here teaches the wrong thing | Wrong or invented quotes get 0, and fewer searches get more |
-| Qwen 4B and 9B on the GPU | The smaller one is cheaper to train | We take the 4B if at least 20% of its questions have right and wrong tries |
+| Qwen 4B, Qwen 9B and Gemma E4B on the GPU | The first choice was not compared with others | [The rule above](#which-small-model) gives one model |
 | Same search on both machines | The model must train with the tools of the test | 50 searches give the same results |
 | What counts for the training | The model must not learn to copy documents | Only text written by Qwen counts |
 | Small training, 10 runs | Finds errors for little money | It learns the 10 runs, and with the adapter off the output is the original one |
@@ -80,7 +145,7 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 
 ## Where it runs
 
-Hugging Face Jobs, with an L4 GPU of 24 GB at [US$0.80 per hour](https://huggingface.co/docs/hub/jobs-pricing). The search for the BrowseComp-Plus test stays on our computer, so that collection is not uploaded.
+Hugging Face Jobs, with an A10G GPU of 24 GB at [US$1.00 per hour](https://huggingface.co/docs/hub/jobs-pricing). The search for the BrowseComp-Plus test stays on our computer, so that collection is not uploaded.
 
 | Step | Estimate | Paid to |
 |:--|--:|:--|

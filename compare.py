@@ -19,10 +19,12 @@ def load(a, n):
     rows = [json.loads(p.read_text()) for p in f]
     for r in rows:
         seen = {d for l in r["log"] for d in l["docs"]}; used = {str(c.get("doc")) for c in (r["result"] or {}).get("claims") or [] if isinstance(c, dict)}
-        r["documents"], r["cited"] = len(seen), len(seen & used)
-    if a.startswith("agg"):  # the runs it reads go in parallel, so the slowest one counts in its time
+        r["seen"], r["documents"], r["cited"] = seen, len(seen), len(seen & used)
+    if a.startswith("agg"):  # the runs it reads count: their searches and documents, and the slowest one in its time
         source = [load("parallel" if "parallel" in a else "react", k) for k in range(1, int(a[3]) + 1)]
-        for i, r in enumerate(rows): r["seconds"] += max(s[i]["seconds"] for s in source)
+        for i, r in enumerate(rows):
+            r["seconds"] += max(s[i]["seconds"] for s in source); r["searches"] += sum(s[i]["searches"] for s in source); r["seen"] = r["seen"].union(*(s[i]["seen"] for s in source))
+            r["documents"], r["cited"] = len(r["seen"]), len(r["seen"] & {str(c.get("doc")) for c in (r["result"] or {}).get("claims") or [] if isinstance(c, dict)})
     return rows
 
 
@@ -34,12 +36,12 @@ def early_stop(a, most=5):
     for order in list(itertools.permutations(range(most)))[::8]:
         rows = []
         for q in range(len(IDS)):
-            seen, usd, sec = [], 0, 0
+            seen, usd, sec, searches = [], 0, 0, 0
             for k in order:
-                r = runs[k][q]; usd += r["usd"]; sec += r["seconds"]
+                r = runs[k][q]; usd += r["usd"]; sec += r["seconds"]; searches += r["searches"]
                 match = next((s for s in seen if same(s, r)), None); seen.append(r)
                 if match: break
-            rows.append({**(match or seen[0]), "usd": usd, "seconds": sec, "runs": len(seen)})
+            rows.append({**(match or seen[0]), "usd": usd, "seconds": sec, "searches": searches, "runs": len(seen)})
         out.append(rows)
     return out
 
@@ -48,7 +50,7 @@ def agree_or_aggregate(a, agg):
     """Two runs; if they agree, stop. If not, a third run and AggAgent over the three. Built from saved runs."""
     runs, finals = [load(a, n) for n in (1, 2, 3)], [x for n in range(1, N + 1) if (x := load(agg, n))]
     if None in runs or not finals: return None
-    return [[{**r[0], "usd": r[0]["usd"] + r[1]["usd"], "seconds": max(r[0]["seconds"], r[1]["seconds"])} if same(r[0], r[1])
+    return [[{**r[0], "usd": r[0]["usd"] + r[1]["usd"], "searches": r[0]["searches"] + r[1]["searches"], "seconds": max(r[0]["seconds"], r[1]["seconds"])} if same(r[0], r[1])
              else {**f, "seconds": max(x["seconds"] for x in r[:2]) + f["seconds"]} for *r, f in zip(*runs, final)] for final in finals]
 
 

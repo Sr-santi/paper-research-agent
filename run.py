@@ -41,6 +41,11 @@ async def one(q, arch, attempt=1):
         if "project" in str(e): raise
         error = str(e)
     except Exception as e: error = "".join(traceback.format_exception_only(e)).strip()
+    return await score(q, arch, attempt, tools, result, error, meter, time.time() - started, llm)
+
+
+async def score(q, arch, attempt, tools, result, error, meter, seconds, llm):
+    """Scores one finished run and saves it. Also used for the runs that come back from a rented GPU."""
     bad = bad_claims(result, tools); answer = str((result or {}).get("answer", ""))
     cited = {str(c.get("doc")) for c in (result or {}).get("claims") or [] if isinstance(c, dict)}
     used = {k: getattr(meter, k) for k in ("usd", "paid_usd", "calls", "saved_calls", "input", "cached", "output")}
@@ -52,7 +57,7 @@ async def one(q, arch, attempt=1):
     gold = set(q["gold"])
     row = {"id": q["id"], "task": q["task"], "arch": arch, "attempt": attempt, "correct": ok, "scored_by": how, "verified": ok and not bad, "bad_claims": bad,
            "evidence": len(gold & set(tools.seen)) / len(gold), "searches": sum(l["tool"] == "search" for l in tools.log), "tool_calls": len(tools.log),
-           **({"draft_correct": draft} if draft is not None else {}), **used, "seconds": round(time.time() - started, 1), "error": error, "result": result, "log": tools.log}
+           **({"draft_correct": draft} if draft is not None else {}), **used, "seconds": round(seconds, 1), "error": error, "result": result, "log": tools.log}
     (ROOT / "runs" / "results").mkdir(parents=True, exist_ok=True)
     (ROOT / "runs" / "results" / f"{arch}-{q['id']}-{attempt}.json").write_text(json.dumps(row, ensure_ascii=False, indent=1))
     print(f"{arch:15s} {q['id']:13s} {'correct' if ok else 'wrong  '} evidence {row['evidence']:4.0%} tools {row['tool_calls']:2d} calls {row['calls']:2d} ${row['usd']:.4f} {row['seconds']:5.0f}s {'BAD CLAIMS ' + str(len(bad)) if bad else ''} {error or ''}", flush=True)

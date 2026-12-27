@@ -72,6 +72,10 @@ async def main():
     f, t, m = setup(once("search_many", {"queries": ["amazon deals", "nfl odds"]})); RUN.set(Meter("s")); tools = Tools("news")
     assert await agents.small_search(Q, m, tools) == good == tools.draft and [b["model"] for _, _, b in f.sent] == [llm.SMALL, llm.SMALL, llm.MODEL]
     assert [b["provider"] for _, _, b in f.sent] == [llm.SMALL_PROVIDER] * 2 + [llm.PROVIDER] and not f.sent[2][2].get("tools") and "passage" in json.dumps(f.sent[2][2]["messages"])
+    # a model on our own GPU: local address, no key, thinking set by the chat template, nothing in the ledger
+    import gpu; f = Fake(once("search_many", {"queries": ["amazon deals", "nfl odds"]})); RUN.set(meter := Meter("g")); m = gpu.local("some/model", True, f)
+    assert await agents.parallel(Q, m, Tools("news")) == good and meter.calls == 2 and f.sent[0][0].startswith("http://127.0.0.1:8000/")
+    assert f.sent[0][2]["chat_template_kwargs"] == {"enable_thinking": True} and "thinking" not in f.sent[0][2] and "provider" not in f.sent[0][2]
     # clue list: searches carry their clue; the stop rule accepts only real quotes and then refuses to search
     f, t, m = setup(once("search_clues", {"queries": ["amazon deals", "nfl odds"], "clue_numbers": [1, 2]})); RUN.set(Meter("cl")); tools = Tools("news", k=2)
     assert await agents.clues(Q, m, tools) == good and [l["clue"] for l in tools.log] == [1, 2] and all(len(l["docs"]) <= 2 for l in tools.log)

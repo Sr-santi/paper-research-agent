@@ -122,10 +122,10 @@ Questions with a needed document in the first 3 results:
 
 | Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
 |:--|--:|--:|--:|--:|--:|--:|
-| ReAct + verifier | 48/60 | 22/30 | 13/15 | 13/15 | 10.7 | 1.8 |
-| ReAct | 45/60 | 19/30 | 13/15 | 13/15 | 8.6 | 1.2 |
-| ReWOO | 31/60 | 8/30 | 11/15 | 12/15 | 2.8 | 0.4 |
-| No search | – | 0/30 | 10/15 | – | 0 | under 0.1 |
+| ReAct + verifier | 80.0% | 73.3% | 86.7% | 86.7% | 10.7 | 1.79 |
+| ReAct | 75.0% | 63.3% | 86.7% | 86.7% | 8.6 | 1.22 |
+| ReWOO | 51.7% | 26.7% | 73.3% | 80.0% | 2.8 | 0.38 |
+| No search | – | 0.0% | 66.7% | not run | 0 | 0.01 |
 
 **Observations.**
 
@@ -192,13 +192,13 @@ Questions with a needed document in the first 3 results:
 
 **Results.**
 
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
-|:--|--:|--:|--:|--:|--:|
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 |
-| Parallel search, vectors | 83.9% | 80.0% | 88.9% | 86.7% | 1.96 |
-| ReAct, vectors | 80.0% | 71.1% | 91.1% | 86.7% | 1.18 |
-| ReAct, BM25 + vectors | 80.0% | 72.2% | 91.1% | 84.4% | 1.10 |
-| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 |
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| Parallel search, vectors | 83.9% | 80.0% | 88.9% | 86.7% | 20.1 | 1.96 |
+| ReAct, vectors | 80.0% | 71.1% | 91.1% | 86.7% | 9.4 | 1.18 |
+| ReAct, BM25 + vectors | 80.0% | 72.2% | 91.1% | 84.4% | 8.6 | 1.10 |
+| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 8.6 | 1.21 |
 
 **Observations.**
 
@@ -231,19 +231,19 @@ Questions with a needed document in the first 3 results:
 
 **Question.** Can the model combine several finished runs into a better answer?
 
-**Procedure.** [AggAgent](https://arxiv.org/html/2604.11753) receives the answers and quotes of 3 or 5 saved runs, and can look inside each one. 60 questions, 3 times each (`python run.py candidate agg3`, `agg5` and `agg3_parallel`). The price includes the runs it reads.
+**Procedure.** [AggAgent](https://arxiv.org/html/2604.11753) receives the answers and quotes of 3 or 5 saved runs, and can look inside each one. 60 questions, 3 times each (`python run.py candidate agg3`, `agg5` and `agg3_parallel`). The searches and the price include the runs it reads.
 
 ![AggAgent](diagrams/08-aggagent.gif)
 
 **Results.**
 
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
-|:--|--:|--:|--:|--:|--:|
-| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 5.72 |
-| AggAgent, 5 ReAct runs | 85.6% | 84.4% | 86.7% | 86.7% | 6.08 |
-| AggAgent, 3 ReAct runs | 83.3% | 77.8% | 88.9% | 88.9% | 3.82 |
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 |
-| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 |
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 55.2 | 5.72 |
+| AggAgent, 5 ReAct runs | 85.6% | 84.4% | 86.7% | 86.7% | 42.9 | 6.08 |
+| AggAgent, 3 ReAct runs | 83.3% | 77.8% | 88.9% | 88.9% | 25.9 | 3.82 |
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
+| ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 8.6 | 1.21 |
 
 **Observations.**
 
@@ -260,11 +260,11 @@ Questions with a needed document in the first 3 results:
 
 **Results.**
 
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
-|:--|--:|--:|--:|--:|--:|
-| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 5.72 |
-| 2 parallel runs, AggAgent if they differ | 90.6% | 91.1% | 93.3% | 86.7% | 4.53 |
-| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 1.83 |
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| AggAgent, 3 parallel runs | 92.2% | 91.1% | 93.3% | 93.3% | 55.2 | 5.72 |
+| 2 parallel runs, AggAgent if they differ | 90.6% | 91.1% | 93.3% | 86.7% | 44.3 | 4.53 |
+| Parallel search | 86.7% | 82.2% | 93.3% | 88.9% | 18.4 | 1.83 |
 
 **Observations.**
 
@@ -281,12 +281,12 @@ Questions with a needed document in the first 3 results:
 
 **Results.**
 
-| Design | Correct | Research | News | Regulatory | US$ per 1,000 questions |
-|:--|--:|--:|--:|--:|--:|
-| 2 parallel runs, AggAgent if they differ | 85.0% | 78.3% | 100.0% | 90.0% | 5.60 |
-| AggAgent, 3 parallel runs | 84.0% | 80.0% | 100.0% | 80.0% | 7.33 |
-| Parallel search | 78.3% | 71.1% | 93.3% | 85.0% | 2.34 |
-| ReAct | 67.0% | 50.0% | 95.0% | 90.0% | 1.42 |
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| 2 parallel runs, AggAgent if they differ | 85.0% | 78.3% | 100.0% | 90.0% | 54.2 | 5.60 |
+| AggAgent, 3 parallel runs | 84.0% | 80.0% | 100.0% | 80.0% | 69.7 | 7.33 |
+| Parallel search | 78.3% | 71.1% | 93.3% | 85.0% | 23.2 | 2.34 |
+| ReAct | 67.0% | 50.0% | 95.0% | 90.0% | 10.0 | 1.42 |
 
 **Observations.**
 
@@ -360,24 +360,24 @@ Questions with a needed document in the first 3 results:
 
 **Question.** Can a small model write useful searches before we train it?
 
-**Procedure.** Qwen 3.5 9B searches with the same tools as parallel search. We score its own answer, and also the answer of DeepSeek when it only reads the texts that Qwen found. 12 of the 60 questions, 1 run (`python run.py small small_search`, then `python pilot.py`). DeepSeek alone has 3 runs of the same questions.
+**Procedure.** Qwen 3.5 9B searches with the same tools as parallel search. We score its own answer, and also the answer of DeepSeek when it only reads the texts that Qwen found. Every design has 1 run of the same 12 questions: 6 research, 3 news and 3 regulatory (`python run.py small small_search`, then `python pilot.py`).
 
 ![small model without training](diagrams/14-small-model.gif)
 
 **Results.**
 
-| Design | Correct | Research | News and regulatory | Searches | US$ per 1,000 questions |
-|:--|--:|--:|--:|--:|--:|
-| DeepSeek alone (parallel search) | 31 of 36 runs | 16 of 18 | 15 of 18 | 17.0 | 1.78 |
-| Qwen alone | 7 of 12 | 3 of 6 | 4 of 6 | 17.7 | – |
-| Qwen searches, DeepSeek answers | 6 of 12 | 2 of 6 | 4 of 6 | 17.7 | 15.19 |
+| Design | Correct | Research | News | Regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|--:|
+| DeepSeek | 83.3% | 83.3% | 100.0% | 66.7% | 19.8 | 2.19 |
+| Qwen 9B | 58.3% | 50.0% | 66.7% | 66.7% | 17.7 | 14.81 |
+| Qwen 9B searches, DeepSeek answers | 50.0% | 33.3% | 66.7% | 66.7% | 17.7 | 15.19 |
 
 **Observations.**
 
 - Qwen can use the tools and solves simple questions, but it is clearly weaker on research questions.
 - DeepSeek does not help if it only reads what Qwen found. The problem is the search, not the answer.
-- Through the API, Qwen costs about 8 times more per question, because its repeated input has almost no discount.
-- With 12 questions, this only shows a direction.
+- Through the API, Qwen costs about 7 times more per question. [Experiment 16](#experiment-16-training-questions-with-linked-facts) explains why.
+- With 12 questions, this only shows a direction: one news question is 33 points. With 3 runs, DeepSeek gets 86.1%.
 
 ## Experiment 15: training data pilot
 
@@ -406,28 +406,53 @@ Questions with a needed document in the first 3 results:
 
 **Question.** Do harder questions give more examples of right and wrong runs? Can untrained Qwen solve some of them?
 
-**Procedure.** 50 questions from [MuSiQue](https://arxiv.org/abs/2108.00573), half with 3 linked facts and half with 4, over 84,559 paragraphs. DeepSeek answers with parallel search, 4 runs each (`python run.py linked`), and once without searching. Qwen 3.5 9B answers the first 20, 2 runs each (`python run.py linked_small`, then `python pilot.py`).
+**Procedure.** 50 questions from [MuSiQue](https://arxiv.org/abs/2108.00573), half with 3 linked facts and half with 4, over 84,559 paragraphs. DeepSeek answers with parallel search, 4 runs each (`python run.py linked`), and once without searching. Qwen 3.5 9B answers the first 20, 2 runs each (`python run.py linked_small`, then `python pilot.py`). Each table compares the same questions with the same number of runs.
 
 ![training questions with linked facts](diagrams/16-linked-questions.gif)
 
 **Results.**
 
-| Model | Runs | Correct | Always right | Sometimes | Never | Searches |
-|:--|--:|--:|--:|--:|--:|--:|
-| DeepSeek, 50 questions | 200 | 72.5% | 29 | 14 | 7 | 17.6 |
-| DeepSeek without searching, 50 questions | 50 | 24.0% | – | – | – | 0 |
-| DeepSeek, the first 20 | 80 | 81.2% | 13 | 6 | 1 | 18.2 |
-| Qwen 9B, the first 20 | 40 | 40.0% | 6 | 4 | 10 | 22.9 |
+Small or large model: the same 20 questions, 2 runs each.
+
+| Design | Correct | 3 facts | 4 facts | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| DeepSeek | 80.0% | 90.0% | 70.0% | 18.4 | 0.83 |
+| Qwen 9B | 40.0% | 35.0% | 45.0% | 23.0 | 8.92 |
+
+With or without searching: the same 50 questions, 1 run each.
+
+| Design | Correct | 3 facts | 4 facts | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| DeepSeek | 70.0% | 76.0% | 64.0% | 17.0 | 0.79 |
+| DeepSeek without searching | 24.0% | 16.0% | 32.0% | 0 | 0.01 |
+
+Easier or harder training questions: DeepSeek, 4 runs each.
+
+| Questions | Correct | Always right | Sometimes | Never | Useful to train |
+|:--|--:|--:|--:|--:|--:|
+| Experiment 15 (100) | 92.8% | 88% | 9% | 3% | 79% |
+| Linked facts (50) | 72.5% | 58% | 28% | 14% | 82% |
+
+Why Qwen costs more: average of one run, from the first table.
+
+| Model | Model calls | New input tokens | Repeated input tokens | Output tokens | Price per 1M: new, repeated, output | US$ for repeated input | US$ total |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| DeepSeek | 8.3 | 8,615 | 50,403 | 1,008 | 0.05, 0.002, 0.30 | 0.00010 | 0.00083 |
+| Qwen 9B | 14.9 | 19,392 | 93,402 | 1,002 | 0.085, 0.0765, 0.125 | 0.00715 | 0.00892 |
 
 **Observations.**
 
-- 14 of 50 questions (28%) have right and wrong runs, against 9 of 100 in Experiment 15. We use these questions to train.
-- 41 of 50 are useful to train, with the same rule as in Experiment 15.
+- 28% of these questions have right and wrong runs, against 9% in Experiment 15. We use them to train.
 - Untrained Qwen gets half of what DeepSeek gets, and has right and wrong runs on 4 of 20 questions. So there is something to learn, and RL has examples to compare.
 - DeepSeek knows 24% of the answers without searching. Those questions leave the training group.
+- Qwen costs about 11 times more, and most of it is the price, not the size of the model. An agent sends its whole history again in every call. Our DeepSeek provider charges 0.002 per 1M repeated tokens, and our Qwen provider 0.0765, 38 times more. That line is 80% of the cost of Qwen.
+- Qwen also makes more calls, so it reads 1.9 times more tokens. With the prices of DeepSeek, its runs would cost 1.8 times more, not 11.
+- On our own GPU we pay per hour, not per token, so this price does not apply to the training.
 - The next step is the [adapter experiment](ADAPTER.md).
 
 ## Common procedure
+
+**How to read the tables.** All the designs in a table answer the same questions. Every table of designs has the same columns: accuracy in total and per type of question, searches per question, and price. Searches and price include every run that a design needs. If the number of runs is not the same, the procedure says it.
 
 **Questions.** Three public datasets, at fixed revisions (`fetch_data.sh`):
 
