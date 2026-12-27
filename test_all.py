@@ -1,11 +1,13 @@
 """Offline checks with a fake API: no key, no internet, no cost. Run: python test_all.py"""
-import asyncio, json, tempfile, tomllib
+import asyncio, io, json, pickle, tempfile, tomllib
 from pathlib import Path
 
 import httpx2 as httpx
 
 import agents, llm
 from agents import Tools, bad_claims, parse
+from data import NumbersOnly
+from sandbox import Sandbox
 from llm import RUN, BudgetExceeded, Meter, Transport, model
 from search import one_per_origin
 
@@ -60,8 +62,29 @@ async def main():
     except Exception as e: assert "no error" not in str(e)
     assert t.spent == 0 and not list((t.folder / "llm").glob("*.json"))
 
+    # parallel search: one call, several searches; CodeAct: one call, code that searches
+    def once(name, args): return lambda b: text(good) if any("tool_result" in json.dumps(m) for m in b["messages"]) else [{"type": "tool_use", "id": "t1", "name": name, "input": args}]
+    f, t, m = setup(once("search_many", {"queries": ["amazon deals", "nfl odds"]})); RUN.set(Meter("p")); tools = Tools("news")
+    assert await agents.parallel(Q, m, tools) == good and tools.used == 1 and len(tools.log) == 2
+    f, t, m = setup(once("python", {"code": "print(sorted(search('amazon deals')[0]))"})); RUN.set(Meter("c")); tools = Tools("news")
+    assert await agents.codeact(Q, m, tools) == good and len(tools.log) == 1 and "passage" in json.dumps(f.sent[-1][2]["messages"])
+    # the sandbox: state stays, no network, no files, limits, and the host only answers two calls
+    async with Sandbox(Tools("news"), seconds=8, searches=2) as box:
+        assert await box.run("x = 41") == "(nothing was printed)" and (await box.run("print(x + 1)")).strip() == "42"
+        assert "Error" in await box.run("import urllib.request as u; u.urlopen('http://1.1.1.1', timeout=2)")
+        assert "Read-only" in await box.run("open('/x', 'w')") and "ZeroDivisionError" in await box.run("1/0")
+        assert "unknown call" in await box.run("ask = search.__globals__['ask']; ask('delete', 1)")
+        assert "no searches left" in await box.run("search('a b'); search('c d')")
+        assert [x.strip() for x in await asyncio.gather(*(box.run(f"print({i})") for i in range(5)))] == list("01234")  # several blocks at once
+        assert "restarted" in await box.run("while True: pass") and "NameError" in await box.run("print(x)")
+        assert "restarted" in await box.run("y = 'a' * 10**9")
+
 
 asyncio.run(main())
+class Evil:
+    def __reduce__(self): return (print, ("code ran",))
+try: NumbersOnly(io.BytesIO(pickle.dumps(Evil()))).load(); raise AssertionError("pickle not blocked")
+except pickle.UnpicklingError: pass
 tools = Tools("news")
 assert not bad_claims(good, tools) and bad_claims({"answer": "yes", "claims": [{"claim": "c", "doc": "n0", "quote": "words that are not there at all"}]}, tools)
 assert bad_claims(None, tools) and bad_claims({"answer": "x", "claims": []}, tools) and bad_claims({"answer": "x", "claims": [{"doc": "zzz", "quote": "a b c"}]}, tools)

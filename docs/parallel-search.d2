@@ -1,0 +1,30 @@
+vars: {d2-config: {layout-engine: tala; theme: 0; pad: 24}}
+style.fill: "#ffffff"
+classes: {
+  llm: {width: 230; height: 84; style: {font-size: 18; bold: true; border-radius: 8; fill: "#e3ecf0"; stroke: "#2e6f8e"; stroke-width: 2}}
+  tool: {width: 230; height: 84; style: {font-size: 18; border-radius: 8; fill: "#ffffff"; stroke: "#5a5a5a"}}
+  check: {width: 230; height: 84; style: {font-size: 18; bold: true; border-radius: 8; fill: "#fdeceb"; stroke: "#e3120b"; stroke-width: 2}}
+  store: {shape: cylinder; width: 230; height: 104; style: {font-size: 18; fill: "#f6f6f6"; stroke: "#5a5a5a"}}
+  e: {style: {font-size: 16}}
+}
+title: "Parallel search: one call carries one search per clue" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+note: "Source: agents.py in this repository, December 26, 2026. Up to 4 searches per call and 16 calls per run." {shape: text; near: bottom-center; style: {font-size: 16}}
+direction: right
+q: "Question with\nseveral clues" {class: tool}
+agent: "Agent\nsplits the clues" {class: llm}
+s: "One call" {
+  style: {fill: "#f6f6f6"; stroke: "#5a5a5a"; font-size: 18}
+  grid-columns: 1
+  a: "search: clue 1" {class: tool}
+  b: "search: clue 2" {class: tool}
+  c: "search: clue 3" {class: tool}
+}
+index: "Documents\nBM25" {class: store}
+check: "Checks by code\nevery quote exists" {class: check}
+report: "Answer +\nquotes" {class: tool}
+q -> agent: {class: e}
+agent -> s: "all at once" {class: e}
+s <-> index: "top 3 each" {class: e}
+s -> agent: "what is missing?" {class: e}
+agent -> check: {class: e}
+check -> report: {class: e}

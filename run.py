@@ -1,12 +1,12 @@
 """Runs architectures on questions, scores them and saves everything. Example: python run.py pilot"""
 import asyncio, csv, itertools, json, math, sys, time, traceback
 
-from agents import ARCHITECTURES, Chat, Tools, agent, bad_claims, parse
-from data import OUT, ROOT
+from agents import ARCHITECTURES, MODE, Chat, Tools, agent, bad_claims, parse
+from data import CONFIRM, OUT, ROOT
 from llm import RUN, BudgetExceeded, Meter, model
 from search import words
 
-CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01}
+CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01, "agg3": .08, "agg5": .12}
 KEEP = ["id", "task", "arch", "correct", "verified", "evidence", "searches", "tool_calls", "calls", "input", "cached", "output", "usd", "seconds", "scored_by", "error"]
 ROUNDS = {  # question ids; the test split is never here
     "pilot": ["research-1", "research-2", "research-3", "news-1", "regulatory-1"],
@@ -14,6 +14,7 @@ ROUNDS = {  # question ids; the test split is never here
     "architectures": [f"{t}-{i + 1}" for t, n in (("research", 8), ("news", 4), ("regulatory", 4)) for i in range(n)]
                      + [f"{t}-r{i + 1}" for t, n in (("research", 22), ("news", 11), ("regulatory", 11)) for i in range(n)],
 }
+ROUNDS["confirm"] = [f"{t}-c{i + 1}" for t, n in CONFIRM.items() for i in range(n)]
 ROUNDS["no_search"] = [i for i in ROUNDS["architectures"] if not i.startswith("regulatory")]  # regulatory is scored by citations
 
 
@@ -29,7 +30,7 @@ async def correct(q, answer, cited, llm):
 
 
 async def one(q, arch, attempt=1):
-    meter, tools, started = Meter(f"{arch}/{q['id']}", attempt, CAP[arch]), Tools(q["task"]), time.time()
+    meter, tools, started = Meter(f"{arch}/{q['id']}", attempt, CAP.get(arch, .03)), Tools(q["task"], MODE.get(arch, "bm25")), time.time()
     RUN.set(meter); llm = model(); result = error = None
     try: result = await ARCHITECTURES[arch](q, llm, tools)
     except BudgetExceeded as e:
@@ -79,19 +80,21 @@ async def main(name, archs, parallel=10):
     print(f"\nspent in the whole project: ${sum(l['usd'] for l in ledger):.4f} of $8; calls without a reported cost: {sum(not l['cost_reported'] for l in ledger)}")
 
 
-async def repeat(archs, first=2, last=5, parallel=20):
-    """New attempts on the same questions, to separate skill from luck. Rows are added to results/repeats.csv."""
+async def repeat(archs, first=2, last=5, file="repeats", ids="architectures", parallel=20):
+    """New attempts on the same questions, to separate skill from luck. Rows go to results/{file}.csv."""
     qs = {q["id"]: q for q in json.loads((OUT / "questions.json").read_text())}; gate = asyncio.Semaphore(parallel)
     async def job(i, a, n):
         async with gate: return await one(qs[i], a, n)
     rows = []
     for a in archs:
-        rows += await asyncio.gather(*(asyncio.create_task(job(i, a, n)) for n in range(first, last + 1) for i in ROUNDS["architectures"]))
-    with (ROOT / "results" / "repeats.csv").open("w", newline="") as f:
+        rows += await asyncio.gather(*(asyncio.create_task(job(i, a, n)) for n in range(first, last + 1) for i in ROUNDS[ids]))
+    with (ROOT / "results" / f"{file}.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, ["attempt", *KEEP], extrasaction="ignore"); w.writeheader(); w.writerows(rows)
     print("done", len(rows))
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "repeat": asyncio.run(repeat(sys.argv[2:] or ["react", "react_verifier"]))
+    elif sys.argv[1] == "candidate": asyncio.run(repeat([sys.argv[2]], 1, 3, sys.argv[2]))
+    elif sys.argv[1] == "confirm": asyncio.run(repeat([sys.argv[2]], 1, int(sys.argv[3]), f"confirm-{sys.argv[2]}", "confirm"))
     else: asyncio.run(main(sys.argv[1], sys.argv[2:] or ["react", "rewoo", "react_verifier"]))

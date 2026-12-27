@@ -2,9 +2,10 @@
 import functools, json, re, threading
 from collections import Counter
 
+import numpy as np
 import tantivy
 
-from data import OUT, schema
+from data import DIMS, OUT, schema
 
 WORDS = re.compile(r"\w+")
 STOP = set("the a an of in on at to for and or is are was were be by with as from that this which who what when where how it its did does do has have had".split())
@@ -20,7 +21,8 @@ def passage(text, query, size=250):
     toks = text.split(); q = set(words(query))
     if len(toks) <= size: return text
     starts = range(0, len(toks) - size // 2, size // 2)
-    best = max(starts, key=lambda s: len(q & set(words(" ".join(toks[s:s + size])))))
+    found = [q & set(WORDS.findall(t.lower())) for t in toks]  # tokenize once: windows overlap
+    best = max(starts, key=lambda s: len(set().union(*found[s:s + size])))
     return " ".join(toks[best:best + size])
 
 
@@ -50,7 +52,7 @@ def reranker():
 
 class Collection:
     def __init__(self, name):
-        self.index = tantivy.Index(schema(), path=str(OUT / "index" / name)); self.index.reload(); self.searcher = self.index.searcher()
+        self.name, self.vectors = name, None; self.index = tantivy.Index(schema(), path=str(OUT / "index" / name)); self.index.reload(); self.searcher = self.index.searcher()
 
     def _hit(self, address): d = self.searcher.doc(address); return {k: d.get_first(k) or "" for k in ("doc", "title", "url", "date", "text")}
 
@@ -59,9 +61,21 @@ class Collection:
         if not terms: return []
         return [self._hit(a) for _, a in self.searcher.search(self.index.parse_query(" ".join(terms), ["text"]), n).hits]
 
-    def search(self, query, k=3, rerank=True, n=20):
-        hits = one_per_origin(self.bm25(query, n))
-        for h in hits: h["passage"] = passage(h["text"], query)
+    def dense(self, vector, n=20):
+        """The n documents whose vectors are closest to the query's."""
+        if self.vectors is None:
+            self.vectors = np.load(OUT / "index" / f"{self.name}.npy"); self.ids = json.loads((OUT / "index" / f"{self.name}.ids.json").read_text())
+        q = np.asarray(vector, dtype=np.float32)[:DIMS]; scores = self.vectors @ (q / np.linalg.norm(q))
+        return [self.get(self.ids[i]) for i in np.argsort(-scores)[:n]]
+
+    def search(self, query, k=3, rerank=False, n=20, vector=None, bm25=True):
+        """BM25, vectors, or both joined by rank (reciprocal rank fusion)."""
+        lists = ([self.bm25(query, n)] if bm25 else []) + ([self.dense(vector, n)] if vector is not None else [])
+        score, docs = Counter(), {}
+        for hits in lists:
+            for rank, h in enumerate(hits): score[h["doc"]] += 1 / (60 + rank); docs[h["doc"]] = h
+        hits = one_per_origin([docs[d] for d, _ in score.most_common(n)])
+        for h in hits if rerank else hits[:k]: h["passage"] = passage(h["text"], query)
         if rerank and hits:
             with _lock: scores = reranker().predict([(query, h["title"] + "\n" + h["passage"]) for h in hits], show_progress_bar=False)
             hits = [h for _, h in sorted(zip(scores, hits), key=lambda x: -x[0])]
@@ -76,16 +90,20 @@ class Collection:
 def collection(name): return Collection(name)
 
 
-if __name__ == "__main__":  # free: how much of the known evidence does one search find?
-    import sys, time
-    qs = [q for q in json.loads((OUT / "questions.json").read_text()) if q["split"] == "retrieval"]
-    for task in sys.argv[1:] or ["news", "regulatory", "research"]:
-        c, rows = collection(task), Counter(); mine = [q for q in qs if q["task"] == task]; t = time.time()
-        for q in mine:
+async def _measure(tasks):
+    from llm import QUERY, RUN, Meter, embed
+    RUN.set(Meter("retrieval")); qs = [q for q in json.loads((OUT / "questions.json").read_text()) if q["split"] == "retrieval"]
+    for task in tasks:
+        c, rows, mine = collection(task), Counter(), [q for q in qs if q["task"] == task]
+        vectors = await embed([QUERY + q["question"] for q in mine])
+        for q, v in zip(mine, vectors):
             gold = set(q["gold"])
-            for name, hits in (("BM25", c.bm25(q["question"], 3)), ("BM25, one per origin", c.search(q["question"], rerank=False)), ("BM25 + reranker", c.search(q["question"]))):
-                found = gold & {h["doc"] for h in hits}
-                rows[name, "any"] += bool(found); rows[name, "share"] += len(found) / len(gold)
-        for name in ("BM25", "BM25, one per origin", "BM25 + reranker"):
-            print(f"{task:11s} {name:22s} found any {rows[name, 'any'] / len(mine):5.0%}   share of evidence {rows[name, 'share'] / len(mine):5.0%}   n={len(mine)}")
-        print(f"{'':11s} {time.time() - t:.0f} s")
+            for name, hits in (("BM25", c.search(q["question"])), ("vectors", c.search(q["question"], vector=v, bm25=False)), ("both", c.search(q["question"], vector=v))):
+                found = gold & {h["doc"] for h in hits}; rows[name, "any"] += bool(found); rows[name, "share"] += len(found) / len(gold)
+        for name in ("BM25", "vectors", "both"):
+            print(f"{task:11s} {name:8s} found any {rows[name, 'any'] / len(mine):5.0%}   share of evidence {rows[name, 'share'] / len(mine):5.0%}   n={len(mine)}")
+
+
+if __name__ == "__main__":  # how much of the known evidence does one search find?
+    import asyncio, sys
+    asyncio.run(_measure(sys.argv[1:] or ["news", "regulatory", "research"]))

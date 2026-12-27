@@ -2,7 +2,46 @@
 
 A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. Work in progress: reading papers and implementing them comes next.
 
-## Result 1: which architecture (December 26, 2026)
+## Result: search several clues at once
+
+The leaders, on 100 fresh questions that no decision had used (60 research, 20 news, 20 regulatory):
+
+| Design | Correct | Research | US$ per 1,000 questions |
+|:--|--:|--:|--:|
+| Two parallel search runs, AggAgent only if they differ | 85% | 78% | 5.60 |
+| AggAgent over three parallel search runs | 84% | 80% | 7.33 |
+| **Parallel search** (default) | 78% | 71% | 2.34 |
+| ReAct | 67% | 50% | 1.42 |
+
+- **Parallel search** sends up to 4 searches in one call, one per clue. In the first run of each, it solved 16 questions that ReAct missed and lost 3 (p = 0.004).
+- **AggAgent** reads finished runs and writes one answer. Over a single parallel run it solved 6 more and lost 2 (p = 0.29), so its gain is likely but not proven here.
+- The two-run design is calculated from saved runs, not run live.
+
+![Parallel search](docs/parallel-search.svg)
+
+## All designs, 60 questions, 3 runs each
+
+| Design | Correct | US$ per 1,000 questions | Points against ReAct (95% range) |
+|:--|--:|--:|--:|
+| AggAgent, 3 parallel runs | 92.2% | 5.72 | +15.0 (+7.8 to +23.3) |
+| Parallel: 2 runs, AggAgent if they differ | 90.6% | 4.53 | +13.3 (+6.1 to +21.7) |
+| Parallel search | 86.7% | 1.83 | +9.4 (+3.3 to +16.1) |
+| Parallel + verifier | 86.7% | 2.40 | +9.4 (+3.3 to +16.1) |
+| ReAct + verifier until 2 answers agree | 86.2% | 4.65 | +9.0 (+2.6 to +15.9) |
+| AggAgent, 5 runs | 85.6% | 6.08 | +8.3 (+1.7 to +15.6) |
+| Parallel, vectors | 83.9% | 1.96 | +6.7 (-1.7 to +15.6) |
+| AggAgent, 3 runs | 83.3% | 3.82 | +6.1 (+1.7 to +10.6) |
+| ReAct until 2 answers agree | 81.7% | 3.31 | +4.4 (+0.6 to +9.2) |
+| ReAct, vectors | 80.0% | 1.18 | +2.8 (-5.0 to +11.7) |
+| ReAct, BM25 + vectors | 80.0% | 1.10 | +2.8 (-3.9 to +9.4) |
+| ReAct + verifier | 78.9% | 1.84 | +1.7 (-1.7 to +5.6) |
+| CodeAct | 78.3% | 1.99 | +1.1 (-5.6 to +8.3) |
+| ReAct | 77.2% | 1.21 | baseline |
+
+- **CodeAct** ran 21 searches per question, more than parallel search (18), without a clear gain over ReAct. More searches alone do not explain the difference.
+- **Vectors** find a needed research document in the first 3 results 33% of the time, against 12% with BM25. The full agent gained little, because it rewrites its searches.
+
+## First round
 
 First round: the same 60 questions for each architecture, one run per question, same model, tools and prompts per task.
 
@@ -29,7 +68,7 @@ First round: the same 60 questions for each architecture, one run per question, 
 
 Limits: 44 of the 60 questions were also used to choose the search settings; a regulatory answer counts as correct when it cites at least one right rule. A separate test set stays unused until the end.
 
-## Result 2: the reranker is off
+## The reranker is off
 
 Share of questions where the first 3 results hold a needed document, searching the question as written:
 
@@ -48,6 +87,9 @@ uv run python test_all.py          # offline, no key and no cost
 cp .env.example .env               # write your OpenRouter key in it
 uv run python run.py architectures
 uv run python run.py repeat && uv run python analyze.py
+uv run python data.py vectors      # about 2 cents
+uv run python run.py candidate parallel
+uv run python compare.py
 ```
 
 | File | What it does |
@@ -57,6 +99,8 @@ uv run python run.py repeat && uv run python analyze.py
 | `agents.py` | The architectures, and the checks that every quote exists in its document |
 | `run.py` | Runs, scores and compares |
 | `analyze.py` | Stability, the verifier's effect and voting, from the saved runs |
+| `compare.py` | Every design: accuracy, price and difference with ReAct |
+| `sandbox.py` | Runs the model's Python in a container with no network, no files and limited memory (needs Docker) |
 | `results/` | One row per run |
 
 ## Data and safety

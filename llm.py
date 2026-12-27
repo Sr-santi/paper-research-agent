@@ -97,18 +97,55 @@ class Transport(httpx.AsyncBaseTransport):
 
 
 _transport = None
+EMBEDDER = "qwen/qwen3-embedding-8b"
+EMBED_PRICE = 0.01e-6  # US$ per token, 2026-12-26
+QUERY = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"  # the prefix the published vectors expect
+
+
+def key():
+    k = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
+    if not k: raise SystemExit("Write your key in .env: OPENROUTER_API_KEY=...")
+    return k
+
+
+async def embed(texts):
+    """Vectors of a few texts, through the same cap, ledger and saved answers as the model calls."""
+    global _transport
+    t = _transport = _transport or Transport()
+    meter, folder = RUN.get(), t.folder / "embed"; folder.mkdir(exist_ok=True)
+    paths = [folder / (hashlib.sha256(f"{EMBEDDER}|{x}".encode()).hexdigest() + ".json") for x in texts]
+    new = [i for i, p in enumerate(paths) if not p.exists()]
+    if new:
+        reserve = sum(len(texts[i]) for i in new) / 3 * EMBED_PRICE
+        if t.spent + t.reserved + reserve > t.project_cap: raise BudgetExceeded(f"project cap ${t.project_cap}")
+        t.reserved += reserve
+        try:
+            async with httpx.AsyncClient(timeout=120) as c:
+                for wait in (1, 4, 10, 0):
+                    r = await c.post("https://openrouter.ai/api/v1/embeddings", headers={"Authorization": f"Bearer {key()}"}, json={
+                        "model": EMBEDDER, "input": [texts[i] for i in new], "provider": {"only": ["deepinfra"], "allow_fallbacks": False, "data_collection": "deny"}})
+                    if r.status_code not in (429, 500, 502, 503) or not wait: break
+                    await asyncio.sleep(wait)
+            r.raise_for_status(); data = r.json(); usage = data.get("usage") or {}; usd = usage.get("cost", reserve)
+            t.spent += usd; meter.paid_usd += usd
+            with t.ledger.open("a") as f:
+                f.write(json.dumps({"at": time.strftime("%FT%TZ", time.gmtime()), "run": meter.name, "attempt": meter.attempt, "usd": usd, "cost_reported": "cost" in usage, "seconds": 0, "provider": data.get("provider"), "model": EMBEDDER}) + "\n")
+            for d in data["data"]:
+                i = new[d["index"]]; paths[i].write_text(json.dumps({"v": d["embedding"], "usd": usd / len(new)}))
+        finally: t.reserved -= reserve
+    saved = [json.loads(p.read_text()) for p in paths]
+    meter.usd += sum(s["usd"] for s in saved)
+    return [s["v"] for s in saved]
 
 
 def model(transport=None):
     """ADK's own Anthropic class pointed at OpenRouter's Anthropic-format endpoint."""
     global _transport
     if transport is None:
-        key = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
-        if not key:
-            raise SystemExit("Write your key in final_evaluation/.env: OPENROUTER_API_KEY=...")
+        token = key()
         transport = _transport = _transport or Transport()
     else:
-        key = "test"
-    client = AsyncAnthropic(auth_token=key, api_key=None, base_url="https://openrouter.ai/api", max_retries=3,
+        token = "test"
+    client = AsyncAnthropic(auth_token=token, api_key=None, base_url="https://openrouter.ai/api", max_retries=3,
                             http_client=httpx.AsyncClient(transport=transport, timeout=180))
     return AnthropicLlm(model=MODEL, max_tokens=MAX_TOKENS, client=client)
