@@ -1,0 +1,55 @@
+...@style
+# Source: data.py (musique), agents.py (parallel).
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Question with linked facts" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "Question" {class: tool}
+f1: "Fact 1:\nthe museum" {class: tool; style.opacity: 0.2}
+f2: "Fact 2:\nits architect" {class: tool; style.opacity: 0.2}
+f3: "Fact 3:\nbirth country" {class: tool; style.opacity: 0.2}
+a: "Agent" {class: llm}
+d: "84,559\nparagraphs" {class: store; style.opacity: 0.2}
+o: "Answer +\nquotes" {class: out; style.opacity: 0.2}
+q -> a: "" {class: e; style.opacity: 1}
+a -> d: "search" {class: e; style.opacity: 0.15}
+d -> a: "results" {class: e; style.opacity: 0.15}
+a -> f1: "1" {class: e; style.opacity: 0.15}
+a -> f2: "2" {class: e; style.opacity: 0.15}
+a -> f3: "3" {class: e; style.opacity: 0.15}
+f3 -> o: "" {class: e; style.opacity: 0.15}
+status: "1. Example (invented): where was the architect born\nwho built the museum that holds the painting Blue Door?" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. The agent first needs the museum"
+    d.style.opacity: 1
+    f1.style.opacity: 1
+    (a -> d)[0].style: {opacity: 1; animated: true}
+    (d -> a)[0].style: {opacity: 1; animated: true}
+    (a -> f1)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. With the museum, it can look for the architect"
+    (a -> f1)[0].style.animated: false
+    f2.style.opacity: 1
+    (a -> d)[0].style: {opacity: 1; animated: true}
+    (d -> a)[0].style: {opacity: 1; animated: true}
+    (a -> f2)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. With the architect, it can look for the country"
+    (a -> f2)[0].style.animated: false
+    f3.style.opacity: 1
+    (a -> d)[0].style: {opacity: 1; animated: true}
+    (d -> a)[0].style: {opacity: 1; animated: true}
+    (a -> f3)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. If one fact is wrong, the next ones are wrong too.\nThis is why these questions are harder"
+    (a -> d)[0].style.animated: false
+    (d -> a)[0].style.animated: false
+    (a -> f3)[0].style.animated: false
+    o.style.opacity: 1
+    (f3 -> o)[0].style: {opacity: 1; animated: true}
+  }
+}

@@ -1,6 +1,6 @@
 # Paper research agent
 
-A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. **Partial results:** reading papers and implementing them comes next. The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
+A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. **Partial results:** the next step is to train a small model to search better ([plan](experiments/ADAPTER.md)). The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
 
 ## Results on 100 new questions
 
@@ -111,6 +111,7 @@ uv run python compare.py
 
 ## Data and safety
 
+- Training questions: [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa), [MuSiQue](https://huggingface.co/datasets/dgslibisey/MuSiQue), and unused ones from MultiHopRAG and ObliQA.
 - Questions: [BrowseComp-Plus](https://huggingface.co/datasets/Tevatron/browsecomp-plus) (research), [MultiHopRAG](https://huggingface.co/datasets/yixuantt/MultiHopRAG) (news), [ObliQA](https://huggingface.co/datasets/RegNLP/ObliQA) (regulatory). Their text is never committed; BrowseComp-Plus asks not to publish it decrypted.
 - Keys live only in `.env`, which git ignores. To scan for secrets before each push: `git config core.hooksPath .githooks` (needs [gitleaks](https://github.com/gitleaks/gitleaks)).
 - LiteLLM is blocked in `pyproject.toml`: versions 1.82.7 and 1.82.8 [stole credentials](https://docs.litellm.ai/blog/security-update-march-2026).

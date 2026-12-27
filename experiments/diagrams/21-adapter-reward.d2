@@ -1,0 +1,68 @@
+...@style
+# Source: experiments/ADAPTER.md.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Reinforcement learning: one training step" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+q: "One question" {class: tool}
+m: "Qwen + adapter\n4 tries" {class: llm}
+d: "Documents" {class: store; style.opacity: 0.2}
+c: "Right answer and\nreal quotes?" {class: check; style.opacity: 0.2}
+z: "Reward 0" {class: tool; style.opacity: 0.2}
+p: "Reward 1 to 1.1:\nmore if it searched less" {class: out; style.opacity: 0.2}
+k: "Compare the 4 tries" {class: tool; style.opacity: 0.2}
+u: "Change only\nthe adapter" {class: tool; style.opacity: 0.2}
+q -> m: "" {class: e; style.opacity: 1}
+m -> d: "searches" {class: e; style.opacity: 0.15}
+d -> m: "results" {class: e; style.opacity: 0.15}
+m -> c: "answer" {class: e; style.opacity: 0.15}
+c -> z: "no" {class: e; style.opacity: 0.15}
+c -> p: "yes" {class: e; style.opacity: 0.15}
+z -> k: "" {class: e; style.opacity: 0.15}
+p -> k: "" {class: e; style.opacity: 0.15}
+k -> u: "" {class: e; style.opacity: 0.15}
+u -> m: "next question" {class: e; style.opacity: 0.15}
+status: "1. Qwen receives one training question" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. It tries 4 times.\nEach try makes its own searches"
+    d.style.opacity: 1
+    (m -> d)[0].style: {opacity: 1; animated: true}
+    (d -> m)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Code checks each answer and its quotes"
+    (m -> d)[0].style.animated: false
+    (d -> m)[0].style.animated: false
+    c.style.opacity: 1
+    (m -> c)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. Example: wrong, 0. Right with the fewest searches and documents,\n1.10. Right with twice as many, 1.05"
+    (m -> c)[0].style.animated: false
+    z.style.opacity: 1
+    p.style.opacity: 1
+    (c -> z)[0].style: {opacity: 1; animated: true}
+    (c -> p)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The tries are compared with each other"
+    (c -> z)[0].style.animated: false
+    (c -> p)[0].style.animated: false
+    k.style.opacity: 1
+    (z -> k)[0].style: {opacity: 1; animated: true}
+    (p -> k)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. The adapter changes, so the better tries\nbecome more likely. Qwen itself does not change"
+    (z -> k)[0].style.animated: false
+    (p -> k)[0].style.animated: false
+    u.style.opacity: 1
+    (k -> u)[0].style: {opacity: 1; animated: true}
+  }
+  s7: {
+    status: "7. Repeat with the next question"
+    (k -> u)[0].style.animated: false
+    (u -> m)[0].style: {opacity: 1; animated: true}
+  }
+}

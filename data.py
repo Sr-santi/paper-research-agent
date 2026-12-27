@@ -79,16 +79,30 @@ def hotpot(n=4000):
         {"question": r["question"], "answer": r["answer"], "gold": sorted({ids[t] for t in r["supporting_facts"]["title"]})} for r in rows if r["level"] == "hard"]
 
 
-def training(sizes=(("wiki", 200), ("regulatory", 100), ("news", 100))):
+def musique():
+    """Harder training questions, with 3 or 4 linked facts. The collection holds the paragraphs of every question, also the ones with 2 facts."""
+    ids, docs, qs = {}, [], []
+    for line in (RAW / "musique_train.jsonl").open():
+        r = json.loads(line); gold = []
+        for p in r["paragraphs"]:
+            k = (p["title"], p["paragraph_text"])
+            if k not in ids: ids[k] = f"m{len(ids)}"; docs.append({"doc": ids[k], "title": k[0], "url": "", "date": "", "text": k[1]})
+            if p["is_supporting"]: gold.append(ids[k])
+        if r["id"][0] in "34": qs.append({"question": r["question"], "answer": r["answer"], "gold": sorted(gold), "facts": int(r["id"][0])})
+    return docs, qs
+
+
+def training(sizes=(("wiki", 200), ("regulatory", 100), ("news", 100), ("linked", 400))):
     """Questions to train the adapter. None is in questions.json, and no regulatory one shares a rule with those."""
     used = json.loads((OUT / "questions.json").read_text()); asked = {q["question"] for q in used}; rules = {g for q in used if q["task"] == "regulatory" for g in q["gold"]}
     url = {d["url"]: d["doc"] for d in news_docs()}
-    pools = {"wiki": hotpot()[1],
+    pools = {"wiki": hotpot()[1], "linked": musique()[1],
              "regulatory": [{"question": r["Question"], "answer": None, "gold": g} for r in obliqa("train") if not rules & set(g := [f"r{p['DocumentID']}-{p['PassageID']}" for p in r["Passages"]])],
              "news": [{"question": r["query"], "answer": r["answer"], "gold": sorted({url[e["url"]] for e in r["evidence_list"]})} for r in json.loads((RAW / "news_questions.json").read_text()) if r["question_type"] != "null_query"]}
     out = []
     for task, n in sizes:
         pool = sorted((q for q in pools[task] if q["question"] not in asked), key=lambda q: q["question"]); random.Random(2026).shuffle(pool)
+        if task == "linked": pool = [q for pair in zip(*([x for x in pool if x["facts"] == n_] for n_ in (3, 4))) for q in pair]  # half with 3 facts, half with 4
         out += [{"id": f"{task}-t{i + 1}", "task": task, "split": "train", **q} for i, q in enumerate(pool[:n])]; print(task, len(pool), "available,", n, "taken")
     (OUT / "train.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
@@ -154,7 +168,7 @@ async def own_vectors(name, docs):
 if __name__ == "__main__":
     if "vectors" in sys.argv:  # needs the key: about 2 million tokens, 2 cents
         research_vectors(); asyncio.run(own_vectors("news", news_docs())); asyncio.run(own_vectors("regulatory", regulatory_docs())); sys.exit()
-    if "training" in sys.argv: build("wiki", hotpot()[0]); training(); sys.exit()
+    if "training" in sys.argv: build("wiki", hotpot()[0]); build("linked", musique()[0]); training(); sys.exit()
     questions()
     build("news", news_docs()); build("regulatory", regulatory_docs())
     if "small" not in sys.argv: build("research", research_docs())

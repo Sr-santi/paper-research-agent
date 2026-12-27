@@ -17,6 +17,7 @@ CARDS = {
     "research": "The question describes something through several clues. Search for the rarest clue first, then confirm the others. The answer is a short name, date or number.",
     "news": "The collection holds news articles from late 2023. The question compares or combines several articles: find each one before you answer. Answer with one name, or yes, or no.",
     "wiki": "The collection holds the first paragraph of Wikipedia articles. The question needs facts from two articles: find both before you answer. Answer with a short name, date or number, or yes, or no.",
+    "linked": "The collection holds paragraphs of Wikipedia articles. The question links 3 or 4 facts: each one is needed to look for the next, so find them in order. Answer with a short name, date or number.",
     "regulatory": "The collection holds the rules of a financial regulator (ADGM). Find the exact rules that answer the question and cite every one that applies.",
 }
 FORMAT = """Finish with one JSON object and nothing after it:
@@ -239,6 +240,11 @@ async def small_search(q, llm, tools):
     return result
 
 
+async def small_alone(q, llm, tools):
+    """The small model runs parallel search and answers by itself."""
+    return (await react(q, llm.model_copy(update={"model": SMALL}), tools, MANY, ("search_many", "open")))[0]
+
+
 CLUES = """\nBefore the first search, write a numbered list of the clues. A clue is one fact that a single document can confirm or reject. Put the most specific first: names, titles, dates and rare words before general descriptions.
 Each search looks for one clue. In one call, do not send two searches for the same clue. Do not search again for a clue that already has a quote. When you have a candidate answer, add its name to the searches of the clues that are left."""
 SETTLE = """\nAs soon as a document confirms a clue, settle it with its quote. Give up on a clue only after two different searches found nothing for it."""
@@ -317,7 +323,7 @@ Do not only count votes: check which answer meets every clue. Where the runs dis
 ARCHITECTURES = {"react": react_only, "rewoo": rewoo, "react_verifier": react_verifier, "no_search": no_search, "parallel": parallel, "codeact": codeact,
                  "react_vectors": react_only, "react_both": react_only, "agg3": aggregator("react", 3), "agg5": aggregator("react", 5),
                  "parallel_vectors": parallel, "parallel_both": parallel, "parallel_verifier": parallel_verifier, "parallel_vectors_verifier": parallel_verifier,
-                 "agg3_parallel": aggregator("parallel", 3), "clues": clues, "clues_stop": clues_stop, "small_search": small_search,
+                 "agg3_parallel": aggregator("parallel", 3), "clues": clues, "clues_stop": clues_stop, "small_search": small_search, "small_alone": small_alone,
                  "parallel_k2": parallel, "clues_k2": clues, "clues_stop_k2": clues_stop}
 MODE = {"react_vectors": "vectors", "react_both": "both", "parallel_vectors": "vectors", "parallel_both": "both", "parallel_vectors_verifier": "vectors"}  # the rest search with BM25
 RESULTS = {"parallel_k2": 2, "clues_k2": 2, "clues_stop_k2": 2}  # documents per search; the rest get 3

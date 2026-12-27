@@ -1,0 +1,71 @@
+...@style
+# Source: experiments/ADAPTER.md.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Stages of the adapter experiment" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+g: "" {
+  grid-rows: 2
+  grid-columns: 4
+  horizontal-gap: 90
+  vertical-gap: 90
+  style: {fill: "#ffffff"; stroke: "#ffffff"}
+  q: "Training\nquestions" {class: store}
+  t: "DeepSeek\n4 runs each" {class: llm; style.opacity: 0.2}
+  g: "Keep right runs\nwith few searches" {class: check; style.opacity: 0.2}
+  m: "Stage 1: Qwen\nimitates them" {class: llm; style.opacity: 0.2}
+  o: "Compare the\n4 designs" {class: out; style.opacity: 0.2}
+  x: "Test: new and\nharder questions" {class: check; style.opacity: 0.2}
+  v: "Validation\nquestions" {class: check; style.opacity: 0.2}
+  r: "Stage 2: Qwen tries\nand gets a reward" {class: llm; style.opacity: 0.2}
+}
+g.q -> g.t: "" {class: e; style.opacity: 0.15}
+g.t -> g.g: "" {class: e; style.opacity: 0.15}
+g.g -> g.m: "" {class: e; style.opacity: 0.15}
+g.m -> g.r: "adapter 1" {class: e; style.opacity: 0.15}
+g.r -> g.v: "adapter 2" {class: e; style.opacity: 0.15}
+g.v -> g.r: "adjust" {class: e; style.opacity: 0.15}
+g.v -> g.x: "" {class: e; style.opacity: 0.15}
+g.x -> g.o: "" {class: e; style.opacity: 0.15}
+status: "1. Training questions, never used in a test" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. DeepSeek answers each one 4 times"
+    g.t.style.opacity: 1
+    (g.q -> g.t)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. We keep the right runs with few searches"
+    (g.q -> g.t)[0].style.animated: false
+    g.g.style.opacity: 1
+    (g.t -> g.g)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. Stage 1, imitation: Qwen learns\nto write the same searches"
+    (g.t -> g.g)[0].style.animated: false
+    g.m.style.opacity: 1
+    (g.g -> g.m)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. Stage 2, reinforcement learning: Qwen tries by itself\nand gets a reward"
+    (g.g -> g.m)[0].style.animated: false
+    g.r.style.opacity: 1
+    (g.m -> g.r)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. Separate questions tell us when to stop training"
+    (g.m -> g.r)[0].style.animated: false
+    g.v.style.opacity: 1
+    (g.r -> g.v)[0].style: {opacity: 1; animated: true}
+    (g.v -> g.r)[0].style: {opacity: 1; animated: true}
+  }
+  s7: {
+    status: "7. The final designs answer questions\nthat training never saw"
+    (g.r -> g.v)[0].style.animated: false
+    (g.v -> g.r)[0].style.animated: false
+    g.x.style.opacity: 1
+    g.o.style.opacity: 1
+    (g.v -> g.x)[0].style: {opacity: 1; animated: true}
+    (g.x -> g.o)[0].style: {opacity: 1; animated: true}
+  }
+}

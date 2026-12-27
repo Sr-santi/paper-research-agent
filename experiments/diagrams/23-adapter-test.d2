@@ -1,0 +1,20 @@
+...@style
+# Source: experiments/ADAPTER.md.
+title: "Designs in the adapter test" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "Test questions" {class: store}
+a: "Qwen" {class: llm}
+b: "Qwen + imitation" {class: llm}
+c: "Qwen + imitation\n+ RL" {class: llm}
+d: "DeepSeek\n(reference)" {class: llm}
+h: "Same tools, prompt\nand limits" {class: tool}
+s: "Accuracy, searches\nand documents" {class: check}
+q -> a: "" {class: e}
+q -> b: "" {class: e}
+q -> c: "" {class: e}
+q -> d: "" {class: e}
+a -> h: "" {class: e}
+b -> h: "" {class: e}
+c -> h: "" {class: e}
+d -> h: "" {class: e}
+h -> s: "" {class: e}

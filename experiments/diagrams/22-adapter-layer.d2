@@ -1,0 +1,16 @@
+...@style
+# Source: experiments/ADAPTER.md.
+title: "LoRA adapter with dynamic inference" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+x: "Input x" {class: tool}
+w: "Qwen weights W\n(fixed)" {class: store}
+a: "A: to 16 numbers\n(trained)" {class: llm}
+b: "B: back to full size\n(trained)" {class: llm}
+s: "Add both" {class: tool}
+y: "Output y" {class: out}
+x -> w: "" {class: e}
+x -> a: "" {class: e}
+a -> b: "" {class: e}
+w -> s: "W x" {class: e}
+b -> s: "(α/r) B A x" {class: e}
+s -> y: "" {class: e}

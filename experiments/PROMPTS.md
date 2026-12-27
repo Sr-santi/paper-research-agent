@@ -7,6 +7,7 @@ The exact instructions of every agent, written from the code by `experiments/pro
 - **research:** The question describes something through several clues. Search for the rarest clue first, then confirm the others. The answer is a short name, date or number.
 - **news:** The collection holds news articles from late 2023. The question compares or combines several articles: find each one before you answer. Answer with one name, or yes, or no.
 - **wiki:** The collection holds the first paragraph of Wikipedia articles. The question needs facts from two articles: find both before you answer. Answer with a short name, date or number, or yes, or no.
+- **linked:** The collection holds paragraphs of Wikipedia articles. The question links 3 or 4 facts: each one is needed to look for the next, so find them in order. Answer with a short name, date or number.
 - **regulatory:** The collection holds the rules of a financial regulator (ADGM). Find the exact rules that answer the question and cite every one that applies.
 
 ## react

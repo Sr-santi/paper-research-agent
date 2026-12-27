@@ -1,6 +1,6 @@
 # Experiments: guide
 
-**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the part that reads papers is not built yet.
+**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
 
 A research agent receives a question, searches a collection of documents and answers with quotes. We look for the design with the best accuracy at the lowest price.
 
@@ -22,11 +22,13 @@ A research agent receives a question, searches a collection of documents and ans
 | 13 | [Two results per search](EXPERIMENTS.md#experiment-13-two-results-per-search) | Can it read less? | 18% more searches, 7.2 points less. Not accepted |
 | 14 | [Small model without training](EXPERIMENTS.md#experiment-14-small-model-without-training) | Can a small model search? | Qwen 9B: 7 of 12. DeepSeek: 31 of 36 runs |
 | 15 | [Training data pilot](EXPERIMENTS.md#experiment-15-training-data-pilot) | Are there good and bad examples? | 79 of 100 questions are useful, but too easy |
+| 16 | [Training questions with linked facts](EXPERIMENTS.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
 
 | File | Content |
 |:--|:--|
 | [EXPERIMENTS.md](EXPERIMENTS.md) | Question, procedure, results and observations of each experiment |
 | [`diagrams/`](diagrams) | The diagrams and their sources (`render.sh` draws them) |
+| [ADAPTER.md](ADAPTER.md) | Plan of the adapter experiment |
 | [PROMPTS.md](PROMPTS.md) | The exact prompts |
 | [`checks/`](checks) | The scripts of Experiment 0 |
 | [`../results/`](../results) | The data: one row per run, summaries and spending |

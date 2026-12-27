@@ -6,7 +6,7 @@ from data import CONFIRM, OUT, ROOT
 from llm import RUN, BudgetExceeded, Meter, model
 from search import words
 
-CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01, "agg3": .08, "agg5": .12, "small_search": .06}
+CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01, "agg3": .08, "agg5": .12, "small_search": .06, "small_alone": .06}
 KEEP = ["id", "task", "arch", "correct", "verified", "evidence", "searches", "tool_calls", "calls", "input", "cached", "output", "usd", "seconds", "scored_by", "error"]
 ROUNDS = {  # question ids; the test split is never here
     "pilot": ["research-1", "research-2", "research-3", "news-1", "regulatory-1"],
@@ -17,6 +17,8 @@ ROUNDS = {  # question ids; the test split is never here
 ROUNDS["confirm"] = [f"{t}-c{i + 1}" for t, n in CONFIRM.items() for i in range(n)]
 ROUNDS["small"] = [f"{t}-{i + 1}" for t, n in (("research", 6), ("news", 3), ("regulatory", 3)) for i in range(n)]
 ROUNDS["train"] = [f"{t}-t{i + 1}" for t, n in (("wiki", 40), ("regulatory", 30), ("news", 30)) for i in range(n)]
+ROUNDS["linked"] = [f"linked-t{i + 1}" for i in range(50)]
+ROUNDS["linked_small"] = ROUNDS["linked"][:20]
 ROUNDS["no_search"] = [i for i in ROUNDS["architectures"] if not i.startswith("regulatory")]  # regulatory is scored by citations
 
 
@@ -109,5 +111,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "repeat": asyncio.run(repeat(sys.argv[2:] or ["react", "react_verifier"]))
     elif sys.argv[1] == "candidate": asyncio.run(repeat([sys.argv[2]], 1, 3, sys.argv[2]))
     elif sys.argv[1] == "train": asyncio.run(repeat(["parallel"], 1, 4, "train-parallel", "train", 25))
+    elif sys.argv[1] == "linked": asyncio.run(repeat(["parallel"], 1, 4, "linked-parallel", "linked", 25))
+    elif sys.argv[1] == "linked_small": asyncio.run(repeat(["small_alone"], 1, 2, "linked-small", "linked_small", 10))
     elif sys.argv[1] == "confirm": asyncio.run(repeat([sys.argv[2]], 1, int(sys.argv[3]), f"confirm-{sys.argv[2]}", "confirm"))
     else: asyncio.run(main(sys.argv[1], sys.argv[2:] or ["react", "rewoo", "react_verifier"]))

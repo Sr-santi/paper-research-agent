@@ -1,8 +1,8 @@
 # Experiments
 
-**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the part that reads papers is not built yet.
+**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 15 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 16 on December 27 (Pacific time).
 
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
@@ -20,6 +20,8 @@ Each experiment has four parts: the question, the procedure, the results and the
 - [Experiment 13: two results per search](#experiment-13-two-results-per-search)
 - [Experiment 14: small model without training](#experiment-14-small-model-without-training)
 - [Experiment 15: training data pilot](#experiment-15-training-data-pilot)
+- [Experiment 16: training questions with linked facts](#experiment-16-training-questions-with-linked-facts)
+- [Plan of the adapter experiment](ADAPTER.md)
 - [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
 - [Limits](#limits)
@@ -400,6 +402,31 @@ Questions with a needed document in the first 3 results:
 - Almost all of them teach to search less. Only 9 teach the difference between a right and a wrong answer.
 - These questions are easier than the research ones, where Qwen fails. We need harder training questions.
 
+## Experiment 16: training questions with linked facts
+
+**Question.** Do harder questions give more examples of right and wrong runs? Can untrained Qwen solve some of them?
+
+**Procedure.** 50 questions from [MuSiQue](https://arxiv.org/abs/2108.00573), half with 3 linked facts and half with 4, over 84,559 paragraphs. DeepSeek answers with parallel search, 4 runs each (`python run.py linked`), and once without searching. Qwen 3.5 9B answers the first 20, 2 runs each (`python run.py linked_small`, then `python pilot.py`).
+
+![training questions with linked facts](diagrams/16-linked-questions.gif)
+
+**Results.**
+
+| Model | Runs | Correct | Always right | Sometimes | Never | Searches |
+|:--|--:|--:|--:|--:|--:|--:|
+| DeepSeek, 50 questions | 200 | 72.5% | 29 | 14 | 7 | 17.6 |
+| DeepSeek without searching, 50 questions | 50 | 24.0% | – | – | – | 0 |
+| DeepSeek, the first 20 | 80 | 81.2% | 13 | 6 | 1 | 18.2 |
+| Qwen 9B, the first 20 | 40 | 40.0% | 6 | 4 | 10 | 22.9 |
+
+**Observations.**
+
+- 14 of 50 questions (28%) have right and wrong runs, against 9 of 100 in Experiment 15. We use these questions to train.
+- 41 of 50 are useful to train, with the same rule as in Experiment 15.
+- Untrained Qwen gets half of what DeepSeek gets, and has right and wrong runs on 4 of 20 questions. So there is something to learn, and RL has examples to compare.
+- DeepSeek knows 24% of the answers without searching. Those questions leave the training group.
+- The next step is the [adapter experiment](ADAPTER.md).
+
 ## Common procedure
 
 **Questions.** Three public datasets, at fixed revisions (`fetch_data.sh`):
@@ -443,7 +470,7 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 **Files.** `results/*.csv` has one row per run (numbers only). `results/comparison-*.csv` has the summaries, `results/spending.csv` the money, and [PROMPTS.md](PROMPTS.md) the exact prompts.
 
-**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$4.67 of 8 ([detail](../results/spending.csv)).
+**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$5.19 of 8 ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 

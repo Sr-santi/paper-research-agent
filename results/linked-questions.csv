@@ -1,0 +1,5 @@
+design,runs,correct,3_facts,4_facts,always,sometimes,never,verified,searches,evidence,usd
+"DeepSeek, 50 questions",200,0.725,0.74,0.71,29,14,7,0.725,17.6,0.7316666666666667,0.00081506919
+"DeepSeek without search, 50 questions",50,0.24,0.16,0.32,12,0,38,0.0,0.0,0.0,8.387000000000001e-06
+"DeepSeek, 20 questions",80,0.8125,0.875,0.75,13,6,1,0.8125,18.1875,0.715625,0.00082198475
+"Qwen 9B, 20 questions",40,0.4,0.35,0.45,6,4,10,0.35,22.95,0.5354166666666667,0.008918867475
