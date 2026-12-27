@@ -1,7 +1,7 @@
 """Runs architectures on questions, scores them and saves everything. Example: python run.py pilot"""
 import asyncio, csv, itertools, json, math, sys, time, traceback
 
-from agents import ARCHITECTURES, MODE, Chat, Tools, agent, bad_claims, parse
+from agents import ARCHITECTURES, MODE, RESULTS, Chat, Tools, agent, bad_claims, parse
 from data import CONFIRM, OUT, ROOT
 from llm import RUN, BudgetExceeded, Meter, model
 from search import words
@@ -30,7 +30,7 @@ async def correct(q, answer, cited, llm):
 
 
 async def one(q, arch, attempt=1):
-    meter, tools, started = Meter(f"{arch}/{q['id']}", attempt, CAP.get(arch, .03)), Tools(q["task"], MODE.get(arch, "bm25")), time.time()
+    meter, tools, started = Meter(f"{arch}/{q['id']}", attempt, CAP.get(arch, .03)), Tools(q["task"], MODE.get(arch, "bm25"), RESULTS.get(arch, 3)), time.time()
     RUN.set(meter); llm = model(); result = error = None
     try: result = await ARCHITECTURES[arch](q, llm, tools)
     except BudgetExceeded as e:

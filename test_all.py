@@ -68,6 +68,13 @@ async def main():
     assert await agents.parallel(Q, m, tools) == good and tools.used == 1 and len(tools.log) == 2
     f, t, m = setup(once("python", {"code": "print(sorted(search('amazon deals')[0]))"})); RUN.set(Meter("c")); tools = Tools("news")
     assert await agents.codeact(Q, m, tools) == good and len(tools.log) == 1 and "passage" in json.dumps(f.sent[-1][2]["messages"])
+    # clue list: searches carry their clue; the stop rule accepts only real quotes and then refuses to search
+    f, t, m = setup(once("search_clues", {"queries": ["amazon deals", "nfl odds"], "clue_numbers": [1, 2]})); RUN.set(Meter("cl")); tools = Tools("news", k=2)
+    assert await agents.clues(Q, m, tools) == good and [l["clue"] for l in tools.log] == [1, 2] and all(len(l["docs"]) <= 2 for l in tools.log)
+    f, t, m = setup(once("search_missing", {"queries": ["amazon deals"], "clue_numbers": [1], "total_clues": 2})); RUN.set(Meter("cs")); tools = Tools("news")
+    assert await agents.clues_stop(Q, m, tools) == good and tools._missing() == [1, 2]
+    assert "error" in await tools.settle(1, "n0", "words that are not there") and (await tools.settle(1, "n0", quote))["missing_clues"] == [2]
+    assert "settled" in (await tools.search_missing(["a b"], [1], 2))["error"] and "next" in await tools.settle(2, "", "") and "Every clue" in (await tools.search_missing(["a b"], [2], 2))["error"]
     # the sandbox: state stays, no network, no files, limits, and the host only answers two calls
     async with Sandbox(Tools("news"), seconds=8, searches=2) as box:
         assert await box.run("x = 41") == "(nothing was printed)" and (await box.run("print(x + 1)")).strip() == "42"

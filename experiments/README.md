@@ -1,6 +1,6 @@
 # Experiments: guide
 
-**Status: partial results, December 26, 2026.** The final test questions are unused, and the part that reads and implements papers is not built yet.
+**Status: partial results, December 27, 2026.** The final test questions are unused, and the part that reads and implements papers is not built yet.
 
 A research agent receives a question, searches a collection of documents and answers with quotes. The experiments look for the design that is most accurate at the lowest price.
 
@@ -17,6 +17,7 @@ A research agent receives a question, searches a collection of documents and ans
 | [8](EXPERIMENTS.md#experiment-8-aggagent) | Combine finished runs? | 92.2% with 3 parallel runs | Keep, find a cheaper way |
 | [9](EXPERIMENTS.md#experiment-9-aggregate-only-when-two-runs-differ) | Combine only when two runs differ? | 90.6%, for 21% less money | High-accuracy mode |
 | [10](EXPERIMENTS.md#experiment-10-check-on-fresh-questions) | Do the gains hold on fresh questions? | 85%, 78.3% and 67% (ReAct) | Yes for parallel search; likely for AggAgent |
+| [11 to 13](EXPERIMENTS.md#experiments-11-to-13-fewer-and-more-precise-searches) | Can it search less with the same accuracy? | Clue list: 18% fewer searches, 2.2 points less. Stop rule: 15% fewer, 1.1 less. 2 results: more searches, 7.2 less | None accepted, keep parallel search |
 
 | File | Content |
 |:--|:--|

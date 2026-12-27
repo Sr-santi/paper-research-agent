@@ -9,13 +9,17 @@ SET = sys.argv[1] if len(sys.argv) > 1 else "architectures"  # or "confirm": fre
 IDS, N, BASE = ROUNDS[SET], 3, "react"
 NAMES = {"react": "ReAct", "react_verifier": "ReAct + verifier", "parallel": "Parallel search", "codeact": "CodeAct", "react_vectors": "ReAct, vectors",
          "react_both": "ReAct, BM25 + vectors", "agg3": "AggAgent, 3 runs", "agg5": "AggAgent, 5 runs", "parallel_vectors": "Parallel, vectors", "parallel_both": "Parallel, BM25 + vectors",
-         "parallel_verifier": "Parallel + verifier", "parallel_vectors_verifier": "Parallel, vectors + verifier", "agg3_parallel": "AggAgent, 3 parallel runs"}
+         "parallel_verifier": "Parallel + verifier", "parallel_vectors_verifier": "Parallel, vectors + verifier", "agg3_parallel": "AggAgent, 3 parallel runs", "clues": "Clue list", "clues_stop": "Clue list + stop rule",
+         "parallel_k2": "Parallel, 2 results", "clues_k2": "Clue list, 2 results", "clues_stop_k2": "Clue list + stop rule, 2 results"}
 
 
 def load(a, n): 
     f = [ROOT / "runs" / "results" / f"{a}-{i}-{n}.json" for i in IDS]
     if not all(p.exists() for p in f): return None
     rows = [json.loads(p.read_text()) for p in f]
+    for r in rows:
+        seen = {d for l in r["log"] for d in l["docs"]}; used = {str(c.get("doc")) for c in (r["result"] or {}).get("claims") or [] if isinstance(c, dict)}
+        r["documents"], r["cited"] = len(seen), len(seen & used)
     if a.startswith("agg"):  # the runs it reads go in parallel, so the slowest one counts in its time
         source = [load("parallel" if "parallel" in a else "react", k) for k in range(1, int(a[3]) + 1)]
         for i, r in enumerate(rows): r["seconds"] += max(s[i]["seconds"] for s in source)
@@ -58,7 +62,7 @@ def main():
         rng = random.Random(1); boot = sorted(sum(rng.choices(d, k=len(d))) / len(d) for _ in range(5000))
         by = {t: mean("correct", [r for r in flat if r["task"] == t]) for t in ("research", "news", "regulatory")}
         table.append({"name": NAMES.get(a, a), "runs": len(flat) if len(runs) <= 5 else 60, "correct": mean("correct"), **by, "usd": mean("usd"), "usd_per_correct": mean("usd") / mean("correct"),
-                      "seconds": mean("seconds"), "searches": mean("searches"), "model_calls": mean("calls"), "input_tokens": mean("input") + mean("cached"), "cached_share": mean("cached") / max(1, mean("input") + mean("cached")), "output_tokens": mean("output"), "evidence": mean("evidence"), "diff": sum(d) / len(d), "low": boot[125], "high": boot[4875], "errors": sum(bool(r["error"]) for r in flat)})
+                      "seconds": mean("seconds"), "searches": mean("searches"), "documents": mean("documents"), "cited_share": mean("cited") / max(1e-9, mean("documents")), "model_calls": mean("calls"), "input_tokens": mean("input") + mean("cached"), "cached_share": mean("cached") / max(1, mean("input") + mean("cached")), "output_tokens": mean("output"), "evidence": mean("evidence"), "diff": sum(d) / len(d), "low": boot[125], "high": boot[4875], "errors": sum(bool(r["error"]) for r in flat)})
     table.sort(key=lambda r: -r["correct"])
     print(f"{'':42s} correct research  news  regul.  US$/run  US$/1000 correct  evidence   vs ReAct (95%)        errors")
     for r in table:

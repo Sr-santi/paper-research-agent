@@ -13,7 +13,7 @@ The leaders, on 100 fresh questions that no decision had used (60 research, 20 n
 | **Parallel search** (default) | 78% | 71% | 2.34 |
 | ReAct | 67% | 50% | 1.42 |
 
-- **Parallel search** sends up to 4 searches in one call, one per clue. In the first run of each, it solved 16 questions that ReAct missed and lost 3 (p = 0.004).
+- **Parallel search** splits the question and sends up to 4 searches in one call. In the first run of each, it solved 16 questions that ReAct missed and lost 3 (p = 0.004).
 - **AggAgent** reads finished runs and writes one answer. Over a single parallel run it solved 6 more and lost 2 (p = 0.29), so its gain is likely but not proven here.
 - The two-run design is calculated from saved runs, not run live.
 
@@ -29,15 +29,19 @@ The leaders, on 100 fresh questions that no decision had used (60 research, 20 n
 | Parallel + verifier | 86.7% | 2.40 | +9.4 (+3.3 to +16.1) |
 | ReAct + verifier until 2 answers agree | 86.2% | 4.65 | +9.0 (+2.6 to +15.9) |
 | AggAgent, 5 runs | 85.6% | 6.08 | +8.3 (+1.7 to +15.6) |
+| Clue list + stop rule | 85.6% | 2.25 | +8.3 (+1.7 to +15.6) |
+| Clue list | 84.4% | 2.06 | +7.2 (+1.7 to +13.9) |
 | Parallel, vectors | 83.9% | 1.96 | +6.7 (-1.7 to +15.6) |
 | AggAgent, 3 runs | 83.3% | 3.82 | +6.1 (+1.7 to +10.6) |
 | ReAct until 2 answers agree | 81.7% | 3.31 | +4.4 (+0.6 to +9.2) |
 | ReAct, vectors | 80.0% | 1.18 | +2.8 (-5.0 to +11.7) |
 | ReAct, BM25 + vectors | 80.0% | 1.10 | +2.8 (-3.9 to +9.4) |
+| Parallel, 2 results | 79.4% | 1.91 | +2.2 (-3.3 to +7.8) |
 | ReAct + verifier | 78.9% | 1.84 | +1.7 (-1.7 to +5.6) |
 | CodeAct | 78.3% | 1.99 | +1.1 (-5.6 to +8.3) |
 | ReAct | 77.2% | 1.21 | baseline |
 
+- **Searching less:** a clue list, a stop rule and 2 results per search were tested to save searches. None kept the accuracy and saved at least 20% of them ([Experiments 11 to 13](experiments/EXPERIMENTS.md#experiments-11-to-13-fewer-and-more-precise-searches)).
 - **CodeAct** ran 21 searches per question, more than parallel search (18), without a clear gain over ReAct. More searches alone do not explain the difference.
 - **Vectors** find a needed research document in the first 3 results 33% of the time, against 12% with BM25. The full agent gained little, because it rewrites its searches.
 

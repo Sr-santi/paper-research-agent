@@ -1,8 +1,11 @@
 item,paid_calls,usd
 parallel (fresh questions),2752,0.7027
+clues_stop,1523,0.4043
+clues,1386,0.3701
 codeact,2197,0.3648
 react,2119,0.3588
 parallel_vectors,4733,0.3453
+parallel_k2,1372,0.337
 parallel,1367,0.3302
 react_vectors,2740,0.2045
 react_both,2436,0.1904
@@ -15,6 +18,6 @@ agg3_parallel,211,0.0393
 agg3_parallel (fresh questions),119,0.0306
 rewoo,317,0.0245
 vectors and retrieval,212,0.0197
-scoring,475,0.0054
+scoring,543,0.0063
 no_search,45,0.0005
-total,22523,3.1273
+total,26872,4.2395

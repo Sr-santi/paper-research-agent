@@ -20,7 +20,7 @@ Q = {"id": "news-1", "task": "news", "question": "?", "answer": "zzz"}
 
 async def main():
     global case
-    for case in ("react", "react_verifier", "rewoo", "parallel", "codeact", "agg3", "no_search"):
+    for case in ("react", "react_verifier", "rewoo", "parallel", "clues", "clues_stop", "codeact", "agg3", "no_search"):
         RUN.set(Meter(case)); await agents.ARCHITECTURES[case](Q, None, agents.Tools("news"))
     case = "scoring"; await run.correct(Q, "x", set(), None)
     out = ["# Prompts\n\nThe exact instructions of every agent, written from the code by `experiments/prompts.py`. The examples use the news card. The other cards are below.\n\n## Task cards\n"]

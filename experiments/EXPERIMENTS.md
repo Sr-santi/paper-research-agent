@@ -1,8 +1,8 @@
 # Experiments
 
-**Status: partial results, December 26, 2026.** The final test questions are unused, and the part that reads and implements papers is not built yet.
+**Status: partial results, December 27, 2026.** The final test questions are unused, and the part that reads and implements papers is not built yet.
 
-Each experiment gives its question, the reason for it, the method, the commands, the results, and the decision. Date of all runs: December 26, 2026 (Pacific time).
+Each experiment gives its question, the reason for it, the method, the commands, the results, and the decision. Experiments 0 to 10 ran on December 26, 2026, and 11 to 13 on December 27 (Pacific time).
 
 - [Common procedure](#common-procedure)
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
@@ -16,6 +16,7 @@ Each experiment gives its question, the reason for it, the method, the commands,
 - [Experiment 8: AggAgent](#experiment-8-aggagent)
 - [Experiment 9: aggregate only when two runs differ](#experiment-9-aggregate-only-when-two-runs-differ)
 - [Experiment 10: check on fresh questions](#experiment-10-check-on-fresh-questions)
+- [Experiments 11 to 13: fewer and more precise searches](#experiments-11-to-13-fewer-and-more-precise-searches)
 - [Decisions and their reasons](#decisions-and-their-reasons)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
 - [Limits](#limits)
@@ -39,7 +40,7 @@ Each experiment gives its question, the reason for it, the method, the commands,
 | confirm | 60 | 20 | 20 | Experiment 10 only |
 | test | 12 | 7 | 7 | not used yet |
 
-The **60 questions** of Experiments 3 to 9 are the 16 "decide" questions plus 44 from "retrieval": 30 research, 15 news and 15 regulatory.
+The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" questions plus 44 from "retrieval": 30 research, 15 news and 15 regulatory.
 
 **Settings, the same for every design unless its section says otherwise:**
 
@@ -169,7 +170,7 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 | ReAct + verifier | 78.9% | 70.0% | 86.7% | 88.9% | 1.84 | +1.7 (-1.7 to +5.6) | 10.6 | 10.3 |
 | ReAct | 77.2% | 64.4% | 91.1% | 88.9% | 1.21 | baseline | 8.6 | 7.0 |
 
-**Conclusion.** The largest gain of a single run. It makes twice as many searches with about the same number of model calls. The verifier adds cost and no accuracy on top of it.
+**Conclusion.** The largest gain of a single run. The searches of one call are not always one per clue: the model often mixes clues or repeats one. It makes twice as many searches with about the same number of model calls. The verifier adds cost and no accuracy on top of it.
 
 **Decision.** Parallel search becomes the default. The verifier is dropped.
 
@@ -286,6 +287,43 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 
 **Decision.** Default: parallel search. High accuracy: two parallel runs, and AggAgent if they differ.
 
+## Experiments 11 to 13: fewer and more precise searches
+
+**Question.** Can the agent keep the accuracy of parallel search with fewer searches and fewer documents?
+
+**Why.** In correct runs of parallel search, 3.1 of 14.7 searches brought a document that the answer cites, and 3.6 of 24.2 documents seen were cited. Also, nothing defined what a clue is: the model split the question from one line of the prompt.
+
+**Rule, fixed before the runs.** Accept a change only if average accuracy falls 2 points at most and searches fall at least 20%. One change at a time, against the last accepted design.
+
+**Method.** The same 60 questions, 3 runs each.
+
+- **Experiment 11, clue list** (`python run.py candidate clues`). The agent first writes a numbered list. A clue is one fact that a single document can confirm or reject. Each search names its clue.
+- **Experiment 12, clue list + stop rule** (`candidate clues_stop`). The agent settles each clue with a quote, or gives up on it. Code checks the quote, and refuses more searches when every clue is settled.
+- **Experiment 13, 2 results per search** (`candidate parallel_k2`). It changes parallel search, because 11 and 12 were not accepted.
+
+**Result.**
+
+| Design | Correct | Points against parallel search (95% range) | Searches | Difference in searches (95% range) | Documents seen | US$ per 1,000 questions | Accepted |
+|:--|--:|--:|--:|--:|--:|--:|:--|
+| Parallel search | 86.7% | reference | 18.4 | reference | 30.5 | 1.83 | – |
+| Clue list | 84.4% | -2.2 (-5.0 to 0.0) | 15.1 | -3.3 (-5.1 to -1.5) | 26.3 | 2.06 | No |
+| Clue list + stop rule | 85.6% | -1.1 (-4.4 to +2.2) | 15.7 | -2.7 (-4.5 to -1.0) | 28.0 | 2.25 | No |
+| Parallel, 2 results | 79.4% | -7.2 (-11.7 to -3.3) | 21.8 | +3.4 (+1.2 to +5.7) | 25.1 | 1.91 | No |
+
+Searches fell 18% in Experiment 11 and 15% in Experiment 12, and rose 18% in Experiment 13.
+
+**What the runs show.**
+
+- With the clue list, the agent still made about 3 searches per clue.
+- The agent rarely gives up: 775 clues were settled with a quote and 35 were given up.
+- Wrong runs waste the most. In parallel search they average 42.5 searches, against 14.7 in correct runs. They are 13% of the runs and 31% of the searches.
+- A fixed limit is not the answer. Stopping at 20 searches would save 34% of them, but up to 22 points of accuracy (calculated from saved runs, worst case).
+- With 2 results per search, the agent misses documents and searches more.
+
+**Conclusion.** None passes the rule. The clue list does save searches, but not enough, and it costs more because the agent writes more.
+
+**Decision.** Keep parallel search. The check on 100 new questions planned as Experiment 14 is not needed, because no new design was accepted.
+
 ## Decisions and their reasons
 
 | Decision | Reason |
@@ -297,9 +335,10 @@ The verifier fixed 12 answers and broke 3: +3.0 points (95% range +0.3 to +5.7, 
 | Parallel search as default | Experiments 5 and 10 |
 | AggAgent only when two runs differ | Experiments 9 and 10 |
 | No ReWOO, verifier, CodeAct, vectors or reranker in the agent | Experiments 2, 3, 5, 6 and 7 |
+| No clue list, stop rule or 2 results per search | Experiments 11 to 13 |
 | Question text never committed | BrowseComp-Plus asks not to publish it decrypted |
 
-**Spending.** US$3.13 of 8 in all experiments ([detail](../results/spending.csv)).
+**Spending.** US$4.24 of 8 in all experiments ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 
