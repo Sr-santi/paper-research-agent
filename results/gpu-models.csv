@@ -1,0 +1,119 @@
+attempt,id,task,arch,correct,verified,evidence,searches,tool_calls,calls,input,cached,output,usd,seconds,scored_by,error
+1,linked-t1,linked,qwen4b,False,False,0.3333333333333333,8,10,7,1682,16704,603,0.0008319373064570956,29.9,judge,
+2,linked-t1,linked,qwen4b,False,False,0.3333333333333333,31,32,20,6395,148608,3848,0.004695025265216828,169.0,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t10,linked,qwen4b,False,False,1.0,59,60,20,6042,159552,1448,0.001989973313278622,71.6,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t10,linked,qwen4b,False,False,1.0,38,43,20,5187,173376,1124,0.0014302403595712451,51.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t11,linked,qwen4b,False,False,0.3333333333333333,28,28,20,4545,140544,864,0.0012081313729286193,43.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t11,linked,qwen4b,False,False,0.3333333333333333,18,24,20,5049,89856,1168,0.0014717179338137308,53.0,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t12,linked,qwen4b,False,False,0.25,45,49,20,4910,236736,1330,0.0018180470797750684,65.4,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t12,linked,qwen4b,True,True,0.25,26,28,18,5498,109440,1902,0.0023814020620452035,85.7,judge,
+1,linked-t13,linked,qwen4b,False,False,1.0,51,53,20,6268,139392,1063,0.0014087923235363432,50.7,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t13,linked,qwen4b,True,True,1.0,17,25,19,4108,92736,1993,0.002276009884145525,81.9,exact,
+1,linked-t14,linked,qwen4b,False,False,0.5,30,34,20,5571,149184,1193,0.0015304419067170886,55.1,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t14,linked,qwen4b,False,False,0.0,60,61,20,4781,240768,1259,0.001596711066034105,57.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t15,linked,qwen4b,False,False,0.0,22,29,20,6594,94464,933,0.0012030531764030455,43.3,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t15,linked,qwen4b,False,False,0.0,29,33,20,6257,146880,980,0.001303363925880856,46.9,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t16,linked,qwen4b,False,False,0.5,31,34,20,5673,126720,1019,0.0012766715023252698,46.0,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t16,linked,qwen4b,False,False,0.5,37,39,20,5736,156672,1073,0.001326322356859843,47.7,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t17,linked,qwen4b,False,False,0.3333333333333333,3,8,8,2070,14976,519,0.0006802501148647733,24.5,judge,
+2,linked-t17,linked,qwen4b,False,False,0.3333333333333333,10,11,7,1802,15552,293,0.0004058470328648885,14.6,no answer,RuntimeError: MODEL_RETURNED_NO_CONTENT: The model returned no actionable content (finish_reason=STOP with thought-only or whitespace-only parts).
+1,linked-t18,linked,qwen4b,True,True,0.5,5,7,8,1845,15552,1211,0.0014757698708110386,53.1,exact,
+2,linked-t18,linked,qwen4b,True,True,0.5,8,9,6,1341,11520,619,0.0007890044185850356,28.4,exact,
+1,linked-t19,linked,qwen4b,False,False,0.3333333333333333,34,34,20,4443,168768,1720,0.002161783092551761,77.8,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t19,linked,qwen4b,False,False,0.0,47,48,20,5804,188352,1070,0.00105470918946796,38.0,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t2,linked,qwen4b,False,False,0.0,39,40,20,5204,243072,5214,0.006554339322778914,236.0,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t2,linked,qwen4b,False,False,0.75,32,34,21,5691,277632,9423,0.00854859056075414,307.7,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `5` exceeded
+1,linked-t20,linked,qwen4b,False,False,0.75,41,44,20,6066,211968,1277,0.0015897591776318021,57.2,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t20,linked,qwen4b,True,True,1.0,14,15,9,2447,51840,3084,0.0022338871757189432,80.4,exact,
+1,linked-t3,linked,qwen4b,False,False,0.6666666666666666,37,37,20,7613,139392,1002,0.0014213815993732875,51.2,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t3,linked,qwen4b,False,False,1.0,49,52,20,5421,183744,1529,0.0019242277807659575,69.3,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t4,linked,qwen4b,False,False,0.75,32,32,16,3642,149184,12087,0.01166691040330463,420.0,no answer,TimeoutError
+2,linked-t4,linked,qwen4b,False,False,0.5,50,50,20,5022,184896,1525,0.0019269033471743266,69.4,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t5,linked,qwen4b,True,True,1.0,11,13,9,2374,28800,996,0.001366083860397339,49.2,exact,
+2,linked-t5,linked,qwen4b,True,True,1.0,9,15,12,3591,51264,772,0.0009889243377579583,35.6,exact,
+1,linked-t6,linked,qwen4b,True,False,1.0,6,10,11,3230,21312,703,0.0009515126016404893,34.3,exact,
+2,linked-t6,linked,qwen4b,True,False,0.5,6,11,7,1662,14400,786,0.0009852678113513524,35.5,judge,
+1,linked-t7,linked,qwen4b,False,False,1.0,39,42,20,6783,191808,1181,0.001662455373340183,59.8,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t7,linked,qwen4b,False,False,0.6666666666666666,16,19,20,6103,99648,1156,0.0014537694454193116,52.3,judge,
+1,linked-t8,linked,qwen4b,False,False,0.5,54,55,20,4836,242496,1352,0.0019053142136997647,68.6,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t8,linked,qwen4b,True,False,0.75,10,11,11,4050,28224,1924,0.0023501065042283798,84.6,judge,
+1,linked-t9,linked,qwen4b,False,False,1.0,46,48,20,5905,206208,1526,0.0020792073276307845,74.9,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+2,linked-t9,linked,qwen4b,True,True,1.0,15,26,18,3987,102528,1398,0.0017412091758516098,62.7,exact,
+1,linked-t1,linked,qwen4b_think,False,False,0.6666666666666666,14,18,14,3228,70848,3146,0.0028642500307824873,103.1,judge,
+1,linked-t10,linked,qwen4b_think,True,True,1.0,8,9,7,2096,23040,2200,0.001985244803958469,71.5,exact,
+1,linked-t11,linked,qwen4b_think,False,False,0.3333333333333333,29,30,20,6608,155520,3422,0.0034454955458641055,124.0,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t12,linked,qwen4b_think,False,False,0.25,39,42,20,5410,217728,4827,0.005068656166394552,182.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t13,linked,qwen4b_think,True,False,1.0,12,20,15,4236,76608,4421,0.004638064768579271,167.0,exact,
+1,linked-t14,linked,qwen4b_think,False,False,0.5,33,38,20,6152,177984,5155,0.005484528415732913,197.4,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t15,linked,qwen4b_think,False,False,0.3333333333333333,37,40,20,5456,217728,3635,0.0039506607055664065,142.2,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t16,linked,qwen4b_think,False,False,0.5,29,29,20,5236,165312,3934,0.004208588090207841,151.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t17,linked,qwen4b_think,True,True,1.0,13,18,14,4338,70848,3059,0.003295738226837582,118.6,exact,
+1,linked-t19,linked,qwen4b_think,False,False,0.0,26,26,20,5851,144576,2667,0.0028142960402700633,101.3,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t2,linked,qwen4b_think,False,False,0.25,37,40,19,5216,292032,9681,0.009747752832041847,350.9,judge,
+1,linked-t3,linked,qwen4b_think,True,True,1.0,21,26,21,5570,172800,6569,0.006544803493552738,235.6,exact,
+1,linked-t4,linked,qwen4b_think,True,True,0.5,47,51,20,5135,243648,8639,0.008681273288196989,312.5,exact,
+1,linked-t5,linked,qwen4b_think,True,True,1.0,6,8,8,1773,24192,1728,0.0015580113662613763,56.1,exact,
+1,linked-t6,linked,qwen4b_think,True,True,0.75,3,9,8,1504,16704,2846,0.002566864205731286,92.4,judge,
+1,linked-t7,linked,qwen4b_think,False,False,0.3333333333333333,19,19,24,8432,190656,6181,0.006090125560760498,219.2,judge,
+1,linked-t8,linked,qwen4b_think,True,False,0.75,13,17,9,2952,25920,2301,0.002085572255982293,75.1,judge,
+1,linked-t9,linked,qwen4b_think,True,True,1.0,20,25,16,4542,120384,4895,0.00470861808458964,169.5,exact,
+1,linked-t1,linked,drtulu4b_think,False,False,0.6666666666666666,12,20,20,6321,149760,8274,0.007987432771258884,287.5,judge,
+1,linked-t10,linked,drtulu4b_think,True,True,1.0,7,10,8,2581,20160,1789,0.0015830087926652695,57.0,exact,
+1,linked-t11,linked,drtulu4b_think,False,False,1.0,25,29,20,6819,155520,7908,0.007901530928081936,284.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t12,linked,drtulu4b_think,False,False,0.25,29,33,20,6378,195264,5996,0.005952239116032918,214.3,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t13,linked,drtulu4b_think,False,False,1.0,30,35,20,5777,176832,6733,0.00681155914068222,245.2,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t15,linked,drtulu4b_think,False,False,0.0,33,35,20,6350,175680,3966,0.004146647890408834,149.3,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t19,linked,drtulu4b_think,False,False,0.3333333333333333,32,35,20,6319,151488,2040,0.0021818172401852076,78.5,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t2,linked,drtulu4b_think,False,False,0.0,40,42,20,6559,303552,7146,0.006828288051817152,245.8,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t3,linked,drtulu4b_think,False,False,1.0,31,37,20,5785,184896,6812,0.006476217998398676,233.1,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t5,linked,drtulu4b_think,True,True,1.0,10,12,9,3389,46656,5131,0.004713853047953712,169.7,exact,
+1,linked-t7,linked,drtulu4b_think,False,False,0.6666666666666666,20,25,20,5294,198720,4996,0.004618201673030853,166.3,no answer,RuntimeError: LlmCallsLimitExceededError: Max number of llm calls limit of `20` exceeded
+1,linked-t8,linked,drtulu4b_think,True,True,0.75,28,31,20,5050,168192,2756,0.0024789201882150437,89.2,judge,
+1,linked-t9,linked,drtulu4b_think,True,True,1.0,11,15,11,3482,39744,2005,0.0017808572981092665,64.1,exact,
+1,linked-t1,linked,gemma_e4b,True,True,0.3333333333333333,4,4,5,438,4480,951,0.0008588048617045084,30.9,judge,
+2,linked-t1,linked,gemma_e4b,True,True,0.0,5,5,4,188,3968,1136,0.000971277826362186,35.0,judge,
+1,linked-t10,linked,gemma_e4b,False,False,0.25,1,1,2,184,768,33,8.290784226523505e-05,3.0,no answer,RuntimeError: MODEL_RETURNED_NO_CONTENT: The model returned no actionable content (finish_reason=STOP with thought-only or whitespace-only parts).
+2,linked-t10,linked,gemma_e4b,True,True,1.0,7,7,5,426,7168,612,0.0005216079420513577,18.8,exact,
+1,linked-t11,linked,gemma_e4b,True,True,1.0,8,8,6,512,9984,1960,0.0016680861247910395,60.1,exact,
+2,linked-t11,linked,gemma_e4b,True,True,0.3333333333333333,6,6,5,426,6528,1102,0.001006040010187361,36.2,exact,
+1,linked-t12,linked,gemma_e4b,False,False,0.25,7,7,5,317,9856,1997,0.001709418151113722,61.5,judge,
+2,linked-t12,linked,gemma_e4b,False,False,0.5,8,8,6,474,14208,2565,0.00218089493115743,78.5,judge,
+1,linked-t13,linked,gemma_e4b,True,True,1.0,6,7,7,280,12160,2322,0.0019665812253952027,70.8,judge,
+2,linked-t13,linked,gemma_e4b,False,False,1.0,8,8,9,503,17024,3628,0.0029690211084153918,106.9,judge,
+1,linked-t14,linked,gemma_e4b,False,False,0.5,7,7,5,291,6784,324,0.00029737766583760584,10.7,no answer,RuntimeError: MODEL_RETURNED_NO_CONTENT: The model returned no actionable content (finish_reason=STOP with thought-only or whitespace-only parts).
+2,linked-t14,linked,gemma_e4b,False,False,0.5,15,17,9,664,21376,1373,0.0012319947414928011,44.4,judge,
+1,linked-t15,linked,gemma_e4b,False,False,0.3333333333333333,9,9,8,507,16256,2094,0.0017744479245609707,63.9,judge,
+2,linked-t15,linked,gemma_e4b,False,False,0.0,7,7,9,701,12416,2216,0.001935539119773441,69.7,judge,
+1,linked-t16,linked,gemma_e4b,False,False,0.25,8,8,7,585,8576,3282,0.0027974350452423095,100.7,judge,
+2,linked-t16,linked,gemma_e4b,False,False,0.25,10,10,10,804,18304,2877,0.0022043386896451315,79.4,judge,
+1,linked-t17,linked,gemma_e4b,False,False,0.6666666666666666,8,8,6,336,13184,2046,0.0017292170193460251,62.3,judge,
+2,linked-t17,linked,gemma_e4b,False,False,0.3333333333333333,4,6,5,437,8576,605,0.000536724693245358,19.3,judge,
+1,linked-t18,linked,gemma_e4b,False,False,0.25,7,7,6,373,7936,2487,0.0021068640417522856,75.8,judge,
+2,linked-t18,linked,gemma_e4b,False,False,0.25,5,5,4,239,6016,3037,0.0022527295218573674,81.1,judge,
+1,linked-t19,linked,gemma_e4b,False,False,0.3333333333333333,6,6,5,247,6016,1722,0.0014547918637593587,52.4,judge,
+2,linked-t19,linked,gemma_e4b,False,False,0.3333333333333333,9,9,7,390,11904,2079,0.0016194149057070415,58.3,judge,
+1,linked-t2,linked,gemma_e4b,False,False,0.0,12,12,7,343,27648,3601,0.0031038594643274945,111.7,judge,
+2,linked-t2,linked,gemma_e4b,False,False,0.0,12,12,7,398,27520,3088,0.0025998267067803274,93.6,judge,
+1,linked-t20,linked,gemma_e4b,True,True,0.75,4,4,3,154,2560,1171,0.0009904716279771594,35.7,exact,
+2,linked-t20,linked,gemma_e4b,True,True,0.75,4,4,3,229,2304,676,0.0005409161051114401,19.5,exact,
+1,linked-t3,linked,gemma_e4b,True,True,1.0,4,4,3,159,2176,832,0.0007429236570994059,26.7,exact,
+2,linked-t3,linked,gemma_e4b,True,True,1.0,4,4,3,282,2176,1085,0.0009419158034854466,33.9,exact,
+1,linked-t4,linked,gemma_e4b,False,False,0.5,16,17,10,690,33408,3021,0.00261093588007821,94.0,judge,
+2,linked-t4,linked,gemma_e4b,True,True,0.25,6,7,5,392,7552,1592,0.0013510387738545735,48.6,exact,
+1,linked-t5,linked,gemma_e4b,True,True,1.0,4,4,4,345,3968,1159,0.0010215045147471957,36.8,exact,
+2,linked-t5,linked,gemma_e4b,True,True,1.0,3,3,4,165,3584,1417,0.0012595381273163688,45.3,exact,
+1,linked-t6,linked,gemma_e4b,True,True,0.5,3,3,3,151,2432,1018,0.0009015237159199185,32.5,judge,
+2,linked-t6,linked,gemma_e4b,True,True,0.25,2,2,3,213,1664,464,0.0003901122079955207,14.0,judge,
+1,linked-t7,linked,gemma_e4b,False,False,0.3333333333333333,13,15,13,1016,55296,4359,0.0037600109378496806,135.4,judge,
+2,linked-t7,linked,gemma_e4b,False,False,0.3333333333333333,6,6,8,508,13824,1918,0.0017029292782147726,61.3,judge,
+1,linked-t8,linked,gemma_e4b,False,False,0.5,5,6,7,390,7552,864,0.0007713540924919977,27.8,judge,
+2,linked-t8,linked,gemma_e4b,False,False,0.5,5,5,5,321,4864,1312,0.0011689012381765577,42.1,judge,
+1,linked-t9,linked,gemma_e4b,True,True,0.6666666666666666,6,6,4,238,4864,2101,0.0018394528230031332,66.2,exact,
+2,linked-t9,linked,gemma_e4b,True,True,0.6666666666666666,5,5,5,321,7424,1602,0.0014397587842411464,51.8,judge,
+1,linked-t1,linked,qwen9b,False,False,0.6666666666666666,6,11,11,2909,19008,1012,0.003579413990179698,128.9,judge,
+1,linked-t10,linked,qwen9b,False,False,1.0,15,19,9,2952,19008,1191,0.004419496993223826,159.1,judge,
+1,linked-t11,linked,qwen9b,True,True,1.0,13,14,7,1496,5184,462,0.0019708227978812325,70.9,exact,
+1,linked-t2,linked,qwen9b,False,False,0.5,37,42,14,4713,18432,1177,0.0049270706242985195,177.4,judge,
+1,linked-t5,linked,qwen9b,True,True,1.0,6,7,5,1339,8064,423,0.0010839307241969638,39.0,exact,
+1,linked-t6,linked,qwen9b,True,False,0.5,7,8,6,1222,5184,1243,0.00454207976659139,163.5,judge,
+1,linked-t7,linked,qwen9b,False,False,1.0,3,7,5,1597,4608,600,0.0016484423279762267,59.3,judge,

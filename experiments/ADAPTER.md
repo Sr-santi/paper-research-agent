@@ -52,6 +52,8 @@ The small DeepSeek R1 models (1.5B to 70B) are Qwen or Llama models trained with
 
 **How we choose.** The three models marked "Compare" answer the 20 questions of Experiment 16, 2 runs each, on the same GPU (`gpu.py`), before any training. We keep those with right and wrong runs on at least 20% of the questions, and take the most accurate. If two are within 10 points, we take the smaller one. DR-Tulu2 was trained with thinking on, so we compare it with Qwen 4B, also with thinking on. The difference shows what RL gave to the same model, with our tools.
 
+**Result ([Experiment 17](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu)).** The rule gives Qwen 9B. Gemma E4B has the same accuracy with 3.4 times fewer searches, but misses the rule by one question. The choice is still open: Gemma needs a test with more questions and 4 runs each, as in RL.
+
 In this plan, "Qwen" means the chosen model.
 
 ## The adapter
@@ -109,6 +111,7 @@ No question is in two groups. Questions that DeepSeek answers without searching 
 | **Entropy** (variety of the text) | Falls slowly | Close to 0 early | The model repeats itself: lower the learning rate |
 | **KL** (distance from the starting model) | Small and stable | Jumps | Lower the learning rate |
 | **Size of the gradient** | Stable | Jumps, or is not a number | Stop, lower the learning rate |
+| **Runs without an answer** | Falls | Goes up | The model does not know when to stop: more short examples in the imitation |
 | **Cut answers and failed tool calls** | Close to 0 | Over 5% | Fix the limits or the format before continuing |
 | **Learning rate** | Follows its plan | – | Shown to explain the other lines |
 | **Imitation loss**, in training and validation | Both fall | Validation goes up | It memorizes: stop the imitation |

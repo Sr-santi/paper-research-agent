@@ -2,7 +2,7 @@
 name = "paper-research-agent"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["google-adk", "anthropic", "tantivy", "pyarrow", "sentence-transformers", "python-dotenv"]
+dependencies = ["google-adk", "anthropic", "tantivy", "pyarrow", "numpy", "sentence-transformers", "python-dotenv"]
 
 [tool.uv]
 # Skip anything published in the last days: malicious uploads are usually caught within hours.

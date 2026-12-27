@@ -19,7 +19,7 @@ GEMMA = ["--reasoning-parser", "gemma4", "--tool-call-parser", "gemma4", "--limi
 MODELS = {  # name: model, thinking, options of the server
     "qwen4b": ("Qwen/Qwen3.5-4B", False, QWEN), "qwen4b_think": ("Qwen/Qwen3.5-4B", True, QWEN), "drtulu4b_think": ("allenai/DR-Tulu2-4B", True, QWEN),
     "gemma_e4b": ("google/gemma-4-E4B-it", False, GEMMA), "qwen9b": ("Qwen/Qwen3.5-9B", False, QWEN)}
-RUNS, USD_PER_HOUR = 2, 1.00  # a10g-small, 2026-12-27
+RUNS, AT_ONCE, USD_PER_HOUR = 2, 10, 1.00  # a10g-small, 2026-12-27
 
 
 class Local(httpx.AsyncBaseTransport):
@@ -53,7 +53,7 @@ def pack():
 
 async def answer_all(name, out):
     from agents import Tools, parallel
-    model, thinking, _ = MODELS[name]; llm, gate = local(model, thinking), asyncio.Semaphore(10); qs = json.loads((ROOT / "data" / "train.json").read_text()); started = time.time()
+    model, thinking, _ = MODELS[name]; llm, gate = local(model, thinking), asyncio.Semaphore(AT_ONCE); qs = json.loads((ROOT / "data" / "train.json").read_text()); started = time.time()
     async def job(q, n):
         async with gate:
             meter, tools, t, result, error = Meter(name, n), Tools(q["task"]), time.time(), None, None; RUN.set(meter)
@@ -61,8 +61,7 @@ async def answer_all(name, out):
             except Exception as e: error = "".join(traceback.format_exception_only(e)).strip()[:500]
             (out / f"{name}-{q['id']}-{n}.json").write_text(json.dumps({"id": q["id"], "attempt": n, "result": result, "error": error, "log": tools.log, "seconds": time.time() - t, **{k: getattr(meter, k) for k in ("calls", "input", "cached", "output")}}))
             print(name, q["id"], n, "answer" if result else "NO ANSWER", f"tools {len(tools.log)} {time.time() - t:.0f}s", error or "", flush=True)
-    await asyncio.gather(*(asyncio.create_task(job(q, n)) for n in range(1, RUNS + 1) for q in qs))
-    (out / f"{name}.time.json").write_text(json.dumps({"seconds": time.time() - started, "model": model}))
+    await asyncio.gather(*(asyncio.create_task(job(q, n)) for n in range(1, RUNS + 1) for q in qs if not (out / f"{name}-{q['id']}-{n}.json").exists()))  # a job that was cut continues here
     print(name, f"finished in {time.time() - started:.0f}s", flush=True)
 
 
@@ -88,12 +87,10 @@ async def score(folder):
     from run import KEEP, load, score as score_run
     qs, rows, llm = load(), [], model()
     for name in MODELS:
-        if not (Path(folder) / f"{name}.time.json").exists(): continue
-        clock = json.loads((Path(folder) / f"{name}.time.json").read_text())["seconds"]; files = sorted(Path(folder).glob(f"{name}-linked-*.json"))
-        for f in files:
+        for f in sorted(Path(folder).glob(f"*/{name}-linked-*.json")):
             r = json.loads(f.read_text()); tools, meter = Tools("linked"), Meter(name, r["attempt"]); tools.log, tools.seen = r["log"], [d for l in r["log"] for d in l["docs"]]
             for k in ("calls", "input", "cached", "output"): setattr(meter, k, r[k])
-            meter.usd = clock / 3600 * USD_PER_HOUR / len(files)  # the GPU time of this design, shared by its runs
+            meter.usd = r["seconds"] / AT_ONCE / 3600 * USD_PER_HOUR  # the runs share the GPU; the time to load the model is not here
             rows.append(await score_run(qs[r["id"]], name, r["attempt"], tools, r["result"], r["error"], meter, r["seconds"], llm))
     with (ROOT / "results" / "gpu-models.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, ["attempt", *KEEP], extrasaction="ignore"); w.writeheader(); w.writerows(rows)

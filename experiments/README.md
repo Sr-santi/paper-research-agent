@@ -23,6 +23,7 @@ A research agent receives a question, searches a collection of documents and ans
 | 14 | [Small model without training](EXPERIMENTS.md#experiment-14-small-model-without-training) | Can a small model search? | Same 12 questions: Qwen 9B 58%, DeepSeek 83% |
 | 15 | [Training data pilot](EXPERIMENTS.md#experiment-15-training-data-pilot) | Are there good and bad examples? | 79 of 100 questions are useful, but too easy |
 | 16 | [Training questions with linked facts](EXPERIMENTS.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
+| 17 | [Small models on a rented GPU](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu) | Which small model should we train? | Qwen 9B (40%) or Gemma E4B (42.5%, with 3.4 times fewer searches) |
 
 | File | Content |
 |:--|:--|

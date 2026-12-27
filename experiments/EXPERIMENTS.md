@@ -2,7 +2,7 @@
 
 **Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 16 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 17 on December 27 (Pacific time).
 
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
@@ -21,6 +21,7 @@ Each experiment has four parts: the question, the procedure, the results and the
 - [Experiment 14: small model without training](#experiment-14-small-model-without-training)
 - [Experiment 15: training data pilot](#experiment-15-training-data-pilot)
 - [Experiment 16: training questions with linked facts](#experiment-16-training-questions-with-linked-facts)
+- [Experiment 17: small models on a rented GPU](#experiment-17-small-models-on-a-rented-gpu)
 - [Plan of the adapter experiment](ADAPTER.md)
 - [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
@@ -449,6 +450,41 @@ Why Qwen costs more: average of one run, from the first table.
 - Qwen also makes more calls, so it reads 1.9 times more tokens. With the prices of DeepSeek, its runs would cost 1.8 times more, not 11.
 - On our own GPU we pay per hour, not per token, so this price does not apply to the training.
 - The next step is the [adapter experiment](ADAPTER.md).
+
+## Experiment 17: small models on a rented GPU
+
+**Question.** Which small model should we train? Does a model that was already trained with RL to search do better with our tools?
+
+**Procedure.** Small models answer the first 20 questions of Experiment 16, 2 runs each, on a rented A10G GPU of Hugging Face (`python gpu.py pack`, the job runs `gpu_job.sh`, then `python gpu.py score gpu_out`). The agent, tools, prompt and limits are those of parallel search. Qwen 3.5 9B and DeepSeek come from Experiment 16, through the API.
+
+![small models on a rented GPU](diagrams/17-small-models.gif)
+
+**Results.**
+
+The same 20 questions, 2 runs each, thinking off:
+
+| Design | Correct | 3 facts | 4 facts | Runs without an answer | Questions with right and wrong runs | Searches |
+|:--|--:|--:|--:|--:|--:|--:|
+| DeepSeek (reference) | 80.0% | 90.0% | 70.0% | 0 of 40 | 2 of 20 | 18.4 |
+| Gemma 4 E4B | 42.5% | 55.0% | 30.0% | 2 of 40 | 3 of 20 | 6.7 |
+| Qwen 3.5 9B | 40.0% | 35.0% | 45.0% | 0 of 40 | 4 of 20 | 23.0 |
+| Qwen 3.5 4B | 27.5% | 20.0% | 35.0% | 26 of 40 | 5 of 20 | 28.6 |
+
+Thinking on, only the 13 runs that both models finished:
+
+| Design | Correct |
+|:--|--:|
+| Qwen 3.5 4B | 6 of 13 |
+| DR-Tulu2 4B (Qwen 3.5 4B after RL) | 4 of 13 |
+
+**Observations.**
+
+- Gemma E4B and Qwen 9B have about the same accuracy. The difference is 2.5 points (95% range -17.5 to +22.5). Gemma makes 3.4 times fewer searches.
+- Gemma is 15 points above Qwen 4B, but 20 questions do not prove it (95% range -7.5 to +37.5).
+- Qwen 4B does not know when to stop: 24 of 40 runs reach the limit of 20 model calls without an answer.
+- With the rule we fixed before (right and wrong runs on at least 20% of the questions), Qwen 9B is the choice. Gemma has 15%, one question less than it needs.
+- The test with thinking is not complete: the jobs were cut, because the waiting time counts in the time limit of a job. DR-Tulu2 was trained with up to 150 tool calls, and we allow 16. So this does not say if its training was good.
+- The GPU cost about US$0.89, calculated from the time that the jobs ran. It is not in the US$8 of the API.
 
 ## Common procedure
 
