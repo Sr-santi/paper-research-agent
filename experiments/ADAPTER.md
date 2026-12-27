@@ -52,7 +52,7 @@ The small DeepSeek R1 models (1.5B to 70B) are Qwen or Llama models trained with
 
 **How we choose.** The three models marked "Compare" answer the 20 questions of Experiment 16, 2 runs each, on the same GPU (`gpu.py`), before any training. We keep those with right and wrong runs on at least 20% of the questions, and take the most accurate. If two are within 10 points, we take the smaller one. DR-Tulu2 was trained with thinking on, so we compare it with Qwen 4B, also with thinking on. The difference shows what RL gave to the same model, with our tools.
 
-**Result ([Experiment 17](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu)).** The rule gives Qwen 9B. Gemma E4B has the same accuracy with 3.4 times fewer searches, but misses the rule by one question. The choice is still open: Gemma needs a test with more questions and 4 runs each, as in RL.
+**Result ([Experiment 17](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu)).** The rule gives Qwen 9B. Gemma E4B has the same accuracy with 3.4 times fewer searches, but misses the rule by one question. So we tested Gemma with 30 new questions and 4 runs each, as in RL ([Experiment 18](EXPERIMENTS.md#experiment-18-gemma-with-thinking-off-and-on)): 30% of them have right and wrong runs. **We train Gemma E4B.**
 
 In this plan, "Qwen" means the chosen model.
 

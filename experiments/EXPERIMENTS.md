@@ -2,7 +2,7 @@
 
 **Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 17 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 18 on December 27 (Pacific time).
 
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
@@ -22,6 +22,7 @@ Each experiment has four parts: the question, the procedure, the results and the
 - [Experiment 15: training data pilot](#experiment-15-training-data-pilot)
 - [Experiment 16: training questions with linked facts](#experiment-16-training-questions-with-linked-facts)
 - [Experiment 17: small models on a rented GPU](#experiment-17-small-models-on-a-rented-gpu)
+- [Experiment 18: Gemma with thinking off and on](#experiment-18-gemma-with-thinking-off-and-on)
 - [Plan of the adapter experiment](ADAPTER.md)
 - [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
@@ -485,6 +486,32 @@ Thinking on, only the 13 runs that both models finished:
 - With the rule we fixed before (right and wrong runs on at least 20% of the questions), Qwen 9B is the choice. Gemma has 15%, one question less than it needs.
 - The test with thinking is not complete: the jobs were cut, because the waiting time counts in the time limit of a job. DR-Tulu2 was trained with up to 150 tool calls, and we allow 16. So this does not say if its training was good.
 - The GPU cost about US$0.89, calculated from the time that the jobs ran. It is not in the US$8 of the API.
+
+## Experiment 18: Gemma with thinking off and on
+
+**Question.** Does Gemma E4B have enough questions with right and wrong runs to learn with RL? Does thinking help it?
+
+**Procedure.** Gemma answers the other 30 questions of Experiment 16, 4 runs each, first with thinking off and then on. The rest is the same as in Experiment 17. The rule was fixed before the test: we train Gemma if at least 20% of the questions have right and wrong runs, and Qwen 9B if not.
+
+![Gemma with thinking off and on](diagrams/18-gemma-thinking.gif)
+
+**Results.** The same 30 questions:
+
+| Design | Runs | Correct | 3 facts | 4 facts | Runs without an answer | Questions with right and wrong runs | Searches |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| DeepSeek (reference) | 120 | 66.7% | 65% | 68% | 0 | 8 of 30 | 17.2 |
+| Gemma E4B, thinking on | 107 | 41.1% | 38% | 44% | 1 | 10 of 30 | 5.3 |
+| Gemma E4B, thinking off | 120 | 29.2% | 25% | 33% | 25 | 9 of 30 | 4.9 |
+
+**Observations.**
+
+- Gemma passes the rule: 9 of 30 questions (30%) have right and wrong runs with thinking off. We train Gemma E4B.
+- Thinking on is better by 10.6 points (95% range 3.1 to 18.3), on the 107 runs that both have. The job ended before the last 13 runs with thinking.
+- With thinking off, 25 of 120 runs end with an empty reply of the model. This is part of the difference, and a new try may fix it without training.
+- Gemma searches 3.5 times less than DeepSeek. It may stop too early, so the reward must not push it to search even less at first.
+- These 30 questions are harder than the first 20: DeepSeek falls from 80.0% to 66.7%.
+- The server worked on only 10 runs at a time and used about 12% of the memory for the cache. The next jobs can do more at once.
+- The GPU cost about US$0.38, calculated from the time that the job ran.
 
 ## Common procedure
 

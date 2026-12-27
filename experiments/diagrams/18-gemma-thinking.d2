@@ -1,0 +1,52 @@
+...@style
+# Source: gpu.py, gpu_job.sh.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Gemma with thinking off and on" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+
+q: "30 new questions,\n4 runs each" {class: tool}
+o: "Gemma E4B:\nthinking off" {class: llm; style.opacity: 0.2}
+t: "Gemma E4B:\nthinking on" {class: llm; style.opacity: 0.2}
+s: "Score\nthe answers" {class: check; style.opacity: 0.2}
+c: "Count questions with\nright and wrong runs" {class: tool; style.opacity: 0.2}
+d: "Choose the model\nto train" {class: out; style.opacity: 0.2}
+q -> o: "" {class: e; style.opacity: 1}
+q -> t: "" {class: e; style.opacity: 0.15}
+o -> s: "" {class: e; style.opacity: 0.15}
+t -> s: "" {class: e; style.opacity: 0.15}
+s -> c: "" {class: e; style.opacity: 0.15}
+c -> d: "" {class: e; style.opacity: 0.15}
+status: "1. We take 30 questions that\nExperiment 17 did not use" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. Gemma answers each one 4 times,\nwithout writing its thoughts first"
+    o.style.opacity: 1
+    (q -> o)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Then it answers the same questions,\nand it can think before each step"
+    (q -> o)[0].style.animated: false
+    t.style.opacity: 1
+    (q -> t)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. We score both groups in the same way"
+    (q -> t)[0].style.animated: false
+    s.style.opacity: 1
+    (o -> s)[0].style: {opacity: 1; animated: true}
+    (t -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. RL learns by comparing right and wrong runs.\nWe count the questions that have both"
+    (o -> s)[0].style.animated: false
+    (t -> s)[0].style.animated: false
+    c.style.opacity: 1
+    (s -> c)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. The rule needs at least 20% of the questions"
+    (s -> c)[0].style.animated: false
+    d.style.opacity: 1
+    (c -> d)[0].style: {opacity: 1; animated: true}
+  }
+}

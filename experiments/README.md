@@ -24,6 +24,7 @@ A research agent receives a question, searches a collection of documents and ans
 | 15 | [Training data pilot](EXPERIMENTS.md#experiment-15-training-data-pilot) | Are there good and bad examples? | 79 of 100 questions are useful, but too easy |
 | 16 | [Training questions with linked facts](EXPERIMENTS.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
 | 17 | [Small models on a rented GPU](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu) | Which small model should we train? | Qwen 9B (40%) or Gemma E4B (42.5%, with 3.4 times fewer searches) |
+| 18 | [Gemma with thinking off and on](EXPERIMENTS.md#experiment-18-gemma-with-thinking-off-and-on) | Can Gemma learn with RL? Does thinking help? | Yes: 30% of the questions have right and wrong runs. Thinking on 41.1%, off 29.2% |
 
 | File | Content |
 |:--|:--|
