@@ -6,7 +6,7 @@ from data import CONFIRM, OUT, ROOT
 from llm import RUN, BudgetExceeded, Meter, model
 from search import words
 
-CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01, "agg3": .08, "agg5": .12}
+CAP = {"react": .03, "rewoo": .03, "react_verifier": .04, "no_search": .01, "agg3": .08, "agg5": .12, "small_search": .06}
 KEEP = ["id", "task", "arch", "correct", "verified", "evidence", "searches", "tool_calls", "calls", "input", "cached", "output", "usd", "seconds", "scored_by", "error"]
 ROUNDS = {  # question ids; the test split is never here
     "pilot": ["research-1", "research-2", "research-3", "news-1", "regulatory-1"],
@@ -15,6 +15,8 @@ ROUNDS = {  # question ids; the test split is never here
                      + [f"{t}-r{i + 1}" for t, n in (("research", 22), ("news", 11), ("regulatory", 11)) for i in range(n)],
 }
 ROUNDS["confirm"] = [f"{t}-c{i + 1}" for t, n in CONFIRM.items() for i in range(n)]
+ROUNDS["small"] = [f"{t}-{i + 1}" for t, n in (("research", 6), ("news", 3), ("regulatory", 3)) for i in range(n)]
+ROUNDS["train"] = [f"{t}-t{i + 1}" for t, n in (("wiki", 40), ("regulatory", 30), ("news", 30)) for i in range(n)]
 ROUNDS["no_search"] = [i for i in ROUNDS["architectures"] if not i.startswith("regulatory")]  # regulatory is scored by citations
 
 
@@ -41,10 +43,14 @@ async def one(q, arch, attempt=1):
     cited = {str(c.get("doc")) for c in (result or {}).get("claims") or [] if isinstance(c, dict)}
     used = {k: getattr(meter, k) for k in ("usd", "paid_usd", "calls", "saved_calls", "input", "cached", "output")}
     RUN.set(Meter(f"judge/{arch}/{q['id']}", attempt, .01)); ok, how = (await correct(q, answer, cited, llm)) if answer else (False, "no answer")
+    draft = None
+    if tools.draft:  # small_search: the small model's own answer, scored the same way
+        cites = {str(c.get("doc")) for c in tools.draft.get("claims") or [] if isinstance(c, dict)}
+        draft = (await correct(q, str(tools.draft.get("answer", "")), cites, llm))[0]
     gold = set(q["gold"])
     row = {"id": q["id"], "task": q["task"], "arch": arch, "attempt": attempt, "correct": ok, "scored_by": how, "verified": ok and not bad, "bad_claims": bad,
            "evidence": len(gold & set(tools.seen)) / len(gold), "searches": sum(l["tool"] == "search" for l in tools.log), "tool_calls": len(tools.log),
-           **used, "seconds": round(time.time() - started, 1), "error": error, "result": result, "log": tools.log}
+           **({"draft_correct": draft} if draft is not None else {}), **used, "seconds": round(time.time() - started, 1), "error": error, "result": result, "log": tools.log}
     (ROOT / "runs" / "results").mkdir(parents=True, exist_ok=True)
     (ROOT / "runs" / "results" / f"{arch}-{q['id']}-{attempt}.json").write_text(json.dumps(row, ensure_ascii=False, indent=1))
     print(f"{arch:15s} {q['id']:13s} {'correct' if ok else 'wrong  '} evidence {row['evidence']:4.0%} tools {row['tool_calls']:2d} calls {row['calls']:2d} ${row['usd']:.4f} {row['seconds']:5.0f}s {'BAD CLAIMS ' + str(len(bad)) if bad else ''} {error or ''}", flush=True)
@@ -59,8 +65,14 @@ def compare(rows, a, b):
     print(f"only {a} correct: {x}; only {b} correct: {y}; p = {p:.3f}")
 
 
+def load():
+    """Every question by id. The training ones exist only after `python data.py training`."""
+    files = [f for f in (OUT / "questions.json", OUT / "train.json") if f.exists()]
+    return {q["id"]: q for f in files for q in json.loads(f.read_text())}
+
+
 async def main(name, archs, parallel=10):
-    qs = {q["id"]: q for q in json.loads((OUT / "questions.json").read_text())}
+    qs = load()
     gate = asyncio.Semaphore(parallel)
     async def job(i, a):
         async with gate: return await one(qs[i], a)
@@ -82,7 +94,7 @@ async def main(name, archs, parallel=10):
 
 async def repeat(archs, first=2, last=5, file="repeats", ids="architectures", parallel=20):
     """New attempts on the same questions, to separate skill from luck. Rows go to results/{file}.csv."""
-    qs = {q["id"]: q for q in json.loads((OUT / "questions.json").read_text())}; gate = asyncio.Semaphore(parallel)
+    qs = load(); gate = asyncio.Semaphore(parallel)
     async def job(i, a, n):
         async with gate: return await one(qs[i], a, n)
     rows = []
@@ -96,5 +108,6 @@ async def repeat(archs, first=2, last=5, file="repeats", ids="architectures", pa
 if __name__ == "__main__":
     if sys.argv[1] == "repeat": asyncio.run(repeat(sys.argv[2:] or ["react", "react_verifier"]))
     elif sys.argv[1] == "candidate": asyncio.run(repeat([sys.argv[2]], 1, 3, sys.argv[2]))
+    elif sys.argv[1] == "train": asyncio.run(repeat(["parallel"], 1, 4, "train-parallel", "train", 25))
     elif sys.argv[1] == "confirm": asyncio.run(repeat([sys.argv[2]], 1, int(sys.argv[3]), f"confirm-{sys.argv[2]}", "confirm"))
     else: asyncio.run(main(sys.argv[1], sys.argv[2:] or ["react", "rewoo", "react_verifier"]))

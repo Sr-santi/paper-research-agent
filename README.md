@@ -104,6 +104,7 @@ uv run python compare.py
 | `run.py` | Runs, scores and compares |
 | `analyze.py` | Stability, the verifier's effect and voting, from the saved runs |
 | `compare.py` | Every design: accuracy, price and difference with ReAct |
+| `pilot.py` | The small model without training, and the examples to train it |
 | `sandbox.py` | Runs the model's Python in a container with no network, no files and limited memory (needs Docker) |
 | `experiments/` | The register of experiments, the prompts and the early checks |
 | `results/` | One row per run |

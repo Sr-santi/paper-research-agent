@@ -63,11 +63,15 @@ async def main():
     assert t.spent == 0 and not list((t.folder / "llm").glob("*.json"))
 
     # parallel search: one call, several searches; CodeAct: one call, code that searches
-    def once(name, args): return lambda b: text(good) if any("tool_result" in json.dumps(m) for m in b["messages"]) else [{"type": "tool_use", "id": "t1", "name": name, "input": args}]
+    def once(name, args): return lambda b: text(good) if not b.get("tools") or any("tool_result" in json.dumps(m) for m in b["messages"]) else [{"type": "tool_use", "id": "t1", "name": name, "input": args}]
     f, t, m = setup(once("search_many", {"queries": ["amazon deals", "nfl odds"]})); RUN.set(Meter("p")); tools = Tools("news")
     assert await agents.parallel(Q, m, tools) == good and tools.used == 1 and len(tools.log) == 2
     f, t, m = setup(once("python", {"code": "print(sorted(search('amazon deals')[0]))"})); RUN.set(Meter("c")); tools = Tools("news")
     assert await agents.codeact(Q, m, tools) == good and len(tools.log) == 1 and "passage" in json.dumps(f.sent[-1][2]["messages"])
+    # small_search: the small model searches with its own provider, DeepSeek only reads
+    f, t, m = setup(once("search_many", {"queries": ["amazon deals", "nfl odds"]})); RUN.set(Meter("s")); tools = Tools("news")
+    assert await agents.small_search(Q, m, tools) == good == tools.draft and [b["model"] for _, _, b in f.sent] == [llm.SMALL, llm.SMALL, llm.MODEL]
+    assert [b["provider"] for _, _, b in f.sent] == [llm.SMALL_PROVIDER] * 2 + [llm.PROVIDER] and not f.sent[2][2].get("tools") and "passage" in json.dumps(f.sent[2][2]["messages"])
     # clue list: searches carry their clue; the stop rule accepts only real quotes and then refuses to search
     f, t, m = setup(once("search_clues", {"queries": ["amazon deals", "nfl odds"], "clue_numbers": [1, 2]})); RUN.set(Meter("cl")); tools = Tools("news", k=2)
     assert await agents.clues(Q, m, tools) == good and [l["clue"] for l in tools.log] == [1, 2] and all(len(l["docs"]) <= 2 for l in tools.log)
@@ -99,6 +103,8 @@ assert parse('text {"a": {"ok": 1}} then {"answer": "b"} end') == {"answer": "b"
 long = " ".join(f"word{i}" for i in range(80)); hit = lambda d, t, date: {"doc": d, "title": "", "url": "", "date": date, "text": t}
 merged = one_per_origin([hit("copy", long + " extra", "2023-02-02"), hit("origin", long, "2023-01-01"), hit("other", "a completely different text about something else", "")])
 assert [m["doc"] for m in merged] == ["origin", "other"] and merged[0]["copies"] == 1
+if (ROOT / "data" / "train.json").exists():  # training questions never repeat a test one
+    assert not {q["question"] for q in json.loads((ROOT / "data" / "train.json").read_text())} & {q["question"] for q in json.loads((ROOT / "data" / "questions.json").read_text())}
 qs = json.loads((ROOT / "data" / "questions.json").read_text()); ids = [q["question"] for q in qs]; assert len(ids) == len(set(ids))  # no question in two splits
 lock = tomllib.loads((ROOT / "uv.lock").read_text()); assert not [p for p in lock["package"] if p["name"] == "litellm"]
 print("all checks passed")

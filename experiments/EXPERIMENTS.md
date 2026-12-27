@@ -2,7 +2,7 @@
 
 **Status: partial results, December 27, 2026.** 26 test questions are still unused, and the part that reads papers is not built yet.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 13 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 15 on December 27 (Pacific time).
 
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
@@ -18,6 +18,8 @@ Each experiment has four parts: the question, the procedure, the results and the
 - [Experiment 11: clue list](#experiment-11-clue-list)
 - [Experiment 12: stop rule](#experiment-12-stop-rule)
 - [Experiment 13: two results per search](#experiment-13-two-results-per-search)
+- [Experiment 14: small model without training](#experiment-14-small-model-without-training)
+- [Experiment 15: training data pilot](#experiment-15-training-data-pilot)
 - [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
 - [Limits](#limits)
@@ -352,6 +354,52 @@ Questions with a needed document in the first 3 results:
 - Parallel search stays as the default.
 - In parallel search, wrong runs use 42.5 searches on average, and correct runs 14.7. Next idea: recognise early that a run is going badly.
 
+## Experiment 14: small model without training
+
+**Question.** Can a small model write useful searches before we train it?
+
+**Procedure.** Qwen 3.5 9B searches with the same tools as parallel search. We score its own answer, and also the answer of DeepSeek when it only reads the texts that Qwen found. 12 of the 60 questions, 1 run (`python run.py small small_search`, then `python pilot.py`). DeepSeek alone has 3 runs of the same questions.
+
+![small model without training](diagrams/14-small-model.gif)
+
+**Results.**
+
+| Design | Correct | Research | News and regulatory | Searches | US$ per 1,000 questions |
+|:--|--:|--:|--:|--:|--:|
+| DeepSeek alone (parallel search) | 31 of 36 runs | 16 of 18 | 15 of 18 | 17.0 | 1.78 |
+| Qwen alone | 7 of 12 | 3 of 6 | 4 of 6 | 17.7 | – |
+| Qwen searches, DeepSeek answers | 6 of 12 | 2 of 6 | 4 of 6 | 17.7 | 15.19 |
+
+**Observations.**
+
+- Qwen can use the tools and solves simple questions, but it is clearly weaker on research questions.
+- DeepSeek does not help if it only reads what Qwen found. The problem is the search, not the answer.
+- Through the API, Qwen costs about 8 times more per question, because its repeated input has almost no discount.
+- With 12 questions, this only shows a direction.
+
+## Experiment 15: training data pilot
+
+**Question.** Do repeated runs of the same question give good and bad examples to train the adapter?
+
+**Procedure.** 100 new questions, 4 parallel search runs each: 40 from [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa) (Wikipedia), 30 regulatory and 30 news (`python data.py training`, `python run.py train`, then `python pilot.py`). A question is useful if one run is right, and another is wrong or uses at least 25% more searches. No question is in our tests, and no regulatory one shares a rule with them.
+
+![training data pilot](diagrams/15-training-data.gif)
+
+**Results.**
+
+| Questions | Correct | Always right | Sometimes | Never | Useful to train | Searches, average right run | Searches, shortest right run |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Wikipedia (40) | 93.8% | 36 | 3 | 1 | 26 | 3.1 | 2.5 |
+| Regulatory (30) | 93.3% | 28 | 0 | 2 | 26 | 15.8 | 11.5 |
+| News (30) | 90.8% | 24 | 6 | 0 | 27 | 7.1 | 4.7 |
+| All (100) | 92.8% | 88 | 9 | 3 | 79 | 8.0 | 5.8 |
+
+**Observations.**
+
+- 79 of the 100 questions are useful. The shortest right run uses 28% fewer searches than the average right run.
+- Almost all of them teach to search less. Only 9 teach the difference between a right and a wrong answer.
+- These questions are easier than the research ones, where Qwen fails. We need harder training questions.
+
 ## Common procedure
 
 **Questions.** Three public datasets, at fixed revisions (`fetch_data.sh`):
@@ -395,7 +443,7 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 **Files.** `results/*.csv` has one row per run (numbers only). `results/comparison-*.csv` has the summaries, `results/spending.csv` the money, and [PROMPTS.md](PROMPTS.md) the exact prompts.
 
-**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$4.24 of 8 ([detail](../results/spending.csv)).
+**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$4.67 of 8 ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 

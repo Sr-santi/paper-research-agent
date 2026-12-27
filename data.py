@@ -68,6 +68,31 @@ def regulatory_docs():
         yield {"doc": k, "title": f"ADGM document {p['DocumentID']}, rule {p['PassageID']}", "url": "", "date": "", "text": p["Passage"]}
 
 
+def hotpot(n=4000):
+    """Training questions with two linked facts, and the paragraphs of the first n questions as their collection."""
+    rows = pq.ParquetFile(RAW / "hotpot_train.parquet").read(columns=["question", "answer", "level", "supporting_facts", "context"]).slice(0, n).to_pylist()
+    texts = {}
+    for r in rows:
+        for title, sentences in zip(r["context"]["title"], r["context"]["sentences"]): texts.setdefault(title, "".join(sentences))
+    ids = {t: f"w{i}" for i, t in enumerate(texts)}
+    return [{"doc": ids[t], "title": t, "url": "", "date": "", "text": x} for t, x in texts.items()], [
+        {"question": r["question"], "answer": r["answer"], "gold": sorted({ids[t] for t in r["supporting_facts"]["title"]})} for r in rows if r["level"] == "hard"]
+
+
+def training(sizes=(("wiki", 200), ("regulatory", 100), ("news", 100))):
+    """Questions to train the adapter. None is in questions.json, and no regulatory one shares a rule with those."""
+    used = json.loads((OUT / "questions.json").read_text()); asked = {q["question"] for q in used}; rules = {g for q in used if q["task"] == "regulatory" for g in q["gold"]}
+    url = {d["url"]: d["doc"] for d in news_docs()}
+    pools = {"wiki": hotpot()[1],
+             "regulatory": [{"question": r["Question"], "answer": None, "gold": g} for r in obliqa("train") if not rules & set(g := [f"r{p['DocumentID']}-{p['PassageID']}" for p in r["Passages"]])],
+             "news": [{"question": r["query"], "answer": r["answer"], "gold": sorted({url[e["url"]] for e in r["evidence_list"]})} for r in json.loads((RAW / "news_questions.json").read_text()) if r["question_type"] != "null_query"]}
+    out = []
+    for task, n in sizes:
+        pool = sorted((q for q in pools[task] if q["question"] not in asked), key=lambda q: q["question"]); random.Random(2026).shuffle(pool)
+        out += [{"id": f"{task}-t{i + 1}", "task": task, "split": "train", **q} for i, q in enumerate(pool[:n])]; print(task, len(pool), "available,", n, "taken")
+    (OUT / "train.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+
+
 def questions():
     qs = {"research": [], "news": [], "regulatory": []}
     for f in sorted(RAW.glob("browsecomp-plus-*.parquet")):
@@ -129,6 +154,7 @@ async def own_vectors(name, docs):
 if __name__ == "__main__":
     if "vectors" in sys.argv:  # needs the key: about 2 million tokens, 2 cents
         research_vectors(); asyncio.run(own_vectors("news", news_docs())); asyncio.run(own_vectors("regulatory", regulatory_docs())); sys.exit()
+    if "training" in sys.argv: build("wiki", hotpot()[0]); training(); sys.exit()
     questions()
     build("news", news_docs()); build("regulatory", regulatory_docs())
     if "small" not in sys.argv: build("research", research_docs())

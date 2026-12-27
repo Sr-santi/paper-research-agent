@@ -11,6 +11,9 @@ ROOT = Path(__file__).parent
 MODEL = "deepseek/deepseek-v4.1-flash-1214"
 PROVIDER = {"only": ["doubleword/fp8"], "allow_fallbacks": False, "data_collection": "deny"}  # one provider: same weights, warm cache
 PRICE = {"input": 0.05e-6, "cached": 0.002e-6, "output": 0.30e-6}  # US$ per token, 2026-12-26; used for the reserve only
+SMALL = "qwen/qwen3.5-9b"  # the model that would get the adapter; its weights are open
+SMALL_PROVIDER = {"only": ["primeintellect/bf16"], "allow_fallbacks": False, "data_collection": "deny"}
+SMALL_PRICE = {"input": 0.085e-6, "output": 0.125e-6}  # 2026-12-27
 PROJECT_CAP = 8.00  # US$, every run ever made
 MAX_TOKENS = 4000
 
@@ -43,7 +46,7 @@ class Transport(httpx.AsyncBaseTransport):
         if meter is None:
             raise RuntimeError("paid call outside a run")
         body = json.loads(await request.aread())
-        body["provider"] = PROVIDER
+        body["provider"] = SMALL_PROVIDER if body["model"] == SMALL else PROVIDER
         # The key ignores who asks: react_verifier continues from the exact answers react got, so their difference is the verifier.
         key = hashlib.sha256(json.dumps([body, meter.attempt], sort_keys=True).encode()).hexdigest()
         body["session_id"] = f"{meter.name}-{meter.attempt}"[:256]  # keeps a run on one warm cache
@@ -65,7 +68,8 @@ class Transport(httpx.AsyncBaseTransport):
 
     async def _pay(self, request, body, meter, path):
         # Worst case of this call: about 3 characters per token, nothing cached, full output.
-        reserve = len(json.dumps(body)) / 3 * PRICE["input"] + body["max_tokens"] * PRICE["output"]
+        price = SMALL_PRICE if body["model"] == SMALL else PRICE
+        reserve = len(json.dumps(body)) / 3 * price["input"] + body["max_tokens"] * price["output"]
         if meter.usd + reserve > meter.cap:
             raise BudgetExceeded(f"run cap ${meter.cap}")
         if self.spent + self.reserved + reserve > self.project_cap:

@@ -1,0 +1,60 @@
+...@style
+# Source: agents.py (small_search).
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Small model searches, DeepSeek answers" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "Question" {class: tool}
+s: "Qwen 9B\nsmall model" {class: llm}
+d: "Documents" {class: store; style.opacity: 0.2}
+o1: "Answer of Qwen" {class: out; style.opacity: 0.2}
+t: "Texts found" {class: tool; style.opacity: 0.2}
+r: "DeepSeek\ncannot search" {class: llm; style.opacity: 0.2}
+o2: "Answer of DeepSeek" {class: out; style.opacity: 0.2}
+c: "Score both" {class: check; style.opacity: 0.2}
+q -> s: "" {class: e; style.opacity: 0.15}
+s -> d: "searches" {class: e; style.opacity: 0.15}
+d -> s: "results" {class: e; style.opacity: 0.15}
+s -> o1: "" {class: e; style.opacity: 0.15}
+d -> t: "" {class: e; style.opacity: 0.15}
+t -> r: "" {class: e; style.opacity: 0.15}
+r -> o2: "" {class: e; style.opacity: 0.15}
+o1 -> c: "" {class: e; style.opacity: 0.15}
+o2 -> c: "" {class: e; style.opacity: 0.15}
+status: "1. The small model receives the question" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. It searches with the same tools\nas parallel search"
+    d.style.opacity: 1
+    (q -> s)[0].style: {opacity: 1; animated: true}
+    (s -> d)[0].style: {opacity: 1; animated: true}
+    (d -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. It writes its own answer"
+    (q -> s)[0].style.animated: false
+    (s -> d)[0].style.animated: false
+    (d -> s)[0].style.animated: false
+    o1.style.opacity: 1
+    (s -> o1)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. DeepSeek reads the texts that Qwen found,\nand answers without searching"
+    (s -> o1)[0].style.animated: false
+    t.style.opacity: 1
+    r.style.opacity: 1
+    o2.style.opacity: 1
+    (d -> t)[0].style: {opacity: 1; animated: true}
+    (t -> r)[0].style: {opacity: 1; animated: true}
+    (r -> o2)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The two answers are scored"
+    (d -> t)[0].style.animated: false
+    (t -> r)[0].style.animated: false
+    (r -> o2)[0].style.animated: false
+    c.style.opacity: 1
+    (o1 -> c)[0].style: {opacity: 1; animated: true}
+    (o2 -> c)[0].style: {opacity: 1; animated: true}
+  }
+}

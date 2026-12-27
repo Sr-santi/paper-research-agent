@@ -1,0 +1,48 @@
+...@style
+# Source: run.py train, pilot.py.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Choice of examples to train the adapter" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "100 training\nquestions" {class: store}
+r: "Parallel search\n4 runs each" {class: llm; style.opacity: 0.2}
+s: "Right or wrong?\nHow many searches?" {class: check; style.opacity: 0.2}
+g: "Good example:\nright, few searches" {class: out; style.opacity: 0.2}
+b: "Bad example: wrong,\nor many searches" {class: tool; style.opacity: 0.2}
+a: "Adapter\n(next step)" {class: llm; style.opacity: 0.2}
+q -> r: "" {class: e; style.opacity: 0.15}
+r -> s: "" {class: e; style.opacity: 0.15}
+s -> g: "" {class: e; style.opacity: 0.15}
+s -> b: "" {class: e; style.opacity: 0.15}
+g -> a: "imitate" {class: e; style.opacity: 0.15}
+b -> a: "avoid" {class: e; style.opacity: 0.15}
+status: "1. New questions, never used in the tests" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. DeepSeek answers each one 4 times"
+    r.style.opacity: 1
+    (q -> r)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Each run is scored,\nand its searches are counted"
+    (q -> r)[0].style.animated: false
+    s.style.opacity: 1
+    (r -> s)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The runs of the same question are compared.\nExample: right with 3 searches, right with 8"
+    (r -> s)[0].style.animated: false
+    g.style.opacity: 1
+    b.style.opacity: 1
+    (s -> g)[0].style: {opacity: 1; animated: true}
+    (s -> b)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The adapter would learn from both"
+    (s -> g)[0].style.animated: false
+    (s -> b)[0].style.animated: false
+    a.style.opacity: 1
+    (g -> a)[0].style: {opacity: 1; animated: true}
+    (b -> a)[0].style: {opacity: 1; animated: true}
+  }
+}
