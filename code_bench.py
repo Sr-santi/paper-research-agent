@@ -5,17 +5,21 @@ python code_bench.py check                   the original code must pass its tes
 python code_bench.py run loop,opencode,pi 1 [tasks]    attempt 1 of each tool
 python code_bench.py table
 """
-import asyncio, csv, io, re, sys, tarfile, time, urllib.request
+import asyncio, csv, io, json, re, sys, tarfile, time, urllib.request
 from pathlib import Path
 
+import context
 from coders import CODERS
 from llm import RUN, BudgetExceeded, Meter, model
 from workspace import Workspace
 
 ROOT = Path(__file__).parent; DATA, RESULTS = ROOT / "data" / "code_bench", ROOT / "results" / "code-bench.csv"
+KEPT = ROOT / "runs" / "code"
 COMMIT = "db3d16d94cfa6b6785bef6f1db0263edfe6f1d34"
 TASKS = {"Diff-Transformer": "model.py", "DiffusionDPO": "loss.py", "GPS": "model.py", "OptimalSteps": "OSS.py", "SISS": "losses.py", "TabDiff": "model.py", "Tanh-Init": "model.py", "minp": "implementation.py",
          "schedule_free": "adamw_schedulefree_reference.py", "semanticist": "generate.py"}
+CONTEXT = {"DiffusionDPO": ["train.py"]}  # other files that the benchmark shows. Attempts 1 and 2 did not show them
+ROUNDS = 2  # times that the review can send the code back
 UNUSABLE = {("semanticist", "apply embedding masks")}  # its tests pass without this part
 FIELDS = ["tool", "task", "part", "attempt", "passed", "tests", "right", "usd", "calls", "input", "cached", "output", "seconds", "error"]
 ORDER = """A part of the file {file} is missing. It is marked with a line "# TODO: {part}". The file belongs to the code of a paper, which is in {paper}.
@@ -73,15 +77,28 @@ class Quiet:
 
 async def one(tool, task, part, attempt, total):
     """One tool, one task: it sees the paper and the file with holes, never the tests or the original."""
+    label, log = f"{tool}-{task}-{re.sub('[^A-Za-z0-9]+', '_', part)}-{attempt}", []; KEPT.mkdir(parents=True, exist_ok=True)
     meter = Meter(f"code/{tool}/{task}/{part}", attempt, 0.06); RUN.set(meter); folder, file, error, start = DATA / task, TASKS[task], "", time.time()
-    name, think = tool.removesuffix("+thinking"), 6000 if tool.endswith("+thinking") else 0
+    name, *extra = tool.split("+"); think = 6000 if "thinking" in extra else 0  # extra: thinking, pack (the context pack), review (its questions check the code)
+    run = Quiet(model().model_copy(update={"max_tokens": 16000 if think else 12000}), think)
     paper = next(p for p in folder.glob("paper2code_paper.*")); original = (folder / file).read_text(); text = hole(original, part)
     try:
         async with CODERS[name].place() as box:
-            await box.write(file, text); await box.write("paper" + paper.suffix, paper.read_text())
-            try: await asyncio.wait_for(CODERS[name](Quiet(model().model_copy(update={"max_tokens": 16000 if think else 12000}), think), box).ask(ORDER.format(file=file, part=part, paper="paper" + paper.suffix)), 600)
+            seen = {file: text, "paper" + paper.suffix: paper.read_text(), **{n: (folder / n).read_text() for n in CONTEXT.get(task, [])}}
+            for n, t in seen.items(): await box.write(n, t)
+            coder, order = CODERS[name](run, box), ORDER.format(file=file, part=part, paper="paper" + paper.suffix) + (f" These files of the same repository are also here: {', '.join(CONTEXT[task])}." if task in CONTEXT else "")
+            async def work():
+                pack = await context.collect(run, f"write the part marked with '# TODO: {part}' in {file}", seen) if {"pack", "review"} & {*extra} else None
+                if pack: (KEPT / f"{label}.json").write_text(json.dumps(pack, indent=1, ensure_ascii=False))
+                await coder.ask(order + (f"\n\nThese notes were taken from the paper and the code, with their lines:\n\n{context.notes(pack)}" if pack else ""))
+                for _ in range(ROUNDS if "review" in extra else 0):
+                    now = await box.read(file); problems = await context.review(run, pack, {file: now}, f"the part '{part}' of {file}")
+                    log.append(len(problems)); (KEPT / f"{label}-round{len(log)}.json").write_text(json.dumps({"problems": problems, "code": now}, indent=1, ensure_ascii=False))
+                    if not problems: break
+                    await coder.ask("Somebody checked your code against the paper and found this. Look at each point: fix it if it is right, and leave the code if it is not. Then finish with one short sentence.\n- " + "\n- ".join(problems))
+            try: await asyncio.wait_for(work(), 900)
             except (Exception, BaseExceptionGroup, BudgetExceeded) as e: error = f"{type(e).__name__}: {e}"[:150]
-            text = await box.read(file); kept = ROOT / "runs" / "code" / f"{tool}-{task}-{re.sub('[^A-Za-z0-9]+', '_', part)}-{attempt}.py"; kept.parent.mkdir(exist_ok=True); kept.write_text(text)
+            text = await box.read(file); (KEPT / f"{label}.py").write_text(text)
     except Exception as e: error = f"{type(e).__name__}: {e}"[:150]
     seconds = time.time() - start; passed, _ = await tests(task, text)
     return dict(tool=tool, task=task, part=part, attempt=attempt, passed=passed, tests=total, right=int(passed == total), usd=round(meter.usd, 6), calls=meter.calls, input=meter.input, cached=meter.cached, output=meter.output, seconds=round(seconds), error=error)
@@ -114,9 +131,9 @@ def rows(): return list(csv.DictReader(RESULTS.open())) if RESULTS.exists() else
 
 def table():
     print("| Tool | Tasks right | Tests passed | Calls to the model | US$ per task | Seconds |\n|:--|--:|--:|--:|--:|--:|")
-    for tool in dict.fromkeys(x["tool"] for x in rows()):
-        r = [x for x in rows() if x["tool"] == tool]; mean = lambda k: sum(float(x[k]) for x in r) / len(r)
-        if r: print(f"| {tool} | {sum(int(x['right']) for x in r)} of {len(r)} | {100 * sum(int(x['passed']) / int(x['tests']) for x in r) / len(r):.0f}% | {mean('calls'):.1f} | {mean('usd'):.4f} | {mean('seconds'):.0f} |")
+    for tool, attempt in dict.fromkeys((x["tool"], x["attempt"]) for x in rows()):
+        r = [x for x in rows() if (x["tool"], x["attempt"]) == (tool, attempt)]; mean = lambda k: sum(float(x[k]) for x in r) / len(r)
+        if r: print(f"| {tool} ({attempt}) | {sum(int(x['right']) for x in r)} of {len(r)} | {100 * sum(int(x['passed']) / int(x['tests']) for x in r) / len(r):.0f}% | {mean('calls'):.1f} | {mean('usd'):.4f} | {mean('seconds'):.0f} |")
 
 
 if __name__ == "__main__":

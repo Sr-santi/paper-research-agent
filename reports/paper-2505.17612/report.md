@@ -2,113 +2,111 @@
 
 [Paper](https://arxiv.org/abs/2505.17612) (2025-05-23) · [Code linked in the paper](https://github.com/Nardien/agent-distillation) (licence: Apache-2.0) · [Our code](code/)
 
-**A tiny single-step version of self-consistent action generation beats a first-candidate baseline on synthetic lookup tasks, but the experiment is too small and simplified to confirm or reject the paper's results.**
+**In this tiny synthetic experiment the agent-distilled student with self-consistent action generation did not beat the chain-of-thought baseline, and the gap appears to come from the small model's failure to produce well-formed steps rather than from the idea itself.**
 
 ## Key points of the paper
 
-- Agent distillation transfers agentic behavior and tool use from LLMs to small language models. ("transferring agentic behavior and tool use from LLMs to small language models")
-- Small models distilled as agents can match models 2-4x larger trained with CoT distillation. ("the 0.5B agent matches the performance of a 1.5B CoT-distilled model")
-- Agent distillation improves generalization to out-of-domain tasks over CoT distillation. ("our distilled agents outperform CoT-distilled counterparts, particularly on out-of-domain tasks")
-- First-thought prefix uses the first CoT step as a prefix to the teacher's first agent thought. ("integrates the initial reasoning step from a CoT prompting as a prefix to the agent's first thought")
-- Student training excludes observations from the loss. ("fine-tune the student model on generated trajectories, excluding observations from the loss")
-- Self-consistent action generation samples multiple actions and selects the one with consistent outcomes. ("The agent generates multiple candidate actions and selects the one with consistent outcomes")
-- Self-consistent action generation reduces parse and execution errors, especially for 0.5B and AIME. ("SAG consistently reduces code parse (dark) and code execution (light) errors, especially for smaller models")
-- Larger agents make more retrieval calls while first-thought prefix reduces them. ("We analyze how frequently agents use the retrieval tool across different model sizes and factual reasoning benchmarks")
-- Distillation enhances behavior but does not directly improve core reasoning ability. ("while agent distillation enhances the sLMs through agentic behavior, it does not directly improve their core reasoning abilities")
+- The paper proposes Agent Distillation, fine-tuning small language models on agent trajectories with retrieval and code tools. ("a framework for transferring not only reasoning capability but full task-solving behavior from LLM-based agents into sLMs with retrieval and code tools")
+- Agent trajectories are distilled with observations excluded from the student loss. ("we fine-tune the student model on generated trajectories, excluding observations from the loss")
+- First-thought prefix improves teacher trajectories without extra fine-tuning. ("we propose a first-thought prefix method that aligns agentic reasoning with the teacher model’s instruction-tuned behavior")
+- First-thought prefix is only used when generating teacher trajectories and not needed by students at inference. ("this method is only used to generate trajectories from the teacher agent; the student agent does not explicitly require first-thought prefix during inference")
+- Self-consistent action generation samples multiple actions and selects the one with consistent outcomes. ("samples multiple trajectories and selects the one yielding a valid and consistent outcome leveraging code interpreter")
+- Small 0.5B, 1.5B, and 3B distilled agents can match larger CoT-distilled models. ("even 0.5B, 1.5B, and 3B models distilled with our method can achieve comparable performance to next-tier larger models distilled with CoT on average")
+- Agent distillation consistently improves performance of Qwen2.5-Instruct models from 0.5B to 7B. ("agent distillation consistently enhances the problem-solving capabilities of small models of 0.5B to 7B")
+- Self-consistent action generation reduces both parsing and execution errors in generated code. ("consistently reduces code parse (dark) and code execution (light) errors, especially for smaller models")
+- The method is validated across two model families beyond Qwen, showing consistent improvements. ("both models benefit from agent distillation compared to CoT distillation")
 
 ## The public code
 
 
-Nardien/agent-distillation is the authors' repository (it is the link given in the paper and its about-field states it is the official code for the paper). It contains a modified vendored copy of smolagents (CodeAgent with self-consistent action generation and first-thought-prefix injection), trajectory-collection and filtering scripts, an SFT (LoRA) training pipeline with an observation-masked multi-turn collator, a retrieval server and inference/evaluation scripts for the eight benchmarks.
+The repository Nardien/agent-distillation, which the paper links and which self-describes as the official code for the paper, contains a smolagents-based CodeAct agent framework (trajectory generation with a Wikipedia retriever tool and local Python executor), a trajectory-filtering/eval harness, and a LoRA SFT training script. The three core steps are implemented in src/smolagents/agents.py (agent trajectory generation in the Thought/Code/Observation loop, plus self-consistent action selection), exps_research/unified_framework/filter_agent_training_data.py, and exps_research/finetune_sft.py with exps_research/train_utils/utils.py.
 
-- **Collect teacher trajectories: CodeAct cycle Thought/Code(<end_code>)/Observation with retrieval + Python tools, one trajectory per question:** `exps_research/unified_framework/processors/agent.py`. Builds a smolagents CodeAgent with WikipediaRetrieverTool (or DuckDuckGo) and additional_authorized_imports numpy/sympy, appends an 'IMPORTANT: Always provide a Thought ... Code ... <end_code>' instruction (plus \boxed{} for math) to the question, runs agent.run with max_steps (default 5) and set_timeout, returns the result with the full log_data and cost.
-- **Filter to keep only correct trajectories:** `exps_research/unified_framework/filter_agent_training_data.py`. filter_agent_trajectories keeps an entry only if score == 1 and no tool-response contains 'Error in code parsing' or 'Reached max steps'; execution-failed ('Code execution failed') trajectories are counted but deliberately kept for reflection.
-- **Optional first-thought prefix (FTP) for trajectory generation:** `exps_research/build_prefix_memory.py`. Reads CoT logs, takes the first paragraph of the CoT response (split on '\n\n') and stores 'Thought: ' + that paragraph per question in a prefix_memory JSON; agent.py then registers it via agent.register_prefix so it is fed as a generation prefix only in the first step.
-- **Student distillation objective: LoRA (rank 64, all linear layers), lr 2e-4, 2 epochs, batch 8, loss only on assistant tokens (excluding observations):** `exps_research/finetune_sft.py`. TRL SFTTrainer with LoraConfig(r=64, lora_alpha=128, target_modules='all-linear', lora_dropout=0.05, bias='none'), bf16, lr/batch/epochs from CLI; for agent data it uses DataCollatorForCompletionOnlyLMMultiTurn with the model's assistant/user chat templates.
-- **Mask observation tokens out of the loss:** `exps_research/train_utils/utils.py`. DataCollatorForCompletionOnlyLMMultiTurn first sets all labels to -100, finds every assistant response-template span and every user/tool instruction-template span, and unmasks only the tokens between each response start and the next instruction start (i.e. Thought+Code, not observations/tool responses).
-- **Trajectory logs -> SFT messages with the CodeAct system prompt and tool/observation flattened as user turns:** `exps_research/train_utils/preprocess.py`. preprocess_logs takes log_data['messages'], converts roles, removes tool_call entries, maps tool-response->user and tool-call->assistant with flatten_messages_as_text=True, strips <reference> tags and the trailing user message, replaces the system prompt with the rendered code_agent.yaml 'system_prompt_short', and also emits planning-step sub-trajectories as extra samples.
-- **Self-consistent action generation (SAG): sample N thought-action sequences, execute each candidate, discard parse/execution errors, majority-vote observations:** `src/smolagents/agents.py`. CodeAgent.step receives a list of n completions from the model, runs check_code_integrity (parse + execute in the local Python interpreter) on each, drops failures, and get_most_common_output_code groups candidates by execution output and returns the first code of the most frequent output (all-different => first candidate).
-- **Inference settings: greedy/eval config, max 5 steps, web_search retriever tool, final_answer tool:** `scripts/inference/run_agent_student.sh`. Starts a retriever server (search/retriever_server.py), 4 vLLM servers with --lora-modules finetune=..., and runs run_experiment with n=8, temperature 0.4, top_p 0.8, max_tokens 1024 for each of the 8 benchmark JSONs (max_steps defaults to 5); final_answer tool is added automatically by _setup_tools.
+- **Collect training questions (1,000 HotPotQA + 2,000 MATH) and generate teacher CodeAct trajectories (thought/code/observation):** `exps_research/unified_framework/processors/agent.py`. Each dataset entry is run through a CodeAgent with a WikipediaRetrieverTool (or DuckDuckGoSearchTool), max_steps, additional_authorized_imports numpy/sympy, and return_log_data=True so the full step log becomes the trajectory; the question is appended with an instruction forcing 'Thought:' and 'Code:' blocks and \boxed{} math answers.
+- **Generate trajectories via the CodeAct step loop (Thought as plain text, action as python code, observation from environment):** `src/smolagents/agents.py`. CodeAgent.step parses the model output with parse_code_blobs/fix_final_answer_code, runs it in python_executor (LocalPythonExecutor, with set_timeout), and stores 'Execution logs:' + 'Last output from code snippet:' as the observation; the loop is MultiStepAgent._run until final_answer or max_steps.
+- **Optional first-thought prefix (CoT first step, then agent trajectory conditioned on it; prefix never given to student):** `src/smolagents/agents.py`. CodeAgent.register_prefix stores the prefix list and step() passes it as additional_args['prefix'] for the first model call only; preprocess.py strips instructions and <reference> blocks from the student's user message so the prefix is removed from training data.
+- **Filter teacher trajectories by correctness of predicted final answer (~2,000 kept):** `exps_research/unified_framework/filter_agent_training_data.py`. Reads scored jsonl, keeps entries with score == 1 AND no tool-response containing 'Error in code parsing' or 'Reached max steps'; code-execution errors are deliberately NOT used as a rejection reason (the entry stays so the model can learn to reflect on the error).
+- **Fine-tune student with next-token prediction on thought/action tokens while masking observations from the loss:** `exps_research/train_utils/utils.py`. DataCollatorForCompletionOnlyLMMultiTurn masks all labels to fold_index -100, then unmasks only spans between each assistant response template ('<|im_start|>assistant') and the next instruction template ('<|im_start|>user'), i.e. completion-only loss over thought+code; tool-response/observation tokens stay masked.
+- **LoRA rank 64 on all linear layers, 2 epochs, batch size 8, lr 2e-4:** `exps_research/finetune_sft.py`. LoraConfig(r=64, lora_alpha=128, target_modules='all-linear', lora_dropout=0.05, bias='none', task_type='CAUSAL_LM'); lr default 2e-4, batch_size default 4, num_epochs default 5 — the paper's 2 epochs and batch 8 come from the shell launch scripts, not the code defaults.
+- **Greedy decoding with max 5 agent steps at inference:** `exps_research/unified_framework/run_experiment.py`. run_experiment defaults --temperature 0.0 and --max_steps 5, passed to AgentExperimentProcessor which sets max_steps on the CodeAgent and multithreads one vLLM endpoint per worker.
+- **Self-consistent action generation (N=8 samples, temp 0.4, nucleus) with majority vote over resulting observations:** `src/smolagents/agents.py`. When the model returns a list of candidate messages, CodeAgent.step calls check_code_integrity on each (parse + execute) to build (output, message) pairs, then get_most_common_output_code groups candidates by execution output and returns the first code whose output is most common; the sampling itself (n=8, temperature 0.4, top_p 0.8) is set in scripts/inference/run_agent_student.sh.
+- **Discard candidates that fail parsing/execution; if all fail, keep one failed action and feed its error back so the model self-corrects:** `src/smolagents/agents.py`. If check_code_integrity fails for every candidate (message_candidates empty), the code overwrites with chat_message[0] and proceeds to the normal AgentParsingError/AgentExecutionError path, appending the error text as the observation for the next step.
 
-- Difference: The paper says greedy decoding at inference, but the default student evaluation script samples N=8 with temperature 0.4 and top_p 0.8 (SAG is on by default), so greedy is not the default configuration.
-- Difference: SAG's majority vote is computed on the raw execution output string, not on a normalized observation, and ties are broken deterministically by taking the first candidate that has the maximal count; only parse/execution failures are discarded, no explicit 'random failed action' is chosen — when all fail the first candidate is kept so its error message is fed back.
-- Difference: The paper says to exclude observation tokens from the loss; the code does so by masking everything except spans between an assistant response template and the next user/instruction template, which also masks tool-call markers and the chat-template special tokens; samples whose templates are not found are dropped entirely (labels all -100).
-- Difference: Trajectory filtering is stricter/different: besides correctness it removes trajectories containing parse errors or 'Reached max steps', yet deliberately keeps execution-error trajectories (comment: 'Keep the code error for reflection and further revise'), which the paper does not mention.
-- Difference: FTP is implemented as a literal text prefix forced during the first generation step ('Thought: ' + first CoT paragraph) instead of a separate initial conditioning prompt, and the same CoT text can also be injected via a '<reference>' block (cot_memory) that contains a castigation not to mention it.
-- Difference: An extra instruction suffix is appended to every question (Thought:/Code:<end_code> requirement and LaTeX \boxed{} exact-value formatting), and 'set_timeout' is always enabled for code execution in the eval processor.
-- Difference: LoRA settings include lora_alpha=128 and dropout 0.05 which are not stated in the paper; batch size and epochs come from CLI defaults (4 and 5) so the paper's batch 8 / 2 epochs must be passed explicitly by the training scripts.
+- Difference: The paper describes selecting the action with the most consistent observation among valid candidates; the code's get_most_common_output_code groups on the executed output only and, if all outputs are distinct, falls back to the first candidate rather than to a vote over thoughts or a random valid pick.
+- Difference: The paper says candidates failing parsing OR execution are filtered out; in check_code_integrity the executor is actually re-run for every candidate (side effects double-executed once the chosen candidate is executed again in step()), which the paper does not mention.
+- Difference: The trajectory filter rejects by final-answer correctness only; the code additionally drops correct trajectories whose log contains 'Error in code parsing' or 'Reached max steps', while deliberately retaining code-execution-error trajectories.
+- Difference: The paper reports 2 epochs / batch size 8, but finetune_sft.py defaults to num_epochs=5 and batch_size=4; the paper's values are supplied by the shell scripts, and LoRA alpha is set to 2x rank (128) with dropout 0.05, which the paper does not state.
+- Difference: The paper's inference setting uses nucleus sampling with N=8 and temperature 0.4; the student eval script additionally fixes top_p=0.8 and max_tokens=1024, and the model wrappers expose n/temperature/top_p to vLLM rather than implementing per-step resampling inside the agent.
+- Difference: The code's system prompt is a 'short' system message variant for fine-tuned students (use_short_system_message=fine_tuned) and preprocess.py rewrites the system prompt with system_prompt_short, a detail the paper does not describe.
+- Difference: Teacher trajectories are generated with the same CodeAgent but the question augmentation always appends the '\boxed{}' LaTeX instruction, and planning traces are split into extra training examples in preprocess_logs (n_planning), which is not in the paper.
 
 ## What the agent learned
 
-- Distilling interactive reason-act-observe trajectories teaches a small model to use tools for facts and math, which helps out-of-domain more than in-domain.
-- The first-thought prefix conditions the agent's first thought on the teacher's first chain-of-thought step, with no fine-tuning.
-- Majority voting over tool observations, with code execution as a validity filter, is a cheap test-time robustness method.
-- Filtering to correct teacher trajectories and masking observation tokens from the loss is a clean imitation recipe.
-- The paper reports LoRA beating full fine-tuning for agent distillation at the 1.5B size.
+- Distilling reason-act-observe trajectories teaches small models to delegate knowledge and computation to tools.
+- A first-thought prefix is a teacher-side data trick and is not needed at student inference, but it can reduce retrieval and raise hallucination risk.
+- Self-consistent action generation votes over sampled candidate actions and their observed outputs as a cheap test-time robustness method.
+- Distillation does not improve core reasoning; tool use is the added capability.
 
 ## What it implemented
 
-- Candidate sampling with temperature and nucleus (top_p) controls, plus greedy and uniform fallbacks.
-- A safe AST-based action interpreter that only allows single lookup or add calls.
-- SAG selection: execute all candidates, discard failures, vote on successful observation strings, break ties by first appearance.
-- A first-candidate baseline that executes only the first candidate.
-- A synthetic 8-key lookup experiment with a logistic-regression policy, 400 training tasks and 300 test tasks, feeding identical candidates to both methods.
+- parse_step, tool_observe, simulate_agent, make_trajectory and run_agent_eval as specified in the contract.
+- A tiny causal transformer student trained on tool trajectories with observation tokens masked from the loss, plus a chain-of-thought baseline student.
+- Self-consistent action generation over sampled candidates with validity filtering, majority vote on observed outputs, and failed-candidate fallback.
+- Exact-match accuracy, success rate and average step count evaluation on held-out synthetic tasks.
 
 ## How
 
-- Each test task has one correct key with observation '42' and wrong keys with unique wrong values; some wrong keys are missing from the environment and cause lookup errors.
-- Eight candidates are sampled once per task at temperature 0.4 and top_p 1.0, then passed to both sag_select and baseline_select.
-- Accuracy is the fraction of tasks where the selected observation equals '42'.
-- A logistic regression policy is trained on 400 noisy examples so its first-choice accuracy sits well above chance but leaves room for voting to help.
+- Generated hand-made two-step arithmetic tasks where the agent calls a tool to get a value and then answers with that value plus a hidden secret.
+- Trained both students with the same model size, seed, optimizer and step budget on the same training tasks.
+- Ran the method as a bounded agent with multi-candidate action selection and the baseline as a single chain-of-thought answer.
+- Recorded protocol deviations in candidate count, tie-breaking, learning rate and vocabulary.
 
 ## Results
 
-- SAG accuracy: 0.527.
-- First-candidate baseline accuracy: 0.439.
-- Gain: 0.0878.
-- Mean valid candidates out of 8: 6.68.
-- Number of test tasks: 300.
+- Method accuracy 0.105 versus baseline accuracy 0.477: the method did not win.
+- Method success rate 0.615 versus baseline success rate 1: the method often produced malformed steps.
+- Average steps 2.39 for the method versus 1 for the baseline.
 
-| Result | What it means | Mean | Seeds 0, 1, 2 |
-|:--|:--|--:|:--|
-| method_accuracy | Fraction of test tasks where SAG selects observation '42'; higher is better. | 0.527 | 0.58, 0.447, 0.553 |
-| baseline_accuracy | Fraction of test tasks where the first-candidate baseline selects observation '42'; higher is better. | 0.439 | 0.487, 0.357, 0.473 |
-| accuracy_gain | method_accuracy minus baseline_accuracy; higher is better. | 0.0878 | 0.0933, 0.09, 0.08 |
-| mean_valid_candidates | Mean number of the 8 candidates that execute without parse or lookup error; diagnostic, not a quality score. | 6.68 | 6.66, 6.56, 6.83 |
-| n_test | Number of test tasks evaluated; constant. | 300 | 300, 300, 300 |
+| Result | Mean | Seeds 0, 1, 2 | What it means |
+|:--|--:|:--|:--|
+| method_accuracy | 0.105 | 0.21, 0.045, 0.06 | Exact-match final-answer accuracy of the agent-distilled method student with tool trajectories and SAG on held-out synthetic tasks; higher is better. |
+| baseline_accuracy | 0.477 | 0.515, 0.445, 0.47 | Exact-match final-answer accuracy of the chain-of-thought-distilled baseline student on the same held-out tasks; higher is better. |
+| method_success_rate | 0.615 | 0.64, 0.64, 0.565 | Fraction of held-out tasks where the method completes with a valid final answer and no parse or tool failure; higher is better. |
+| baseline_success_rate | 1 | 1, 1, 1 | Fraction of held-out tasks where the baseline produces a valid final answer; higher is better. |
+| method_avg_steps | 2.39 | 2.37, 2.36, 2.44 | Average number of agent steps used by the method on held-out tasks; lower is better at equal accuracy. |
+| baseline_avg_steps | 1 | 1, 1, 1 | Average number of generation steps used by the baseline on held-out tasks; lower is better at equal accuracy. |
 
 ## What this does not say
 
-- Do not conclude the paper's numbers are confirmed or rejected: the experiment is tiny and synthetic.
-- Do not conclude SAG helps on real multi-step agents; here it only wins because wrong values are unique and rarely repeat.
-- Do not conclude anything about LLM-scale behavior, LoRA, or multi-turn loss masking; none of these are tested.
-- Do not trust the size of the gain: it is small and within the range of seed-to-seed variation on 300 fake tasks.
-- Nucleus sampling is implemented but not tested, since top_p was set to 1.0.
-- The paper's code differs from its text in several places (decode settings, vote normalization, loss masking, kept error trajectories), so the written recipe is not exactly what runs.
-- Simplified: Single-step lookup tasks instead of multi-step CodeAct trajectories with Wikipedia retrieval and a Python interpreter.
-- Simplified: Tiny logistic-regression policy instead of an LLM trained by LoRA distillation from teacher trajectories.
-- Simplified: No first-thought prefix, no teacher filtering, no LoRA, no multi-turn loss masking, and no LLM-as-a-judge evaluation.
-- Simplified: Nucleus sampling is implemented but the experiment uses top_p=1.0, so only temperature sampling and majority voting are tested.
-- Simplified: Only one decision point per task is evaluated rather than up to five agent steps.
+- Do not conclude that agent distillation does not work; the student was too small and trained too briefly to emit the step format reliably.
+- The candidate count and tie-breaking did not fully match the stated protocol.
+- The baseline's path (one greedy answer) is easier than the method's parse-and-execute path, so the comparison is not balanced.
+- Hyperparameters and vocabulary differed from the planned settings.
+- This tiny synthetic setup neither confirms nor rejects any number in the paper, and the observed differences can be as small as seed-to-seed variation.
+- Simplified: Synthetic two-step arithmetic tool tasks replace HotPotQA, MATH, Wikipedia retrieval, and Qwen2.5 models.
+- Simplified: A tiny 2-layer causal transformer replaces LoRA fine-tuning of a large student.
+- Simplified: The teacher is a scripted trajectory generator from make_trajectory rather than an LLM teacher.
+- Simplified: Self-consistent action generation is reduced to N=4 candidates, copied-state execution, validity filtering, majority vote over observed outputs, and one failed-candidate fallback.
+- Simplified: First-thought prefix is omitted from the main comparison because the tiny scripted teacher already produces correct trajectories; it can be added as an optional ablation.
+- Simplified: Benchmark set, GPT-4o-mini judging, and curriculum details are omitted.
 
 ## Checks
 
-- 29 of 30 hidden tests pass. A judge that did not see the code decided that 1 of the tests did not follow the contract.
-- Review of the comparison: 0 serious problems left, 0 found earlier and sent back.
-- 9 claims about the paper and 7 about its code have an exact quote, checked by code.
+- 18 of 20 hidden tests pass. A judge that did not see the code decided that 1 of the tests did not follow the contract.
+- Review of the comparison: 5 serious problems left, 7 found earlier and sent back.
+- 9 claims about the paper and 6 about its code have an exact quote, checked by code.
 - The numbers come from running the final files again in a new container, not from the model.
 
 ## Setup and cost
 
-- task: paper, model: deepseek, search: parallel, coder: loop, thinking: code, checker: hidden_tests, send_back: 2, language: English, budget_usd: 0.6
-- US$0.014, 26 calls to the model, 176 seconds
+- task: paper, model: deepseek, search: parallel, coder: loop, thinking: code, context: summary, checker: hidden_tests, send_back: 2, language: English, budget_usd: 0.15
+- US$0.047, 103 calls to the model, 653 seconds
 
 | Stage | US$ | Seconds |
 |:--|--:|--:|
-| read | 0.0014 | 19 |
-| look at the code | 0.0037 | 22 |
-| plan | 0.0042 | 68 |
-| write hidden tests | 0.0008 | 7 |
-| implement | 0.0030 | 38 |
-| check | 0.0005 | 8 |
-| report | 0.0007 | 8 |
+| read | 0.0033 | 0 |
+| look at the code | 0.0034 | 0 |
+| plan | 0.0108 | 0 |
+| write hidden tests | 0.0011 | 11 |
+| implement | 0.0252 | 473 |
+| check | 0.0020 | 116 |
+| report | 0.0010 | 10 |

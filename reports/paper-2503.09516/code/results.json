@@ -1,0 +1,175 @@
+{
+  "method_em": 0.2441666666666667,
+  "baseline_em": 0.33166666666666667,
+  "method_train_reward": 0.24625,
+  "baseline_train_reward": 0.33166666666666667,
+  "em_gain": -0.08749999999999997,
+  "chance_em": 0.08333333333333333,
+  "n_seeds": 20,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "lr": 0.8,
+  "per_seed": [
+    {
+      "seed": 0,
+      "method_em": 0.0,
+      "baseline_em": 0.18333333333333332,
+      "method_train_reward": 0.008333333333333333,
+      "baseline_train_reward": 0.15
+    },
+    {
+      "seed": 1,
+      "method_em": 0.0,
+      "baseline_em": 0.43333333333333335,
+      "method_train_reward": 0.0,
+      "baseline_train_reward": 0.45
+    },
+    {
+      "seed": 2,
+      "method_em": 0.5,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.5,
+      "baseline_train_reward": 0.5
+    },
+    {
+      "seed": 3,
+      "method_em": 0.48333333333333334,
+      "baseline_em": 0.016666666666666666,
+      "method_train_reward": 0.4583333333333333,
+      "baseline_train_reward": 0.016666666666666666
+    },
+    {
+      "seed": 4,
+      "method_em": 0.4666666666666667,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.475,
+      "baseline_train_reward": 0.5
+    },
+    {
+      "seed": 5,
+      "method_em": 0.5,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.5,
+      "baseline_train_reward": 0.48333333333333334
+    },
+    {
+      "seed": 6,
+      "method_em": 0.0,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.0,
+      "baseline_train_reward": 0.5
+    },
+    {
+      "seed": 7,
+      "method_em": 0.0,
+      "baseline_em": 0.03333333333333333,
+      "method_train_reward": 0.008333333333333333,
+      "baseline_train_reward": 0.05
+    },
+    {
+      "seed": 8,
+      "method_em": 0.0,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.0,
+      "baseline_train_reward": 0.5
+    },
+    {
+      "seed": 9,
+      "method_em": 0.016666666666666666,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.008333333333333333,
+      "baseline_train_reward": 0.5
+    },
+    {
+      "seed": 10,
+      "method_em": 0.5,
+      "baseline_em": 0.26666666666666666,
+      "method_train_reward": 0.5,
+      "baseline_train_reward": 0.3
+    },
+    {
+      "seed": 11,
+      "method_em": 0.0,
+      "baseline_em": 0.48333333333333334,
+      "method_train_reward": 0.0,
+      "baseline_train_reward": 0.49166666666666664
+    },
+    {
+      "seed": 12,
+      "method_em": 0.0,
+      "baseline_em": 0.03333333333333333,
+      "method_train_reward": 0.0,
+      "baseline_train_reward": 0.016666666666666666
+    },
+    {
+      "seed": 13,
+      "method_em": 0.45,
+      "baseline_em": 0.48333333333333334,
+      "method_train_reward": 0.475,
+      "baseline_train_reward": 0.48333333333333334
+    },
+    {
+      "seed": 14,
+      "method_em": 0.4666666666666667,
+      "baseline_em": 0.016666666666666666,
+      "method_train_reward": 0.48333333333333334,
+      "baseline_train_reward": 0.008333333333333333
+    },
+    {
+      "seed": 15,
+      "method_em": 0.0,
+      "baseline_em": 0.06666666666666667,
+      "method_train_reward": 0.0,
+      "baseline_train_reward": 0.06666666666666667
+    },
+    {
+      "seed": 16,
+      "method_em": 0.48333333333333334,
+      "baseline_em": 0.21666666666666667,
+      "method_train_reward": 0.49166666666666664,
+      "baseline_train_reward": 0.24166666666666667
+    },
+    {
+      "seed": 17,
+      "method_em": 0.45,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.4666666666666667,
+      "baseline_train_reward": 0.475
+    },
+    {
+      "seed": 18,
+      "method_em": 0.06666666666666667,
+      "baseline_em": 0.4,
+      "method_train_reward": 0.058333333333333334,
+      "baseline_train_reward": 0.4
+    },
+    {
+      "seed": 19,
+      "method_em": 0.5,
+      "baseline_em": 0.5,
+      "method_train_reward": 0.49166666666666664,
+      "baseline_train_reward": 0.5
+    }
+  ],
+  "seconds": 15.07
+}

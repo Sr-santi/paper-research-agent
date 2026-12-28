@@ -1,8 +1,8 @@
 # Experiments
 
-**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
+**Status: partial results, December 27, 2026.** 26 test questions are still unused. We stopped the plan to train a small model, because it does not help the research agent enough.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 19 on December 27 (Pacific time).
+Each experiment has four parts: the question, the procedure, the results and the observations. Experiments 0 to 10 ran on December 26, 2026, and 11 to 25 on December 27 (Pacific time).
 
 - [Experiment 0: checks before building](#experiment-0-checks-before-building)
 - [Experiment 1: pilot](#experiment-1-pilot)
@@ -24,6 +24,12 @@ Each experiment has four parts: the question, the procedure, the results and the
 - [Experiment 17: small models on a rented GPU](#experiment-17-small-models-on-a-rented-gpu)
 - [Experiment 18: Gemma with thinking off and on](#experiment-18-gemma-with-thinking-off-and-on)
 - [Experiment 19: how many runs fit on one GPU](#experiment-19-how-many-runs-fit-on-one-gpu)
+- [Experiment 20: the research agent](#experiment-20-the-research-agent)
+- [Experiment 21: which coding tool](#experiment-21-which-coding-tool)
+- [Experiment 22: research and finance questions](#experiment-22-research-and-finance-questions)
+- [Experiment 23: a context pack and a reviewer](#experiment-23-a-context-pack-and-a-reviewer)
+- [Experiment 24: papers that are only a PDF](#experiment-24-papers-that-are-only-a-pdf)
+- [Experiment 25: the agent in different situations](#experiment-25-the-agent-in-different-situations)
 - [Plan of the adapter experiment](ADAPTER.md)
 - [Common procedure](#common-procedure)
 - [Mistakes found and corrected](#mistakes-found-and-corrected)
@@ -580,9 +586,9 @@ The papers are [2505.17612](https://arxiv.org/abs/2505.17612) and [2508.20324](h
 | 2505.17612 | Baseline must learn | on | 29 of 30 | 1 | 0 | 0.014 | 2.8 |
 | 2508.20324 | Baseline must learn | on | 16 of 16 | 0 | 0 | 0.032 | 6.4 |
 
-The last run of the first paper implements the vote of the paper: the model proposes 8 actions, and the most common result wins. It is right in 52.7% of the tasks, against 43.9% for the first action. The vote is better with the 3 seeds. [Read the report](../reports/paper-2505.17612/report.md).
+The last run of the first paper implements the vote of the paper: the model proposes 8 actions, and the most common result wins. It is right in 52.7% of the tasks, against 43.9% for the first action. The vote is better with the 3 seeds. [Read that report](https://github.com/Sr-santi/paper-research-agent/blob/b5ac76f/reports/paper-2505.17612/report.md).
 
-The last run of the second paper implements its reward. The method gets 82.2% and the baseline 77.8%. The method is better with the 3 seeds, but only by 3 to 6 points, and the 3 seeds of one side differ by 22. The agent also chose the difficulty after it saw results. So we do not say that the method wins. [Read the report](../reports/paper-2508.20324/report.md).
+The last run of the second paper implements its reward. The method gets 82.2% and the baseline 77.8%. The method is better with the 3 seeds, but only by 3 to 6 points, and the 3 seeds of one side differ by 22. The agent also chose the difficulty after it saw results. So we do not say that the method wins. [Read that report](https://github.com/Sr-santi/paper-research-agent/blob/b5ac76f/reports/paper-2508.20324/report.md).
 
 **Where the bottleneck is.**
 
@@ -595,7 +601,7 @@ The last run of the second paper implements its reward. The method gets 82.2% an
 - A judge that is too soft hides errors. In the first design it dismissed 8 of 13 tests, and its own reasons said that some were right. Now it can dismiss a quarter at most, once.
 - Two agents that work from a vague contract guess different things. Another agent now looks for unclear points before the code.
 - Two sides with 0% are not a comparison. Code now sends that back.
-- The best run is small: it tests the vote, not the training of the small model, which is the main idea of the paper.
+- The best run is small: it tests the vote, not the training of the small model, which is the main idea of the paper. [Experiment 25](#experiment-25-the-agent-in-different-situations) corrects this.
 - Each design has one run per paper, and the contract and tests change in every run. So the difference between two rows is a signal, not a proof.
 - In the first run of the second paper, the report said that a copy by other people was the code of the authors. Now code writes a warning when the paper does not link the repository. In the last run the model still wrote that it was "the authors' repository", below that warning. We corrected the instruction after that run and added a note to the report.
 
@@ -630,6 +636,7 @@ Each tool gets the file, the paper and the same instruction, in its own containe
 - There is no clear winner between the tools. Our loop and OpenCode disagree on 4 tasks (3 to 1, p = 0.62), and our loop and Pi on 6 (3 to 3).
 - The rule was fixed before the test: within one task, the cheaper wins. Pi costs US$0.0001 less per task. We keep our loop because that difference is too small to matter and our loop needs no extra program. The other two can be chosen in the page.
 - 12 of the 28 tasks fail with the three tools, and 8 are right with the three. So the limit is more in the model, or in papers that do not say a detail, than in the tool.
+- For one paper (DiffusionDPO) we forgot to show a second file, `train.py`, that the benchmark shows. It affects the four versions equally. With that file, our loop with thinking solves 18 and 19 of 28 in two new runs ([Experiment 23](#experiment-23-a-context-pack-and-a-reviewer)).
 - One run per task is little: a tool that is a bit better could be hidden by luck.
 - We tried first with all the parts hidden at once. That was not fair: the code needed names that no text gives. We stopped it and used one part at a time, as the benchmark does.
 - We found no public harness adapter for DeepSeek with these tools (December 27, 2026).
@@ -667,6 +674,119 @@ Research, one question with two versions of the search: "Which reward works best
 - That study changes our training plan ([the reward](ADAPTER.md#the-reward)).
 - 5 finance questions show that it works, not how accurate it is. We need a larger set for that.
 - The finance answers inform. They are not advice to invest.
+
+## Experiment 23: a context pack and a reviewer
+
+**Question.** Does the coder do better with a short pack of checked facts? Does a reviewer find its errors?
+
+**Procedure.** The same 28 tasks of [Experiment 21](#experiment-21-which-coding-tool), our loop with thinking. A collector reads the paper and the code around the missing part, and chooses 5 to 12 facts. It gives only line numbers, and code copies those lines (`context.py`). The coder gets this pack together with the paper. In a third version, a reviewer checks the finished code with one yes/no question for each fact, and can send it back twice.
+
+Before the test we corrected a mistake: the benchmark shows one more file (`train.py`) for one paper, and we did not show it in Experiment 21. The rule, fixed before: a change stays if it solves at least 3 more of the 28 tasks.
+
+![Does a context pack help the coder?](diagrams/27-context-pack.gif)
+
+**Results.**
+
+| Version | Round 1 | Round 2 | Both rounds | Calls to the model | US$ per task |
+|:--|--:|--:|--:|--:|--:|
+| **No pack** (default) | 18 of 28 | 19 of 28 | 37 of 56 | 10.0 | 0.0039 |
+| With the pack | 20 of 28 | 17 of 28 | 37 of 56 | 6.2 | 0.0040 |
+| Pack and reviewer | 19 of 28 | not repeated | | 7.3 | 0.0050 |
+
+The reviewer answered in 27 tasks. It accepted the 19 right programs, and also the 8 wrong ones.
+
+**Observations.**
+
+- **The pack does not solve more tasks.** Round 1 looked good (20 against 18). Round 2 said the opposite. One round would have given us a false conclusion.
+- The pack saves 4 of 10 calls, but making it costs the same money that it saves.
+- **The reviewer is useless here:** it reads the same facts as the coder, so it cannot see what is not in them.
+- What is left is hard to fix with context. In one task the pack had every fact, and the code still failed: the tests expect the matrix to be changed in place, and neither the paper nor the code says it.
+- The page still offers the pack, with this result next to it.
+
+## Experiment 24: papers that are only a PDF
+
+**Question.** Can the agent read a paper without a web version, and does it know what it lost?
+
+**Procedure.** For arXiv papers we read the web version, which has the exact formulas. If there is none, or if the person gives a PDF, [OCRia-nano-1.5](https://huggingface.co/llamaindex/OCRia-nano) reads it on the CPU, in a container without internet. We took 3 papers that have both versions, and compared the text of the PDF with the exact one. Then we made scanned copies of their first 12 pages: only images, without text inside.
+
+![Reading a paper that is only a PDF](diagrams/28-pdf-reader.gif)
+
+**Results.**
+
+| | Normal PDF | Scanned PDF |
+|:--|--:|--:|
+| Numbers of the tables that it finds (2 papers with tables) | 98.6% and 100% | not measured |
+| Decimals that it reads and are right | not measured | 98.1% to 100% |
+| Formulas that look broken | 0 of 4, 2 of 83 and 8 of 79 | all formulas are lost |
+| Seconds | 4 to 14 | 20 to 25 |
+
+**Observations.**
+
+- It is a good backup for text and tables, and a weak one for formulas. The model card says that the larger [OCRia-1](https://huggingface.co/llamaindex/OCRia-1) writes formulas. We did not test it, because no paper of ours needs it.
+- The agent counts the formulas whose brackets do not close, and tells the reader. A formula can also be wrong with good brackets, so this count is a minimum.
+- The list of references was more than half of the words of one paper. The agent now leaves it out.
+- The report of a private PDF is saved in `runs/`, which is never uploaded.
+
+## Experiment 25: the agent in different situations
+
+**Question.** Does the agent work outside of the cases that we used to build it?
+
+**Procedure.** 9 questions and 4 papers, one run each (`scenarios.py`). The figures of the companies come from the SEC data, read by a separate program. We read every answer, and the code of the experiments with an open question. We also added a plan judge: it compares the plan with the start of the paper, and sends it back once if it leaves out the main idea. We tested it with 5 papers.
+
+**Results.** Questions:
+
+| Situation | Answer | Right | US$ |
+|:--|:--|:--|--:|
+| Compares two companies | Google US$132.2 billion, Meta 60.5 | Yes | 0.0004 |
+| Three years of a margin that must be calculated | AMD: 46%, 49% and 50% | Yes | 0.0012 |
+| Question and report in Spanish | Amazon's net income grew 31.1% | Yes | 0.0009 |
+| A company that is not at the SEC | Says that no filing gives it | Yes | 0.0002 |
+| Asks for advice to invest | Gives facts and refuses to advise | Yes | 0.0023 |
+| Who proposed an idea | GRPO: the DeepSeekMath paper | Yes | 0.0011 |
+| Compares two papers | Search-R1 and ReSearch | Partly: see below | 0.0018 |
+| A method that does not exist | Says that no source mentions it | Yes | 0.0010 |
+| Another field: a black hole image | CLEAN and regularized maximum likelihood | Yes | 0.0033 |
+
+![A report in Spanish, with its evidence and calculation](images/report-spanish.png)
+
+![A question that asks for advice](images/report-advice.png)
+
+Plans about the main idea, by our own reading of 5 papers:
+
+| | Plans |
+|:--|--:|
+| First plan | 2 of 5 |
+| After the plan judge | 5 of 5 |
+
+Papers, from start to end:
+
+| Paper | Main idea | Hidden tests passed | Method | Baseline | Problems left, by the agent | Fair comparison, by our reading | US$ | Minutes |
+|:--|:--|--:|--:|--:|--:|:--|--:|--:|
+| [2505.17612](../reports/paper-2505.17612/report.md), links its code | Yes | 18 of 20 | 10.5% | 47.7% | 5 | No | 0.047 | 10.2 |
+| [2508.20324](../reports/paper-2508.20324/report.md), does not link its code | Yes | 17 of 19 | 59.9% | 58.3% | 0 | Yes, and too close to say who wins | 0.047 | 9.1 |
+| [2503.09516](../reports/paper-2503.09516/report.md), never used before | Yes | 16 of 17 | 25.8% | 32.0% | 3 | No | 0.051 | 11.8 |
+| [1711.05101](../reports/paper-1711.05101/report.md), an optimizer from 2017 | Yes | 14 of 14 | error 1.56 | error 0.005 | 0 | No | 0.015 | 2.9 |
+
+The percentages are right answers. For the optimizer the number is an error, so lower is better. The judge of the tests dismissed one test in the first and third papers, and two in the second.
+
+![The start of a paper report](images/report-paper.png)
+
+![What it implemented, how, and the results](images/report-results.png)
+
+![The code that the agent wrote](images/report-code.png)
+
+**Observations.**
+
+- **It finishes every paper, but only 1 of 4 comparisons is fair.** The code does what the plan asks: 65 of 70 hidden tests pass. The weak point is now the design of the small experiment.
+- **The main idea is harder than a side idea.** On the course paper, the agent used to implement only the vote, and it looked good (52.7% against 43.9%). Now it trains the small model with the steps of the teacher, as the paper does. This is the right task, and the tiny model does not learn it well.
+- **The agent found the problems of two papers by itself:** in 2503.09516 the questions of the test were also in the training, and the baseline learned from the right answers. Its report says that the method did not win.
+- **It did not see the problem of the optimizer.** Both sides use the same decay value, and that value is much stronger in the method. The paper searches the best value for each side. All the tests passed, so passing tests is not enough.
+- **Our tool can make the agent say something false.** It said that the code of the authors of the optimizer was not there. The file exists, but our tool did not list `.lua` files. Now it lists them, and it also says when other files exist.
+- **The comparison of two papers has one mistake.** The answer says that ignoring the retrieved text in the training is special to Search-R1. ReSearch does it too. Every quote was real, but no quote can show that something is missing in the other paper.
+- **A second correction can make the code worse.** On the course paper the method went from 31% to 10.5%. Now the agent keeps the version with the fewest failures in the checks, and never chooses by the score of the method. It also ignores "problems" that ask for no change. These two changes came after the 4 runs, so the table does not include them.
+- **DeepSeek sometimes thinks until its limit and says nothing.** This stopped 3 of the first 5 plans. Now it gets one more chance without thinking, and the 3 plans finished.
+- **The pictures found three errors that the tests did not see.** A report with the word `<search>` was cut, a formula with `||` broke its table, and the numbers of the table were hidden on the right. The three are corrected.
+- One run of each case shows what works, not how often.
 
 ## Common procedure
 
@@ -713,7 +833,7 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 **Files.** `results/*.csv` has one row per run (numbers only). `results/comparison-*.csv` has the summaries, `results/spending.csv` the money, and [PROMPTS.md](PROMPTS.md) the exact prompts.
 
-**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$5.80 of 8 ([detail](../results/spending.csv)).
+**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$6.50 of 8 ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 
@@ -736,3 +856,4 @@ The numbers above come from the corrected runs. Their money is still counted in 
 - The answers that code cannot decide are scored by the same model that wrote them.
 - Seconds per run depend on how many tests ran at the same time.
 - Results are for one model and one provider.
+- Each paper of Experiment 25 has one run, and we judged the comparisons ourselves.

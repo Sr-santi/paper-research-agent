@@ -1,0 +1,678 @@
+{
+ "setup": {
+  "task": "paper",
+  "input": "1711.05101",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.15
+ },
+ "usd": 0.014589626,
+ "calls": 28,
+ "stages": {
+  "read": {
+   "usd": 0.00130885,
+   "seconds": 11.37430191040039
+  },
+  "look at the code": {
+   "usd": 0.0020561600000000005,
+   "seconds": 34.82287573814392
+  },
+  "plan": {
+   "usd": 0.007110511999999999,
+   "seconds": 81.22779417037964
+  },
+  "write hidden tests": {
+   "usd": 0.0008824000000000002,
+   "seconds": 7.458115100860596
+  },
+  "implement": {
+   "usd": 0.0024054040000000016,
+   "seconds": 27.153813123703003
+  },
+  "check": {
+   "usd": 0.00023469999999999915,
+   "seconds": 3.892799139022827
+  },
+  "report": {
+   "usd": 0.0005915999999999994,
+   "seconds": 4.980794906616211
+  }
+ },
+ "events": [
+  {
+   "at": 0.0,
+   "stage": "read",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 1.8,
+   "stage": "read",
+   "text": "Decoupled Weight Decay Regularization: 6,574 words",
+   "usd": 0.0
+  },
+  {
+   "at": 11.4,
+   "stage": "read",
+   "text": "finished in 11 s",
+   "usd": 0.00131
+  },
+  {
+   "at": 11.4,
+   "stage": "look at the code",
+   "text": "started",
+   "usd": 0.00131
+  },
+  {
+   "at": 13.5,
+   "stage": "look at the code",
+   "text": "search: AdamW Decoupled Weight Decay Regularization (0 found)",
+   "usd": 0.00138
+  },
+  {
+   "at": 14.6,
+   "stage": "look at the code",
+   "text": "search: 1711.05101 (0 found)",
+   "usd": 0.00138
+  },
+  {
+   "at": 16.5,
+   "stage": "look at the code",
+   "text": "list: loshchil/AdamW-and-SGDW (0 found)",
+   "usd": 0.00144
+  },
+  {
+   "at": 17.4,
+   "stage": "look at the code",
+   "text": "list: GLambard/AdamW_Keras (0 found)",
+   "usd": 0.00144
+  },
+  {
+   "at": 19.9,
+   "stage": "look at the code",
+   "text": "open: github:loshchil/AdamW-and-SGDW/README.md: AdamW SGDW implementation code (1 found)",
+   "usd": 0.00151
+  },
+  {
+   "at": 20.7,
+   "stage": "look at the code",
+   "text": "open: github:GLambard/AdamW_Keras/AdamW.py: weight decay (1 found)",
+   "usd": 0.00151
+  },
+  {
+   "at": 22.5,
+   "stage": "look at the code",
+   "text": "list: sgugger/Adam-experiments (0 found)",
+   "usd": 0.00176
+  },
+  {
+   "at": 23.4,
+   "stage": "look at the code",
+   "text": "list: Yagami123/Caffe-AdamW-AdamWR (0 found)",
+   "usd": 0.00176
+  },
+  {
+   "at": 25.2,
+   "stage": "look at the code",
+   "text": "open: github:Yagami123/Caffe-AdamW-AdamWR/adamwr_solver.cpp: weight decay schedule multiplier restart (1 found)",
+   "usd": 0.00184
+  },
+  {
+   "at": 26.0,
+   "stage": "look at the code",
+   "text": "open: github:Yagami123/Caffe-AdamW-AdamWR/README.md: AdamW (1 found)",
+   "usd": 0.00184
+  },
+  {
+   "at": 28.2,
+   "stage": "look at the code",
+   "text": "search: user:loshchil AdamW (0 found)",
+   "usd": 0.00208
+  },
+  {
+   "at": 29.1,
+   "stage": "look at the code",
+   "text": "search: AdamW lua optim adam.lua sgdlossles weight decay decoupled torch (0 found)",
+   "usd": 0.00208
+  },
+  {
+   "at": 30.9,
+   "stage": "look at the code",
+   "text": "open: github:loshchil/AdamW-and-SGDW/UPDATETORCHFILES/readme.txt: adam.lua (1 found)",
+   "usd": 0.00215
+  },
+  {
+   "at": 32.5,
+   "stage": "look at the code",
+   "text": "list: pytorch/pytorch (0 found)",
+   "usd": 0.00215
+  },
+  {
+   "at": 34.4,
+   "stage": "look at the code",
+   "text": "open: github:sgugger/Adam-experiments/utils.py: AdamW weight decay (1 found)",
+   "usd": 0.00247
+  },
+  {
+   "at": 35.2,
+   "stage": "look at the code",
+   "text": "open: github:sgugger/Adam-experiments/README.md: AdamW (1 found)",
+   "usd": 0.00247
+  },
+  {
+   "at": 36.1,
+   "stage": "look at the code",
+   "text": "list: loshchil/AdamW-and-SGDW (0 found)",
+   "usd": 0.00262
+  },
+  {
+   "at": 38.1,
+   "stage": "look at the code",
+   "text": "search: \"adam.lua\" AdamW sgdlossles weight decay decoupled (0 found)",
+   "usd": 0.00269
+  },
+  {
+   "at": 46.2,
+   "stage": "look at the code",
+   "text": "GLambard/AdamW_Keras, 7 files opened",
+   "usd": 0.00337
+  },
+  {
+   "at": 46.2,
+   "stage": "look at the code",
+   "text": "finished in 35 s",
+   "usd": 0.00337
+  },
+  {
+   "at": 46.2,
+   "stage": "plan",
+   "text": "started",
+   "usd": 0.00337
+  },
+  {
+   "at": 110.7,
+   "stage": "plan",
+   "text": "plan: Implement the paper's decoupled weight-decay update (AdamW, Algorithm 2) and its L2-coupled twin (Adam) as two optimizers that differ only in where the weight decay enters, and test on a tiny synthetic regression problem whether AdamW's decoupled decay gives a lower weight norm at equal loss.",
+   "usd": 0.0089
+  },
+  {
+   "at": 114.1,
+   "stage": "plan",
+   "text": "5 unclear points in the contract, sent back",
+   "usd": 0.00915
+  },
+  {
+   "at": 127.4,
+   "stage": "plan",
+   "text": "finished in 81 s",
+   "usd": 0.01048
+  },
+  {
+   "at": 127.4,
+   "stage": "write hidden tests",
+   "text": "started",
+   "usd": 0.01048
+  },
+  {
+   "at": 134.9,
+   "stage": "write hidden tests",
+   "text": "finished in 7 s",
+   "usd": 0.01136
+  },
+  {
+   "at": 135.2,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.01136
+  },
+  {
+   "at": 146.6,
+   "stage": "implement",
+   "text": "wrote method.py (126 lines)",
+   "usd": 0.01254
+  },
+  {
+   "at": 146.6,
+   "stage": "implement",
+   "text": "wrote experiment.py (56 lines)",
+   "usd": 0.01254
+  },
+  {
+   "at": 147.7,
+   "stage": "implement",
+   "text": "ran 'cd . && time python experiment.py --seed 0': exit code 127",
+   "usd": 0.01274
+  },
+  {
+   "at": 148.8,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.01278
+  },
+  {
+   "at": 152.6,
+   "stage": "implement",
+   "text": "ran 'python -c \" from method import * print(adamw_step([1.0],[0.0],[0.0],[0.0],1,0.001,0.1,0.9,': exit code 0",
+   "usd": 0.01309
+  },
+  {
+   "at": 156.6,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01342
+  },
+  {
+   "at": 157.8,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 && python experiment.py --seed 3 && cat results.json': exit code 0",
+   "usd": 0.01349
+  },
+  {
+   "at": 159.0,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 >/dev/null && cat results.json': exit code 0",
+   "usd": 0.01355
+  },
+  {
+   "at": 162.3,
+   "stage": "implement",
+   "text": "finished in 27 s",
+   "usd": 0.01376
+  },
+  {
+   "at": 164.6,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.01376
+  },
+  {
+   "at": 168.5,
+   "stage": "check",
+   "text": "finished in 4 s",
+   "usd": 0.014
+  },
+  {
+   "at": 168.5,
+   "stage": "check",
+   "text": "14 of 14 hidden tests passed, 0 tests judged wrong, experiment ran, 0 problems in the comparison",
+   "usd": 0.014
+  },
+  {
+   "at": 168.7,
+   "stage": "report",
+   "text": "started",
+   "usd": 0.014
+  },
+  {
+   "at": 173.6,
+   "stage": "report",
+   "text": "finished in 5 s",
+   "usd": 0.01459
+  }
+ ],
+ "paper": {
+  "answer": "The paper proposes decoupled weight decay (SGDW and AdamW), which applies the weight decay term directly to the parameters rather than adding it to the loss gradient, recovering the original weight decay formulation for adaptive gradient optimizers.",
+  "problem": "L2 regularization and weight decay are equivalent for plain SGD (with lambda' = lambda/alpha) but not for adaptive gradient methods like Adam, where the L2 gradient is rescaled by the adaptive preconditioner so that parameters with historically large gradients are regularized less; common library Adam therefore generalizes worse than SGD with momentum, and learning rate and regularization strength are entangled.",
+  "method": [
+   "Standard SGD with weight decay: theta_{t+1} = (1 - lambda) * theta_t - alpha * grad f_t(theta_t). Show equivalence to L2 regularization on f_t(theta) + (lambda'/2)||theta||^2 with lambda' = lambda/alpha.",
+   "For adaptive optimizers with update theta_{t+1} = theta_t - alpha * M_t * grad f_t(theta_t) and M_t != k*I, prove no L2 coefficient lambda' makes L2 regularization equivalent to decay: L2 gives theta_{t+1} = theta_t - alpha*lambda'*M_t*theta_t - alpha*M_t*grad f, while decay gives (1-lambda)*theta_t - alpha*M_t*grad f.",
+   "For a fixed diagonal preconditioner M_t = diag(s)^(-1), show weight decay equals a scale-adjusted L2 loss f_t(theta) + (lambda'/(2*alpha)) * ||theta * sqrt(s)||^2 with lambda' = lambda/alpha, i.e. regularization proportional to sqrt(s_i) per parameter.",
+   "SGDW (Algorithm 1): g_t = grad f_t(theta_{t-1}) + lambda*theta_{t-1}; eta_t = SetScheduleMultiplier(t); m_t = beta1*m_{t-1} + eta_t*alpha*g_t; theta_t = theta_{t-1} - m_t - eta_t*lambda*theta_{t-1}.",
+   "AdamW (Algorithm 2): g_t = grad f_t(theta_{t-1}) + lambda*theta_{t-1}; m_t = beta1*m_{t-1} + (1-beta1)*g_t; v_t = beta2*v_{t-1} + (1-beta2)*g_t^2; mhat_t = m_t/(1-beta1^t); vhat_t = v_t/(1-beta2^t); eta_t = SetScheduleMultiplier(t); theta_t = theta_{t-1} - eta_t*(alpha*mhat_t/(sqrt(vhat_t) + epsilon) + lambda*theta_{t-1}) with element-wise operations, defaults alpha=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8.",
+   "Normalized weight decay: replace lambda by lambda = lambda_norm * sqrt(b/(B*T)), where b is batch size, B total number of training points, T total epochs (in a restart, T is the epochs of the current restart); lambda_norm is the weight decay for a single batch pass.",
+   "Cosine annealing schedule for the multiplier: eta_t = eta_min + 0.5*(eta_max - eta_min)*(1 + cos(pi*T_cur/T_i)); with eta_max=1, eta_min=0 this becomes eta_t = 0.5 + 0.5*cos(pi*T_cur/T_i), where T_cur is epochs since last restart and T_i the current run length.",
+   "Warm restarts (AdamWR/SGDWR): when T_cur reaches T_i, reset T_cur=0 and multiply T_i by T_mult (e.g. T_mult=2); start T_i at roughly 1%-10% of the total budget; the solution just before each restart (eta_t=0) is the recommended one.",
+   "Evaluation setup: 26 2x64d ResNet (11.6M parameters) and 26 2x96d ResNet (25.6M) with Shake-Shake regularization on CIFAR-10, batch size 128, standard data augmentation; ImageNet32x32 (1.2M 32x32 images) as second dataset; 100-epoch learning-rate/weight-decay grid searches followed by 1800-epoch runs at alpha=0.001."
+  ],
+  "recipes": [
+   {
+    "result": "15% relative improvement in test error for AdamW over Adam",
+    "how": "26 2x96d ResNet on CIFAR-10 (and ImageNet32x32) trained with AdamW (decoupled weight decay + cosine annealing) at the default Adam learning rate 0.001, compared against standard Adam with L2 regularization; the same gap observed at both datasets and with AdamWR+normalized weight decay."
+   },
+   {
+    "result": "15% relative improvement in test error cited from figures 2 and 3",
+    "how": "AdamW vs Adam on CIFAR-10 and ImageNet32x32 over 100 to 1800 epochs with fixed, step-drop and cosine-annealing learning rate schedules, 26 2x64d/2x96d ResNets, batch size 128."
+   },
+   {
+    "result": "AdamWR up to 10x faster anytime performance than AdamW",
+    "how": "Warm restarts with T_0 = 100 epochs and T_mult = 2 applied to AdamW with normalized weight decay; speedup measured at the first restart on CIFAR-10 and ImageNet32x32."
+   },
+   {
+    "result": "Optimal normalized weight decay lambda_norm of 0.025-0.05 and nearly the same across datasets",
+    "how": "Using lambda = lambda_norm * sqrt(b/(B*T)); best lambda_norm values on CIFAR-10 were nearly optimal for ImageNet32x32 and very similar for SGDW and AdamW, whereas raw lambda for ImageNet32x32 would have been about 5x too large."
+   },
+   {
+    "result": "AdamW and Adam differed by far less on image data than Adam's L2 baseline",
+    "how": "SGDW/AdamW hyperparameter grid over learning rate and weight decay showed SGD L2's optimal basin lies on the diagonal (coupled), while SGDW/AdamW showed a separable basin allowing fixed learning rate with only weight decay tuned."
+   },
+   {
+    "result": "Improved on EEG classification comparisons: 73.68% vs 71.37% on Deep4Net and 72.04% vs 61.34% on ResNet",
+    "how": "Reported by Völker et al. (2018) comparing AdamW with the same hyperparameter setting as Adam on error-related EEG signals."
+   }
+  ],
+  "limits": [
+   "Experiments are restricted mainly to image classification (CIFAR-10, CIFAR-100, ImageNet32x32) with ResNet/Shake-Shake; broader tasks where regularization matters remain to be verified.",
+   "Weight decay is not proven superior for non-adaptive optimizers beyond equivalence to L2 regularization.",
+   "The square-root normalized weight decay lambda_norm*sqrt(b/(B*T)) is only one heuristic among possible scaling rules, informed by few experiments.",
+   "Theoretical justification for general adaptive optimizers relies on Proposition 3 (fixed preconditioner) and on Aitchison's Bayesian filtering view, not on a proof for practical changing preconditioners.",
+   "No theoretical guarantee that decoupled weight decay converges faster or to better minima than L2 regularization."
+  ],
+  "learned": [
+   "For adaptive optimizers, regularization applied inside the gradient (L2) is rescaled per parameter by the preconditioner, so its effective strength differs from a direct parameter decay step.",
+   "Coupling of learning rate and weight decay in L2 regularization makes hyperparameter grids diagonal; decoupling the two creates a more separable search space.",
+   "Optimal weight decay shrinks with total training budget; normalizing by sqrt(batch size / (total points * epochs)) makes lambda_norm transferable across budgets and datasets.",
+   "Learning rate multipliers such as cosine annealing and warm restarts are beneficial for Adam as well as SGD, not only for SGD.",
+   "When comparing variants, controlling for training loss (not just final epochs) separates convergence speed from generalization."
+  ],
+  "claims": [
+   {
+    "claim": "L2 regularization and weight decay are equivalent for standard SGD with lambda' = lambda/alpha.",
+    "doc": "arxiv:1711.05101",
+    "quote": "Standard SGD with base learning rate alpha executes the same steps on batch loss functions"
+   },
+   {
+    "claim": "The equivalence of L2 and weight decay breaks for adaptive gradient algorithms.",
+    "doc": "arxiv:1711.05101",
+    "quote": "The two techniques can be made equivalent for SGD by a reparameterization of the weight decay factor based on the learning rate; however, as is often overlooked, this is not the case for Adam."
+   },
+   {
+    "claim": "With L2 regularization in Adam, weights with large historical gradients are regularized less.",
+    "doc": "arxiv:1711.05101",
+    "quote": "when combined with adaptive gradients, L2 regularization leads to weights with large historic parameter and/or gradient amplitudes being regularized less than they would be when using weight decay."
+   },
+   {
+    "claim": "Decoupled weight decay substantially improves Adam's generalization relative to L2 regularization.",
+    "doc": "arxiv:1711.05101",
+    "quote": "we show that Adam generalizes substantially better with decoupled weight decay than with L2 regularization, achieving 15% relative improvement in test error"
+   },
+   {
+    "claim": "The improvement holds across datasets, training budgets and learning rate schedules.",
+    "doc": "arxiv:1711.05101",
+    "quote": "this holds true for various image recognition datasets (CIFAR-10 and ImageNet32x32), training budgets (ranging from 100 to 1800 epochs), and learning rate schedules (fixed, drop-step, and cosine annealing"
+   },
+   {
+    "claim": "Decoupling makes learning rate and weight decay hyperparameters more independent.",
+    "doc": "arxiv:1711.05101",
+    "quote": "We also demonstrate that our decoupled weight decay renders the optimal settings of the learning rate and the weight decay factor much more independent, thereby easing hyperparameter optimization"
+   },
+   {
+    "claim": "The optimal weight decay decreases as the number of training updates grows.",
+    "doc": "arxiv:1711.05101",
+    "quote": "the larger the runtime/number of batch passes to be performed, the smaller the optimal weight decay."
+   },
+   {
+    "claim": "Normalized weight decay stabilizes the hyperparameter across training budgets.",
+    "doc": "arxiv:1711.05101",
+    "quote": "we propose to reduce this dependence by normalizing the values of weight decay."
+   },
+   {
+    "claim": "Cosine annealing with warm restarts improves Adam's anytime performance.",
+    "doc": "arxiv:1711.05101",
+    "quote": "AdamWR greatly sped up AdamW on CIFAR-10 and ImageNet32x32, up to a factor of 10"
+   },
+   {
+    "claim": "Adam's results are limited to image classification and should be verified more widely.",
+    "doc": "arxiv:1711.05101",
+    "quote": "Our results obtained on image classification datasets must be verified on a wider range of tasks, especially ones where the use of regularization is expected to be important."
+   }
+  ],
+  "title": "Decoupled Weight Decay Regularization",
+  "url": "https://arxiv.org/abs/1711.05101",
+  "date": "2017-11-14",
+  "links": [
+   "GLambard/AdamW_Keras",
+   "Yagami123/Caffe-AdamW-AdamWR",
+   "loshchil/AdamW-and-SGDW",
+   "pytorch/pytorch",
+   "sgugger/Adam-experiments",
+   "xgastaldi/shake-shake"
+  ]
+ },
+ "code": {
+  "answer": "The linked author repository loshchil/AdamW-and-SGDW appears as a copy of the Shake-Shake code and contains only README, a datasets README and a readme telling users to copy adam.lua and sgd.lua from UPDATETORCHFILES into Torch's optim directory, but those optimizer files are not retrievable, so the authors' implementation itself is not inspectable. The actual method code comes from third-party ports: a Keras AdamW and a Caffe AdamW/AdamWR solver.",
+  "repo": "GLambard/AdamW_Keras",
+  "license": "unknown",
+  "map": [
+   {
+    "idea": "AdamW update with decoupled weight decay (Algorithm 2)",
+    "file": "GLambard/AdamW_Keras/AdamW.py",
+    "how": "Bias-corrected Adam step p_t = p - eta_t*(lr_t*m_t/(sqrt(v_t)+eps)) followed by a separate subtraction of eta_t*w_d*p, i.e. decay applied outside the gradient and not inside v_t"
+   },
+   {
+    "idea": "Bias correction folded into the learning rate",
+    "file": "GLambard/AdamW_Keras/AdamW.py",
+    "how": "lr_t = lr * sqrt(1-beta2^t)/(1-beta1^t) is computed once and multiplied by uncorrected m_t, instead of forming mhat_t and vhat_t separately"
+   },
+   {
+    "idea": "Normalized weight decay lambda = lambda_norm*sqrt(b/(B*T))",
+    "file": "GLambard/AdamW_Keras/AdamW.py",
+    "how": "w_d = weight_decay*sqrt(batch_size/(samples_per_epoch*epochs)) is recomputed at every update from three constructor arguments rather than being passed pre-normalized"
+   },
+   {
+    "idea": "Schedule multiplier eta_t (SetScheduleMultiplier)",
+    "file": "GLambard/AdamW_Keras/AdamW.py",
+    "how": "Hard-coded eta_t = 1. for simple AdamW; the docstring notes it could be fixed, decayed or used for warm restarts (AdamWR 'to come'), which is not implemented"
+   },
+   {
+    "idea": "Learning-rate decay option",
+    "file": "GLambard/AdamW_Keras/AdamW.py",
+    "how": "A Keras-style inverse-time decay lr*(1/(1+decay*iterations)) is applied in addition to the paper's eta_t scheme"
+   },
+   {
+    "idea": "AdamWR cosine schedule with warm restarts (eta_t = 0.5+0.5cos(pi*T_cur/T_i), T_i *= T_mult)",
+    "file": "Yagami123/Caffe-AdamW-AdamWR/adamwr_solver.cpp",
+    "how": "Computes index = floor(log(floor(iter_/cosine_decay_steps)+1)/log(cosine_decay_mult)), sums T_pre = T_i-1 steps of the geometric restart lengths, then T_cur = iter_ - T_pre, T_i = mult^index * cosine_decay_steps, yita = 0.5+0.5*cos(pi*T_cur/T_i)"
+   },
+   {
+    "idea": "AdamW with eta_t applied to both the adaptive term and the decay term",
+    "file": "Yagami123/Caffe-AdamW-AdamWR/adamwr_solver.cpp",
+    "how": "CPU path forms diff = eta*(lr*correction*m/(sqrt(v)+delta) + local_decay*theta) via caffe_cpu_scale, caffe_axpy, caffe_cpu_scale; the CUDA kernel does the same per element"
+   },
+   {
+    "idea": "AdamW without restarts (fixed eta_t=1)",
+    "file": "Yagami123/Caffe-AdamW-AdamWR/adamwr_solver.cpp",
+    "how": "with_restart=false leaves yita = 1, so weight_decay is applied directly without the paper's sqrt(b/(B*T)) normalization"
+   }
+  ],
+  "differences": [
+   "The linked author repo does not ship adam.lua/sgd.lua in the retrievable tree, so the paper's exact SGDW/AdamW code and its SGDW-with-zeroth-power normalization cannot be checked against it.",
+   "GLambard/AdamW_Keras applies eta_t=1 always: no cosine annealing and no warm restarts (AdamWR/SGDWR are not implemented), whereas the paper describes AdamWR as part of the method.",
+   "GLambard/AdamW_Keras stores and multiplies the bias correction into the learning rate (lr_t*uncorrected m_t/(sqrt(v_t)+eps)) and never divides v_t by (1-beta2^t), unlike the paper's mhat_t/sqrt(vhat_t) formulation.",
+   "GLambard/AdamW_Keras adds an extra Keras inverse-time 'decay' on the learning rate, a mechanism absent from the paper.",
+   "GLambard/AdamW_Keras passes batch_size, samples_per_epoch and epochs as optimizer constructor arguments and re-derives the normalized weight decay inside get_updates, an interface choice not described in the paper.",
+   "Yagami123/Caffe-AdamW-AdamWR implements only AdamW/AdamWR, not SGDW, and offers no normalization of weight decay by batch size and epochs.",
+   "Yagami123/Caffe-AdamW-AdamWR counts restarts in iterations (cosine_decay_steps as iteration count, 'cosine_decay_mult' as T_mult) where the paper describes T_cur and T_i in epochs.",
+   "sgugger/Adam-experiments does not implement the optimizer; it relies on fastai's TrainingPhase with wd_loss=False for decoupled decay."
+  ],
+  "claims": [
+   {
+    "claim": "Keras AdamW multiplies the bias correction into the learning rate instead of normalizing the moments",
+    "doc": "github:GLambard/AdamW_Keras/AdamW.py",
+    "quote": "lr_t = lr * (K.sqrt(1. - K.pow(self.beta_2, t)) / (1. - K.pow(self.beta_1, t)))"
+   },
+   {
+    "claim": "Keras AdamW fixes the schedule multiplier to one",
+    "doc": "github:GLambard/AdamW_Keras/AdamW.py",
+    "quote": "Schedule multiplier eta_t = 1 for simple AdamW According to the AdamW paper, eta_t can be fixed, decay, or also be used for warm restarts"
+   },
+   {
+    "claim": "Keras AdamW normalizes weight decay with batch size and number of samples and epochs",
+    "doc": "github:GLambard/AdamW_Keras/AdamW.py",
+    "quote": "w_d = self.weight_decay*K.sqrt(self.batch_size/(self.samples_per_epoch*self.epochs))"
+   },
+   {
+    "claim": "Keras AdamW applies the decay term to the parameter outside the adaptive step",
+    "doc": "github:GLambard/AdamW_Keras/AdamW.py",
+    "quote": "p_t = p_t - eta_t*(w_d*p)"
+   },
+   {
+    "claim": "Caffe AdamWR computes the restart index from the iteration count and the multiplier",
+    "doc": "github:Yagami123/Caffe-AdamW-AdamWR/adamwr_solver.cpp",
+    "quote": "const int index = std::floor( std::log(std::floor(this->iter_ / cosine_decay_steps) + 1) / log(cosine_decay_mult));"
+   },
+   {
+    "claim": "Caffe AdamWR applies the cosine schedule multiplier to the sum of the adaptive step and the decay term",
+    "doc": "github:Yagami123/Caffe-AdamW-AdamWR/adamwr_solver.cpp",
+    "quote": "caffe_axpy(N, local_decay, net_params[param_id]->cpu_data(), val_t->mutable_cpu_data()); // Y = yita * X caffe_cpu_scale(N, yita, val_t->cpu_data(), net_params[param_id]->mutable_cpu_diff());"
+   }
+  ]
+ },
+ "pack": null,
+ "spec": {
+  "answer": "Implement the paper's decoupled AdamW update and its L2-coupled Adam twin as two optimizers differing only in where weight decay enters, and test on a tiny synthetic linear regression whether decoupled decay shrinks the parameter norm more at comparable loss.",
+  "functions": [
+   {
+    "signature": "def adamw_step(theta: list, grad: list, m: list, v: list, t: int, alpha: float, lambda_wd: float, beta1: float, beta2: float, eps: float, eta: float) -> tuple",
+    "behaviour": "Performs one AdamW (Algorithm 2) update element-wise and returns (theta_new, m_new, v_new) as three new lists of floats; it never mutates any input. Lists theta, grad, m and v must have equal length; otherwise ValueError is raised. Empty lists are allowed and return ([], [], []). Numbers in the lists may be int or float and are converted to float for computation; output elements are floats. t must be an integer >= 1; t < 1 raises ValueError. Formula element-wise: g = grad + lambda_wd*theta; m_new = beta1*m + (1-beta1)*g; v_new = beta2*v + (1-beta2)*g*g; mhat = m_new/(1-beta1**t); vhat = v_new/(1-beta2**t); theta_new = theta - eta*(alpha*mhat/(sqrt(vhat)+eps) + lambda_wd*theta). Example: adamw_step([1.0],[0.0],[0.0],[0.0],1,0.001,0.1,0.9,0.999,1e-8,1.0) returns theta_new approximately [0.8990000001], m_new=[0.01], v_new=[1e-5]."
+   },
+   {
+    "signature": "def adam_l2_step(theta: list, grad: list, m: list, v: list, t: int, alpha: float, lambda_wd: float, beta1: float, beta2: float, eps: float, eta: float) -> tuple",
+    "behaviour": "L2-coupled Adam baseline: same arguments, validation, non-mutation and return shape as adamw_step, but weight decay is added only to the gradient and no separate decay term is subtracted. Lists theta, grad, m and v must have equal length or ValueError is raised; t < 1 raises ValueError; empty lists return ([], [], []); int list elements are accepted and outputs are floats. Formula element-wise: g = grad + lambda_wd*theta; m_new = beta1*m + (1-beta1)*g; v_new = beta2*v + (1-beta2)*g*g; mhat = m_new/(1-beta1**t); vhat = v_new/(1-beta2**t); theta_new = theta - eta*alpha*mhat/(sqrt(vhat)+eps). Example: adam_l2_step([1.0],[0.0],[0.0],[0.0],1,0.001,0.1,0.9,0.999,1e-8,1.0) returns theta_new approximately [0.9990000001], m_new=[0.01], v_new=[1e-5]. The only behavioral difference from adamw_step is the absence of the extra -eta*lambda_wd*theta term."
+   },
+   {
+    "signature": "def train_model(x: list, y: list, theta_init: list, steps: int, batch_size: int, alpha: float, lambda_wd: float, beta1: float, beta2: float, eps: float, eta: float, decoupled: bool, seed: int) -> dict",
+    "behaviour": "Fits the linear model y_hat = theta[0] + theta[1]*x. x and y are paired by index: point i is (x[i], y[i]); len(x) must equal len(y) or ValueError is raised. theta_init must have exactly two numbers, read positionally as [intercept, slope], or ValueError is raised; it is copied into a new list of floats and never mutated. x and y are not mutated. steps is the number of minibatch update iterations; steps must be >= 0 and batch_size must be >= 1 when len(x) > 0, otherwise ValueError. At each update iteration: if len(x) == 0 no update is performed; if batch_size >= len(x), all points in original index order are one minibatch; otherwise numpy.random.default_rng(seed).permutation(len(x)) is drawn fresh at every step and the first min(batch_size, len(x)) indices form that step's minibatch (so it reshuffles each step, not once per epoch). Each minibatch is trained with adamw_step if decoupled is True and adam_l2_step if decoupled is False. If steps == 0 or len(x) == 0, theta remains the copied theta_init. The returned dict has keys 'theta' (list of floats), 'loss' (final mean squared error over all provided data points, not the last minibatch; 0.0 when len(x)==0) and 'theta_norm' (math.sqrt(sum(v*v for v in theta)) as float). NaN or infinity in data or parameters is propagated through ordinary arithmetic into loss/theta_norm; no exception is raised for NaN/inf results. Example: train_model([0.0,1.0,2.0,3.0],[0.0,1.0,2.0,3.0],[0.0,0.0],50,4,0.01,0.1,0.9,0.999,1e-8,1.0,True,0) returns a dict whose 'theta' is a list of floats near [0.0,1.0], with the exact values depending on the optimizer updates."
+   },
+   {
+    "signature": "def cosine_eta(t: int, T_i: int, eta_min: float, eta_max: float) -> float",
+    "behaviour": "Returns the cosine-annealing multiplier eta_t = eta_min + 0.5*(eta_max-eta_min)*(1 + math.cos(math.pi*t/T_i)) as a float. T_i must be > 0; T_i <= 0 raises ValueError. The formula is evaluated for any numeric t without clamping or rounding; for t=0 it returns eta_max and for t=T_i it returns eta_min (up to floating-point evaluation of math.cos(math.pi)), and for t outside [0, T_i] it still returns the formula value (for example t=2*T_i returns eta_max again). Inputs are not mutated. Example: cosine_eta(0,10,0.0,1.0) = 1.0, cosine_eta(10,10,0.0,1.0) = 0.0, cosine_eta(5,10,0.0,1.0) = 0.5."
+   }
+  ],
+  "experiment": "Synthetic linear regression: 64 points with x drawn uniformly from [-2,2] and y = 1.0 + 2.0*x + small Gaussian noise using a fixed numpy seed, model y_hat = theta[0] + theta[1]*x, 300 full-batch update steps with alpha=0.05, lambda_wd=0.05, beta1=0.9, beta2=0.999, eps=1e-8, eta=1.0. Method uses adamw_step (decoupled weight decay); baseline uses adam_l2_step (identical except weight decay is folded into the gradient only). Both use the same seed, steps, learning rate, regularization strength and full batch. Measure final training MSE over all data and the Euclidean norm of the final theta for each optimizer.",
+  "results": {
+   "mse": "final training mean squared error of the decoupled AdamW run; lower is better",
+   "theta_norm": "Euclidean norm of the final theta from the decoupled AdamW run; smaller means stronger effective shrinkage at the same loss",
+   "baseline_mse": "final training mean squared error of the L2-coupled Adam baseline; lower is better",
+   "baseline_theta_norm": "Euclidean norm of the final theta from the L2-coupled Adam baseline"
+  },
+  "compare": [
+   "theta_norm",
+   "baseline_theta_norm"
+  ],
+  "simplified": [
+   "Tiny synthetic 1-D linear regression instead of ResNet on CIFAR-10/ImageNet32x32",
+   "Two parameters instead of 11.6M-25.6M",
+   "Fixed schedule multiplier eta_t = 1; cosine annealing and warm restarts are implemented but not used in the comparison",
+   "No normalized weight decay by sqrt(b/(B*T))",
+   "Full batch of 64 points instead of batch size 128 over 1800 epochs"
+  ],
+  "expected": "The paper argues that decoupled decay is effectively stronger under adaptive preconditioning than L2 folded into the gradient. We expect the AdamW run to reach a smaller theta_norm than the L2-coupled Adam run at comparable or slightly better training MSE on the synthetic regression."
+ },
+ "notes": {
+  "answer": "Implemented AdamW (decoupled weight decay, Algorithm 2), the L2-coupled Adam baseline step, a minibatch linear-regression trainer with per-step reshuffling, and the cosine-annealing multiplier; the experiment compares final MSE and parameter norm of both optimizers on a synthetic noisy line.",
+  "how": [
+   "Kept the two step functions sharing one moment/bias-correction helper so the only difference is the extra -eta*lambda_wd*theta term, matching the contract exactly (verified against both worked examples).",
+   "Used a single numpy.random.default_rng(seed) created once and called permutation(len(x)) at every step, since the contract stresses 'reshuffles each step, not once per epoch' (a fresh RNG per step would repeat the same order).",
+   "Validated inputs with ValueError for mismatched list lengths, length != 2 theta_init, t < 1, T_i <= 0, negative steps and batch_size < 1 on non-empty data; empty data and steps=0 return the copied theta_init with loss 0.0.",
+   "Left decay, gradient and loss arithmetic unguarded so NaN/inf propagate as the contract requires, and never mutated x, y, theta_init or the step-function inputs.",
+   "Fixed the experiment hyperparameters exactly as specified (64 points, full batch, 300 steps, alpha=0.05, lambda_wd=0.05, eta=1.0) and did not tune them, even though the result favours the baseline on MSE."
+  ],
+  "problems": [
+   "The decoupled run has a much worse training MSE than the L2-coupled baseline (1.67 vs 0.0048 at seed 0) because with eta=1 and lambda_wd=0.05 the explicit decay term acts every step and pins theta near alpha/lambda ~ 0.1; the requested comparison (smaller theta_norm, 1.19 vs 2.20) does hold, but the paper's expectation of 'comparable or slightly better MSE' is not reproduced at these settings.",
+   "The contract's train_model example says theta ends 'near [0.0, 1.0]' for alpha=0.01, lambda_wd=0.1, 50 steps, but the stated update formula mathematically drives both parameters to ~alpha/lambda = 0.1 (I get ~0.097); I followed the formula, so a test asserting the example's loose prose value would fail.",
+   "Only a single full-batch seed pair is evaluated and the permutation path for batch_size < len(x) is not exercised by the experiment."
+  ]
+ },
+ "checks": {
+  "test_adamw_step_contract_example": null,
+  "test_adam_l2_step_contract_example": null,
+  "test_decoupled_vs_l2_only_differs_by_extra_decay_term": null,
+  "test_both_steps_do_not_mutate_inputs_and_return_floats": null,
+  "test_both_steps_empty_lists_return_empty": null,
+  "test_both_steps_validate_lengths_and_t": null,
+  "test_both_steps_hand_t_ge_1_and_second_step_values": null,
+  "test_cosine_eta_endpoints_and_midpoint": null,
+  "test_cosine_eta_invalid_T_i": null,
+  "test_train_model_validation_and_theta_init_copy": null,
+  "test_train_model_zero_steps_returns_theta_init_copy": null,
+  "test_train_model_empty_data": null,
+  "test_train_model_same_seed_same_result_and_different_seed_differs": null,
+  "test_train_model_decoupled_flag_changes_theta": null
+ },
+ "dropped": {},
+ "problems": [],
+ "history": [
+  {
+   "passed": 14,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [],
+   "numbers": {
+    "mse": {
+     "mean": 1.5557763570117598,
+     "values": [
+      1.6727232514541648,
+      1.5914489157462657,
+      1.4031569038348486
+     ]
+    },
+    "theta_norm": {
+     "mean": 1.1949534440342273,
+     "values": [
+      1.1878839350815726,
+      1.2034312372484004,
+      1.1935451597727094
+     ]
+    },
+    "baseline_mse": {
+     "mean": 0.004764074055171603,
+     "values": [
+      0.004804796896012156,
+      0.00458836587043183,
+      0.00489905939907082
+     ]
+    },
+    "baseline_theta_norm": {
+     "mean": 2.190281728060295,
+     "values": [
+      2.1977498319518864,
+      2.1878568230722855,
+      2.1852385291567127
+     ]
+    }
+   }
+  }
+ ],
+ "numbers": {
+  "mse": {
+   "mean": 1.5557763570117598,
+   "values": [
+    1.6727232514541648,
+    1.5914489157462657,
+    1.4031569038348486
+   ]
+  },
+  "theta_norm": {
+   "mean": 1.1949534440342273,
+   "values": [
+    1.1878839350815726,
+    1.2034312372484004,
+    1.1935451597727094
+   ]
+  },
+  "baseline_mse": {
+   "mean": 0.004764074055171603,
+   "values": [
+    0.004804796896012156,
+    0.00458836587043183,
+    0.00489905939907082
+   ]
+  },
+  "baseline_theta_norm": {
+   "mean": 2.190281728060295,
+   "values": [
+    2.1977498319518864,
+    2.1878568230722855,
+    2.1852385291567127
+   ]
+  }
+ },
+ "error": null,
+ "steps": 8
+}

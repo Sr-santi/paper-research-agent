@@ -24,11 +24,13 @@ vectors and retrieval,212,0.0197
 scoring,802,0.0083
 no_search,45,0.0005
 no_search (training questions),50,0.0004
-agent: paper,771,0.2524
+agent: paper,1092,0.4394
 coding tool: loop,641,0.0824
 coding tool: pi,380,0.0641
 coding tool: opencode,525,0.0814
-agent: research,32,0.0078
-agent: finance,34,0.004
-coding tool: loop+thinking,282,0.1163
-total,34165,5.8018
+agent: research,65,0.0149
+agent: finance,69,0.0091
+coding tool: loop+thinking,842,0.3331
+coding tool: loop+thinking+review,148,0.0753
+coding tool: loop+thinking+pack,323,0.2063
+total,35850,6.5014

@@ -6,6 +6,7 @@ python pipeline.py input=2508.20324 budget_usd=0.40    changes some choices
 import asyncio, json, re, statistics, sys, time, tomllib
 from pathlib import Path
 
+import context
 from agents import SAFETY, Chat, agent, bad_claims, limited, parse
 from coders import CODERS
 from llm import RUN, Meter, model
@@ -18,8 +19,9 @@ OPTIONS = {
     "task": {"paper": "read a paper, study its code, implement it and report", "research": "answer a question from arXiv papers and GitHub", "finance": "answer a question from SEC company filings"},
     "model": {"deepseek": "DeepSeek V4.1 Flash. Measured: 78.3% on 100 questions", "gemma": "Gemma 4 E4B without training. Measured: 35.0% on 30 linked questions. Needs a GPU server"},
     "search": {"parallel": "up to 4 searches in one call. Measured: 78.3%, 23.2 searches", "react": "one search at a time. Measured: 67.0%, 10.0 searches"},
-    "coder": {"loop": "our own simple loop. Measured: 12 of 28 coding tasks", "opencode": "OpenCode 1.19.6. Measured: 10 of 28", "pi": "Pi 1.10.0. Measured: 12 of 28"},
-    "thinking": {"off": "the model answers directly", "code": "it thinks before it plans and writes code. Measured: 16 of 28 coding tasks, against 12"},
+    "coder": {"loop": "our own simple loop. Measured without thinking: 12 of 28 coding tasks", "opencode": "OpenCode 1.19.6. Measured without thinking: 10 of 28", "pi": "Pi 1.10.0. Measured without thinking: 12 of 28"},
+    "thinking": {"off": "the model answers directly", "code": "it thinks before it plans and writes code. Measured: 16 of 28 coding tasks, against 12 without thinking"},
+    "context": {"summary": "the coder gets the notes of the reader and of the code analyst. Measured: 37 of 56 coding tasks, 10.0 calls", "pack": "the coder also gets the exact lines of the paper and the code that decide each step. Measured: 37 of 56, 6.2 calls, same price"},
     "checker": {"hidden_tests": "tests that the coder never sees", "none": "no tests: the report says that nothing was checked"},
 }
 CLAIMS = '"claims": [{"claim": "<one fact>", "doc": "<document id>", "quote": "<exact words copied from that document, 5 to 30 words, without formulas>"}]'
@@ -31,7 +33,7 @@ def load_setup(**changes):
         if s[k] not in allowed: raise ValueError(f"{k} = {s[k]!r}: choose one of {', '.join(allowed)}")
     s["budget_usd"], s["send_back"] = float(s["budget_usd"]), int(s["send_back"])
     if not str(s["input"]).strip(): raise ValueError("write an arXiv id or a question")
-    if s["task"] == "paper" and not arxiv_id(str(s["input"])): raise ValueError("the paper task needs an arXiv id, such as 2505.17612")
+    if s["task"] == "paper" and not arxiv_id(str(s["input"])) and not (str(s["input"]).lower().endswith(".pdf") and Path(s["input"]).expanduser().is_file()): raise ValueError("the paper task needs an arXiv id, such as 2505.17612, or a PDF of this computer")
     return s
 
 
@@ -85,6 +87,7 @@ def keep_true(result, tools):
 async def read(run):
     """The reader sees the whole paper in its own context. The other stages only get its summary."""
     d = await run.library.paper(str(run.setup["input"])); tools = Live(run.library); run.say("read", f"{d['title']}: {len(d['text'].split()):,} words")
+    if d["text"].startswith("This text was read from a PDF"): run.say("read", d["text"].split(" Do not trust")[0])
     chat = run.talk("reader", f"""You read a scientific paper for an engineer who will implement it. Read the method and the appendices, not only the abstract.
 Finish with one JSON object and nothing after it:
 {{"answer": "<what the paper proposes, one sentence>", "problem": "<what it solves>", "method": ["<each step of the method, precise enough to write code, with its formulas in plain text>"],
@@ -92,7 +95,7 @@ Finish with one JSON object and nothing after it:
 Give 6 to 10 claims: the key points of the paper, each with its quote. Leave out what you are not sure about.""")
     result = await ask(chat, f"Document id: {d['doc']}\nTitle: {d['title']}\n\n{d['text']}", ("answer", "method", "claims"), check=lambda r: bad_claims(r, tools))
     if n := keep_true(result, tools): run.say("read", f"{n} claims dropped: their quote is not in the paper")
-    links = sorted(set(re.findall(r"github\.com/([\w.-]+/[\w.-]+)", d["text"]))); return {**result, "title": d["title"], "url": d["url"], "date": d["date"], "links": [l.rstrip(".") for l in links]}
+    links = sorted(set(re.findall(r"github\.com/([\w.-]+/[\w.-]+)", d["text"]))); return {**result, "title": d["title"], "url": d["url"], "date": d["date"], "start": d["text"][:3000], "links": [l.rstrip(".") for l in links]}
 
 
 async def look(run, paper):
@@ -110,7 +113,17 @@ Every claim is about the code and quotes a file that you opened. Give 3 to 6."""
     run.say("look at the code", f"{result.get('repo') or 'no repository'}, {sum(l['tool'] == 'open' for l in tools.log)} files opened"); return result
 
 
-async def specify(run, paper, code):
+async def beside_the_point(run, paper, spec):
+    """Compares the plan with the start of the paper, where the authors say what is new. Returns what is wrong, or None."""
+    chat = run.talk("plan_judge", """Somebody will test the main idea of a paper with a tiny experiment. You read the title and the start of the paper, and the plan. You decide if the plan tests the MAIN idea.
+First write the main idea: what the authors present as their contribution, the thing that the title names. A paper often has extra tricks that help the main idea. An experiment about only one of those tricks does not test the main idea.
+A tiny or synthetic version is fine, and a plan can test one central claim about the main idea.
+Reply with one JSON object: {"ok": true, "main_idea": "<one sentence>", "plan_tests": "<what differs between the method and the baseline of the plan>", "same": true or false, "why": "<one sentence>"}""")
+    r = parse(await chat.ask(json.dumps({"title": paper["title"], "start_of_the_paper": paper["start"], "proposes": paper["answer"], "plan": {k: spec.get(k) for k in ("answer", "experiment", "compare", "simplified")}}, ensure_ascii=False), 2)) or {}
+    return f"The main idea of the paper is: {r.get('main_idea')} The plan only tests: {r.get('plan_tests')} {r.get('why')}" if r.get("same") is False else None
+
+
+async def specify(run, paper, code, pack=None):
     """The contract between who writes the code and who tests it. Both see this and not each other."""
     chat = run.talk("architect", """You decide how to implement the core of a paper as a small and honest experiment. You do not write the code.
 Choose the ONE claim of the paper that a tiny experiment can really test, and leave the rest out. The best plan is the simplest one that somebody can write in 150 lines per file and that surely finishes.
@@ -119,13 +132,19 @@ There are two files. `method.py` has the functions of the method: 3 to 5, small,
 Finish with one JSON object and nothing after it:
 {"answer": "<what will be implemented, one sentence>", "functions": [{"signature": "<def name(arg: type, ...) -> type>", "behaviour": "<what it returns, exactly, with one small example>"}], "experiment": "<data, method, baseline and what is measured>", "results": {"<name>": "<what this number means and if higher is better>"}, "compare": ["<name of the result of the method>", "<name of the same result of the baseline>"], "simplified": ["<what is smaller or different from the paper>"], "expected": "<what the paper predicts for this comparison>"}""", thinking=run.thinking)
     needs = ("answer", "functions", "experiment", "results", "compare")
-    spec = await ask(chat, json.dumps({"method": paper["method"], "recipes": paper.get("recipes"), "code": {k: code.get(k) for k in ("map", "differences")}}, ensure_ascii=False), needs)
+    spec = await ask(chat, json.dumps({"method": paper["method"], "recipes": paper.get("recipes"), "code": {k: code.get(k) for k in ("map", "differences")}, **({"exact_lines": context.notes(pack)} if pack else {})}, ensure_ascii=False), needs)
+    for last in (False, True):  # the easy part of a paper is tempting: the plan goes back once
+        run.say("plan", f"plan: {spec['answer']}")
+        if not (off := await beside_the_point(run, paper, spec)): break
+        run.say("plan", f"{'the plan still leaves out' if last else 'sent back: the plan leaves out'} the main idea")
+        if last: spec["off_topic"] = off; break
+        spec = parse(await chat.ask(f"{off}\nMake a new plan that tests the main idea itself, as small as you need, and give the full JSON object again.", 2)) or spec
     # Two people will work from this text without talking, so a third one says first what they would have to guess
     reader = run.talk("contract_reader", """Two people get this contract. One writes the functions and the other writes their tests, and they cannot talk. List only what they would have to guess and could guess differently: the shape of an argument or a result, the keys of a dict, how a function argument is called, an example that contradicts the text, an edge case that the text mentions without its result.
 Reply with one JSON object: {"ok": true or false, "unclear": ["<function: what is missing>"]}""")
     unclear = (parse(await reader.ask(json.dumps({"functions": spec["functions"]}, ensure_ascii=False), 2)) or {}).get("unclear") or []
     if unclear:
-        run.say("plan", f"{len(unclear)} unclear points in the contract, sent back"); spec = parse(await chat.ask("Two readers would guess these points differently. Decide each one inside the contract, and give the full JSON object again:\n- " + "\n- ".join(map(str, unclear[:15])), 2)) or spec
+        run.say("plan", f"{len(unclear)} unclear points in the contract, sent back"); spec = (parse(await chat.ask("Two readers would guess these points differently. Decide each one inside the contract, and give the full JSON object again:\n- " + "\n- ".join(map(str, unclear[:15])), 2)) or spec) | ({"off_topic": spec["off_topic"]} if "off_topic" in spec else {})
     if any(not spec.get(k) for k in needs): raise RuntimeError("the plan is not complete")
     return spec
 
@@ -185,7 +204,7 @@ async def audit(run, spec, files, numbers):
 A small or simple experiment is not a problem. A result where the method loses is not a problem.
 Reply with one JSON object: {"ok": true or false, "problems": [{"where": "<function or line of the code>", "why": "<one or two sentences>", "fix": "<what to change>"}]}""")
     r = parse(await chat.ask(json.dumps({"contract": spec, "experiment.py": files.get("experiment.py", ""), "method.py": files.get("method.py", ""), "results": numbers}, ensure_ascii=False), 2)) or {}
-    return [f"{p.get('where')}: {p.get('why')} Fix: {p.get('fix')}" for p in r.get("problems") or [] if isinstance(p, dict)][:5]
+    return [f"{p.get('where')}: {p.get('why')} Fix: {p.get('fix')}" for p in r.get("problems") or [] if isinstance(p, dict) and not re.fullmatch(r"(?i)\W*(none|no|nothing|n/a|no change.*|not needed.*)?\W*", str(p.get("fix") or ""))][:5]  # a problem without a change is not a problem
 
 
 async def experiment(files, wanted=()):
@@ -211,11 +230,16 @@ def says_nothing(spec, numbers):
     return []
 
 
-async def implement(run, paper, code, spec, tests):
+def best_version(history):
+    """A correction can break what worked. The checks choose the version, and never the score of the method: that would be choosing the result that we like."""
+    return max(range(len(history)), key=lambda i: (history[i]["experiment"] == "ran", -len(history[i]["failed"]), -len(history[i]["problems"]), i))
+
+
+async def implement(run, paper, code, spec, tests, pack=None):
     tool = CODERS[run.setup["coder"]]
     async with tool.place() as box:
-        coder, dropped, history = tool(run, box), {}, []
-        brief = json.dumps({"contract": {k: spec.get(k) for k in ("functions", "experiment", "results", "compare", "expected")}, "method": paper["method"], "public_code": code.get("map")}, ensure_ascii=False)
+        coder, dropped, history, versions = tool(run, box), {}, [], []
+        brief = json.dumps({"contract": {k: spec.get(k) for k in ("functions", "experiment", "results", "compare", "expected")}, "method": paper["method"], "public_code": code.get("map")}, ensure_ascii=False) + (f"\n\nThe lines of the paper and of its code that decide each step. When they disagree with the contract, the contract wins:\n\n{context.notes(pack)}" if pack else "")
         async def work(text, instruction=""):
             said = await coder.ask(text, instruction); return parse(said) or {"answer": said[-1500:]}
         fix = lambda problems: work("The checker found these problems. Fix the code, run the experiment again and give the final JSON object again:\n- " + "\n- ".join(problems))
@@ -233,9 +257,11 @@ async def implement(run, paper, code, spec, tests):
             checks, numbers, error, problems = await run.stage("check", check())
             failed = {t: e for t, e in checks.items() if e and t not in dropped}; history.append({"passed": sum(not e for e in checks.values()), "failed": failed, "experiment": error or "ran", "problems": problems, "numbers": numbers})
             run.say("check", f"{history[-1]['passed']} of {len(checks)} hidden tests passed, {len(dropped)} tests judged wrong, experiment {'ran' if numbers else 'failed'}, {len(problems)} problems in the comparison")
+            versions.append({"notes": notes, "files": files, "checks": checks, "problems": problems, "numbers": numbers, "error": error})
             if not failed and not problems and numbers or turn == run.setup["send_back"]: break
             notes = await run.stage("implement", fix([f"{t}: {e}" for t, e in failed.items()] + ([f"experiment: {error}"] if error else []) + problems))
-    return {"notes": notes, "files": files, "checks": checks, "dropped": dropped, "problems": problems, "history": history, "numbers": numbers, "error": error, "steps": coder.used}
+    best = best_version(history); run.say("check", f"version {best + 1} of {len(history)} is the one with the fewest failures")
+    return {**versions[best], "dropped": dropped, "history": history, "version": best + 1, "steps": coder.used}
 
 
 def loose_numbers(text, known):
@@ -247,7 +273,7 @@ async def write_report(run, paper, code, spec, work):
     """The model writes the words. Code writes every number of our results, the checks and the cost."""
     numbers = work["numbers"] or {}
     given = {"proposes": paper["answer"], "problem": paper.get("problem"), "claims": [c["claim"] for c in paper["claims"]], "learned": paper.get("learned"), "limits": paper.get("limits"), "code_differences": code.get("differences"),
-             "contract": spec, "coder": work["notes"], "failed_tests": work["history"][-1]["failed"], "problems_in_the_comparison": work["problems"], "results": {k: round(v["mean"], 4) for k, v in numbers.items()}}
+             "contract": spec, "coder": work["notes"], "failed_tests": work["history"][work["version"] - 1]["failed"], "problems_in_the_comparison": work["problems"] + ([spec["off_topic"]] if "off_topic" in spec else []), "results": {k: round(v["mean"], 4) for k, v in numbers.items()}}
     known = set(re.findall(r"\d+(?:[.,]\d+)*", json.dumps({k: v for k, v in given.items() if k != "results"}, ensure_ascii=False)))
     parts = ("learned", "implemented", "how", "results", "doubts")
 
@@ -273,7 +299,7 @@ Finish with one JSON object and nothing after it:
     official = str(code.get("repo", "")).lower() in [l.lower() for l in paper["links"]]; whose = "Code linked in the paper" if official else "Code that the paper does not link"
     passed, total = sum(not e for e in work["checks"].values()), len(work["checks"])
     tests = f"{passed} of {total} hidden tests pass." + (f" A judge that did not see the code decided that {len(work['dropped'])} of the tests did not follow the contract." if work["dropped"] else "") if total else "The code was not tested."
-    table = "\n".join(f"| {k} | {spec['results'].get(k, '')} | {show(v['mean'])} | {', '.join(map(show, v['values']))} |" for k, v in numbers.items())
+    table = "\n".join(f"| {k} | {show(v['mean'])} | {', '.join(map(show, v['values']))} | {cell(spec['results'].get(k, ''))} |" for k, v in numbers.items())
     return f"""# {paper['title']}
 
 [Paper]({paper['url']}) ({paper['date']}) · {f"[{whose}](https://github.com/{code['repo']}) (licence: {code.get('license')})" if code.get('repo') else 'No public code found'} · [Our code](code/)
@@ -309,9 +335,9 @@ Finish with one JSON object and nothing after it:
 
 {bullets('results')}
 
-| Result | What it means | Mean | Seeds {', '.join(map(str, SEEDS))} |
-|:--|:--|--:|:--|
-{table or '| – | the experiment did not finish | – | – |'}
+| Result | Mean | Seeds {', '.join(map(str, SEEDS))} | What it means |
+|:--|--:|:--|:--|
+{table or '| – | – | – | the experiment did not finish |'}
 
 ## What this does not say
 
@@ -352,22 +378,44 @@ async def answer(run):
     return text + f"\n\n## Checks\n\n- {len(result['claims'])} claims have an exact quote, checked by code. {dropped} were removed because their quote was not in the source.\n" + ("- This informs about filings. It is not advice to invest.\n" if finance else ""), {"result": result, "searches": tools.log}, {}
 
 
+async def collect(run, paper):
+    """The exact lines that decide the implementation, from the paper and from the files that the code analyst opened."""
+    files, room = {}, 150_000
+    for d in run.library.docs.values():
+        name = re.sub(r"[^\w./-]+", "_", d["doc"].split(":", 1)[1] if d["doc"].startswith("github:") else "paper.md" if d["url"] == paper["url"] else "")
+        if name and len(d["text"]) <= room: files[name] = d["text"]; room -= len(d["text"])
+    pack = await context.collect(run, f"write a small and faithful implementation of the main idea of the paper '{paper['title']}'", files)
+    run.say("collect the context", f"{len(pack['items'])} facts with their lines from {len(files)} files, {len(pack['missing'])} points that no source says"); return pack
+
+
 async def paper_task(run):
-    paper = await run.stage("read", read(run)); code = await run.stage("look at the code", look(run, paper)); spec = await run.stage("plan", specify(run, paper, code))
+    paper = await run.stage("read", read(run)); code = await run.stage("look at the code", look(run, paper)); pack = await run.stage("collect the context", collect(run, paper)) if run.setup["context"] == "pack" else None
+    spec = await run.stage("plan", specify(run, paper, code, pack))
     tests = await run.stage("write hidden tests", write_tests(run, spec)) if run.setup["checker"] == "hidden_tests" else ""
-    work = await implement(run, paper, code, spec, tests); text = await run.stage("report", write_report(run, paper, code, spec, work))
-    return text, {"paper": paper, "code": code, "spec": spec, **{k: v for k, v in work.items() if k != "files"}}, {**work["files"], **({"test_hidden.py": tests} if tests else {})}
+    work = await implement(run, paper, code, spec, tests, pack); text = await run.stage("report", write_report(run, paper, code, spec, work))
+    return text, {"paper": {k: v for k, v in paper.items() if k != "start"}, "code": code, "pack": pack, "spec": spec, **{k: v for k, v in work.items() if k != "files"}}, {**work["files"], **({"test_hidden.py": tests} if tests else {})}
+
+
+def cell(text):
+    """Text for one cell of a table: a | inside it, as in KL(a||b), would start a new column."""
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def plain(text):
+    """Tags such as <search> are words here, not HTML: without this, a page hides everything that comes after one. Code stays as it is."""
+    return "".join(x if i % 2 else re.sub(r"<(?=[A-Za-z/!?])", "&lt;", x) for i, x in enumerate(re.split(r"(```.*?```|`[^`\n]*`)", text, flags=re.S)))
 
 
 async def go(setup, say=None, attempt=1, out=ROOT / "reports"):
     """Runs one setup and saves the report, the code, the data behind it, and the setup itself."""
+    if setup["task"] == "paper" and not arxiv_id(str(setup["input"])): out = ROOT / "runs" / "reports"  # a PDF of the person stays out of the public folder
     run = Run(setup, say, attempt); text, data, files = await (paper_task(run) if setup["task"] == "paper" else answer(run))
-    name = arxiv_id(str(setup["input"])) if setup["task"] == "paper" else "-".join(re.findall(r"[a-z0-9]+", str(setup["input"]).lower())[:7]); folder = Path(out) / f"{setup['task']}-{name}"
+    name = (arxiv_id(str(setup["input"])) or re.sub(r"\W+", "-", Path(setup["input"]).stem)) if setup["task"] == "paper" else "-".join(re.findall(r"[a-z0-9]+", str(setup["input"]).lower())[:7]); folder = Path(out) / f"{setup['task']}-{name}"
     total = f"US${run.meter.usd:.3f}, {run.meter.calls} calls to the model, {time.time() - run.start:.0f} seconds"
     text += f"\n## Setup and cost\n\n- {', '.join(f'{k}: {v}' for k, v in setup.items() if k != 'input')}\n- {total}\n\n| Stage | US$ | Seconds |\n|:--|--:|--:|\n" + "".join(f"| {k} | {v['usd']:.4f} | {v['seconds']:.0f} |\n" for k, v in run.stages.items())
     (folder / "code").mkdir(parents=True, exist_ok=True) if files else folder.mkdir(parents=True, exist_ok=True)
     for path, body in files.items(): p = folder / "code" / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(body)
-    (folder / "report.md").write_text(text); (folder / "run.json").write_text(json.dumps({"setup": setup, "usd": run.meter.usd, "calls": run.meter.calls, "stages": run.stages, "events": run.events, **data}, ensure_ascii=False, indent=1))
+    text = plain(text); (folder / "report.md").write_text(text); (folder / "run.json").write_text(json.dumps({"setup": setup, "usd": run.meter.usd, "calls": run.meter.calls, "stages": run.stages, "events": run.events, **data}, ensure_ascii=False, indent=1))
     return text, folder
 
 

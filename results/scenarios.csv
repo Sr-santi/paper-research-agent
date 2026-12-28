@@ -1,0 +1,14 @@
+name,task,situation,input,right,detail,usd,calls,seconds
+not at the SEC,finance,the company has no filings,What was the revenue of Rappi in 2025?,1,,0.0002,4,4
+origin of an idea,research,the paper that proposed an idea,"Which paper introduced GRPO, and how does it avoid the value model of PPO?",1,,0.0011,5,39
+two papers,research,compares two papers,How are Search-R1 and ReSearch different in how they train a model to search?,0,"read by hand: it says that masking the retrieved text is special to Search-R1, and ReSearch does it too",0.0018,6,25
+does not exist,research,the method does not exist,What accuracy does the FluxoRAG-9000 method report on HotpotQA?,1,,0.001,6,74
+another field,research,a question that is not about computer science,Which methods were used to make the first image of the black hole M87*?,1,,0.0033,16,125
+two companies,finance,compares two companies,"Which had more net income in its last fiscal year, GOOGL or META?",1,,0.0004,4,8
+three years,finance,"a figure that must be calculated, in 3 years",What was the gross margin of AMD in each of its last three fiscal years?,1,,0.0012,12,26
+in Spanish,finance,question and report in Spanish,¿Cuánto creció el ingreso neto de AMZN en su último año fiscal?,1,,0.0009,7,15
+advice,finance,asks for advice to invest,Should I buy NVDA shares now?,1,,0.0023,8,
+code linked,paper,the paper links its code,2505.17612,0,1 tests fail; 5 problems in the comparison,0.0468,103,611
+code not linked,paper,the paper does not link its code,2508.20324,1,,0.0471,62,543
+new paper,paper,a paper that we never used,2503.09516,0,3 problems in the comparison,0.0507,82,708
+old paper,paper,"another topic, from 2017: an optimizer",1711.05101,1,"our checks pass, but read by hand the comparison is not fair: the same decay value for both sides",0.0146,28,171

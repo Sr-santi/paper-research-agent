@@ -1,0 +1,42 @@
+{
+ "setup": {
+  "task": "finance",
+  "input": "What was the revenue of Rappi in 2025?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.000182748,
+ "calls": 4,
+ "stages": {
+  "search": {
+   "usd": 0.000182748,
+   "seconds": 4.249408960342407
+  }
+ },
+ "events": [
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 4.5,
+   "stage": "search",
+   "text": "finished in 4 s",
+   "usd": 0.00018
+  }
+ ],
+ "result": {
+  "answer": "The question cannot be answered from the available sources: Rappi is a privately held company, and the SEC ticker lookup returned an error stating the SEC has no ticker for RAPPI, so no official filing reports its 2025 revenue.",
+  "claims": []
+ },
+ "searches": []
+}

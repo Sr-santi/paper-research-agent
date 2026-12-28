@@ -7,6 +7,7 @@ p: "Paper" {class: store}
 r: "Reader" {class: llm; style.opacity: 0.2}
 g: "Code analyst\nreads GitHub" {class: llm; style.opacity: 0.2}
 a: "Architect:\nthe contract" {class: llm; style.opacity: 0.2}
+j: "Plan judge:\nis it the main idea?" {class: check; style.opacity: 0.2}
 c: "Coder" {class: llm; style.opacity: 0.2}
 t: "Checker: hidden\ntests + review" {class: llm; style.opacity: 0.2}
 b: "Closed container\nruns everything" {class: check; style.opacity: 0.2}
@@ -14,6 +15,7 @@ o: "Report" {class: out; style.opacity: 0.2}
 p -> r: "" {class: e; style.opacity: 1}
 r -> g: "method" {class: e; style.opacity: 1}
 g -> a: "where it is" {class: e; style.opacity: 1}
+a <-> j: "plan" {class: e; style.opacity: 1}
 a -> c: "contract" {class: e; style.opacity: 1}
 a -> t: "contract" {class: e; style.opacity: 1}
 c -> b: "code" {class: e; style.opacity: 1}
@@ -21,7 +23,6 @@ t -> b: "tests" {class: e; style.opacity: 1}
 b -> c: "what failed" {class: e; style.opacity: 1}
 b -> o: "numbers" {class: e; style.opacity: 1}
 status: "1. We give the agent the number of a paper" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
-
 steps: {
   s2: {
     status: "2. The reader sees the whole paper and writes its method.\nCode checks that every quote is in the paper"
@@ -41,29 +42,35 @@ steps: {
     (g -> a)[0].style: {opacity: 1; animated: true}
   }
   s5: {
-    status: "5. The coder and the checker read the same contract.\nThey never see the work of the other"
+    status: "5. If the plan leaves out the main idea of the paper,\nit goes back once"
     (g -> a)[0].style.animated: false
+    j.style.opacity: 1
+    (a <-> j)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. The coder and the checker read the same contract.\nThey never see the work of the other"
+    (a <-> j)[0].style.animated: false
     c.style.opacity: 1
     t.style.opacity: 1
     (a -> c)[0].style: {opacity: 1; animated: true}
     (a -> t)[0].style: {opacity: 1; animated: true}
   }
-  s6: {
-    status: "6. The code and the tests meet in a container\nwithout internet"
+  s7: {
+    status: "7. The code and the tests meet in a container\nwithout internet"
     (a -> c)[0].style.animated: false
     (a -> t)[0].style.animated: false
     b.style.opacity: 1
     (c -> b)[0].style: {opacity: 1; animated: true}
     (t -> b)[0].style: {opacity: 1; animated: true}
   }
-  s7: {
-    status: "7. The coder only receives what failed,\nand can correct it twice"
+  s8: {
+    status: "8. The coder only receives what failed,\nand can correct it twice"
     (c -> b)[0].style.animated: false
     (t -> b)[0].style.animated: false
     (b -> c)[0].style: {opacity: 1; animated: true}
   }
-  s8: {
-    status: "8. The report takes its numbers from the container,\nnot from the model"
+  s9: {
+    status: "9. The report takes its numbers from the container,\nnot from the model"
     (b -> c)[0].style.animated: false
     o.style.opacity: 1
     (b -> o)[0].style: {opacity: 1; animated: true}

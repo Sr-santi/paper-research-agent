@@ -1,0 +1,248 @@
+{
+ "setup": {
+  "task": "finance",
+  "input": "What was the gross margin of AMD in each of its last three fiscal years?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.001241988,
+ "calls": 12,
+ "stages": {
+  "search": {
+   "usd": 0.001241988,
+   "seconds": 2.6206741333007812
+  }
+ },
+ "events": [
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/RevenueFromContractWithCustomerExcludingAssessedTax (1 found)",
+   "usd": 3e-05
+  },
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/Revenues (1 found)",
+   "usd": 3e-05
+  },
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/GrossProfit (1 found)",
+   "usd": 3e-05
+  },
+  {
+   "at": 1.3,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/GrossProfit (1 found)",
+   "usd": 0.00015
+  },
+  {
+   "at": 1.3,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/RevenueFromContractWithCustomerExcludingAssessedTax (1 found)",
+   "usd": 0.00015
+  },
+  {
+   "at": 1.4,
+   "stage": "search",
+   "text": "calculated: FY2023 0.49350397517936784 13060000000\nFY2024 0.4951644100580271",
+   "usd": 0.00026
+  },
+  {
+   "at": 1.4,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/CostOfGoodsAndServicesSold (1 found)",
+   "usd": 0.00031
+  },
+  {
+   "at": 2.2,
+   "stage": "search",
+   "text": "open: sec-facts:AMD/CostsAndExpenses (1 found)",
+   "usd": 0.00031
+  },
+  {
+   "at": 2.2,
+   "stage": "search",
+   "text": "search: AMD 10-K (0 found)",
+   "usd": 0.00042
+  },
+  {
+   "at": 2.3,
+   "stage": "search",
+   "text": "open: sec:2488/000000248826000018/amd-20251227.htm: gross margin (1 found)",
+   "usd": 0.00047
+  },
+  {
+   "at": 2.4,
+   "stage": "search",
+   "text": "open: sec:2488/000000248826000018/amd-20251227.htm: gross margin percentage was (1 found)",
+   "usd": 0.00056
+  },
+  {
+   "at": 2.4,
+   "stage": "search",
+   "text": "open: sec:2488/000000248826000018/amd-20251227.htm: Gross profit Net revenue (1 found)",
+   "usd": 0.00066
+  },
+  {
+   "at": 2.6,
+   "stage": "search",
+   "text": "open: sec:2488/000000248824000012/amd-20231230.htm: Gross margin (1 found)",
+   "usd": 0.00078
+  },
+  {
+   "at": 2.6,
+   "stage": "search",
+   "text": "open: sec:2488/000000248824000012/amd-20231230.htm: Comparison of Gross Margin gross profit 2023 2022 (1 found)",
+   "usd": 0.00089
+  },
+  {
+   "at": 2.8,
+   "stage": "search",
+   "text": "calculated: 0.46119929453262787 0.49350397517936784 0.4951644100580271",
+   "usd": 0.00103
+  },
+  {
+   "at": 2.8,
+   "stage": "search",
+   "text": "finished in 3 s",
+   "usd": 0.00124
+  }
+ ],
+ "result": {
+  "answer": "AMD's reported gross margin was 46% in fiscal 2023, 49% in fiscal 2024, and 50% in fiscal 2025. In dollar terms, gross profit was $10.46 billion on $22.68 billion of net revenue in fiscal 2023, $12.73 billion on $25.79 billion in fiscal 2024, and $17.15 billion on $34.64 billion in fiscal 2025.",
+  "claims": [
+   {
+    "claim": "AMD's gross margin was 46% in fiscal 2023 and 45% in 2022.",
+    "doc": "sec:2488/000000248824000012/amd-20231230.htm",
+    "quote": "Gross margin as a percentage of net revenue was 46% in 2023 compared to 45% in 2022."
+   },
+   {
+    "claim": "AMD's fiscal 2023 gross profit was $10,460 million on net revenue of $22,680 million.",
+    "doc": "sec:2488/000000248824000012/amd-20231230.htm",
+    "quote": "Net revenue | $ | 22,680 | $ | 23,601 | | Cost of sales | 11,278 | 11,550 | | Amortization of acquisition-related intangibles | 942 | 1,448 | | Gross profit | 10,460"
+   },
+   {
+    "claim": "AMD's gross margin was 50% in fiscal 2025 versus 49% in fiscal 2024.",
+    "doc": "sec:2488/000000248826000018/amd-20251227.htm",
+    "quote": "Gross margin of 50% increased by 1% compared to 49% in 2024"
+   },
+   {
+    "claim": "AMD's fiscal 2025 gross profit was $17,152 million on net revenue of $34,639 million.",
+    "doc": "sec:2488/000000248826000018/amd-20251227.htm",
+    "quote": "Net revenue | $ | 34,639 | $ | 25,785 | | Cost of sales | 16,456 | 12,114 | | Amortization of acquisition-related intangibles | 1,031 | 946 | | Gross profit | 17,152"
+   },
+   {
+    "claim": "AMD's fiscal 2024 gross profit was $12,725 million on net revenue of $25,785 million.",
+    "doc": "sec:2488/000000248826000018/amd-20251227.htm",
+    "quote": "| Gross profit | 17,152 | 12,725 | | Gross margin | 50 | % | 49 | %"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "docs": [
+    "sec-facts:AMD/RevenueFromContractWithCustomerExcludingAssessedTax"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/Revenues",
+   "docs": [
+    "sec-facts:AMD/Revenues"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/GrossProfit",
+   "docs": [
+    "sec-facts:AMD/GrossProfit"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/GrossProfit",
+   "docs": [
+    "sec-facts:AMD/GrossProfit"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "docs": [
+    "sec-facts:AMD/RevenueFromContractWithCustomerExcludingAssessedTax"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/CostOfGoodsAndServicesSold",
+   "docs": [
+    "sec-facts:AMD/CostOfGoodsAndServicesSold"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AMD/CostsAndExpenses",
+   "docs": [
+    "sec-facts:AMD/CostsAndExpenses"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "AMD 10-K",
+   "docs": []
+  },
+  {
+   "tool": "open",
+   "input": "sec:2488/000000248826000018/amd-20251227.htm: gross margin",
+   "docs": [
+    "sec:2488/000000248826000018/amd-20251227.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:2488/000000248826000018/amd-20251227.htm: gross margin percentage was",
+   "docs": [
+    "sec:2488/000000248826000018/amd-20251227.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:2488/000000248826000018/amd-20251227.htm: Gross profit Net revenue",
+   "docs": [
+    "sec:2488/000000248826000018/amd-20251227.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:2488/000000248824000012/amd-20231230.htm: Gross margin",
+   "docs": [
+    "sec:2488/000000248824000012/amd-20231230.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:2488/000000248824000012/amd-20231230.htm: Comparison of Gross Margin gross profit 2023 2022",
+   "docs": [
+    "sec:2488/000000248824000012/amd-20231230.htm"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+...@style
+# Source: context.py, code_bench.py.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Does a context pack help the coder?" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+p: "Paper and code\naround the hole" {class: store}
+k: "Collector" {class: llm; style.opacity: 0.2}
+l: "Code copies\nthe exact lines" {class: check; style.opacity: 0.2}
+n: "Context pack:\nfacts + lines" {class: store; style.opacity: 0.2}
+c: "Coder" {class: llm; style.opacity: 0.2}
+v: "Reviewer:\nyes/no questions" {class: llm; style.opacity: 0.2}
+x: "Tests of\nthe authors" {class: check; style.opacity: 0.2}
+p -> k: "" {class: e; style.opacity: 1}
+k -> l: "line numbers" {class: e; style.opacity: 1}
+l -> n: "" {class: e; style.opacity: 1}
+n -> c: "" {class: e; style.opacity: 1}
+c <-> v: "" {class: e; style.opacity: 1}
+c -> x: "finished code" {class: e; style.opacity: 1}
+status: "1. The task: a real file with one missing part,\nand its paper" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+steps: {
+  s2: {
+    status: "2. The collector chooses the facts that decide the code.\nIt only gives line numbers"
+    k.style.opacity: 1
+    (p -> k)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Code copies those lines from the source,\nso a quote cannot be invented"
+    (p -> k)[0].style.animated: false
+    l.style.opacity: 1
+    n.style.opacity: 1
+    (k -> l)[0].style: {opacity: 1; animated: true}
+    (l -> n)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The coder gets the pack\ntogether with the paper"
+    (k -> l)[0].style.animated: false
+    (l -> n)[0].style.animated: false
+    c.style.opacity: 1
+    (n -> c)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. In one version, a reviewer checks the code\nwith one question for each fact"
+    (n -> c)[0].style.animated: false
+    v.style.opacity: 1
+    (c <-> v)[0].style: {opacity: 1; animated: true}
+  }
+  s6: {
+    status: "6. The hidden tests of the authors decide.\nWe compare with a coder without the pack"
+    (c <-> v)[0].style.animated: false
+    x.style.opacity: 1
+    (c -> x)[0].style: {opacity: 1; animated: true}
+  }
+}

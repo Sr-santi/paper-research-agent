@@ -1,0 +1,362 @@
+{
+ "setup": {
+  "task": "research",
+  "input": "Which methods were used to make the first image of the black hole M87*?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.003265652,
+ "calls": 16,
+ "stages": {
+  "search": {
+   "usd": 0.003265652,
+   "seconds": 124.67987322807312
+  }
+ },
+ "events": [
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 7.2,
+   "stage": "search",
+   "text": "search: first image of black hole M87 Event Horizon Telescope imaging methods (5 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 15.5,
+   "stage": "search",
+   "text": "search: M87 black hole image reconstruction algorithm CLEAN sparse modeling (5 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 24.1,
+   "stage": "search",
+   "text": "search: Event Horizon Telescope imaging M87 closure phases regularized maximum likelihood (5 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 32.7,
+   "stage": "search",
+   "text": "search: M87 first black hole image interferometry Bayesian imaging (5 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 97.8,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: CLEAN, regularized maximum likelihood, DIFMAP, SMILI, eht-imaging, imaging pipeline (1 found)",
+   "usd": 0.00043
+  },
+  {
+   "at": 99.6,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: SMILI eht-imaging DIFMAP four teams pipelines used to produce images (1 found)",
+   "usd": 0.00055
+  },
+  {
+   "at": 100.7,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: eht-imaging SMILI DIFMAP three pipelines first stage teams (1 found)",
+   "usd": 0.00067
+  },
+  {
+   "at": 101.9,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: Section 5 first imaging stage blind four teams methods software SMILI eht-imaging DIFMAP RML (1 found)",
+   "usd": 0.00079
+  },
+  {
+   "at": 103.1,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: SMILI software regularized maximum likelihood eht-imaging DIFMAP software packages used (1 found)",
+   "usd": 0.00092
+  },
+  {
+   "at": 103.7,
+   "stage": "search",
+   "text": "search: eht-imaging SMILI DIFMAP M87 imaging pipeline (0 found)",
+   "usd": 0.00092
+  },
+  {
+   "at": 104.7,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: three imaging pipelines SMILI eht-imaging DIFMAP fiducial images produced using (1 found)",
+   "usd": 0.00105
+  },
+  {
+   "at": 105.8,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: Section 6.2.1 DIFMAP Section 6.2.2 eht-imaging regularizers MEM TV maximum entropy (1 found)",
+   "usd": 0.00119
+  },
+  {
+   "at": 106.9,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: two-stage imaging procedure stage two synthetic data parameter survey select parameters obje (1 found)",
+   "usd": 0.00132
+  },
+  {
+   "at": 113.4,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: eht-imaging script minimum entropy objective function regularization terms (1 found)",
+   "usd": 0.00186
+  },
+  {
+   "at": 113.5,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: SMILI parameter survey low-band data regularizers (1 found)",
+   "usd": 0.00186
+  },
+  {
+   "at": 114.4,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: parameter survey exploring number of parameter combinations each imaging pipeline (1 found)",
+   "usd": 0.00206
+  },
+  {
+   "at": 115.5,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: we conducted a parameter survey exploring parameter combinations for each imaging pipeline (1 found)",
+   "usd": 0.00222
+  },
+  {
+   "at": 120.8,
+   "stage": "search",
+   "text": "open: arxiv:1906.11241: SMILI imaging pipeline low-band EHT data regularizers weighted l1 TV TSV (1 found)",
+   "usd": 0.00283
+  },
+  {
+   "at": 124.9,
+   "stage": "search",
+   "text": "finished in 125 s",
+   "usd": 0.00327
+  }
+ ],
+ "result": {
+  "answer": "The first M87* image was produced by the Event Horizon Telescope from April 2017 1.3 mm observations using a two-stage, blind imaging procedure. In stage one, four independent teams that could not communicate produced images with both an established deconvolution method (CLEAN, implemented in DIFMAP) and regularized maximum likelihood (RML) methods, using the eht-imaging and SMILI libraries with regularizers such as maximum entropy, sparsity, total variation and total squared variation. In stage two, scripted pipelines were run over large parameter surveys on synthetic data and compared to ground-truth images to select parameters objectively, and the ring diameter and asymmetry proved stable and insensitive to the choice of imaging technique.",
+  "claims": [
+   {
+    "claim": "The first EHT images of M87 used April 2017 observations at 1.3 mm wavelength.",
+    "doc": "arxiv:1906.11241",
+    "quote": "We present the first Event Horizon Telescope (EHT) images of M87, using observations from April 2017 at 1.3 mm wavelength."
+   },
+   {
+    "claim": "The collaboration used a two-stage imaging procedure.",
+    "doc": "arxiv:1906.11241",
+    "quote": "To assess the reliability of these results, we implemented a two-stage imaging procedure."
+   },
+   {
+    "claim": "Four blind teams produced images using CLEAN and regularized maximum likelihood.",
+    "doc": "arxiv:1906.11241",
+    "quote": "four teams, each blind to the others' work, produced images of M87 using both an established method (CLEAN) and a newer technique (regularized maximum likelihood)"
+   },
+   {
+    "claim": "Imaging was done in four independent teams that did not communicate.",
+    "doc": "arxiv:1906.11241",
+    "quote": "we separately imaged M87 in four imaging teams. These imaging teams did not communicate about their methods or findings while analyzing the M87 data."
+   },
+   {
+    "claim": "The second stage used synthetic data and ground-truth comparison to select parameters objectively.",
+    "doc": "arxiv:1906.11241",
+    "quote": "we reconstructed synthetic data from a large survey of imaging parameters and then compared the results with the corresponding ground truth images."
+   },
+   {
+    "claim": "CLEAN imaging for the Letter used the DIFMAP software.",
+    "doc": "arxiv:1906.11241",
+    "quote": "For the CLEAN imaging in this Letter, we used the DIFMAP software (Shepherd 1997, 2011)."
+   },
+   {
+    "claim": "Scripted pipelines were built for one established and two EHT-tailored libraries.",
+    "doc": "arxiv:1906.11241",
+    "quote": "we developed scripted imaging pipelines for one established (DIFMAP) and two EHT-tailored imaging libraries (eht-imaging and SMILI)"
+   },
+   {
+    "claim": "The eht-imaging pipeline used four regularization terms: maximum entropy, the l1 norm, total variation and total squared variation.",
+    "doc": "arxiv:1906.11241",
+    "quote": "the relative weights of four regularization terms: MEM"
+   },
+   {
+    "claim": "SMILI reconstructed images from low-band EHT data using weighted-l1, TV and TSV regularizers.",
+    "doc": "arxiv:1906.11241",
+    "quote": "we reconstructed images using low-band EHT data and utilized weighted"
+   },
+   {
+    "claim": "SMILI's weighted-l1 regularizer favors sparsity using a circular Gaussian prior image as a soft mask.",
+    "doc": "arxiv:1906.11241",
+    "quote": "using a circular Gaussian prior image as a \"soft mask,\" which increasingly penalizes pixel intensities farther from the image center"
+   },
+   {
+    "claim": "TV favors sparsity in the gradient domain while TSV favors overall image smoothness.",
+    "doc": "arxiv:1906.11241",
+    "quote": "TV favors sparsity in the gradient domain (leading to piecewise-smooth images), and TSV favors overall image smoothness"
+   },
+   {
+    "claim": "Ring diameter and asymmetry were insensitive to imaging technique.",
+    "doc": "arxiv:1906.11241",
+    "quote": "the ring diameter and asymmetry remained stable, insensitive to the choice of imaging technique"
+   },
+   {
+    "claim": "A large parameter survey was conducted for each of the three pipelines.",
+    "doc": "arxiv:1906.11241",
+    "quote": "For each method, we conducted a parameter survey"
+   },
+   {
+    "claim": "Scripted pipelines were designed in three software packages.",
+    "doc": "arxiv:1906.11241",
+    "quote": "we designed scripted imaging pipelines in three software packages: DIFMAP, eht-imaging, and SMILI"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "search",
+   "input": "first image of black hole M87 Event Horizon Telescope imaging methods",
+   "docs": [
+    "arxiv-abstract:1906.11241",
+    "arxiv-abstract:1906.11238",
+    "arxiv-abstract:2311.10976",
+    "arxiv-abstract:1906.11243",
+    "arxiv-abstract:2311.09484"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "M87 black hole image reconstruction algorithm CLEAN sparse modeling",
+   "docs": [
+    "arxiv-abstract:2304.06079",
+    "arxiv-abstract:2611.20418",
+    "arxiv-abstract:2608.19675",
+    "arxiv-abstract:1609.07896",
+    "arxiv-abstract:0809.3650"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "Event Horizon Telescope imaging M87 closure phases regularized maximum likelihood",
+   "docs": [
+    "arxiv-abstract:1702.07361",
+    "arxiv-abstract:2311.10976",
+    "arxiv-abstract:1906.11241",
+    "arxiv-abstract:1607.03034",
+    "arxiv-abstract:1906.11239"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "M87 first black hole image interferometry Bayesian imaging",
+   "docs": [
+    "arxiv-abstract:2611.20418",
+    "arxiv-abstract:0812.0366",
+    "arxiv-abstract:2608.19675",
+    "arxiv-abstract:1404.7095",
+    "arxiv-abstract:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: CLEAN, regularized maximum likelihood, DIFMAP, SMILI, eht-imaging, imaging pipeline",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: SMILI eht-imaging DIFMAP four teams pipelines used to produce images",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: eht-imaging SMILI DIFMAP three pipelines first stage teams",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: Section 5 first imaging stage blind four teams methods software SMILI eht-imaging DIFMAP RML",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: SMILI software regularized maximum likelihood eht-imaging DIFMAP software packages used",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "eht-imaging SMILI DIFMAP M87 imaging pipeline",
+   "docs": []
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: three imaging pipelines SMILI eht-imaging DIFMAP fiducial images produced using",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: Section 6.2.1 DIFMAP Section 6.2.2 eht-imaging regularizers MEM TV maximum entropy",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: two-stage imaging procedure stage two synthetic data parameter survey select parameters objectively",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: eht-imaging script minimum entropy objective function regularization terms",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: SMILI parameter survey low-band data regularizers",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: parameter survey exploring number of parameter combinations each imaging pipeline",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: we conducted a parameter survey exploring parameter combinations for each imaging pipeline",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:1906.11241: SMILI imaging pipeline low-band EHT data regularizers weighted l1 TV TSV",
+   "docs": [
+    "arxiv:1906.11241"
+   ]
+  }
+ ]
+}

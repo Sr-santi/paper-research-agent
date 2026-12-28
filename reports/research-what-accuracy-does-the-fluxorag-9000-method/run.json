@@ -1,0 +1,228 @@
+{
+ "setup": {
+  "task": "research",
+  "input": "What accuracy does the FluxoRAG-9000 method report on HotpotQA?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.000956522,
+ "calls": 6,
+ "stages": {
+  "search": {
+   "usd": 0.000956522,
+   "seconds": 73.5324478149414
+  }
+ },
+ "events": [
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 1.8,
+   "stage": "search",
+   "text": "search: FluxoRAG-9000 (0 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 5.8,
+   "stage": "search",
+   "text": "search: FluxoRAG-9000 HotpotQA (5 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 14.5,
+   "stage": "search",
+   "text": "search: FluxoRAG retrieval augmented generation HotpotQA accuracy (5 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 16.6,
+   "stage": "search",
+   "text": "search: FluxoRAG (0 found)",
+   "usd": 0.00025
+  },
+  {
+   "at": 21.9,
+   "stage": "search",
+   "text": "search: FluxoRAG (0 found)",
+   "usd": 0.00025
+  },
+  {
+   "at": 30.5,
+   "stage": "search",
+   "text": "search: Fluxo RAG 9000 multi-hop QA benchmark (5 found)",
+   "usd": 0.00025
+  },
+  {
+   "at": 32.7,
+   "stage": "search",
+   "text": "search: \"FluxoRAG-9000\" (0 found)",
+   "usd": 0.00039
+  },
+  {
+   "at": 37.9,
+   "stage": "search",
+   "text": "search: FluxoRAG-9000 (0 found)",
+   "usd": 0.00039
+  },
+  {
+   "at": 45.8,
+   "stage": "search",
+   "text": "search: \"FluxoRAG-9000\" method HotpotQA (5 found)",
+   "usd": 0.00039
+  },
+  {
+   "at": 54.4,
+   "stage": "search",
+   "text": "search: Fluxo RAG document graph retrieval method naming (5 found)",
+   "usd": 0.00053
+  },
+  {
+   "at": 62.7,
+   "stage": "search",
+   "text": "search: novel RAG method 9000 pipeline HotpotQA accuracy reported (5 found)",
+   "usd": 0.00053
+  },
+  {
+   "at": 71.2,
+   "stage": "search",
+   "text": "search: FluxoRAG-9000 HotpotQA F1 exact accuracy number (5 found)",
+   "usd": 0.00076
+  },
+  {
+   "at": 73.7,
+   "stage": "search",
+   "text": "finished in 74 s",
+   "usd": 0.00096
+  }
+ ],
+ "result": {
+  "answer": "The sources do not answer this question: no paper or repository in my searches mentions a method called \"FluxoRAG-9000,\" so no HotpotQA accuracy is reported for it. The only HotpotQA figures available belong to unrelated systems, such as FAIR-RAG, which reports an F1-score of 0.453.",
+  "claims": [
+   {
+    "claim": "FAIR-RAG, an unrelated RAG framework, reports an F1-score of 0.453 on HotpotQA.",
+    "doc": "arxiv-abstract:2510.22344",
+    "quote": "On HotpotQA, it achieves an F1-score of 0.453 -- an absolute improvement of 8.3 points over the strongest iterative baseline"
+   },
+   {
+    "claim": "FAIR-RAG positions itself as strongest among iterative RAG baselines on these multi-hop benchmarks.",
+    "doc": "arxiv-abstract:2510.22344",
+    "quote": "we conducted experiments on challenging multi-hop QA benchmarks, including HotpotQA, 2WikiMultiHopQA, and MusiQue"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "search",
+   "input": "FluxoRAG-9000",
+   "docs": []
+  },
+  {
+   "tool": "search",
+   "input": "FluxoRAG-9000 HotpotQA",
+   "docs": [
+    "arxiv-abstract:1809.09600",
+    "arxiv-abstract:2004.06753",
+    "arxiv-abstract:2607.01308",
+    "arxiv-abstract:2605.20485",
+    "arxiv-abstract:2608.18448"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "FluxoRAG retrieval augmented generation HotpotQA accuracy",
+   "docs": [
+    "arxiv-abstract:2606.28358",
+    "arxiv-abstract:2604.26649",
+    "arxiv-abstract:2402.12317",
+    "arxiv-abstract:2510.22344",
+    "arxiv-abstract:2404.07220"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "FluxoRAG",
+   "docs": []
+  },
+  {
+   "tool": "search",
+   "input": "FluxoRAG",
+   "docs": []
+  },
+  {
+   "tool": "search",
+   "input": "Fluxo RAG 9000 multi-hop QA benchmark",
+   "docs": [
+    "arxiv-abstract:2603.14045",
+    "arxiv-abstract:2510.25621",
+    "arxiv-abstract:2510.22344",
+    "arxiv-abstract:2612.35738",
+    "arxiv-abstract:2508.16994"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "\"FluxoRAG-9000\"",
+   "docs": []
+  },
+  {
+   "tool": "search",
+   "input": "FluxoRAG-9000",
+   "docs": []
+  },
+  {
+   "tool": "search",
+   "input": "\"FluxoRAG-9000\" method HotpotQA",
+   "docs": [
+    "arxiv-abstract:2607.01308",
+    "arxiv-abstract:2605.20485",
+    "arxiv-abstract:1809.09600",
+    "arxiv-abstract:2004.06753",
+    "arxiv-abstract:2301.01859"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "Fluxo RAG document graph retrieval method naming",
+   "docs": [
+    "arxiv-abstract:2610.11370",
+    "arxiv-abstract:2501.15067",
+    "arxiv-abstract:2607.19301",
+    "arxiv-abstract:2601.05264",
+    "arxiv-abstract:2409.08479"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "novel RAG method 9000 pipeline HotpotQA accuracy reported",
+   "docs": [
+    "arxiv-abstract:2510.22344",
+    "arxiv-abstract:2605.31506",
+    "arxiv-abstract:2610.37826",
+    "arxiv-abstract:2504.11838",
+    "arxiv-abstract:2510.25621"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "FluxoRAG-9000 HotpotQA F1 exact accuracy number",
+   "docs": [
+    "arxiv-abstract:1005.2692",
+    "arxiv-abstract:1506.07612",
+    "arxiv-abstract:2410.00042",
+    "arxiv-abstract:2509.06951",
+    "arxiv-abstract:2402.07935"
+   ]
+  }
+ ]
+}

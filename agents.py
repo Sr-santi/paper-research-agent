@@ -120,6 +120,15 @@ class Chat:
     def __init__(self, a): self.runner, self.session = InMemoryRunner(agent=a, app_name="research"), None
 
     async def ask(self, text, turns=TURNS):
+        try: return await self._ask(text, turns)
+        except RuntimeError as e:  # it thought until the end of its room and said nothing: once more, without thinking
+            config = self.runner.agent.generate_content_config.thinking_config
+            if not config.thinking_budget or not str(e).startswith(("MAX_TOKENS", "MODEL_RETURNED_NO_CONTENT")): raise
+            before, config.thinking_budget = config.thinking_budget, 0
+            try: return await self._ask("Your last answer was empty because you thought for too long. Continue from where you were, and answer now.", turns)
+            finally: config.thinking_budget = before
+
+    async def _ask(self, text, turns):
         if self.session is None: self.session = await self.runner.session_service.create_session(app_name="research", user_id="u")
         out = ""
         async for e in self.runner.run_async(user_id="u", session_id=self.session.id, run_config=RunConfig(max_llm_calls=turns),

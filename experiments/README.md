@@ -1,6 +1,6 @@
 # Experiments: guide
 
-**Status: partial results, December 27, 2026.** 26 test questions are still unused, and the adapter is not trained yet.
+**Status: partial results, December 27, 2026.** 26 test questions are still unused. The plan to train a small model is stopped.
 
 A research agent receives a question, searches a collection of documents and answers with quotes. We look for the design with the best accuracy at the lowest price.
 
@@ -29,12 +29,15 @@ A research agent receives a question, searches a collection of documents and ans
 | 20 | [The research agent](EXPERIMENTS.md#experiment-20-the-research-agent) | Can it implement a paper with results that we can trust? | With thinking, it passes 29 of 30 and 16 of 16 hidden tests on two papers. Before, 9 of 15 and 14 of 18 |
 | 21 | [Which coding tool](EXPERIMENTS.md#experiment-21-which-coding-tool) | Our loop, OpenCode or Pi? | No clear winner: 12, 10 and 12 of 28 tasks. Thinking gives 16 |
 | 22 | [Research and finance questions](EXPERIMENTS.md#experiment-22-research-and-finance-questions) | Does it work with live sources? | 5 of 5 finance questions right |
+| 23 | [A context pack and a reviewer](EXPERIMENTS.md#experiment-23-a-context-pack-and-a-reviewer) | Do checked facts help the coder? | No: 37 of 56 tasks with and without them. The reviewer found 0 of 8 errors |
+| 24 | [Papers that are only a PDF](EXPERIMENTS.md#experiment-24-papers-that-are-only-a-pdf) | Can it read a PDF or a scan? | Text and tables yes, formulas only in part |
+| 25 | [The agent in different situations](EXPERIMENTS.md#experiment-25-the-agent-in-different-situations) | Does it work outside of the cases that we used? | Questions: 8 of 9 right. Papers: 4 of 4 finished, 1 of 4 with a fair comparison |
 
 | File | Content |
 |:--|:--|
 | [EXPERIMENTS.md](EXPERIMENTS.md) | Question, procedure, results and observations of each experiment |
 | [`diagrams/`](diagrams) | The diagrams and their sources (`render.sh` draws them) |
-| [ADAPTER.md](ADAPTER.md) | Plan of the adapter experiment |
+| [ADAPTER.md](ADAPTER.md) | Plan of the adapter experiment (stopped) |
 | [PROMPTS.md](PROMPTS.md) | The exact prompts |
 | [`checks/`](checks) | The scripts of Experiment 0 |
 | [`../results/`](../results) | The data: one row per run, summaries and spending |

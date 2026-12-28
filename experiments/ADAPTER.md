@@ -1,5 +1,7 @@
 # Plan of the adapter experiment
 
+**Stopped on December 27, 2026.** We measured that DeepSeek is better than the small models, and the research agent fails in other stages. This page stays as a record.
+
 **Status: plan, December 27, 2026.** Nothing here is trained yet. The measurements that support it are in [Experiments 14 to 16](EXPERIMENTS.md#experiment-14-small-model-without-training).
 
 **Question.** Can a small model learn to find the answer with fewer searches, without losing accuracy?

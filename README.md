@@ -6,7 +6,7 @@ A low-cost research agent built with [Google ADK](https://github.com/google/adk-
 - **Research:** answers a question from arXiv papers and GitHub, with quotes.
 - **Finance:** answers a question from the filings of a company at the SEC, with quotes and calculations.
 
-Every design choice is measured before it stays. **Partial results:** the next step is to train a small model to search better ([plan](experiments/ADAPTER.md)). The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
+Every design choice is measured before it stays. The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
 
 ![From a paper to a checked report](experiments/diagrams/25-research-agent.gif)
 
@@ -17,6 +17,7 @@ uv sync --extra page
 cp .env.example .env                                              # write your OpenRouter key in it
 docker build -t paper-agent-box box                               # the closed container
 docker build -t paper-agent-coders -f box/coders.Dockerfile box   # only for OpenCode and Pi
+docker build -t paper-agent-ocr -f box/ocr.Dockerfile box         # only for papers without a web version
 uv run python app.py                                              # http://127.0.0.1:7860
 ```
 
@@ -32,17 +33,35 @@ Without the page: `uv run python pipeline.py input=2505.17612 budget_usd=0.40`. 
 
 ## Results of the agent
 
+We tested it in 13 situations, one run each ([Experiment 25](experiments/EXPERIMENTS.md#experiment-25-the-agent-in-different-situations)):
+
 | Task | Result | US$ | Time |
 |:--|:--|--:|--:|
-| [Implement a paper](reports/paper-2505.17612/report.md) | 29 of 30 hidden tests passed. The vote of the paper is right in 52.7% of the small tasks, against 43.9% without it | 0.014 | 3 min |
-| [Implement a second paper](reports/paper-2508.20324/report.md) | 16 of 16 hidden tests passed. 82.2% against 77.8%: too close to say that the method wins | 0.032 | 6 min |
-| [Research question](reports/research-which-reward-works-best-to-train-a/report.md) | Found the right study | 0.002 | 47 s |
-| Finance questions | 5 of 5 right | 0.001 each | 8 to 22 s |
+| 9 research and finance questions | 8 right, and 1 with a mistake | 0.0002 to 0.003 each | 4 s to 2 min |
+| 4 papers | The 4 finish. 65 of 70 hidden tests pass, but only 1 of 4 comparisons is fair | 0.015 to 0.051 each | 3 to 12 min |
 
-- **Bottleneck:** writing the code. It takes about 70% of the time, and most errors are there.
-- **Best improvement so far:** the model thinks before it plans and writes code. On the same 28 coding tasks it goes from 12 to 16 right (one run each, so luck is still possible).
-- **What did not matter:** the coding tool. Our loop, Pi and OpenCode solve 12, 12 and 10 of the 28.
-- **Limits:** each paper result is one run of a small test of one part of the paper. Details in [Experiments 20 to 22](experiments/EXPERIMENTS.md#experiment-20-the-research-agent).
+| Paper | Hidden tests passed | Method | Baseline | Fair comparison |
+|:--|--:|--:|--:|:--|
+| [Agent distillation](reports/paper-2505.17612/report.md) (course paper) | 18 of 20 | 10.5% | 47.7% | No |
+| [Distillation-guided policy optimization](reports/paper-2508.20324/report.md) | 17 of 19 | 59.9% | 58.3% | Yes, too close to say who wins |
+| [Search-R1](reports/paper-2503.09516/report.md) | 16 of 17 | 25.8% | 32.0% | No |
+| [AdamW](reports/paper-1711.05101/report.md) (lower is better) | 14 of 14 | 1.56 | 0.005 | No |
+
+These are tiny tests of the idea, not a repetition of the papers. The report says so.
+
+![The start of a paper report](experiments/images/report-paper.png)
+
+![What it implemented, how, and the results](experiments/images/report-results.png)
+
+![A finance report in Spanish](experiments/images/report-spanish.png)
+
+More reports: [a comparison of two papers](reports/research-how-are-search-r1-and-research-different/report.md), [a method that does not exist](reports/research-what-accuracy-does-the-fluxorag-9000-method/report.md), [a question that asks for advice](reports/finance-should-i-buy-nvda-shares-now/report.md).
+
+- **Weak point:** the design of a small and fair experiment. The code usually does what the plan asks.
+- **Slowest step:** writing the code, about 70% to 90% of the time of the long runs.
+- **What helped:** thinking before the plan and the code (from 12 to 16 of 28 coding tasks, one run each), and a judge that asks if the plan has the main idea of the paper (from 2 to 5 of 5 plans).
+- **What did not help:** another coding tool, a pack of checked facts for the coder, and a reviewer that reads the same facts.
+- An [earlier run](<https://github.com/Sr-santi/paper-research-agent/blob/b5ac76f/reports/paper-2505.17612/report.md>) of the course paper looked better (29 of 30 tests, 52.7% against 43.9%), but it only implemented a side idea of the paper.
 
 ## Results on 100 new questions
 
@@ -155,6 +174,8 @@ uv run python compare.py
 | `pipeline.py`, `setup.toml` | The stages of the agent and its setup |
 | `sources.py` | Reads arXiv, GitHub and the SEC, and no other site |
 | `coders.py`, `code_bench.py` | The three coding tools, and their comparison |
+| `context.py` | The pack of checked facts (an option), and the reviewer that we tested |
+| `scenarios.py` | The 13 situations of Experiment 25 |
 | `workspace.py`, `box/` | The closed container where the agent writes and runs code |
 | `reports/` | The reports of the agent, with their code and data |
 | `sandbox.py` | Runs the model's Python in a container with no network, no files and limited memory (needs Docker) |

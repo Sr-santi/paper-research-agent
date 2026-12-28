@@ -1,0 +1,141 @@
+{
+ "setup": {
+  "task": "finance",
+  "input": "¿Cuánto creció el ingreso neto de AMZN en su último año fiscal?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "Spanish",
+  "budget_usd": 0.6
+ },
+ "usd": 0.000938026,
+ "calls": 7,
+ "stages": {
+  "search": {
+   "usd": 0.000938026,
+   "seconds": 2.3509860038757324
+  }
+ },
+ "events": [
+  {
+   "at": 0.1,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "open: sec-facts:AMZN/NetIncomeLoss (1 found)",
+   "usd": 9e-05
+  },
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "search: AMZN 10-K (0 found)",
+   "usd": 9e-05
+  },
+  {
+   "at": 2.1,
+   "stage": "search",
+   "text": "open: sec:1018724/000101872426000004/amzn-20251231.htm: net income (1 found)",
+   "usd": 0.00018
+  },
+  {
+   "at": 2.1,
+   "stage": "search",
+   "text": "open: sec:1018724/000101872426000004/amzn-20251231.htm: Net income per share diluted weighted average shares (1 found)",
+   "usd": 0.0003
+  },
+  {
+   "at": 2.3,
+   "stage": "search",
+   "text": "open: sec:1018724/000101872425000004/amzn-20241231.htm: Net income per share diluted weighted average shares (1 found)",
+   "usd": 0.0003
+  },
+  {
+   "at": 2.4,
+   "stage": "search",
+   "text": "calculated: 18422 31.09303267620848",
+   "usd": 0.0005
+  },
+  {
+   "at": 2.4,
+   "stage": "search",
+   "text": "open: sec:1018724/000101872426000004/amzn-20251231.htm: Net income | $ | 30,425 | $ | 59,248 | $ | 77,670 | Basic ea (1 found)",
+   "usd": 0.00072
+  },
+  {
+   "at": 2.5,
+   "stage": "search",
+   "text": "finished in 2 s",
+   "usd": 0.00094
+  }
+ ],
+ "result": {
+  "answer": "En el año fiscal cerrado el 31 de diciembre de 2025, el ingreso neto de Amazon (AMZN) fue de $77.670 millones, frente a $59.248 millones en el año fiscal 2024. El crecimiento fue de $18.422 millones, equivalente a un aumento de aproximadamente 31,1% interanual.",
+  "claims": [
+   {
+    "claim": "El ingreso neto de AMZN en el año fiscal terminado el 31 de diciembre de 2025 fue de $77.670 millones.",
+    "doc": "sec:1018724/000101872426000004/amzn-20251231.htm",
+    "quote": "Equity-method investment activity, net of tax | (12) | (101) | (554) | | Net income | $ | 30,425 | $ | 59,248 | $ | 77,670"
+   },
+   {
+    "claim": "El ingreso neto de AMZN en el año fiscal 2024 fue de $59.248 millones.",
+    "doc": "sec:1018724/000101872425000004/amzn-20241231.htm",
+    "quote": "Net income (loss) | $ | (2,722) | $ | 30,425 | $ | 59,248"
+   },
+   {
+    "claim": "El ingreso neto aumentó $18.422 millones respecto al año fiscal anterior, un crecimiento de aproximadamente 31,1%.",
+    "doc": "sec:1018724/000101872426000004/amzn-20251231.htm",
+    "quote": "Net income | 30,425 | 59,248 | 77,670 | | Adjustments to reconcile net income to net cash from operating activities"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "open",
+   "input": "sec-facts:AMZN/NetIncomeLoss",
+   "docs": [
+    "sec-facts:AMZN/NetIncomeLoss"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "AMZN 10-K",
+   "docs": []
+  },
+  {
+   "tool": "open",
+   "input": "sec:1018724/000101872426000004/amzn-20251231.htm: net income",
+   "docs": [
+    "sec:1018724/000101872426000004/amzn-20251231.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1018724/000101872426000004/amzn-20251231.htm: Net income per share diluted weighted average shares",
+   "docs": [
+    "sec:1018724/000101872426000004/amzn-20251231.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1018724/000101872425000004/amzn-20241231.htm: Net income per share diluted weighted average shares",
+   "docs": [
+    "sec:1018724/000101872425000004/amzn-20241231.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1018724/000101872426000004/amzn-20251231.htm: Net income | $ | 30,425 | $ | 59,248 | $ | 77,670 | Basic earnings per share",
+   "docs": [
+    "sec:1018724/000101872426000004/amzn-20251231.htm"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "setup": {
+  "task": "finance",
+  "input": "Which had more net income in its last fiscal year, GOOGL or META?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.00040036,
+ "calls": 4,
+ "stages": {
+  "search": {
+   "usd": 0.00040036,
+   "seconds": 0.44404101371765137
+  }
+ },
+ "events": [
+  {
+   "at": 0.4,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.6,
+   "stage": "search",
+   "text": "open: sec-facts:GOOGL/NetIncomeLoss (1 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 0.6,
+   "stage": "search",
+   "text": "open: sec-facts:META/NetIncomeLoss (1 found)",
+   "usd": 4e-05
+  },
+  {
+   "at": 0.7,
+   "stage": "search",
+   "text": "calculated: 2.1861457540772107 71712000000",
+   "usd": 0.00015
+  },
+  {
+   "at": 0.8,
+   "stage": "search",
+   "text": "calculated: ok",
+   "usd": 0.00031
+  },
+  {
+   "at": 0.8,
+   "stage": "search",
+   "text": "finished in 0 s",
+   "usd": 0.0004
+  }
+ ],
+ "result": {
+  "answer": "Alphabet (GOOGL) had more net income: $132.17 billion for fiscal year 2025 (Jan 1–Dec 31, 2025), versus Meta's $60.458 billion for fiscal year 2025 — about $71.7 billion more, or roughly 2.2 times Meta's figure.",
+  "claims": [
+   {
+    "claim": "GOOGL net income for 2025-01-01 to 2025-12-31 was $132,170,000,000.",
+    "doc": "sec-facts:GOOGL/NetIncomeLoss",
+    "quote": "GOOGL NetIncomeLoss from 2025-01-01 to 2025-12-31: 132170000000 USD"
+   },
+   {
+    "claim": "META net income for 2025-01-01 to 2025-12-31 was $60,458,000,000.",
+    "doc": "sec-facts:META/NetIncomeLoss",
+    "quote": "META NetIncomeLoss from 2025-01-01 to 2025-12-31: 60458000000 USD"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "open",
+   "input": "sec-facts:GOOGL/NetIncomeLoss",
+   "docs": [
+    "sec-facts:GOOGL/NetIncomeLoss"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:META/NetIncomeLoss",
+   "docs": [
+    "sec-facts:META/NetIncomeLoss"
+   ]
+  }
+ ]
+}

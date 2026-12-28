@@ -1,0 +1,165 @@
+{
+ "setup": {
+  "task": "research",
+  "input": "Which paper introduced GRPO, and how does it avoid the value model of PPO?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.001072354,
+ "calls": 5,
+ "stages": {
+  "search": {
+   "usd": 0.001072354,
+   "seconds": 39.29269075393677
+  }
+ },
+ "events": [
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 2.1,
+   "stage": "search",
+   "text": "search: GRPO Group Relative Policy Optimization value model PPO (5 found)",
+   "usd": 3e-05
+  },
+  {
+   "at": 10.8,
+   "stage": "search",
+   "text": "search: DeepSeekMath group relative policy optimization reinforcement learning (5 found)",
+   "usd": 3e-05
+  },
+  {
+   "at": 19.4,
+   "stage": "search",
+   "text": "search: DeepSeekMath Pushing the Limits of Mathematical Reasoning in Open Language Models (5 found)",
+   "usd": 0.00022
+  },
+  {
+   "at": 28.0,
+   "stage": "search",
+   "text": "search: GRPO replaces value function with group baseline reward standard deviation (5 found)",
+   "usd": 0.00022
+  },
+  {
+   "at": 32.8,
+   "stage": "search",
+   "text": "open: arxiv:2402.03300: Group Relative Policy Optimization GRPO advantage value function baseline standard deviation (1 found)",
+   "usd": 0.00043
+  },
+  {
+   "at": 39.4,
+   "stage": "search",
+   "text": "finished in 39 s",
+   "usd": 0.00107
+  }
+ ],
+ "result": {
+  "answer": "GRPO was introduced in the DeepSeekMath paper (arXiv:2402.03300), which presents it as a variant of PPO for improving mathematical reasoning while reducing memory usage. Rather than learning a value function, GRPO drops the value model entirely and estimates the baseline from group scores: for each question it samples a group of outputs from the old policy, scores them with a reward model, and normalizes the rewards by subtracting the group mean and dividing by the group standard deviation, using that normalized reward as the advantage for the tokens of the output. This removes the memory and computational burden of PPO's value model, which is typically a model of comparable size to the policy model and is hard to train accurately when only the last token receives a reward.",
+  "claims": [
+   {
+    "claim": "GRPO was introduced in DeepSeekMath as a variant of PPO.",
+    "doc": "arxiv:2402.03300",
+    "quote": "we introduce Group Relative Policy Optimization (GRPO), a variant of Proximal Policy Optimization (PPO), that enhances mathematical reasoning abilities"
+   },
+   {
+    "claim": "GRPO optimizes memory usage compared to PPO.",
+    "doc": "arxiv:2402.03300",
+    "quote": "while concurrently optimizing the memory usage of PPO"
+   },
+   {
+    "claim": "GRPO foregoes the value model and estimates the baseline from group scores.",
+    "doc": "arxiv:2402.03300",
+    "quote": "GRPO foregoes the value model, instead estimating the baseline from group scores, significantly reducing training resources."
+   },
+   {
+    "claim": "PPO's value function is typically another model of comparable size, bringing substantial memory and computational burden.",
+    "doc": "arxiv:2402.03300",
+    "quote": "the value function employed in PPO is typically another model of comparable size as the policy model, it brings a substantial memory and computational burden"
+   },
+   {
+    "claim": "In the LLM context only the last token is usually assigned a reward, complicating value function training.",
+    "doc": "arxiv:2402.03300",
+    "quote": "usually only the last token is assigned a reward score by the reward model, which may complicate the training of a value function"
+   },
+   {
+    "claim": "GRPO uses the average reward of multiple sampled outputs for the same question as the baseline.",
+    "doc": "arxiv:2402.03300",
+    "quote": "instead uses the average reward of multiple sampled outputs, produced in response to the same question, as the baseline"
+   },
+   {
+    "claim": "Rewards are normalized by subtracting the group average and dividing by the group standard deviation.",
+    "doc": "arxiv:2402.03300",
+    "quote": "these rewards are normalized by subtracting the group average and dividing by the group standard deviation"
+   },
+   {
+    "claim": "Outcome supervision provides the normalized reward at the end of each output and uses it for the advantages of the output's tokens.",
+    "doc": "arxiv:2402.03300",
+    "quote": "Outcome supervision provides the normalized reward at the end of each output"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "search",
+   "input": "GRPO Group Relative Policy Optimization value model PPO",
+   "docs": [
+    "arxiv-abstract:2502.01652",
+    "arxiv-abstract:2606.04807",
+    "arxiv-abstract:2509.18851",
+    "arxiv-abstract:2606.20008",
+    "arxiv-abstract:2503.21819"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "DeepSeekMath group relative policy optimization reinforcement learning",
+   "docs": [
+    "arxiv-abstract:2601.19280",
+    "arxiv-abstract:1712.00006",
+    "arxiv-abstract:1910.08476",
+    "arxiv-abstract:2612.11873",
+    "arxiv-abstract:1910.02140"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "DeepSeekMath Pushing the Limits of Mathematical Reasoning in Open Language Models",
+   "docs": [
+    "arxiv-abstract:2402.03300",
+    "arxiv-abstract:2511.22570",
+    "arxiv-abstract:2510.17496",
+    "arxiv-abstract:2609.28442",
+    "arxiv-abstract:2310.03731"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "GRPO replaces value function with group baseline reward standard deviation",
+   "docs": [
+    "arxiv-abstract:2509.24494",
+    "arxiv-abstract:2509.22047",
+    "arxiv-abstract:2602.03025",
+    "arxiv-abstract:2510.19807",
+    "arxiv-abstract:2611.02404"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "arxiv:2402.03300: Group Relative Policy Optimization GRPO advantage value function baseline standard deviation",
+   "docs": [
+    "arxiv:2402.03300"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+...@style
+# Source: sources.py, OCRia-nano-1.5.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Reading a paper that is only a PDF" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+a: "Paper" {class: store}
+h: "Is there a\nweb version?" {class: check}
+w: "Exact text\nand formulas" {class: out; style.opacity: 0.2}
+o: "OCRia-nano in a\nclosed container" {class: llm; style.opacity: 0.2}
+f: "Count the\nbroken formulas" {class: check; style.opacity: 0.2}
+r: "Text with\na warning" {class: out; style.opacity: 0.2}
+a -> h: "" {class: e; style.opacity: 1}
+h -> w: "yes" {class: e; style.opacity: 1}
+h -> o: "no" {class: e; style.opacity: 1}
+o -> f: "" {class: e; style.opacity: 1}
+f -> r: "" {class: e; style.opacity: 1}
+status: "1. We ask arXiv for the paper,\nor the person gives a PDF" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+steps: {
+  s2: {
+    status: "2. With a web version, nothing is guessed:\nthe formulas arrive as LaTeX"
+    w.style.opacity: 1
+    (h -> w)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. Without it, OCRia reads the PDF on the CPU,\nwithout internet"
+    (h -> w)[0].style.animated: false
+    o.style.opacity: 1
+    (h -> o)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. Code looks for formulas\nwith brackets that do not close"
+    (h -> o)[0].style.animated: false
+    f.style.opacity: 1
+    (o -> f)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. The reader is told how many are broken,\nso it does not trust them"
+    (o -> f)[0].style.animated: false
+    r.style.opacity: 1
+    (f -> r)[0].style: {opacity: 1; animated: true}
+  }
+}

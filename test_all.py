@@ -33,7 +33,22 @@ good = {"answer": "yes", "claims": [{"claim": "c", "doc": "n0", "quote": quote}]
 Q = {"id": "x", "task": "news", "question": "Is it?"}
 
 
+async def empty_answers():
+    """A model that thinks until its limit gets one more chance, without thinking. Any other error stays an error."""
+    c = agents.Chat(agents.agent("x", setup("ok")[2], "", (), 6000)); budget = lambda: c.runner.agent.generate_content_config.thinking_config.thinking_budget; seen = []
+    async def fails(text, turns):
+        seen.append(budget())
+        if len(seen) == 1: raise RuntimeError("MAX_TOKENS: no content")
+        return "done"
+    c._ask = fails; assert await c.ask("q") == "done" and seen == [6000, 0] and budget() == 6000
+    async def broken(text, turns): raise RuntimeError("LlmCallsLimit")
+    c._ask = broken
+    try: await c.ask("q"); assert False
+    except RuntimeError as e: assert "LlmCallsLimit" in str(e)
+
+
 async def main():
+    await empty_answers()
     # react: one tool call, then the answer; every request goes through the pinned provider
     def reply(b):
         if "You check an answer" in json.dumps(b.get("system")): return text({"ok": False, "gaps": ["more"]} )

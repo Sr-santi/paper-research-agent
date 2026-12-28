@@ -1,0 +1,1145 @@
+{
+ "setup": {
+  "task": "paper",
+  "input": "2503.09516",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.15
+ },
+ "usd": 0.050731822,
+ "calls": 82,
+ "stages": {
+  "read": {
+   "usd": 0.001881262,
+   "seconds": 0.09801173210144043
+  },
+  "look at the code": {
+   "usd": 0.004086486,
+   "seconds": 0.03920102119445801
+  },
+  "plan": {
+   "usd": 0.01590676,
+   "seconds": 0.015313148498535156
+  },
+  "write hidden tests": {
+   "usd": 0.0008739999999999998,
+   "seconds": 7.66471004486084
+  },
+  "implement": {
+   "usd": 0.025507882000000006,
+   "seconds": 518.9893050193787
+  },
+  "check": {
+   "usd": 0.0015078619999999987,
+   "seconds": 171.66927361488342
+  },
+  "report": {
+   "usd": 0.0009675700000000009,
+   "seconds": 9.10376501083374
+  }
+ },
+ "events": [
+  {
+   "at": 0.0,
+   "stage": "read",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning: 13,660 words",
+   "usd": 0.0
+  },
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "finished in 0 s",
+   "usd": 0.00188
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "started",
+   "usd": 0.00188
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "search: Search-R1 (0 found)",
+   "usd": 0.00199
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "search: 2503.09516 (0 found)",
+   "usd": 0.00199
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "list: PeterGriffinJin/Search-R1 (0 found)",
+   "usd": 0.00206
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/search_r1/llm_agent/generation.py: search query information rollout stop (1 found)",
+   "usd": 0.00234
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/trainer/ppo/ray_trainer.py: compute_advantage GRPO reward mask (1 found)",
+   "usd": 0.00234
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/trainer/ppo/core_algos.py: grpo outcome advantage kl_penalty (1 found)",
+   "usd": 0.00292
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/utils/reward_score/qa_em.py: compute_score exact match answer (1 found)",
+   "usd": 0.00292
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/trainer/ppo/ray_trainer.py: fit rollout info_mask response_mask uid non_ (1 found)",
+   "usd": 0.00324
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/workers/actor/dp_actor.py: compute_policy_loss eos_mask response_mask en (1 found)",
+   "usd": 0.00324
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/trainer/main_ppo.py: reward_fn qa_em state_masking format (1 found)",
+   "usd": 0.00369
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/train_grpo.sh: qwen max_turns topk kl state_masking (1 found)",
+   "usd": 0.00369
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/scripts/data_process/nq_search.py: prompt template search information think a (1 found)",
+   "usd": 0.00399
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/utils/torch_functional.py: masked_mean masked_whiten (1 found)",
+   "usd": 0.00399
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/search_r1/search/retrieval_server.py: retrieve topk query documents contents (1 found)",
+   "usd": 0.00436
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/verl/trainer/config/ppo_trainer.yaml: max_turns state_masking kl_loss_type re (1 found)",
+   "usd": 0.00436
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "open: github:PeterGriffinJin/Search-R1/search_r1/llm_agent/tensor_helper.py: concatenate_with_padding _example_level (1 found)",
+   "usd": 0.00513
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "PeterGriffinJin/Search-R1, 13 files opened",
+   "usd": 0.00597
+  },
+  {
+   "at": 0.1,
+   "stage": "look at the code",
+   "text": "finished in 0 s",
+   "usd": 0.00597
+  },
+  {
+   "at": 0.1,
+   "stage": "plan",
+   "text": "started",
+   "usd": 0.00597
+  },
+  {
+   "at": 0.1,
+   "stage": "plan",
+   "text": "plan: A synthetic ReAct+retrieval question-answering task where a tiny GRPO policy is trained on trajectories with interleaved generated tokens and retrieved tokens, and the retrieved-token loss/KL mask is the only difference from the baseline.",
+   "usd": 0.01172
+  },
+  {
+   "at": 0.1,
+   "stage": "plan",
+   "text": "sent back: the plan leaves out the main idea",
+   "usd": 0.01184
+  },
+  {
+   "at": 0.1,
+   "stage": "plan",
+   "text": "plan: A synthetic multi-turn retrieval QA task where a tiny autoregressive GRPO policy must learn to emit a <search> query, read the retrieved passage, and answer correctly, compared against the same policy fine-tuned on full trajectories (SFT-style imitation of the retrieval-use policy) at identical budget.",
+   "usd": 0.01774
+  },
+  {
+   "at": 0.2,
+   "stage": "plan",
+   "text": "32 unclear points in the contract, sent back",
+   "usd": 0.01824
+  },
+  {
+   "at": 0.2,
+   "stage": "plan",
+   "text": "finished in 0 s",
+   "usd": 0.02187
+  },
+  {
+   "at": 0.2,
+   "stage": "write hidden tests",
+   "text": "started",
+   "usd": 0.02187
+  },
+  {
+   "at": 7.8,
+   "stage": "write hidden tests",
+   "text": "finished in 8 s",
+   "usd": 0.02275
+  },
+  {
+   "at": 8.1,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.02275
+  },
+  {
+   "at": 38.7,
+   "stage": "implement",
+   "text": "wrote method.py (345 lines)",
+   "usd": 0.02577
+  },
+  {
+   "at": 41.8,
+   "stage": "implement",
+   "text": "wrote experiment.py (52 lines)",
+   "usd": 0.02642
+  },
+  {
+   "at": 42.9,
+   "stage": "implement",
+   "text": "ran 'cd . && time python experiment.py --seed 0': exit code 127",
+   "usd": 0.02649
+  },
+  {
+   "at": 46.4,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.02655
+  },
+  {
+   "at": 68.9,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 --n_seeds 20': exit code 0",
+   "usd": 0.02663
+  },
+  {
+   "at": 78.9,
+   "stage": "implement",
+   "text": "wrote sweep.py (34 lines)",
+   "usd": 0.02732
+  },
+  {
+   "at": 92.9,
+   "stage": "implement",
+   "text": "ran 'python sweep.py 0.5 0.05; python sweep.py 0.5 0.3': exit code 0",
+   "usd": 0.02748
+  },
+  {
+   "at": 116.0,
+   "stage": "implement",
+   "text": "ran 'python sweep.py 0.5 0.6 2>&1 | tail -8; python sweep.py 1.0 0.3 2>&1 | tail -8': exit code 0",
+   "usd": 0.02811
+  },
+  {
+   "at": 146.5,
+   "stage": "implement",
+   "text": "ran \"sed -i 's/for s in range(5)/for s in range(10)/' sweep.py; python sweep.py 0.5 0.8 2>&1 | \": exit code 0",
+   "usd": 0.02869
+  },
+  {
+   "at": 160.5,
+   "stage": "implement",
+   "text": "ran 'python sweep.py 0.5 0.8': exit code 0",
+   "usd": 0.0289
+  },
+  {
+   "at": 186.5,
+   "stage": "implement",
+   "text": "ran 'python sweep.py 0.1 0.8 2>&1 | tail -3; python sweep.py 0.1 2.0 2>&1 | tail -3': exit code 0",
+   "usd": 0.02912
+  },
+  {
+   "at": 195.5,
+   "stage": "implement",
+   "text": "ran 'nproc; python -c \" import time, method t=time.time(); r=method.run_arm(0,\\'grpo\\',lr=0.8); p': exit code 0",
+   "usd": 0.02953
+  },
+  {
+   "at": 208.4,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.03051
+  },
+  {
+   "at": 211.5,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.03092
+  },
+  {
+   "at": 212.8,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.03105
+  },
+  {
+   "at": 216.7,
+   "stage": "implement",
+   "text": "ran 'python -c \" import torch, numpy as np, method, time m = method._build_policy(18, 3) fn = m': exit code 0",
+   "usd": 0.0312
+  },
+  {
+   "at": 221.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import method for s in [0,2,3]: print(s, method.run_arm(s,\\'sft\\',lr=0.8)) \"': exit code 0",
+   "usd": 0.03144
+  },
+  {
+   "at": 228.2,
+   "stage": "implement",
+   "text": "ran 'python -c \" import torch, numpy as np, method def slow(model): def fn(tokens): with torch.': exit code 0",
+   "usd": 0.03183
+  },
+  {
+   "at": 234.7,
+   "stage": "implement",
+   "text": "ran 'python -c \" import torch, method from method import * task = make_task(0) V=task[\\'VOCAB\\'];': exit code 0",
+   "usd": 0.03225
+  },
+  {
+   "at": 235.9,
+   "stage": "implement",
+   "text": "ran 'sed -n 250,340p method.py': exit code 0",
+   "usd": 0.0324
+  },
+  {
+   "at": 256.8,
+   "stage": "implement",
+   "text": "ran 'python sweep.py 0.5 0.4 2>&1 | tail -3; python sweep.py 0.5 0.6 2>&1 | tail -3': exit code 0",
+   "usd": 0.03292
+  },
+  {
+   "at": 274.5,
+   "stage": "implement",
+   "text": "ran 'python sweep.py 0.5 1.0 2>&1 | tail -2; python sweep.py 0.7 0.8 2>&1 | tail -2': exit code 0",
+   "usd": 0.03315
+  },
+  {
+   "at": 279.9,
+   "stage": "implement",
+   "text": "wrote experiment.py (68 lines)",
+   "usd": 0.03356
+  },
+  {
+   "at": 294.9,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.0337
+  },
+  {
+   "at": 301.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, torch, json from method import * t=make_task(0,4,2) print(': exit code 0",
+   "usd": 0.03409
+  },
+  {
+   "at": 304.4,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.03435
+  },
+  {
+   "at": 308.4,
+   "stage": "implement",
+   "text": "ran 'sed -i \\'s/^import copy$/import copy\\\\nimport numbers/\\' method.py && python -c \" import nump': exit code 0",
+   "usd": 0.03461
+  },
+  {
+   "at": 313.5,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, torch, math from torch import nn from method import * clas': exit code 0",
+   "usd": 0.03498
+  },
+  {
+   "at": 332.0,
+   "stage": "implement",
+   "text": "ran 'python -c \" from method import run_arm try: run_arm(0,\\'ppo\\') except ValueError: print(\\'mod': exit code 0",
+   "usd": 0.03522
+  },
+  {
+   "at": 335.1,
+   "stage": "implement",
+   "text": "ran 'rm -f sweep.py; python -c \" import json; d=json.load(open(\\'results.json\\')); print({k:v for': exit code 0",
+   "usd": 0.03539
+  },
+  {
+   "at": 338.8,
+   "stage": "implement",
+   "text": "finished in 331 s",
+   "usd": 0.03568
+  },
+  {
+   "at": 380.1,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.03568
+  },
+  {
+   "at": 429.5,
+   "stage": "check",
+   "text": "finished in 49 s",
+   "usd": 0.03654
+  },
+  {
+   "at": 429.5,
+   "stage": "check",
+   "text": "16 of 17 hidden tests passed, 1 tests judged wrong, experiment ran, 3 problems in the comparison",
+   "usd": 0.03654
+  },
+  {
+   "at": 429.5,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.03654
+  },
+  {
+   "at": 446.4,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time, numpy as np, torch import method from method import * V=18 m=meth': exit code 0",
+   "usd": 0.03775
+  },
+  {
+   "at": 451.8,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.03839
+  },
+  {
+   "at": 455.2,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.03878
+  },
+  {
+   "at": 460.3,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, torch, time import method from method import * # 1) masked': exit code 0",
+   "usd": 0.03911
+  },
+  {
+   "at": 478.8,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 | head -12': exit code 0",
+   "usd": 0.03931
+  },
+  {
+   "at": 481.1,
+   "stage": "implement",
+   "text": "ran 'python -c \" import json;d=json.load(open(\\'results.json\\')) print({k:v for k,v in d.items() ': exit code 0",
+   "usd": 0.03948
+  },
+  {
+   "at": 487.1,
+   "stage": "implement",
+   "text": "ran 'head -8 method.py; python -c \" import numpy as np, torch from method import * # ideal roll': exit code 0",
+   "usd": 0.03987
+  },
+  {
+   "at": 488.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import json; d=json.load(open(\\'results.json\\')); print(json.dumps({k:v for k,v ': exit code 0",
+   "usd": 0.04011
+  },
+  {
+   "at": 493.2,
+   "stage": "implement",
+   "text": "finished in 64 s",
+   "usd": 0.04049
+  },
+  {
+   "at": 493.6,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.04049
+  },
+  {
+   "at": 556.4,
+   "stage": "check",
+   "text": "finished in 63 s",
+   "usd": 0.04085
+  },
+  {
+   "at": 556.4,
+   "stage": "check",
+   "text": "16 of 17 hidden tests passed, 1 tests judged wrong, experiment ran, 5 problems in the comparison",
+   "usd": 0.04085
+  },
+  {
+   "at": 556.4,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.04085
+  },
+  {
+   "at": 628.6,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.04718
+  },
+  {
+   "at": 632.5,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.04747
+  },
+  {
+   "at": 635.0,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.04762
+  },
+  {
+   "at": 636.5,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.04773
+  },
+  {
+   "at": 639.4,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np r=np.random.default_rng(1234567) print(r.random()) from met': exit code 1",
+   "usd": 0.04784
+  },
+  {
+   "at": 640.5,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' import re s=open('method.py').read() print(s[s.index(' train_prompts = ma\": exit code 0",
+   "usd": 0.04794
+  },
+  {
+   "at": 642.8,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.04815
+  },
+  {
+   "at": 644.5,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.0483
+  },
+  {
+   "at": 645.9,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.04842
+  },
+  {
+   "at": 649.3,
+   "stage": "implement",
+   "text": "ran 'python -c \" import method t=method.make_task(0); print(t[\\'keys\\']) v=method._vocab_dict(t);': exit code 0",
+   "usd": 0.04854
+  },
+  {
+   "at": 651.1,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.0487
+  },
+  {
+   "at": 653.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time, method t=time.time(); b=method.run_arm(0,\\'sft\\',lr=0.8); print(\\'sf': exit code 1",
+   "usd": 0.04882
+  },
+  {
+   "at": 658.4,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' s=open('method.py').read() a=s.index(' # prompts i = 0..n_train-1 are tra\": exit code 0",
+   "usd": 0.04901
+  },
+  {
+   "at": 676.6,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 | head -12; python -c \" import json,numpy as np; d=json.load': exit code 0",
+   "usd": 0.04915
+  },
+  {
+   "at": 681.1,
+   "stage": "implement",
+   "text": "finished in 125 s",
+   "usd": 0.04947
+  },
+  {
+   "at": 681.5,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.04947
+  },
+  {
+   "at": 740.9,
+   "stage": "check",
+   "text": "finished in 59 s",
+   "usd": 0.04976
+  },
+  {
+   "at": 740.9,
+   "stage": "check",
+   "text": "16 of 17 hidden tests passed, 1 tests judged wrong, experiment ran, 3 problems in the comparison",
+   "usd": 0.04976
+  },
+  {
+   "at": 741.0,
+   "stage": "report",
+   "text": "started",
+   "usd": 0.04976
+  },
+  {
+   "at": 750.1,
+   "stage": "report",
+   "text": "finished in 9 s",
+   "usd": 0.05073
+  }
+ ],
+ "paper": {
+  "answer": "Search-R1 extends DeepSeek-R1-Zero-style reinforcement learning so an LLM learns, via PPO or GRPO with outcome-only rewards, to autonomously emit multi-turn search queries interleaved with its own reasoning and then answer.",
+  "problem": "LLMs cannot reliably use search engines optimally when merely prompted or trained with supervised trajectories, and integrating a non-differentiable retriever into RL training makes optimization unstable; the paper asks how to train LLMs to interleave reasoning with multi-turn real-time retrieval.",
+  "method": [
+   "Formulate the RL objective over trajectories that interleave policy tokens with retrieved tokens: max over theta of E_{x~D, y~pi_theta(.|x;R)}[r_phi(x,y)] - beta * KL[pi_theta(y|x;R) || pi_ref(y|x;R)], where R is the search engine and pi_theta(.|x;R) is written as pi_theta(.|x) tensor-interleaved with R.",
+   "Prompt template: instruct the model to reason inside  thinking every time it receives new information; if knowledge is lacking, emit <search> query </search>; retrieved passages are returned inside <information> </information>; search may be repeated any number of times; final answer goes inside <answer> </answer>. Keep the template free of content-specific hints.",
+   "Rollout loop (Algorithm 1): initialize y = empty, action count b = 0; while b < B (max action budget, B = 4): generate tokens y_t ~ pi_theta(. | x, y + y_b) until </search>, </answer> or <eos>; append y_b to y. If a <search>...</search> span was generated, parse query q and append '<information>' + R(q) + '</information>' to y. Else if <answer>...</answer> was generated, return y. Else append the text 'My action is not correct. Let me rethink.' and increment b.",
+   "Retrieved-token loss masking: define I(y_t) = 1 for tokens generated by the LLM and I(y_t) = 0 for retrieved tokens; compute the token-level policy-gradient loss only over LLM-generated tokens, dividing the sum over t with I(y_t)=1 by sum_t I(y_t). Apply the same mask in the KL term for GRPO.",
+   "PPO objective with the search engine: J_PPO(theta) = E[min(ratio_t * A_t, clip(ratio_t, 1-epsilon, 1+epsilon) * A_t)] summed over LLM-generated tokens and normalized by their count, where ratio_t = pi_theta(y_t | x, y_<t; R) / pi_old(y_t | x, y_<t; R); advantages A_t come from GAE (lambda=1, gamma=1) using a learned value function V_phi.",
+   "GRPO objective with the search engine: sample G responses {y_i} per prompt from pi_old(.|x;R); for each i compute group-relative advantages A_hat_{i,t} from the group's rewards, take the clipped-ratio min term over masked tokens normalized by masked token count, average over i, and subtract beta * KL[pi_theta || pi_ref] (with retrieved tokens masked in that KL).",
+   "Reward: rule-based exact-match only, r_phi(x,y) = EM(a_pred, a_gold), where a_pred is the final answer extracted from between <answer> and </answer>. No format reward and no neural reward model.",
+   "Settings used: Qwen2.5-3B/7B (base and instruct); E5 retriever over the 2018 Wikipedia dump; top-k = 3 passages; training data = merged NQ + HotpotQA train sets; policy lr 1e-6, value lr 1e-5, 500 steps, batch 512 / mini 256 / micro 64, max sequence 4096 tokens, max response 500, max retrieved length 500; beta = 0.001, epsilon = 0.2; rollout temperature 1.0, top-p 1.0; GRPO group size 5; evaluate with EM on 7 QA datasets."
+  ],
+  "recipes": [
+   {
+    "result": "Average EM 0.431 for Search-R1-base and 0.385 for Search-R1-instruct with Qwen2.5-7B, vs 0.304 for RAG (24% average relative improvement with 7B).",
+    "how": "Seven datasets (NQ, TriviaQA, PopQA, HotpotQA, 2WikiMultiHopQA, Musique, Bamboogle), Qwen2.5-7B base/instruct, PPO as RL method, E5 retriever over 2018 Wikipedia, top-3 passages, merged NQ+HotpotQA training data, EM metric."
+   },
+   {
+    "result": "Average EM 0.303 for Search-R1-base and 0.325 for Search-R1-instruct with Qwen2.5-3B, vs 0.270 for RAG (20% average relative improvement with 3B).",
+    "how": "Same setup as the 7B experiment but with Qwen2.5-3B base/instruct models under PPO."
+   },
+   {
+    "result": "Retrieved-token loss masking raises Qwen2.5-7B-base PPO average EM from 0.343 (no mask) to 0.431 (with mask).",
+    "how": "Ablation on Qwen2.5-7B-base with PPO, evaluated with EM on the seven datasets, comparing training with I(y_t)=0 masking of retrieved tokens vs without."
+   },
+   {
+    "result": "Top-k retrieval passages: 0.375 (k=1), 0.431 (k=3), 0.400 (k=5) average EM.",
+    "how": "Qwen2.5-7b-base with PPO, 500 steps, training reward and final EM evaluated for top-k = 1, 3, 5 retrieved passages."
+   },
+   {
+    "result": "Qwen2.5-7B-base with GRPO: group size 1 gives 0.410, size 3 gives 0.363, size 5 gives 0.350 average EM.",
+    "how": "GRPO group-size ablation on Qwen2.5-7b-base, 500 steps, checkpoints every 100 steps, EM on the seven datasets."
+   },
+   {
+    "result": "Qwen2.5-14B Search-R1-base reaches 0.479 average EM, above the 14B RAG average of 0.281.",
+    "how": "Qwen2.5-14B base/instruct with the same protocol (E5, top-3, merged NQ+HotpotQA training data, EM on the seven datasets)."
+   }
+  ],
+  "limits": [
+   "Answer-only exact-match reward rewards final correctness only; the paper does not solve reward design for process quality, format, or verification behavior.",
+   "GRPO can show reward collapse over long training and offers a speed/stability trade-off that the paper only partially characterizes.",
+   "Failures remain on complex multi-hop problems: the model can be misled by irrelevant retrieved passages, write poor initial queries, or answer without sufficient evidence, and no uncertainty-driven dynamic retrieval is implemented.",
+   "Only a fixed single retriever setting (E5, top-3, Wikipedia dump) and a small action budget (B=4) are studied; other tools, information sources, multimodal reasoning and retrieval-augmented verification are left as future work."
+  ],
+  "learned": [
+   "Masking retrieved tokens out of both the policy-gradient loss and the KL term is what makes RL over interleaved external-context trajectories trainable; without it the model wastes gradient updates fitting retrieved text.",
+   "A purely outcome-based rule reward (exact match on the extracted final answer) is sufficient to induce multi-turn search behavior, including query reformulation and self-verification, without process rewards or neural reward models.",
+   "Modeling the retriever as part of the RL environment (trajectory = LLM tokens interleaved with retrieved spans) lets standard PPO/GRPO apply unchanged to tool-using LLMs.",
+   "Retrieval top-k is an RL hyperparameter, not just an inference one: too few passages limit recall and too many inject noise that discourages the learned policy from using retrieval at all.",
+   "Group size in GRPO trades convergence speed against stability and out-of-domain generalization — smaller groups trained more stably in this setting.",
+   "Base and instruct checkpoints converge to similar final performance, so instruction tuning mainly buys faster convergence rather than a higher ceiling in this RL setting."
+  ],
+  "claims": [
+   {
+    "claim": "Search-R1 lets the LLM learn to generate search queries autonomously during step-by-step reasoning with real-time retrieval.",
+    "doc": "arxiv:2503.09516",
+    "quote": "where the LLM learns to autonomously generate (multiple) search queries during step-by-step reasoning with real-time retrieval"
+   },
+   {
+    "claim": "Search-R1 improves over RAG baselines by 24% for Qwen2.5-7B and 20% for Qwen2.5-3B.",
+    "doc": "arxiv:2503.09516",
+    "quote": "Search-R1 improves performance by 24% (Qwen2.5-7B) and 20% (Qwen2.5-3B) over various RAG baselines under the same setting"
+   },
+   {
+    "claim": "Retrieved token masking is applied to keep RL training stable.",
+    "doc": "arxiv:2503.09516",
+    "quote": "leveraging retrieved token masking for stable RL training and a simple outcome-based reward function"
+   },
+   {
+    "claim": "The search engine is modeled as part of the environment, allowing trajectories that interleave generation and retrieval.",
+    "doc": "arxiv:2503.09516",
+    "quote": "We model the search engine as part of the environment, enabling sampled trajectory sequences that interleave LLM token generation"
+   },
+   {
+    "claim": "Special tokens structure the interaction: search queries, retrieved information, reasoning, and answers each have their own delimiters.",
+    "doc": "arxiv:2503.09516",
+    "quote": "invoking search calls when explicitly triggered by <search> and </search> tokens"
+   },
+   {
+    "claim": "The reward function uses only final-outcome correctness, e.g. exact string matching.",
+    "doc": "arxiv:2503.09516",
+    "quote": "we adopt a rule-based reward system that consists solely of final outcome rewards, which assess the correctness"
+   },
+   {
+    "claim": "Masking retrieved tokens yields consistently better performance than training without masking.",
+    "doc": "arxiv:2503.09516",
+    "quote": "The LLM trained with retrieved token loss masking achieves consistently better performance"
+   },
+   {
+    "claim": "GRPO converges faster than PPO but PPO is more stable, with similar final rewards.",
+    "doc": "arxiv:2503.09516",
+    "quote": "GRPO converges faster than PPO across all cases"
+   },
+   {
+    "claim": "PPO remains stable where GRPO shows reward collapse after many steps.",
+    "doc": "arxiv:2503.09516",
+    "quote": "GRPO leads to reward collapse after training for many steps, whereas PPO remains stable"
+   },
+   {
+    "claim": "Instruction-tuned models converge faster but reach similar final performance to base models.",
+    "doc": "arxiv:2503.09516",
+    "quote": "instruction-tuned models converge faster and start from a higher initial performance compared to base models"
+   }
+  ],
+  "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+  "url": "https://arxiv.org/abs/2503.09516",
+  "date": "2025-03-12",
+  "links": [
+   "PeterGriffinJin/Search-R1",
+   "volcengine/verl"
+  ]
+ },
+ "code": {
+  "answer": "The authors' repository PeterGriffinJin/Search-R1 (linked from the paper, built on the linked volcengine/verl) contains the full method: an interleaved search rollout loop with an E5/FAISS retrieval server, retrieved-token loss masking, verl-based PPO/GRPO actor and advantage code with KL, and a rule-based exact-match reward. Training launchers, prompt-construction data scripts and a local retrieve server are included alongside a patched copy of verl.",
+  "repo": "PeterGriffinJin/Search-R1",
+  "license": "Apache-2.0",
+  "map": [
+   {
+    "idea": "Prompt template instructing reasoning in think tags, <search> query </search>, <information> results, <answer>",
+    "file": "scripts/data_process/nq_search.py",
+    "how": "make_prefix builds a fixed 'base' instruction string with exactly those tags and appends the question; only template_type 'base' is implemented, no chat/instruct variant and no '<think' wording specifics beyond 'reasoning inside  thinking and  thinking'."
+   },
+   {
+    "idea": "Rollout loop (Algorithm 1): generate until </search> or </answer>, call the retriever, append <information>, repeat, else return",
+    "file": "search_r1/llm_agent/generation.py",
+    "how": "run_llm_loop iterates max_turns times over active examples; _postprocess_responses string-splits at the first '</search>' or '</answer>'; execute_predictions regex-matches <search|answer>(.*?)</\\1>, POSTs queries to the search URL with topk, and appends '\\n\\n<information>{passages}</information>\\n\\n' with passages formatted as 'Doc i(Title: t) text'; a final forced generation with do_search=False runs after the loop."
+   },
+   {
+    "idea": "Retrieved passages returned inside <information> (R(q) with top-k)",
+    "file": "search_r1/search/retrieval_server.py",
+    "how": "FastAPI /retrieve endpoint with DenseRetriever over a FAISS index and an E5 encoder that prefixes 'query: '/passage: ', mean pooling, normalized embeddings; BM25 via pyserini is also available; each doc is returned with title as first line of 'contents'."
+   },
+   {
+    "idea": "Retrieved-token loss masking I(y_t)=0 for retrieved tokens, applied to PG loss and KL",
+    "file": "search_r1/llm_agent/generation.py",
+    "how": "a parallel tensor responses_with_info_mask replaces every retrieved info block with pad ids; _compose_final_output builds 'info_mask' from it; ray_trainer._create_loss_mask copies info_mask into 'loss_mask' only when state_masking is true, and dp_actor.update_policy then uses loss_mask as response_mask for PG loss, entropy and KL."
+   },
+   {
+    "idea": "PPO/GRPO clipped objective normalized by masked token count; KL penalty",
+    "file": "verl/trainer/ppo/core_algos.py",
+    "how": "compute_policy_loss computes -advantages*ratio and clipped variant, takes max and masked_mean over eos_mask; kl_penalty implements 'kl' (= logprob - ref_logprob), 'abs', 'mse' and low_var_kl (clamped to [-10,10]); compute_grpo_outcome_advantage normalizes group scalar rewards by std + 1e-6 and tiles over the response; GAE path uses gamma=lam=1.0 defaults."
+   },
+   {
+    "idea": "Rule-based exact-match reward extracted from <answer>...</answer>",
+    "file": "verl/utils/reward_score/qa_em.py",
+    "how": "extract_solution regex-finds all <answer>(.*?)</answer> and returns the last only if there are two or more matches, else None; compute_score_em normalizes (lower, strip punctuation/articles, whitespace) and compares with golden answers, returning score 1.0 or format_score; main_ppo.RewardManager writes the score at the last valid response token."
+   },
+   {
+    "idea": "Settings: GRPO, Qwen2.5-3B/7B, E5 retriever, top-k 3, lr 1e-6, batch 512/mini 256/micro 64, max response 500, max obs 500, beta 0.001, group size 5",
+    "file": "train_grpo.sh",
+    "how": "sets algorithm.adv_estimator=grpo, actor lr 1e-6, train_batch_size=512, ppo_mini_batch_size=256, ppo_micro_batch_size=64, max_prompt_length=4096, max_response_length=500, max_obs_length=500, kl_loss_coef=0.001, kl_loss_type=low_var_kl, rollout.n_agent=5, temperature=1, state_masking=true, max_turns=2, retriever.topk=3."
+   }
+  ],
+  "differences": [
+   "The paper's max action budget B = 4 with an invalid-action counter is not implemented: the loop runs a fixed max_turns (train_grpo.sh sets max_turns=2) and invalid actions do not consume budget; instead of 'My action is not correct. Let me rethink.' the code injects '\\nMy previous action is invalid. If I want to search, ... Let me try again.\\n'.",
+   "The paper describes the mask I(y_t) as always applied; in code info_mask only becomes the loss/KL mask when actor_rollout_ref.actor.state_masking=true, and otherwise attention_mask is used.",
+   "GRPO KL is added as a separate per-token loss term (kl_loss_coef * masked_mean(low_var_kl(logp, ref)), clamped ±10) in dp_actor.update_policy rather than as -beta*KL folded into the reward via apply_kl_penalty (which is only used for the GAE path and computes plain logprob difference).",
+   "A token entropy bonus (entropy_coeff, default 0.001 in ppo_trainer.yaml) is included in the actor loss and is not mentioned in the paper.",
+   "extract_solution requires at least two <answer> matches to score anything (returning the last match), so a single well-formed answer gets reward 0; normalization (lowercase, punctuation/article removal) and a substring-EM variant (compute_score_subem) also exist.",
+   "Advantage grouping in code keys on non_tensor_batch['uid'] set to the dataset 'index' (not a fresh uuid) before repeating rollout.n times, and the batch is length-balanced (reordered) between rollout and advantage computation.",
+   "The final turn after the loop is a forced no-search generation (do_search=False) that appends no observation, and each generated segment is truncated by string split and re-tokenized rather than kept as exact token ids.",
+   "Training on 2, 4, and multi-turn variants is exposed (max_turns, no_think_rl flag that raises ValueError when enabled) and the prompt template is applied only in data scripts (nq_search.py / qa_search_*), with a single 'base' template_type."
+  ],
+  "claims": [
+   {
+    "claim": "Responses are cut at the first closing search tag, otherwise at the closing answer tag.",
+    "doc": "github:PeterGriffinJin/Search-R1/search_r1/llm_agent/generation.py",
+    "quote": "responses_str = [resp.split('</search>')[0] + '</search>' if '</search>' in resp else resp.split('</answer>')[0] + '</answer>'"
+   },
+   {
+    "claim": "Search results are inserted between information tags in the observation.",
+    "doc": "github:PeterGriffinJin/Search-R1/search_r1/llm_agent/generation.py",
+    "quote": "next_obs.append(f'\\n\\n<information>{search_results.pop(0).strip()}</information>\\n\\n')"
+   },
+   {
+    "claim": "Retrieved info blocks are masked by replacing their token ids with the pad token.",
+    "doc": "github:PeterGriffinJin/Search-R1/search_r1/llm_agent/generation.py",
+    "quote": "info_mask = torch.full(info.size(), pad_id, dtype=info.dtype, device=info.device) # information mask"
+   },
+   {
+    "claim": "The loss mask is only created from the information mask for state tokens during training.",
+    "doc": "github:PeterGriffinJin/Search-R1/verl/trainer/ppo/ray_trainer.py",
+    "quote": "loss_mask = batch.batch['info_mask'][:, -response_length:] batch.batch['loss_mask'] = loss_mask"
+   },
+   {
+    "claim": "The actor uses the state loss mask as response mask when state masking is enabled.",
+    "doc": "github:PeterGriffinJin/Search-R1/verl/workers/actor/dp_actor.py",
+    "quote": "if self.config.state_masking: response_mask = data['loss_mask']"
+   },
+   {
+    "claim": "The policy gradient loss is a masked mean of the clipped ratio objective.",
+    "doc": "github:PeterGriffinJin/Search-R1/verl/trainer/ppo/core_algos.py",
+    "quote": "pg_loss = verl_F.masked_mean(torch.max(pg_losses, pg_losses2), eos_mask)"
+   },
+   {
+    "claim": "The answer is only extracted when at least two answer-tag matches are found.",
+    "doc": "github:PeterGriffinJin/Search-R1/verl/utils/reward_score/qa_em.py",
+    "quote": "# If there are 0 or exactly 1 matches, return None if len(matches) <= 1: return None"
+   }
+  ],
+  "repo_url_note": "authors' repo, linked in the paper"
+ },
+ "pack": null,
+ "spec": {
+  "answer": "A synthetic multi-turn retrieval QA task where a tiny autoregressive policy is trained by GRPO on outcome exact-match rewards alone and must learn to emit <search> queries, read retrieved passages, and answer, compared against the same policy imitating oracle search-using trajectories (SFT) at identical budget.",
+  "functions": [
+   {
+    "signature": "def make_task(seed: int, n_pairs: int = 12, n_facts: int = 2) -> dict",
+    "behaviour": "Deterministic task builder; seed is accepted but no random draws are made. Requires 1 <= n_facts <= n_pairs, else ValueError. Ids: SEARCH=0, ANSWER_TAG=1, EOS=2, NOISE=3; answer id for pair i is 4+i; query key token ids start at KEY_BASE=4+n_pairs. VOCAB=4+n_pairs+n_facts. keys[i] = KEY_BASE + (i % n_facts) for i=0..n_pairs-1, so each fact key is shared by all pairs with the same i % n_facts. fact_map maps each of the n_facts key tokens to exactly one answer token: key KEY_BASE+f -> answer 4+f; no fact has multiple answers. pairs = [4+i for i in range(n_pairs)] and prompt answer_id is an answer token id drawn from pairs. Returned dict keys exactly: 'SEARCH','ANSWER_TAG','EOS','NOISE','VOCAB','ANSWER_POOL' (list [4..4+n_pairs-1]), 'KEY_RANGE' ([KEY_BASE, KEY_BASE+n_facts-1]), 'pairs' (list of n_pairs answer ids), 'keys' (list of n_pairs key ids), 'fact_map' (dict int->int of length n_facts). Example n_pairs=4,n_facts=2: ANSWER_POOL=[4,5,6,7], KEY_RANGE=[8,9], keys=[8,9,8,9], pairs=[4,5,6,7], fact_map={8:4,9:5}, VOCAB=10."
+   },
+   {
+    "signature": "def retriever(query_token: int, fact_map: dict[int, int], answer_pool: list[int], rng: numpy.random.Generator, hit_prob: float = 0.8) -> int",
+    "behaviour": "Synthetic search engine. Always consumes exactly two RNG calls: u=rng.random(), then idx=int(rng.integers(0, len(answer_pool))). If query_token is in fact_map and u < hit_prob, returns fact_map[query_token]; otherwise returns answer_pool[idx]. If query_token is not in fact_map, the hit check never succeeds and answer_pool[idx] is returned. Output is always an element of answer_pool (answer-token ids only), never a special token or a key token. Example: retriever(8,{8:4},[4,5,6,7],rng) returns 4 with probability 0.8 and a uniform answer_pool element otherwise."
+   },
+   {
+    "signature": "def sample_episode(policy_logits_fn: Callable[[list[int]], numpy.ndarray], prompt: dict, fact_map: dict[int, int], vocab: dict[str, int], rng: numpy.random.Generator, max_turns: int = 3) -> dict",
+    "behaviour": "Runs one Search-R1-style parsing rollout. prompt keys are exactly 'prefix' (list[int], always [question_key] only, no answer id or ANSWER_TAG), 'question_key' (int, a key token), 'answer_id' (int, gold answer token). Initial tokens = list(prompt['prefix']); is_model = [0]*len(prefix); actions=[]; final_answer=-1; n_searches=0. Each model step calls policy_logits_fn(current tokens) to get a 1-D numpy array of length VOCAB, masks logits[SEARCH] to -inf when n_searches >= max_turns and renormalises with softmax, then samples one token by rng.choice(VOCAB, p=softmax(logits)); branch decision is equality of the sampled token to the token id, not argmax. Append sampled token with is_model=1. If token==SEARCH: actions append 'search'; sample a query key token from policy logits masked to the key range [KEY_RANGE[0], KEY_RANGE[1]] and renormalised, append key with is_model=1, actions append 'query:<key_int>'; call retriever(key, fact_map, ANSWER_POOL, rng) and append ANSWER_TAG token id with is_model=1 followed by the retrieved answer token with is_model=0; n_searches+=1; no extra free token is forced and the loop immediately samples the next model token. If token==ANSWER_TAG: sample an answer token from policy logits masked to ANSWER_POOL and renormalised, append it with is_model=1, set final_answer=answer, actions append 'answer:<answer_int>', append EOS with is_model=1, actions append 'eos', stop. If token==EOS: actions append 'eos', stop without changing final_answer. Any other token (question/key/noise/answer outside a valid branch) is an invalid action: actions append 'invalid', stop, final_answer remains -1. A first valid answer stops the episode, so multiple ANSWER_TAG turns cannot occur. max_turns counts SEARCH actions only. rng consumption is all through the passed numpy Generator. Returned dict keys exactly: 'tokens' (list[int]), 'is_model' (list[int] 0/1 same length), 'actions' (list[str]), 'final_answer' (int, last answer token id or -1), 'n_searches' (int)."
+   },
+   {
+    "signature": "def exact_match(episode: dict, prompt: dict) -> float",
+    "behaviour": "Rule-based exact-match reward: 1.0 iff episode has key 'final_answer', prompt has key 'answer_id', both are ints, and episode['final_answer'] == prompt['answer_id']; otherwise 0.0. Missing keys return 0.0 (no exception). Example: episode with final_answer=4 and prompt answer_id=4 gives 1.0; final_answer=-1 gives 0.0."
+   },
+   {
+    "signature": "def sequence_masked_logprob(policy: torch.nn.Module, tokens: list[int], is_model: list[int], vocab_size: int, start: int = 1) -> torch.Tensor",
+    "behaviour": "Teacher-forced log-probability of model-generated tokens only. Length mismatch between tokens and is_model raises ValueError. If len(tokens) < 2, returns torch.tensor(0.0) (0-d tensor) without calling policy. Otherwise calls policy once on torch.tensor(tokens[:-1]).long(); its output must be a tensor with shape (len(tokens)-1, vocab_size), else ValueError. Model output position t-1 comes from input prefix tokens[:t], so it predicts tokens[t]; retrieved tokens are part of the input prefix to the model. For every t with t >= start and is_model[t]==1, add log_softmax(logits, dim=-1)[t-1, tokens[t]]. Positions with is_model[t]==0 are excluded. Returns a 0-d torch.Tensor containing that sum; if no selected positions exist returns torch.tensor(0.0). Example: a uniform-logit policy with vocab_size=4, tokens length 4, is_model=[0,1,1,0], start=1 returns 2*(-log 4)."
+   },
+   {
+    "signature": "def grpo_update(policy: torch.nn.Module, ref_policy: torch.nn.Module, groups: list[dict], vocab_size: int, beta: float = 0.001, epsilon: float = 0.2, lr: float = 0.05) -> float",
+    "behaviour": "One GRPO step. groups is a list of dicts each with keys 'episodes' (list of episode dicts from sample_episode) and 'rewards' (equal-length list of floats). For each group compute mean and population std of rewards (std without Bessel correction plus 1e-6); advantage A_i=(reward_i-mean)/std. For every episode compute old_logp = sequence_masked_logprob(policy, ...).detach(), logp from the current policy, ref_logp = sequence_masked_logprob(ref_policy, ...).detach(), and n_i = count of positions t>=1 with is_model[t]==1; skip episodes with n_i==0. ratio = exp((logp-old_logp)/n_i); clipped = clamp(ratio, 1-epsilon, 1+epsilon); loss_i = -min(ratio*A_i, clipped*A_i) + beta*(logp-ref_logp)/n_i. Accumulate gradients by backward on the sum of all losses, divide gradients by the number of used episodes, then manually apply p -= lr*p.grad to each policy parameter and zero gradients. ref_policy parameters are never updated. The token mask is always is_model (retrieved tokens excluded); there is no mask flag. Returns the mean loss_i over used episodes as float; if no episodes used returns 0.0 without stepping."
+   },
+   {
+    "signature": "def run_arm(seed: int, mode: str, n_pairs: int = 12, n_facts: int = 2, n_train: int = 24, n_eval: int = 12, steps: int = 30, group_size: int = 4, lr: float = 0.05, max_turns: int = 3) -> dict",
+    "behaviour": "mode must be 'grpo' or 'sft'. Builds task via make_task(seed,n_pairs,n_facts), train prompts i=0..n_train-1 and eval prompts j=0..n_eval-1 with prefix [task['keys'][i % n_pairs]] and answer_id = fact_map of that key. Builds one tiny torch policy with attribute-free nn.Sequential(Embedding(VOCAB,8), Linear(8,16), Tanh, Linear(16,VOCAB)); all parameters are initialised from torch.Generator().manual_seed(seed), so both modes with the same seed have identical initial weights. The policy forward returns logits of the same length as the input sequence. In mode 'grpo': for each of steps, for each train prompt sample group_size episodes with sample_episode using the current policy and a per-step numpy Generator derived deterministically from seed and step; compute exact_match rewards; call grpo_update(policy, frozen initial copy, groups, VOCAB, lr=lr) once per step. In mode 'sft': for each of steps, for each train prompt build group_size identical oracle search-using trajectories with tokens = prefix + [SEARCH, question_key, ANSWER_TAG(structural), gold_answer(marked retrieved), ANSWER_TAG, gold_answer, EOS] and is_model = 0 for prefix and for the retrieved answer, 1 for the other tokens; compute negative mean sequence_masked_logprob over all trajectories, backward, and take one manual SGD step on the same policy parameters with the same lr; the mask is the same is_model mask as in GRPO. After training, evaluate both arms identically: for each eval prompt run 5 rollouts with sample_episode using the final policy and a fixed Generator seeded with seed+9999, exact_match averaged over prompts and rollouts; train_reward is the same procedure over the train prompts. Return dict keys exactly 'em' (held-out mean exact-match) and 'train_reward' (train mean exact-match), both floats."
+   }
+  ],
+  "experiment": "Synthetic multi-turn retrieval QA: 12 answers, 2 shared fact keys, retriever hit probability 0.8. The tiny policy must learn the Search-R1-style behaviour of emitting <search> query, reading the retrieved answer, then emitting <answer> answer through outcome-only GRPO rewards (method) versus oracle search-using trajectory SFT (baseline). Both arms use the same task, same seed-dependent initial weights, same number of gradient steps, same rollout function, same retrieved-token mask is_model, and same evaluation; only the training signal differs (GRPO outcome exact-match rewards vs SFT on oracle retrieval-using trajectories). Held-out exact-match is measured after training, averaged over 20 seeds. The run is tiny: vocabulary ~18, 8/16 hidden policy, 30 steps, group size 4, ~4 seconds.",
+  "results": {
+   "method_em": "mean held-out exact-match after GRPO outcome-reward training; higher is better",
+   "baseline_em": "mean held-out exact-match after oracle search-using SFT at identical budget; higher is better",
+   "method_train_reward": "mean exact-match on training prompts for the GRPO policy; higher is better",
+   "baseline_train_reward": "mean exact-match on training prompts for the SFT policy; higher is better",
+   "em_gain": "method_em minus baseline_em averaged over seeds; positive means GRPO matches or beats oracle imitation"
+  },
+  "compare": [
+   "method_em",
+   "baseline_em"
+  ],
+  "simplified": [
+   "No real LLM, E5 retriever, or Wikipedia: a tiny embedding policy and a dictionary-only synthetic search engine; the interleaved <search>/<information>/<answer> parsing mechanism and outcome-only reward are kept.",
+   "The comparison is RL (GRPO on outcome exact-match rewards) versus SFT on oracle retrieval-using trajectories at identical update budget, isolating the main claim (RL learns to search from outcomes) rather than the retrieved-token masking ablation.",
+   "Reward is direct answer-id exact match rather than normalised text EM; max_turns=3 and group_size=4 instead of the paper's B=4 and G=5.",
+   "KL is the plain log-probability difference to frozen initial weights, not low_var_kl; training uses manual SGD rather than Adam and only tens of small steps."
+  ],
+  "expected": "The paper's main idea predicts that outcome-reward RL can teach the policy on its own to interleave searches with reasoning: method_em should be clearly above the untrained chance level (about 1/12 = 0.083), showing GRPO learns search-using behaviour from reward alone. The oracle SFT baseline should be at least as high as the GRPO arm because it receives gold search paths, so the expected reading is both arms above chance with baseline_em >= method_em and method_em near baseline_em, i.e. RL recovers most of the search behaviour without search-path supervision."
+ },
+ "notes": {
+  "answer": "Implemented the Search-R1 retrieval-QA contract with GRPO (method) and oracle-rollout SFT (baseline) sharing one rollout function, and ran one 20-seed experiment (lr=0.8) writing results.json: method_em 0.24417, baseline_em 0.33167, em_gain -0.0875, both above the 0.08333 chance level.",
+  "how": [
+   "SFT trajectories are generated by calling sample_episode with a scripted oracle policy (emits SEARCH, the query key, ANSWER_TAG, gold answer, EOS) under a normal seed-derived RNG, so the retriever may miss at hit_prob 0.8 exactly as in the real rollout and both arms use the identical trajectory builder and is_model mask.",
+   "Eval prompts are built from virtual pair indices n_train..n_train+n_eval-1, disjoint from the training prompt stream; because the contract's task has only n_facts=2 shared keys for n_pairs=12, with the default n_train=24 both keys are in training, and this is documented in the code rather than hidden.",
+   "SFT averages the masked log-prob over all n_train*group_size oracle trajectories so both arms see the same episode volume per step.",
+   "Shared lr 0.8 for both arms (run_arm default stays 0.05) because GRPO's per-token gradient is ~100x smaller; run length kept under 20 s by vectorising the masked-position indexing and caching the position-wise logits table."
+  ],
+  "problems": [
+   "The method loses: em_gain = -0.0875 (GRPO 0.24417 vs SFT 0.33167); RL does not recover oracle imitation in this budget.",
+   "With the documented defaults (n_train=24, n_pairs=12, n_facts=2) the evaluation is not truly held-out: every eval prompt duplicates a training prompt; only n_train < n_pairs gives unseen keys, and the numbers above are therefore a memorisation check.",
+   "GRPO is bimodal across seeds: about half reach ~0.5 EM, the rest 0.0, since a group of 4 often contains no exact-match success and then all advantages are exactly zero.",
+   "At lr 0.8 both arms are numerically chaotic (a 1e-6 gradient perturbation can move SFT between ~0.5 and ~0.03 EM), so only the 20-seed means are meaningful."
+  ]
+ },
+ "checks": {
+  "test_make_task_contract_example": null,
+  "test_make_task_seed_independent": null,
+  "test_make_task_bad_counts_raise": null,
+  "test_make_task_fact_map_shared_keys": null,
+  "test_retriever_hit_returns_fact_answer": null,
+  "test_retriever_consumes_exactly_two_calls": null,
+  "test_retriever_unknown_key_from_pool": null,
+  "test_retriever_miss_uses_pool": null,
+  "test_exact_match_basic": null,
+  "test_sequence_masked_logprob_uniform": null,
+  "test_sequence_masked_logprob_length_mismatch_raises": null,
+  "test_sequence_masked_logprob_short_returns_zero": null,
+  "test_sample_episode_shapes_and_keys": null,
+  "test_grpo_update_single_group_matches_manual": "RuntimeError: mat1 and mat2 must have the same dtype, but got Long and Float",
+  "test_grpo_update_empty_returns_zero_no_step": null,
+  "test_run_arm_requires_valid_mode": null,
+  "test_run_arm_keys_and_deterministic": null
+ },
+ "dropped": {
+  "test_grpo_update_single_group_matches_manual": "Length mismatch between tokens and is_model raises ValueError. If len(tokens) < 2, returns torch.tensor(0.0) (0-d tensor) without calling policy. Otherwise calls policy once on torch.tensor(tokens[:-1]).long(); its output must be a tensor with shape (len(tokens)-1, vocab_size), else ValueError."
+ },
+ "problems": [
+  "run_arm — eval_prompts construction and measure(): make_task has only 2 distinct fact keys, so with n_pairs=12 the 24 training prompts cover both keys; the 12 eval prompts are key-identical to training prompts with the same answer_id, so the reported 'held-out' exact-match is entirely on training inputs (the code's own comment admits this). The method_em vs baseline_em comparison is therefore a memorisation check, not held-out evaluation as the experiment claims. Fix: Use a held-out split with disjoint facts/keys for evaluation (e.g. make n_facts larger and reserve some facts exclusively for eval, or evaluate on prompts whose key is only used in eval), or explicitly label the metric as a training-set score and drop the held-out claim.",
+  "run_arm — SFT oracle trajectory construction: The oracle script uses the gold answer id (prompt['answer_id']) and the gold query key, and the SFT arm additionally passes the gold answer token into the context it is trained to predict; the oracle rollout also relies on the retriever hitting, so the SFT trajectories encode information (the gold fact key/answer) that the agent is supposed to discover through search at the same 0.8 hit probability. The 'only training signal differs' claim is broken by oracle knowledge the GRPO arm never sees, and the SFT trajectory's is_model mask also marks the retrieved answer (which is gold) as context, giving the SFT policy a correct-answer hint before ANSWER_TAG that GRPO-arm successful rollouts would only see 80% of the time. Fix: Build SFT trajectories from the retriever's actual stochastic output (mark the retrieved token as is_model=0 only when it equals the retrieved value, and sample the query key from the retriever distribution rather than the gold key) so the input distribution matches sample_episode's; if gold paths are intended as the baseline advantage, state it as the distinguishing factor rather than claiming identical data.",
+  "run_arm — SFT branch: losses over identical group_size copies: The SFT arm repeats each oracle trajectory group_size times and averages over them, which is mathematically identical to a single trajectory; the claimed 'same number of gradient steps' is true, but the per-step effective batch and gradient scale are not comparable to GRPO's, and the comment states all group_size copies are identical. This is only a minor note, but the SFT gradient is 1/24 of the GRPO-like scale despite the shared lr, so the two arms do not use the same effective learning rate/budget as the experiment claims. Fix: Match the per-step gradient magnitude between arms (e.g. normalise SFT loss same way or report the differing effective step size), or sample distinct trajectories for SFT."
+ ],
+ "history": [
+  {
+   "passed": 16,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [
+    "evaluate() / results reporting: The reported results (n_seeds=3, seeds 0-2, lr=0.8, em_gain -0.0622) do not correspond to the documented experiment of 20 seeds at the default lr, and the three per-seed values are inconsistent with the reported means (e.g. method_em values average 0.2578 but em_gain values were computed from different runs), so the numbers appear to be assembled rather than produced by one run of the code. Fix: Produce all reported numbers from a single run of experiment.py with a stated seed count and lr, and report exactly the JSON it writes.",
+    "run_arm / SFT oracle trajectory: SFT tokens include an extra 'ANSWER_TAG, gold' pair after the retrieved response ([SEARCH, k, ANSWER_TAG, gold, ANSWER_TAG, gold, EOS]), which is not a trajectory the rollout function sample_episode can ever produce (it emits at most one ANSWER_TAG). The baseline therefore trains on a different token structure than the GRPO arm can generate and is evaluated on. Fix: Use the oracle trajectory prefix + [SEARCH, k, ANSWER_TAG(retrieved marker), gold(retrieved), ANSWER_TAG, gold, EOS] exactly as documented, i.e. only one structural ANSWER_TAG response and one answer tag producing the answer.",
+    "run_arm SFT deduplication and gradient averaging: SFT averages over unique trajectories (n_facts=2) while the description says the mean is over all n_train*group_size trajectories, and the deduplicated gradient is not weighted equivalently to GRPO's per-episode averaging, so the two arms see different effective data volumes for the same step count. Fix: Either average over all train prompts/trajectories as specified, or explicitly document and apply the same weighting in both arms."
+   ],
+   "numbers": {
+    "method_em": {
+     "mean": 0.25777777777777783,
+     "values": [
+      0.2441666666666667,
+      0.2525,
+      0.27666666666666667
+     ]
+    },
+    "baseline_em": {
+     "mean": 0.32,
+     "values": [
+      0.3283333333333333,
+      0.3283333333333333,
+      0.30333333333333334
+     ]
+    },
+    "method_train_reward": {
+     "mean": 0.25972222222222224,
+     "values": [
+      0.24625,
+      0.25416666666666665,
+      0.27875
+     ]
+    },
+    "baseline_train_reward": {
+     "mean": 0.31972222222222224,
+     "values": [
+      0.3279166666666667,
+      0.3279166666666667,
+      0.30333333333333334
+     ]
+    },
+    "em_gain": {
+     "mean": -0.0622222222222222,
+     "values": [
+      -0.08416666666666661,
+      -0.07583333333333331,
+      -0.026666666666666672
+     ]
+    }
+   }
+  },
+  {
+   "passed": 16,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [
+    "method.py: make_task: n_facts=2 gives keys[i]=KEY_BASE+(i%2), so the 12 training prompts and the 12 eval prompts use exactly the same question key token (only two keys exist and both are in training), so the held-out eval prompts are identical to training inputs — the evaluation is not held-out. Fix: Give eval prompts generated question keys/pairs not seen in training (e.g. make keys per-pair or hold out keys) and use a separate prompt set for evaluation.",
+    "method.py: run_arm (make_prompts / measure): train_prompts and eval_prompts are built by the same make_prompts(n) function with identical i%n_pairs indexing, so eval_prompts is a subset of train_prompts; 'held-out EM' is measured on training data. Fix: Build eval prompts from distinct question keys not used during training and verify train/eval prompt sets are disjoint.",
+    "method.py: run_arm SFT trajectory: The oracle SFT trajectory contains ANSWER_TAG twice (one 'structural marker' not produced by sample_episode's structure the stated way) and the label sequence differs from what sample_episode actually rolls out: on a genuine <search>, sample_episode emits SEARCH, query, ANSWER_TAG, retrieved_answer, and then the next model token; the SFT trajectory instead has SEARCH, key, ANSWER_TAG, gold, ANSWER_TAG, gold — the model is taught to emit a second ANSWER_TAG at a position where the real rollout would have it emit ANSWER_TAG->answer (after seeing retrieved token, which has is_model=0), so the two arms are trained on different token-level structures beyond just the training signal. Fix: Construct the oracle trajectory with the exact token/is_model layout that a successful sample_episode rollout produces, including where the retrieved answer is seen by the model before it chooses ANSWER_TAG.",
+    "method.py: _logits_fn / run_arm: GRPO arm passes logits_fn into sample_episode, but the SFT arm never uses sample_episode for trajectory generation — it hand-writes oracle trajectories. That is expected for SFT, but the comment/experiment claims 'same rollout function' for both arms; the SFT arm never calls sample_episode at all, so the comparison is between GRPO's actual rollout function and a hand-coded sequence, not the same rollout function. Fix: Use sample_episode (or a shared trajectory builder) to produce the SFT trajectories, or remove the claim that both arms share the rollout function.",
+    "results (method_em/baseline_em values): The reported results are means over 3 seed values (values arrays of length 3), but the experiment contract states 20 seeds and the experiment code has n_seeds default 20; the reported numbers cannot be produced by the provided evaluate() with the stated defaults. Fix: Run with the stated n_seeds=20 and report the actual output, or correct the experiment description."
+   ],
+   "numbers": {
+    "method_em": {
+     "mean": 0.25777777777777783,
+     "values": [
+      0.2441666666666667,
+      0.2525,
+      0.27666666666666667
+     ]
+    },
+    "baseline_em": {
+     "mean": 0.3283333333333333,
+     "values": [
+      0.35083333333333333,
+      0.32666666666666666,
+      0.3075
+     ]
+    },
+    "method_train_reward": {
+     "mean": 0.25972222222222224,
+     "values": [
+      0.24625,
+      0.25416666666666665,
+      0.27875
+     ]
+    },
+    "baseline_train_reward": {
+     "mean": 0.325,
+     "values": [
+      0.34833333333333333,
+      0.32375,
+      0.30291666666666667
+     ]
+    },
+    "em_gain": {
+     "mean": -0.07055555555555554,
+     "values": [
+      -0.10666666666666663,
+      -0.07416666666666666,
+      -0.030833333333333324
+     ]
+    }
+   }
+  },
+  {
+   "passed": 16,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [
+    "run_arm — eval_prompts construction and measure(): make_task has only 2 distinct fact keys, so with n_pairs=12 the 24 training prompts cover both keys; the 12 eval prompts are key-identical to training prompts with the same answer_id, so the reported 'held-out' exact-match is entirely on training inputs (the code's own comment admits this). The method_em vs baseline_em comparison is therefore a memorisation check, not held-out evaluation as the experiment claims. Fix: Use a held-out split with disjoint facts/keys for evaluation (e.g. make n_facts larger and reserve some facts exclusively for eval, or evaluate on prompts whose key is only used in eval), or explicitly label the metric as a training-set score and drop the held-out claim.",
+    "run_arm — SFT oracle trajectory construction: The oracle script uses the gold answer id (prompt['answer_id']) and the gold query key, and the SFT arm additionally passes the gold answer token into the context it is trained to predict; the oracle rollout also relies on the retriever hitting, so the SFT trajectories encode information (the gold fact key/answer) that the agent is supposed to discover through search at the same 0.8 hit probability. The 'only training signal differs' claim is broken by oracle knowledge the GRPO arm never sees, and the SFT trajectory's is_model mask also marks the retrieved answer (which is gold) as context, giving the SFT policy a correct-answer hint before ANSWER_TAG that GRPO-arm successful rollouts would only see 80% of the time. Fix: Build SFT trajectories from the retriever's actual stochastic output (mark the retrieved token as is_model=0 only when it equals the retrieved value, and sample the query key from the retriever distribution rather than the gold key) so the input distribution matches sample_episode's; if gold paths are intended as the baseline advantage, state it as the distinguishing factor rather than claiming identical data.",
+    "run_arm — SFT branch: losses over identical group_size copies: The SFT arm repeats each oracle trajectory group_size times and averages over them, which is mathematically identical to a single trajectory; the claimed 'same number of gradient steps' is true, but the per-step effective batch and gradient scale are not comparable to GRPO's, and the comment states all group_size copies are identical. This is only a minor note, but the SFT gradient is 1/24 of the GRPO-like scale despite the shared lr, so the two arms do not use the same effective learning rate/budget as the experiment claims. Fix: Match the per-step gradient magnitude between arms (e.g. normalise SFT loss same way or report the differing effective step size), or sample distinct trajectories for SFT."
+   ],
+   "numbers": {
+    "method_em": {
+     "mean": 0.25777777777777783,
+     "values": [
+      0.2441666666666667,
+      0.2525,
+      0.27666666666666667
+     ]
+    },
+    "baseline_em": {
+     "mean": 0.32,
+     "values": [
+      0.33166666666666667,
+      0.32333333333333336,
+      0.305
+     ]
+    },
+    "method_train_reward": {
+     "mean": 0.25972222222222224,
+     "values": [
+      0.24625,
+      0.25416666666666665,
+      0.27875
+     ]
+    },
+    "baseline_train_reward": {
+     "mean": 0.32069444444444445,
+     "values": [
+      0.33166666666666667,
+      0.32458333333333333,
+      0.3058333333333333
+     ]
+    },
+    "em_gain": {
+     "mean": -0.062222222222222213,
+     "values": [
+      -0.08749999999999997,
+      -0.07083333333333336,
+      -0.02833333333333332
+     ]
+    }
+   }
+  }
+ ],
+ "numbers": {
+  "method_em": {
+   "mean": 0.25777777777777783,
+   "values": [
+    0.2441666666666667,
+    0.2525,
+    0.27666666666666667
+   ]
+  },
+  "baseline_em": {
+   "mean": 0.32,
+   "values": [
+    0.33166666666666667,
+    0.32333333333333336,
+    0.305
+   ]
+  },
+  "method_train_reward": {
+   "mean": 0.25972222222222224,
+   "values": [
+    0.24625,
+    0.25416666666666665,
+    0.27875
+   ]
+  },
+  "baseline_train_reward": {
+   "mean": 0.32069444444444445,
+   "values": [
+    0.33166666666666667,
+    0.32458333333333333,
+    0.3058333333333333
+   ]
+  },
+  "em_gain": {
+   "mean": -0.062222222222222213,
+   "values": [
+    -0.08749999999999997,
+    -0.07083333333333336,
+    -0.02833333333333332
+   ]
+  }
+ },
+ "error": null,
+ "steps": 52
+}

@@ -5,6 +5,7 @@ model = "deepseek"        # deepseek (measured) or gemma (needs a GPU server, se
 search = "parallel"       # parallel (78.3% on 100 questions) or react (67.0%)
 coder = "loop"            # loop; opencode and pi are added in the comparison
 thinking = "code"         # code: the model thinks before it plans and writes code; or off
+context = "summary"       # summary, or pack: the coder also gets the exact lines of the paper and the code
 checker = "hidden_tests"  # hidden_tests or none
 send_back = 2             # how many times the checker can return the work
 language = "English"      # of the report

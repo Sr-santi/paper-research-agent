@@ -27,6 +27,12 @@ def main():
     assert p.keep_true(r, tools) == 1 and [c["claim"] for c in r["claims"]] == ["a"]
     # the report cannot carry a number that nobody measured
     assert p.loose_numbers("It got 97.5 and {{accuracy}} in 2 runs of 0.5B", {"0.5"}) == ["97.5"]
+    assert p.plain("uses <search> and `<b>` when 1 < 2\n```\n<i>\n```") == "uses &lt;search> and `<b>` when 1 < 2\n```\n<i>\n```"  # a tag cannot hide the rest of a report
+    h = lambda ran, failed, problems: {"experiment": "ran" if ran else "no results", "failed": dict.fromkeys(range(failed)), "problems": [0] * problems}
+    assert p.best_version([h(1, 2, 0), h(1, 1, 3), h(0, 0, 0)]) == 1 and p.best_version([h(1, 1, 1), h(1, 1, 1)]) == 1  # the checks choose, and a program that does not finish never wins
+    assert p.cell("KL(a||b)") == "KL(a\\|\\|b)"  # a formula cannot break the table
+    got = sources.listing([{"type": "blob", "path": q, "size": 1} for q in ("a.py", "adam.lua", "w.bin")])
+    assert got["files"] == ["a.py (1)", "adam.lua (1)"] and "w.bin" in got["not_shown"]  # a hidden file is not a missing file
     # two equal results are not a comparison
     n = lambda *v: {"mean": 0, "values": list(v)}; assert p.says_nothing({"compare": ["a", "b"]}, {"a": n(0, 0), "b": n(0, 0)}) and not p.says_nothing({"compare": ["a", "b"]}, {"a": n(.5, .4), "b": n(.4, .4)}) and not p.says_nothing({"compare": ["a", "b"]}, None)
     if subprocess.run(["docker", "image", "inspect", "paper-agent-box"], capture_output=True).returncode: print("no container image: the last check was skipped"); return print("all checks passed")
