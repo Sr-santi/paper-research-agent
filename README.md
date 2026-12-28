@@ -36,9 +36,20 @@ The agent is a team of small agents. All of them use the same cheap language mod
 Some words first:
 
 - **Method:** our small version of the idea of the paper.
-- **Baseline:** the simple alternative. If the method does not beat it, we cannot say that the idea helps.
+- **Baseline:** the simple alternative, and it is different in each paper. If the method does not beat it, we cannot say that the idea helps.
 - **Hidden tests:** checks of the code that the coder never sees.
 - **Fair comparison:** both sides have the same training and the same number of tries, and the final questions are new for both. We decided this by reading the code of each experiment.
+
+**What we compare in each paper:**
+
+| Paper | Method | Baseline | What both sides share |
+|:--|:--|:--|:--|
+| Agent distillation | Calls a tool that multiplies, and uses its result to answer | Answers without the result of the tool | The same small model and 600 training questions |
+| Search-R1 | Decides when to search, up to 4 steps, and can use the first result in the next search | Receives 2 searches at the start, made only from the question | The same small model, 300 training questions and reward for a right answer |
+| DGPO | Practises, and the teacher guides it when it is wrong | Practises, and only knows if it was right or wrong | The same start, copied from 15 examples of the teacher, and 300 practice steps |
+| AdamW | AdamW: makes the numbers of the model smaller in a separate step | Adam with L2: mixes that same change with the learning step | The same 32 examples, 400 steps and 4 settings to choose from |
+
+Our agent planned these baselines, and they are tiny. So their numbers cannot be compared with the numbers in the papers.
 
 ![Method and baseline in the four papers. Each point is one of the three repeats](experiments/plots/papers.png)
 
@@ -72,7 +83,7 @@ Some words first:
 ### 4. AdamW
 
 - **The idea:** a small change in a common training algorithm, in how it keeps the numbers of a model small. [Paper](https://arxiv.org/abs/1711.05101).
-- **Our small test:** predict a number from 64 inputs with only 32 examples. Each side chooses its own best setting.
+- **Our small test:** predict a number from 64 inputs with only 32 examples. The baseline is Adam with L2, the usual way before AdamW. Each side chooses its own best setting.
 - **Result:** an error of 0.407 against 0.353, and lower is better.
 - **What it means:** the method did not win, and the repeats change as much as the difference. [Read the report](reports/paper-1711.05101/report.md).
 
@@ -119,15 +130,15 @@ We did not guess. For each part we asked one question, fixed a rule, tried it ch
 
 ![How we decide if a change stays](experiments/diagrams/30-procedure.svg)
 
-**Search: several searches at once.** On 100 new questions, it gives 78.3% right answers, against 67.0% with one search at a time. Repeating the work two or three times gives about 85%, but it costs more than twice as much.
+**Search: several searches at once.** The baseline is ReAct, a common design that makes one search at a time. On 100 new questions, several searches at once give 78.3% right answers, against 67.0% for the baseline. Repeating the work two or three times gives about 85%, but it costs more than twice as much.
 
 ![Right answers and price of four ways to search](experiments/plots/search.png)
 
-**Coding: let the model think first.** Three coding tools solved almost the same tasks. Thinking before writing solved 4 more of 28. That is a good signal, not a proof: we ran each task once.
+**Coding: let the model think first.** The baseline is our simple tool without thinking: it solved 12 of 28 tasks. Two known tools, Pi and OpenCode, solved 12 and 10. With thinking, our tool solved 16. That is a good signal, not a proof: we ran each task once.
 
 ![Coding tasks solved with each tool](experiments/plots/coding.png)
 
-**Fairness: check the plan before the code.** Code can pass its tests and still compare two things in an unfair way. This happened in 3 of our first 4 experiments. So now a judge asks fixed questions about the plan before any code exists, and the program checks that the final questions are new. We ran the same 4 papers again:
+**Fairness: check the plan before the code.** Code can pass its tests and still compare two things in an unfair way. This happened in 3 of our first 4 experiments. So now a judge asks fixed questions about the plan before any code exists, and the program checks that the final questions are new. The baseline here is the same agent without the check. We ran the same 4 papers again:
 
 ![For each paper, if the comparison was fair before and with the check, and why](experiments/plots/fairness.png)
 

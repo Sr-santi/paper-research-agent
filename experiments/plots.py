@@ -28,15 +28,15 @@ def bars(name, title, data, show, xlabel, top=None):
 
 def papers():
     """The bar is the average and each point is one of the 3 repeats, because 3 are too few for an average alone."""
-    P = [("2505.17612", "Agent distillation", "right answers", 100), ("2503.09516", "Search-R1", "right answers", 100), ("2508.20324", "DGPO", "right answers", 100), ("1711.05101", "AdamW", "error (lower is better)", 1)]
-    fig, axes = plt.subplots(1, 4, figsize=(10.5, 3.9))
-    for ax, (paper, label, unit, scale) in zip(axes, P):
+    P = [("2505.17612", "Agent distillation", "right answers", 100, "uses\nthe tool", "answers\nwithout it"), ("2503.09516", "Search-R1", "right answers", 100, "decides when\nto search", "2 searches\nat the start"), ("2508.20324", "DGPO", "right answers", 100, "teacher\nguides it", "only right\nor wrong"), ("1711.05101", "AdamW", "error (lower is better)", 1, "AdamW", "Adam with L2")]
+    fig, axes = plt.subplots(1, 4, figsize=(12, 4.3))
+    for ax, (paper, label, unit, scale, method, baseline) in zip(axes, P):
         d = json.loads((ROOT / "reports" / f"paper-{paper}" / "run.json").read_text()); top = 100 if scale == 100 else .6
         for x, (key, c) in enumerate(zip(d["spec"]["compare"][:2], (BLUE, ORANGE))):
             v = d["numbers"][key]; points = [scale * n for n in v["values"]]; mean = scale * v["mean"]
             ax.bar(x, mean, color=c, width=.62, alpha=.85); ax.scatter([x - .12, x, x + .12], points, color=INK, s=22, zorder=3, edgecolor="white", linewidth=.8)
             ax.text(x, max(points) + top * .03, f"{mean:.1f}%" if scale == 100 else f"{mean:.3f}", ha="center", weight="bold")
-        ax.set(title=label, xticks=(0, 1), ylim=(0, top), ylabel=unit); ax.set_xticklabels(("Method", "Baseline")); ax.grid(axis="y"); ax.tick_params(length=0)
+        ax.set(title=label, xticks=(0, 1), ylim=(0, top), ylabel=unit); ax.set_xticklabels((f"Method:\n{method}", f"Baseline:\n{baseline}"), fontsize=9.5); ax.grid(axis="y"); ax.tick_params(length=0)
         if scale == 100: ax.yaxis.set_major_formatter("{x:.0f}%")
     save(fig, "papers")
 
