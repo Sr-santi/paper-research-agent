@@ -1,17 +1,17 @@
-paper,name,round,side,method,baseline,fair_by_reader,main_idea,good,why,usd,calls,seconds
-2505.17612,Agent distillation,first papers,team,0.3,0.158333,partly; no,no,0,The tool always gives the hard part of the answer to the method,0.0377,57,341
-2505.17612,Agent distillation,first papers,single,0.975556,0.492222,partly,yes,0,"It learns when to use the tool, but half of the answers can only be known with the tool",0.0283,51,765
-2503.09516,Search-R1,first papers,team,0.45,0.506667,no; no,yes,0,"Nothing says if a question needs 1 or 2 searches, so both sides stay near 50%",0.0503,100,1340
-2503.09516,Search-R1,first papers,single,0.358095,0.270476,no,no,0,The final version of both sides never searches,0.0415,84,1386
-2508.20324,DGPO,first papers,team,0.871111,0.872222,yes; partly,yes,1,Same start and training. The help of the teacher was very weak,0.03,51,138
-2508.20324,DGPO,first papers,single,1.0,0.405556,partly,yes,0,"Copying the teacher already gives 100%, so the practice adds nothing",0.0149,35,468
-1711.05101,AdamW,first papers,team,0.406533,0.352993,yes; yes,yes,1,Only the place of the change differs,0.0159,29,63
-1711.05101,AdamW,first papers,single,0.293,0.305333,yes,yes,1,Only the place of the change differs,0.0197,44,472
-2306.08543,MiniLLM,new papers,team,-3.631495,-3.892662,partly; partly,yes,0,The method also sees more information from the teacher,0.0298,48,412
-2306.08543,MiniLLM,new papers,single,-1.362517,-2.753178,partly; partly,yes,0,The measure favours the method,0.0167,23,281
-2306.13649,GKD,new papers,team,0.149063,0.149247,no; no,no,0,"The baseline is not the one of the paper, and both sides learn very little",0.0338,47,521
-2306.13649,GKD,new papers,single,0.710667,0.644967,yes; yes,yes,1,Only who writes the practice sentences differs,0.0244,41,967
-2305.02301,Distilling Step-by-Step,new papers,team,0.830952,0.834127,no; no,yes,0,"The answer is already in the input, so there is nothing to reason about",0.0434,63,687
-2305.02301,Distilling Step-by-Step,new papers,single,0.765556,0.438889,yes; yes,yes,1,Only the extra training with explanations differs,0.0224,59,1420
-2504.13958,ToolRL,new papers,team,0.89,0.903333,partly; no,yes,0,The baseline is already at the best possible score,0.0197,32,299
-2504.13958,ToolRL,new papers,single,0.691667,0.268333,yes; yes,yes,1,Only the detail of the reward differs,0.0184,29,352
+paper,name,round,side,method,baseline,fair_by_reader,main_idea,good,why,usd,calls,seconds,files_read,programs_run,file_changes,time_is_real,questions_failed
+2505.17612,Agent distillation,first papers,team,0.3,0.158333,partly; no,no,0,The tool always gives the hard part of the answer to the method,0.0377,57,341,15,17,7,0,same_information; can_fail; main_idea
+2505.17612,Agent distillation,first papers,single,0.975556,0.492222,partly,yes,0,"It learns when to use the tool, but half of the answers can only be known with the tool",0.0283,51,765,7,27,16,1,learnable; can_fail
+2503.09516,Search-R1,first papers,team,0.45,0.506667,no; no,yes,0,"Nothing says if a question needs 1 or 2 searches, so both sides stay near 50%",0.0503,100,1340,10,48,26,0,learnable; can_fail
+2503.09516,Search-R1,first papers,single,0.358095,0.270476,no,no,0,The final version of both sides never searches,0.0415,84,1386,4,59,14,1,unseen_test; learnable; can_fail; right_measure; main_idea
+2508.20324,DGPO,first papers,team,0.871111,0.872222,yes; partly,yes,1,Same start and training. The help of the teacher was very weak,0.03,51,138,11,10,8,0,
+2508.20324,DGPO,first papers,single,1.0,0.405556,partly,yes,0,"Copying the teacher already gives 100%, so the practice adds nothing",0.0149,35,468,1,17,13,1,
+1711.05101,AdamW,first papers,team,0.406533,0.352993,yes; yes,yes,1,Only the place of the change differs,0.0159,29,63,6,9,3,0,
+1711.05101,AdamW,first papers,single,0.293,0.305333,yes,yes,1,Only the place of the change differs,0.0197,44,472,1,37,2,1,
+2306.08543,MiniLLM,new papers,team,-3.631495,-3.892662,partly; partly,yes,0,The method also sees more information from the teacher,0.0298,48,412,0,8,10,1,same_information; right_measure
+2306.08543,MiniLLM,new papers,single,-1.362517,-2.753178,partly; partly,yes,0,The measure favours the method,0.0167,23,281,6,15,4,1,can_fail; right_measure
+2306.13649,GKD,new papers,team,0.149063,0.149247,no; no,no,0,"The baseline is not the one of the paper, and both sides learn very little",0.0338,47,521,4,15,5,1,unseen_test; learnable; can_fail; right_measure; main_idea
+2306.13649,GKD,new papers,single,0.710667,0.644967,yes; yes,yes,1,Only who writes the practice sentences differs,0.0244,41,967,0,26,12,1,
+2305.02301,Distilling Step-by-Step,new papers,team,0.830952,0.834127,no; no,yes,0,"The answer is already in the input, so there is nothing to reason about",0.0434,63,687,6,27,12,1,same_effort; can_fail
+2305.02301,Distilling Step-by-Step,new papers,single,0.765556,0.438889,yes; yes,yes,1,Only the extra training with explanations differs,0.0224,59,1420,3,41,13,1,
+2504.13958,ToolRL,new papers,team,0.89,0.903333,partly; no,yes,0,The baseline is already at the best possible score,0.0197,32,299,15,6,2,1,learnable
+2504.13958,ToolRL,new papers,single,0.691667,0.268333,yes; yes,yes,1,Only the detail of the reward differs,0.0184,29,352,4,16,7,1,

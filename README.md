@@ -6,10 +6,10 @@ We built an agent that does this alone. You give it the number of a paper in [ar
 
 **In short:**
 
-- **It works from start to end.** It finished the 8 papers, for US$0.02 to 0.05 and 1 to 22 minutes each.
+- **It works from start to end.** It finished the 8 papers, for US$0.02 to 0.05 each. The 4 new papers took 5 to 11 minutes each.
 - **Its code follows its plan.** It passes 142 of 146 tests that the author of the code never saw.
 - **But a good program can be a bad experiment.** Blind readers checked if each comparison can teach something about the paper. Only 2 of 8 can.
-- **A single agent did at least as well as our team of agents.** With the same model and instructions, it got 4 of 8, for 29% less money.
+- **A single agent did at least as well as our team of agents.** With the same model and instructions, it got 4 of 8, for 29% less money. The team was faster: 8 minutes per paper against 13.
 - **When the experiment was good, we learned something.** In 3 papers the idea won in every repeat. In 2 papers there was no clear winner.
 
 ## How it works
@@ -51,16 +51,48 @@ Some ideas of this structure come from [ML Intern](https://github.com/huggingfac
 
 *Each box has the verdict, the result of the method against its baseline, and the reason. One run per box, and the average of 3 repeats. Do not compare the numbers of the team and the single agent: each one invented its own task.*
 
-| | Team of agents | Single agent |
-|:--|--:|--:|
-| Good experiments, first 4 papers | 2 | 1 |
-| Good experiments, 4 new papers | 0 | 3 |
-| **Good experiments, all** | **2 of 8** | **4 of 8** |
-| Price of the 8 papers | US$0.26 | US$0.19 |
+### Team against single agent
 
-- **The team did well only on the papers that we used to improve it.** On papers that it had never seen, none of its experiments was good.
-- **Its own checks did not see the problem.** The judge of the team approved the 4 plans for the new papers, and its code passed 58 of 61 hidden tests.
-- **We cannot say that the single agent is better.** It was better in 3 papers and worse in 1. With 8 papers, that can be luck (p = 0.63).
+The single agent works in the **ReAct** way: it thinks, does one action, reads the result, and repeats until it finishes. The coder of the team works in the same way, but it receives a plan from other agents.
+
+![Good experiments, price, time and work of the team and of the single agent](experiments/plots/comparison.png)
+
+| | Team of agents | Single agent (ReAct) | Better |
+|:--|--:|--:|:--|
+| Good experiments, first 4 papers | 2 | 1 | Team |
+| Good experiments, 4 new papers | 0 | 3 | Single |
+| **Good experiments, all** | **2 of 8** | **4 of 8** | **Single** |
+| Price per paper | US$0.033 | US$0.023 | Single, 29% less |
+| Price per good experiment | US$0.13 | US$0.05 | Single |
+| Time per paper (4 new papers) | 8.0 minutes | 12.6 minutes | Team, 36% less |
+| Calls to the model per paper | 53 | 46 | Single |
+| Programs that it ran per paper, to try its code | 18 | 30 | – |
+| Files of the authors' code that it read per paper | 8 | 3 | – |
+| Writes a complete report | Yes | No, only its answer and data | Team |
+
+*Time only counts the 4 new papers. In the first 4, the team reused saved answers of the model, so its time there is not real. The runs were done two at a time, except one of the single agent.*
+
+**What went wrong in the experiments.** The number of experiments, of 8, where at least one reader found the problem:
+
+| Problem | Team | Single |
+|:--|--:|--:|
+| The result was decided before the training | 4 | 3 |
+| The task was too hard or too easy for the baseline | 3 | 2 |
+| The two sides did not have the same information | 2 | 0 |
+| The number did not measure the task well | 2 | 2 |
+| It did not test the main idea of the paper | 2 | 1 |
+| The final questions were not really new | 1 | 1 |
+| The two sides did not have the same training | 1 | 0 |
+| The two sides did not choose their settings in the same way | 0 | 0 |
+| **All the problems** | **15** | **9** |
+
+**What these numbers tell us:**
+
+- **The team is faster, and the single agent is cheaper.** The single agent runs more programs before it finishes, and this probably explains its extra time.
+- **The single agent tries more, and the team reads more.** The team read more code of the authors, and that did not give better experiments. A possible reason: the single agent can change its plan when it sees a bad result. In the team, the coder cannot change the plan.
+- **The team did well only on the papers that we used to improve it.** On the new ones, its judge approved the 4 plans and its code passed 58 of 61 hidden tests, but no experiment was good.
+- **Both make the same main mistake:** the result is decided before the training. The judge of the team asks about this, but it only reads the plan. This problem has to be checked in the program, after it runs.
+- **We cannot say that the single agent is better in general.** It was better in 3 papers and worse in 1. With 8 papers, that can be luck (p = 0.63).
 
 ### What the good experiments say about the papers
 
@@ -155,6 +187,7 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 | Does it finish the work? | 8 of 8 papers | Nothing: this is a check | High for papers like these |
 | Does the code follow the plan? | 142 of 146 hidden tests | Nothing: this is a check | High, but it does not say if the plan is good |
 | Are the experiments of the team good? | 2 of 8 | 4 of 8 for a single agent | Medium that the team is not better. Low that the single agent is better: p = 0.63 |
+| Which one is cheaper and faster? | Single agent: US$0.023 per paper. Team: 8.0 minutes per paper | Team: US$0.033. Single agent: 12.6 minutes | Medium for the price: the single agent was cheaper in 7 of 8 papers (p = 0.07). Low for the time: the team was faster in 3 of only 4 papers |
 | Does our fairness judge work on new papers? | 0 of 4 good experiments, and it approved the 4 plans | Our rule asked for 3 of 4 | Medium: 4 papers, and two readers agree |
 | Which way to search is better? | 78.3% with several searches at once | 67.0% with one search at a time (ReAct) | High: 100 new questions, p = 0.004 |
 | Does thinking help to write code? | 16 of 28 tasks | 12 of 28 without thinking | Medium: it lost no task, but p = 0.125 |
@@ -164,18 +197,20 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 
 ### What we learned
 
-1. **Start with one agent, and add another only if it wins a test.** We built a team of agents first, and compared it with a single one at the end. The team cost more and was not better. The instructions and the automatic checks, which both had, may matter more than the number of agents.
-2. **Tests of the code do not test the experiment.** The answer was inside the input in one experiment, and all the checks of the team missed it.
-3. **A check must be tested on new cases, by somebody else.** Our fairness judge looked good on the papers that we used to design it.
-4. **Search for several things at once.** This was the best improvement for its price: 78.3% against 67.0%, with almost the same number of calls to the model.
-5. **Decide after you see results.** Planning all the searches at the start (ReWOO) got 51.7%, against 75.0% for ReAct on the same 60 questions.
-6. **The model matters more than the coding tool.** Three tools solved 10, 12 and 12 of 28 tasks, and 12 tasks failed with all of them.
-7. **A checker needs new information.** A reviewer that read the same facts as the coder accepted 8 of 8 wrong programs.
-8. **Repeat before you believe.** A short list of facts for the coder looked useful in the first round (20 tasks against 18). The second round said the opposite (17 against 19).
+1. **Start with one agent, and add another only if it wins a test.** We built a team of agents first, and compared it with a single one at the end. The team was faster, but it cost more and its experiments were not better. The instructions and the automatic checks, which both had, may matter more than the number of agents.
+2. **Let the one who plans see the results.** The single agent ran 30 programs per paper and could change its plan. The coder of the team could not. This is our best explanation of the difference, and we did not test it alone.
+3. **Tests of the code do not test the experiment.** The answer was inside the input in one experiment, and all the checks of the team missed it.
+4. **A check must be tested on new cases, by somebody else.** Our fairness judge looked good on the papers that we used to design it.
+5. **Search for several things at once.** This was the best improvement for its price: 78.3% against 67.0%, with almost the same number of calls to the model.
+6. **Decide after you see results.** Planning all the searches at the start (ReWOO) got 51.7%, against 75.0% for ReAct on the same 60 questions.
+7. **The model matters more than the coding tool.** Three tools solved 10, 12 and 12 of 28 tasks, and 12 tasks failed with all of them.
+8. **A checker needs new information.** A reviewer that read the same facts as the coder accepted 8 of 8 wrong programs.
+9. **Repeat before you believe.** A short list of facts for the coder looked useful in the first round (20 tasks against 18). The second round said the opposite (17 against 19).
 
 ### What we would do next
 
 - **Use the single agent as the base,** and add to it one part of the team at a time, only if blind readers see better experiments.
+- **Check the program, and not only the plan:** run the baseline and a version without training, to see if the result was decided before.
 - **Run each paper several times.** Now there is one run per paper and side.
 - **Ask people who know each paper** to judge the experiments. Our blind readers are an AI model, and in 3 of the 12 experiments that two of them read, they did not agree on how fair it was.
 

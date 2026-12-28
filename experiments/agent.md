@@ -312,7 +312,7 @@ The exact questions are in [`pipeline.py`](../pipeline.py), in `FAIR`. The check
 - **The agent distillation paper improved because we changed the check after we saw its result.** So its last two runs are not a test of the check. The other three papers did not run with the last version.
 - **The judge is strict.** On DGPO it still objects that the method gets more information, but that information is what the paper studies.
 - **A fair comparison often says "we do not know".** The gains of a paper are hard to see in seconds of training. This is more honest than a large difference from an unfair experiment.
-- **Slowest run:** Search-R1, about 22 minutes. The coder had to correct a task that nobody could learn.
+- **Slowest run:** Search-R1, at least 22 minutes, because a part of it reused saved answers. The coder had to correct a task that nobody could learn.
 - The hidden tests change in every run, so 88 of 89 against 65 of 70 is a signal, not a proof.
 
 ## Experiment 27: new papers, and one agent against the team
@@ -359,12 +359,22 @@ The exact questions are in [`pipeline.py`](../pipeline.py), in `FAIR`. The check
 | Good, all | 2 of 8 | 4 of 8 |
 | Hidden tests on the new papers | 58 of 61 | it has none |
 | US$, 8 papers | 0.261 | 0.186 |
+| Seconds, 4 new papers | 1,919 | 3,020 |
+| Calls to the model, 8 papers | 427 | 366 |
+| Programs run to try the code, 8 papers | 140 | 238 |
+| Files of the authors' code read, 8 papers | 67 | 26 |
+| Problems found by the readers, 8 papers | 15 | 9 |
+
+All these numbers come from the saved records of the runs. Nothing ran again. The time of the team in the first 4 papers is not real, because those runs reused saved answers of the model. A problem counts once per experiment, if a reader that saw both sides said no to that question.
+
+![Good experiments, price, time and work of the two sides](plots/comparison.png)
 
 **Observations.**
 
 - **The fairness check does not hold on new papers.** The rule asked for 3 of 4, and the team got 0. Its judge approved the 4 plans. We looked at the code of three of them, and the problems are real.
 - **By the rule, the team is not better.** It needed 2 more good comparisons than the single agent, and it had 3 fewer.
 - **We do not say that the single agent is better.** It is better in 3 papers, worse in 1 and equal in 4 (sign test, p = 0.63). On the first four papers, which we used to improve the team, the team has one more.
+- **The single agent (ReAct) is cheaper and slower.** It runs more programs, and it can change its plan after a bad result. The coder of the team cannot. This may explain the difference, but we did not test it alone.
 - **Hidden tests check the code against the plan.** They cannot see that the plan is bad.
 - **Our own reading was too kind.** We had called 3 of the first 4 comparisons fair. The blind readers call AdamW fair, DGPO fair or partly fair, and Search-R1 not fair.
 - **Search-R1 is hard for both sides.** Neither experiment is good.

@@ -75,6 +75,18 @@ def verdicts():
     ax.set(xlim=(-.3, 2), ylim=(8.1, -1.35)); ax.axis("off"); save(fig, "verdicts")
 
 
+def comparison():
+    """The team against the single agent. The time only counts the runs without saved answers, which are the 4 new papers."""
+    R = rows("single-vs-team.csv"); mine = lambda side, new=False: [r for r in R if r["side"] == side and (not new or r["round"] == "new papers")]; mean = lambda key, side, new=False: sum(float(r[key]) for r in mine(side, new)) / len(mine(side, new))
+    P = [("Good experiments", "of 8 papers\nMore is better", lambda s: 8 * mean("good", s), "{:.0f}"), ("Price", "US$ per paper\nLess is better", lambda s: mean("usd", s), "{:.3f}"), ("Time", "minutes per paper, 4 new papers\nLess is better", lambda s: mean("seconds", s, True) / 60, "{:.1f}"),
+         ("Programs run", "per paper, to try the code", lambda s: mean("programs_run", s), "{:.0f}"), ("Code files read", "per paper, of the authors", lambda s: mean("files_read", s), "{:.0f}")]
+    fig, axes = plt.subplots(1, 5, figsize=(12, 3.6))
+    for ax, (title, unit, value, show) in zip(axes, P):
+        v = [value(s) for s in ("team", "single")]; ax.bar_label(ax.bar(("Team", "Single\nagent"), v, color=(ORANGE, BLUE), width=.62), [show.format(x) for x in v], padding=3, weight="bold")
+        ax.set(title=title, ylim=(0, max(v) * 1.18), yticks=()); ax.set_xlabel(unit, fontsize=9.5); ax.spines["left"].set_visible(False); ax.tick_params(length=0)
+    save(fig, "comparison")
+
+
 def search():
     """A better design is higher and further to the left."""
     fig, ax = plt.subplots(figsize=(8.6, 4.4)); short = {"Parallel: 2 runs, AggAgent if they differ": "Two runs, and a judge if they differ", "AggAgent, 3 parallel runs": "Three runs and a judge", "ReAct": "One search at a time (ReAct)", "Parallel search": "Several searches at once (our choice)"}
@@ -96,5 +108,5 @@ def money():
 
 
 if __name__ == "__main__":
-    for f in (papers, fairness, verdicts, search, coding, money): f()
-    print("6 plots in", OUT.relative_to(ROOT))
+    for f in (papers, fairness, verdicts, comparison, search, coding, money): f()
+    print("7 plots in", OUT.relative_to(ROOT))

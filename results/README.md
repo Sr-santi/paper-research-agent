@@ -7,7 +7,7 @@ One row per run, numbers only. The text of the questions is not here, because on
 | File | Content | Experiment |
 |:--|:--|:-:|
 | [paper-runs.csv](paper-runs.csv) | Every paper run: tests, problems, price and time | 20, 25, 26, 27 |
-| [single-vs-team.csv](single-vs-team.csv) | The 8 papers for the team and for a single agent: results, verdict of each blind reader, price | 27 |
+| [single-vs-team.csv](single-vs-team.csv) | The 8 papers for the team and for a single agent: results, verdict of each blind reader, problems, price, time and work. `time_is_real` is 0 when the run reused saved answers | 27 |
 | [scenarios.csv](scenarios.csv) | The 9 questions, and the last run of each paper | 25, 26 |
 | [code-bench.csv](code-bench.csv) | The 28 coding tasks for each tool and version | 21, 23 |
 
