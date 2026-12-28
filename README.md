@@ -29,7 +29,7 @@ The agent is a team of small agents. All of them use the same cheap language mod
 
 **Who makes sure that the code is right?** Never the agent that wrote it. The checker writes hidden tests, the program runs everything again 3 times, and a reviewer reads the comparison. The coder can correct its work twice.
 
-**Are several agents worth it?** Yes, when one does the work and another checks it, or when a long text would distract the others. An extra reviewer that read the same facts as the coder was useless: it accepted 8 of 8 wrong programs.
+**Are several agents worth it?** For checking, yes: the tests and the questions of a separate agent found problems that the coder left. But we did not compare the team with a single agent that does everything. And not every extra agent helps: a reviewer that read the same facts as the coder accepted 8 of 8 wrong programs.
 
 ## What happened with the four papers
 
@@ -169,18 +169,84 @@ Four rules of the program are proved with [Lean](https://lean-lang.org), a langu
 
 The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the Python code or the opinion of a model ([details](experiments/method.md#what-we-prove-with-lean)).
 
-**The limits of this work:**
+## Conclusions
 
-- Each paper has one run per version of the agent. With more runs, the results can change.
-- We decided ourselves which comparisons are fair. Search-R1 is the most doubtful one.
-- We improved the check after we saw the first result of the agent distillation paper, so its last run is not an independent test.
-- Everything uses one model from one provider.
+**Can a cheap agent read a paper and test its idea? Yes, as a first look.** For US$0.02 to 0.05 it finds the main idea, writes code that follows its plan, and runs a small comparison. It cannot say if the paper is right: its experiments are too small, and a person must still read them.
 
-## What we learned
+### The final results, and what we compared them with
 
-1. **Code that passes its tests can still give a false conclusion.** Someone must check the experiment too.
-2. **A check works when it sees something new,** such as tests written before the code. A second opinion on the same facts does not help.
-3. **A fair small experiment often ends in "we do not know".** That is better than a large difference from an unfair one.
+| Question | Our choice | Compared with | How sure we are |
+|:--|:--|:--|:--|
+| Does the code follow the plan? | 84 of 85 hidden tests passed | Nothing: this is a check, not a comparison | One run per paper |
+| Does the idea of the paper win in our small test? | 1 of 4 papers | The baseline of each paper | Low: 3 differences are too small, and the one that wins is only partly fair |
+| Are the comparisons fair? | 3 of 4 | 1 of 4 without the fairness check | Low: 4 papers, and we judged them ourselves |
+| Is the plan about the main idea of the paper? | 5 of 5 plans, after a judge | 2 of 5 before the judge | Low: 5 papers, and we judged them ourselves |
+| Which way to search is better? | 78.3% with several searches at once | 67.0% with one search at a time (ReAct) | High: 100 new questions, p = 0.004 |
+| Does thinking help to write code? | 16 of 28 tasks | 12 of 28 without thinking | Medium: it lost no task, but p = 0.125 |
+| Are its answers to questions right? | 8 of 9 | Nothing: we checked each answer | Low: 9 questions |
+
+*p is the probability of a difference this large only by luck. Lower is better, and 0.05 is the usual limit.*
+
+### What we learned about the structure of an agent
+
+- **Decide after you see results.** Planning all the searches at the start (ReWOO) got 51.7%, against 75.0% for ReAct on the same 60 questions. The plan cannot use what it has not found yet.
+- **Search for several things at once.** This was the best improvement for its price. It makes about twice as many searches, with almost the same number of calls to the model.
+- **More searches are not enough.** Searching with Python code (CodeAct) made more searches than our choice, and got 78.3% against 86.7%.
+- **Combining several runs probably helps, but it is expensive.** Three runs and a judge (AggAgent) got 84.0% against 78.3% on the new questions, for 3 times the price. With 100 questions, the difference can still be luck.
+- **A checker needs new information.** Hidden tests and fixed questions about the plan found real problems. A reviewer that read the same facts as the coder accepted the 8 wrong programs.
+- **The model matters more than the coding tool.** Three tools solved 10, 12 and 12 of 28 tasks, and 12 tasks failed with all of them.
+- **A small model is not a cheap replacement yet.** Without training, Qwen 9B solved 40% of 20 linked questions, against 80% for DeepSeek. We did not train it.
+
+### What we learned about experiments
+
+- **Good code can give a false conclusion.** In our first AdamW experiment all the tests passed, and the method looked much worse than the baseline: an error of 1.56 against 0.005. The setting was bad for the method. In the fair experiment, the errors are 0.407 and 0.353.
+- **Repeat before you believe.** A short list of facts for the coder looked useful in the first round (20 tasks against 18). The second round said the opposite (17 against 19).
+- **Use new questions at the end.** Every search design scored lower on the 100 new questions than on the 60 that we used to choose.
+- **"We do not know" is a result.** In 3 of 4 papers the difference was too small to choose a winner, and the report says so.
+
+### What we did not check
+
+- **One agent against several.** We tested some roles, but we never ran the complete work with a single agent. So we cannot say that a team is better.
+- **Our agent against another research agent.** We compared parts, such as the search and the coding tool, and not the complete agent.
+- **Other models and more runs.** The final agent uses one model from one provider, and each paper has one run per version.
+- **An independent test of the last fairness check.** We improved it after we saw the result of agent distillation, and only that paper used the last version.
+
+## References
+
+**The papers that the agent implemented**
+
+- Kang et al., 2025. [Distilling LLM Agent into Small Models with Retrieval and Code Tools](https://arxiv.org/abs/2505.17612). *Agent distillation.*
+- Jin et al., 2025. [Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning](https://arxiv.org/abs/2503.09516).
+- Kotoge et al., 2025. [Can Compact Language Models Search Like Agents? Distillation-Guided Policy Optimization for Preserving Agentic RAG Capabilities](https://arxiv.org/abs/2508.20324). *DGPO.*
+- Loshchilov and Hutter, 2017. [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101). *AdamW.*
+
+**The structures that we compared**
+
+- Yao et al., 2022. [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629). *One search at a time.*
+- Xu et al., 2023. [ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models](https://arxiv.org/abs/2305.18323). *All the searches planned at the start.*
+- Zhao et al., 2025. [ParallelSearch: Train your LLMs to Decompose Query and Search Sub-queries in Parallel with Reinforcement Learning](https://arxiv.org/abs/2508.09303). *The idea of several searches at once. We use it without training.*
+- Wang et al., 2024. [Executable Code Actions Elicit Better LLM Agents](https://arxiv.org/abs/2402.01030). *CodeAct.*
+- Lee et al., 2026. [Agentic Aggregation for Parallel Scaling of Long-Horizon Agentic Tasks](https://arxiv.org/abs/2604.11753). *AggAgent.*
+- Anthropic. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). *The verifier.*
+
+**The questions and tasks**
+
+- Chen et al., 2025. [BrowseComp-Plus](https://arxiv.org/abs/2508.06600). *Research questions.*
+- Tang and Yang, 2024. [MultiHop-RAG](https://arxiv.org/abs/2401.15391). *News questions.*
+- [ObliQA](https://huggingface.co/datasets/RegNLP/ObliQA). *Questions about financial rules.*
+- Trivedi et al., 2021. [MuSiQue](https://arxiv.org/abs/2108.00573). *Linked questions for the small models.*
+- [ResearchCodeBench](https://github.com/PatrickHua/ResearchCodeBench). *The 28 coding tasks.*
+
+**Fair comparisons**
+
+- Kapoor and Narayanan, 2022. [Leakage and the Reproducibility Crisis in ML-based Science](https://arxiv.org/abs/2207.07048).
+- Melis et al., 2017. [On the State of the Art of Evaluation in Neural Language Models](https://arxiv.org/abs/1707.05589).
+- Dodge et al., 2019. [Show Your Work: Improved Reporting of Experimental Results](https://arxiv.org/abs/1909.03004).
+- Geirhos et al., 2020. [Shortcut Learning in Deep Neural Networks](https://arxiv.org/abs/2004.07780).
+
+**The tools**
+
+- [Google ADK](https://github.com/google/adk-python), the framework of the agents. [Pi](https://github.com/earendil-works/pi) and [OpenCode](https://github.com/anomalyco/opencode), the coding tools that we compared. [Lean](https://lean-lang.org), for the proofs.
 
 ## Try it
 
