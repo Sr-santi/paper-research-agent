@@ -290,6 +290,20 @@ The final report of each paper, one point per seed:
 
 ![Method and baseline in the four papers](plots/papers.png)
 
+**Where the questions come from.** We wrote them from the mistakes of our own experiments, not from a paper or a standard list. Later we looked for published work about the same problems. These papers support the reason of a question. They do not test our judge.
+
+| Question of the judge | Why we ask it | Published work on the same problem |
+|:--|:--|:--|
+| `unseen_test`: are the final questions new? | In Search-R1 they were also in the training | [Kapoor and Narayanan, 2022](https://arxiv.org/abs/2207.07048): this mistake (data leakage) affects 329 papers in 17 fields |
+| `own_settings`: does each side choose its own best settings? | In AdamW both sides had one setting, a bad one for the method | [Melis et al., 2017](https://arxiv.org/abs/1707.05589): with well chosen settings, an older model beats newer ones |
+| `same_effort`: do both sides have the same model, data, training and tries? | A side with more tries can win only for that | [Dodge et al., 2019](https://arxiv.org/abs/1909.03004): the winner can change with the number of tries |
+| `can_fail`: must each side learn something to score well? | In agent distillation the tool gave the answer | [Geirhos et al., 2020](https://arxiv.org/abs/2004.07780): models can score well with a shortcut, without learning the task |
+| `same_information`: do both sides learn from the same information? | In Search-R1 only the baseline saw the right answers | We did not look for one |
+| `learnable`: can a tiny model learn the task? | In agent distillation the model was too small for the task | We did not look for one |
+| `right_measure`: does the number measure the task? | A number can change only because of how the method is built | We did not look for one |
+
+The exact questions are in [`pipeline.py`](../pipeline.py), in `FAIR`. The check of the examples is `unfair_data`, in the same file.
+
 **Observations.**
 
 - **The check stays, but the result is at the limit of the rule.** We count Search-R1 as fair: both sides have the same training, their own settings and new test examples. The agent left 4 problems open. The clearest one is that both sides first learn the word "search", and only the method can use it. The method did not win, so this help does not change the conclusion.

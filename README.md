@@ -133,6 +133,8 @@ We did not guess. For each part we asked one question, fixed a rule, tried it ch
 
 *We decided what is fair by reading the code of each experiment. One run per paper.*
 
+The questions come from our own mistakes, and published work describes the same problems: [final questions seen in the training](https://arxiv.org/abs/2207.07048), [badly chosen settings](https://arxiv.org/abs/1707.05589), [a different number of tries](https://arxiv.org/abs/1909.03004) and [shortcuts](https://arxiv.org/abs/2004.07780). The [seven questions and their references](experiments/agent.md#experiment-26-a-fairness-check) are in Experiment 26.
+
 - **Two comparisons became fair:** Search-R1 and AdamW.
 - **One was still not fair:** agent distillation. We added one more question for the judge and ran this paper again. That last run is partly fair, and it is the one in the results above.
 - **The code did not get worse:** it passed 88 of 89 hidden tests, against 65 of 70 before.
