@@ -17,9 +17,14 @@ It also answers research questions from papers and GitHub, and finance questions
 | [DGPO: distillation-guided policy optimization](reports/paper-2508.20324/report.md) | 21 of 21 | 87.1% | 87.2% | Yes | 0.030 |
 | [AdamW](reports/paper-1711.05101/report.md) (an error: lower is better) | 18 of 18 | 0.407 | 0.353 | Yes | 0.016 |
 
+![Method and baseline in the four papers, one point per seed](experiments/plots/papers.svg)
+
 - **The agent finishes the 4 papers**, in about 3 to 22 minutes each, and the code does what the plan asks: 84 of 85 hidden tests pass.
 - **Only the course paper shows a gain of the method.** In the other three the difference is too small to say who wins.
 - **The design of a fair experiment was the weak point.** Before the fairness check, 1 of 4 comparisons was fair ([Experiment 26](experiments/agent.md#experiment-26-a-fairness-check)).
+
+![Hidden tests and fair comparisons, before and after the check](experiments/plots/fairness.svg)
+
 - These are tiny tests of the idea. They do not confirm or reject the papers, and the reports say so.
 - The course paper ran with a later version of the check than the other three, because we improved the check after its first result.
 
@@ -55,9 +60,13 @@ Each agent has its own context and gives the next one only what it needs.
 2. **The program itself**, not a model: it runs the final files again with 3 seeds, checks every quote, and checks that no test example was seen before and that both sides had the same number of tries.
 3. **A review of the comparison** by an agent with a clean context. The coder can correct its work twice, and the version with the fewest failures is delivered. The score of the method never decides.
 
+**What can we prove?** Four rules of the program hold for every input, and [Lean](experiments/proofs/Rules.lean) checks the proofs: an accepted test example is always new, the score of the method never chooses the version, at least three quarters of the hidden tests always count, and one program never spends more than the limit. The proofs are about the rules, not about the Python code or the judgement of a model ([details](experiments/method.md#what-we-prove-with-lean)).
+
 **Are subagents worth it?** Yes, when they separate who does the work from who checks it, or when they keep long texts out of the way. No, when the second agent reads the same facts as the first: that reviewer accepted 8 of 8 wrong programs.
 
 ## Methodology
+
+![How we decide if a change stays](experiments/diagrams/30-procedure.svg)
 
 1. **One question per experiment**, with a rule fixed before the test: what must happen for a change to stay.
 2. **Cheap signals first.** A small test decides if a design deserves a larger one. Bad designs stop early.
@@ -66,7 +75,9 @@ Each agent has its own context and gives the next one only what it needs.
 5. **We also read the results.** Passing tests does not prove that a comparison is fair, so we read every experiment by hand.
 6. **What fails is also written down**, with the mistakes that we found and corrected.
 
-Every experiment has its question, procedure, diagram, results and observations: [index of the experiments](experiments/README.md). All the paid work has a limit of US$8 in code. We have used US$6.65.
+The whole path, from the first check to the last experiment, is in [the procedure that we followed](experiments/README.md#the-procedure-that-we-followed). Every experiment has its question, procedure, diagram, results and observations: [index of the experiments](experiments/README.md). All the paid work has a limit of US$8 in code. We have used US$6.65, and about US$1.56 more in rented GPUs for the small models.
+
+![Where the money went](experiments/plots/money.svg)
 
 ## What we decided and why
 
@@ -79,6 +90,10 @@ Every experiment has its question, procedure, diagram, results and observations:
 | Plan judge: main idea | Yes | From 2 to 5 of 5 plans about the main idea | [25](experiments/agent.md#experiment-25-the-agent-in-different-situations) |
 | Plan judge: fair comparison | Yes | From 1 to 3 of 4 fair comparisons. Hidden tests: from 65 of 70 to 88 of 89 | [26](experiments/agent.md#experiment-26-a-fairness-check) |
 | PDF without web version | OCRia-nano, as a backup | It reads 98.6% to 100% of the numbers of the tables. Formulas can break | [24](experiments/agent.md#experiment-24-papers-that-are-only-a-pdf) |
+
+![Accuracy and price of the search designs](experiments/plots/search.svg)
+
+![Coding tasks solved with each tool](experiments/plots/coding.svg)
 
 **What we tried and left out:**
 
@@ -122,7 +137,7 @@ Checks without key or cost: `uv run python test_pipeline.py`. To repeat the sear
 | Folder | Content |
 |:--|:--|
 | [`reports/`](reports/README.md) | What the agent delivers: reports, code and data of each run |
-| [`experiments/`](experiments/README.md) | The experiments, in three groups: the agent, the search and the small model |
+| [`experiments/`](experiments/README.md) | The experiments in three groups (the agent, the search and the small model), the plots and the proofs |
 | [`results/`](results/README.md) | The data of the experiments, one row per run |
 | `box/` | The closed containers |
 

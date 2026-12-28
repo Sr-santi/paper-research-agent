@@ -1,0 +1,18 @@
+...@style
+# Source: experiments/README.md.
+title: "How we decide if a change stays" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "One question\nand a rule" {class: tool}
+s: "Small test:\na few cents" {class: llm}
+g: "Good signal?" {class: check}
+b: "Full test: same\nquestions for all" {class: llm}
+f: "New questions, or\nwe read it by hand" {class: check}
+k: "Keep it" {class: out}
+d: "Drop it, and\nwrite down why" {class: tool}
+q -> s: "" {class: e}
+s -> g: "" {class: e}
+g -> b: "yes" {class: e}
+g -> d: "no" {class: e}
+b -> f: "" {class: e}
+f -> k: "passes the rule" {class: e}
+f -> d: "fails the rule" {class: e}

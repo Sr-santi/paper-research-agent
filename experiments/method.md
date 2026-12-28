@@ -68,6 +68,24 @@ uv run python compare.py
 
 Questions prepared for the training that we stopped: [HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa), [MuSiQue](https://huggingface.co/datasets/dgslibisey/MuSiQue), and unused questions of MultiHopRAG and ObliQA. The text of the questions is never committed; BrowseComp-Plus asks not to publish it decrypted.
 
+## What we prove with Lean
+
+A test checks some cases. [Lean](https://lean-lang.org) checks a proof that covers all of them. We use it only for rules with an exact answer: `lean experiments/proofs/Rules.lean`.
+
+| Rule | What the proof says | Where it is in the code |
+|:--|:--|:--|
+| Fairness by code | If the check passes, no test example is in the training or in the choice of settings, and both sides had the same number of tries | `unfair_data` in `pipeline.py` |
+| Version that is delivered | Changing the score of the method never changes the chosen version | `best_version` in `pipeline.py` |
+| Judge of the tests | At least three quarters of the hidden tests always count | `judge_tests` in `pipeline.py` |
+| Limit of money | In any order of calls, one program never spends more than the limit | `_pay` in `llm.py` |
+
+**What the proofs do not cover:**
+
+- They are about the rules, written again in Lean. The tests check the Python code.
+- The lists of examples come from the program of the coder. The reviewer checks if they are true, and it can be wrong.
+- The limit of money assumes that a call never costs more than its worst case. It also covers only one program at a time: writing the proof showed us that two programs together could pass the limit, because each one reads the spending when it starts. We ran two at a time in Experiment 26, far from the limit (US$6.65 of 8).
+- A plan that is fair, or a report that is right, cannot be proved. We measure that and read it.
+
 ## Mistakes found and corrected
 
 | Mistake | Effect | Correction |

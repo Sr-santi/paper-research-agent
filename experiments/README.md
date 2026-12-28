@@ -4,6 +4,24 @@
 
 Each experiment has four parts: the question, the procedure, the results and the observations. We started with the search, because every task needs it. Then we built the agent of the challenge. The numbers follow that order in time, and this page puts the agent first.
 
+## The procedure that we followed
+
+![How we decide if a change stays](diagrams/30-procedure.svg)
+
+| Step | What we did | What we found | What we did next |
+|:-:|:--|:--|:--|
+| 1 | Checked the tools, the prices and the risks before paying (0) | A repeated prompt is 25 times cheaper than a new one | Prompts that only grow, saved answers and a limit in code |
+| 2 | Compared ways of searching on 60 questions (1 to 9) | Several searches at once is better than one by one | Parallel search became the default |
+| 3 | Repeated the best ones on 100 new questions (10) | The gain holds: 78.3% against 67.0% | We stopped looking for new designs |
+| 4 | Tried to search less (11 to 13) | It saved little or lost accuracy | We dropped the three ideas |
+| 5 | Studied if a small model could learn to search (14 to 19) | Untrained, it is worse than DeepSeek | We did not train it, because the agent failed in other stages |
+| 6 | Built the agent for papers (20) | The bottleneck is writing the code | We compared coding tools and thinking |
+| 7 | Tested tools, thinking, context and a reviewer on 28 tasks (21, 23) | Only thinking gives a good signal | We kept thinking and dropped the reviewer |
+| 8 | Tested live questions, PDFs and 13 situations (22, 24, 25) | The code is right, but the comparisons are not fair | We added the fairness check |
+| 9 | Checked the plan before the code (26) | From 1 to 3 of 4 fair comparisons | The check stays |
+
+The pattern is always the same: find the weakest stage, change one thing there, measure, and look for the next weak stage.
+
 ## 1. The research agent
 
 From a paper to a checked report. This is the work that answers the challenge: [agent.md](agent.md).
@@ -60,6 +78,8 @@ Stopped, because DeepSeek is better and the search is not the weak point. Nothin
 | [PROMPTS.md](PROMPTS.md) | The exact prompts of the search designs. The prompts of the agent are in `pipeline.py` |
 | [ADAPTER.md](ADAPTER.md) | The training plan that we stopped |
 | [`diagrams/`](diagrams) | The diagrams and their sources (`render.sh` draws them) |
+| [`plots/`](plots) | The plots. `python experiments/plots.py` draws them from the data |
+| [`proofs/`](proofs/Rules.lean) | The rules that Lean proves |
 | [`images/`](images) | Pictures of the page and of the reports |
 | [`checks/`](checks) | The scripts of Experiment 0 |
 | [`../results/`](../results/README.md) | The data: one row per run, summaries and spending |
