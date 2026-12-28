@@ -4,7 +4,7 @@
 
 **Agent distillation clearly beat the direct-answer baseline on this tiny synthetic task, but that only shows the method works in this toy setting and does not confirm or reject the paper's numbers.**
 
-> **Note by the authors of this repository, after reading the report.** The method wins in this tiny task, but the comparison is only partly fair: the right action of the tool is the same in every question. The small model learns to use the result of the tool, not when to call it.
+> **Note by the authors of this repository, after reading the report.** Blind readers found that this comparison is not good. The tool always gives the method the hard part of the answer, and the right action is the same in every question. So the small model does not learn when to use the tool, which is the idea of the paper. [Experiment 27](../../experiments/agent.md#experiment-27-new-papers-and-one-agent-against-the-team).
 
 ## Key points of the paper
 

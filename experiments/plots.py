@@ -2,7 +2,7 @@
 
 uv run --with matplotlib==3.10.7 python experiments/plots.py
 """
-import csv, json
+import csv, json, textwrap
 from pathlib import Path
 
 import matplotlib
@@ -57,6 +57,24 @@ def fairness():
     ax.set(xlim=(-.42, 2), ylim=(3.5, -.85)); ax.axis("off"); save(fig, "fairness")
 
 
+def verdicts():
+    """The blind readers of Experiment 27: one row per paper, one box per side."""
+    R = rows("single-vs-team.csv"); names = list(dict.fromkeys(r["name"] for r in R)); looks = {"good": ("#cfe2fa", "✓ Good"), "partly": ("#f1f1f1", "~ Partly fair"), "no": ("#dcdcdc", "✗ Not good")}
+    fig, ax = plt.subplots(figsize=(11, 9.4)); place = lambda i: i + (.55 if i > 3 else 0)
+    for r in R:
+        y, x = place(names.index(r["name"])), int(r["side"] == "single"); kind = "good" if r["good"] == "1" else "partly" if set(r["fair_by_reader"].split("; ")) == {"partly"} and r["main_idea"] == "yes" else "no"; colour, word = looks[kind]
+        percent = 0 < float(r["baseline"]) and not (r["name"] in ("AdamW", "MiniLLM") or (r["name"], r["side"]) == ("GKD", "team")); show = lambda v: f"{100 * float(v):.1f}%" if percent else f"{float(v):.3f}"
+        lower = r["name"] == "AdamW" or (r["name"], r["side"]) == ("GKD", "team")
+        ax.barh(y, .98, left=x, height=.9, color=colour); ax.text(x + .02, y - .27, word, va="center", weight="bold")
+        ax.text(x + .96, y - .27, f"{show(r['method'])} against {show(r['baseline'])}{' (lower is better)' if lower else ''}", va="center", ha="right", fontsize=9.5)
+        ax.text(x + .02, y + .14, textwrap.fill(r["why"], 60), va="center", fontsize=9.5, linespacing=1.25)
+    for n in names: ax.text(-.02, place(names.index(n)), n.replace("Distilling ", "Distilling\n"), ha="right", va="center", weight="bold")
+    good = lambda side: sum(r["good"] == "1" for r in R if r["side"] == side)
+    for x, side, title in ((0, "team", "Team of agents"), (1, "single", "Single agent")): ax.text(x, -1.12, f"{title}: {good(side)} of 8 good", weight="bold", fontsize=13)
+    for y, text in ((-.68, "The first papers, which we used to improve the team"), (3.87, "New papers, never used before")): ax.text(0, y, text, color=SOFT, va="center", fontsize=10.5)
+    ax.set(xlim=(-.3, 2), ylim=(8.1, -1.35)); ax.axis("off"); save(fig, "verdicts")
+
+
 def search():
     """A better design is higher and further to the left."""
     fig, ax = plt.subplots(figsize=(8.6, 4.4)); short = {"Parallel: 2 runs, AggAgent if they differ": "Two runs, and a judge if they differ", "AggAgent, 3 parallel runs": "Three runs and a judge", "ReAct": "One search at a time (ReAct)", "Parallel search": "Several searches at once (our choice)"}
@@ -78,5 +96,5 @@ def money():
 
 
 if __name__ == "__main__":
-    for f in (papers, fairness, search, coding, money): f()
-    print("5 plots in", OUT.relative_to(ROOT))
+    for f in (papers, fairness, verdicts, search, coding, money): f()
+    print("6 plots in", OUT.relative_to(ROOT))

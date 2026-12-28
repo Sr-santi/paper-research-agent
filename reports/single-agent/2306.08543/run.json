@@ -1,0 +1,229 @@
+{
+ "title": "MiniLLM: On-Policy Distillation of Large Language Models",
+ "usd": 0.01670091,
+ "calls": 23,
+ "seconds": 281,
+ "notes": {
+  "answer": "In a capacity-limited Gaussian toy of MiniLLM, reverse-KL on-policy distillation focuses the student on a high-probability teacher mode and scores clearly better than forward-KL KD on teacher samples.",
+  "main_idea": "Replace forward KL in knowledge distillation with reverse KL, optimized on-policy, so a small student seeks the teacher's major modes instead of spreading probability over low-probability or void regions.",
+  "experiment": "A tiny unimodal Gaussian student is distilled from a fixed two-mode Gaussian teacher on 400 training prompts. Both the reverse-KL method and the forward-KL baseline use the same architecture, prompts, training steps, and three learning-rate candidates chosen only on 100 validation prompts. On 100 held-out prompts, evaluated once, we measure mean teacher log-density and mode accuracy of student-generated responses.",
+  "compare": [
+   "method_test_teacher_logprob",
+   "baseline_test_teacher_logprob"
+  ],
+  "higher_is_better": true,
+  "learned": [
+   "Reverse-KL method reached test teacher log-density -1.3825 and mode accuracy 0.8809.",
+   "Forward-KL baseline reached -2.8073 and 0.4847, above the fixed prior guess (-5.9599, 0.3931) but below the method.",
+   "Each side selected its own best learning rate on validation data (method lr=0.05, baseline lr=0.005)."
+  ],
+  "implemented": [
+   "GaussianStudent unimodal policy and GaussianMixtureTeacher two-mode teacher in method.py.",
+   "minillm_loss: on-policy Monte-Carlo reverse KL, E_q[log q - log p].",
+   "forward_kl_loss: teacher-sampled maximum-likelihood forward-KL baseline.",
+   "evaluate_teacher_logprob and evaluate_mode_accuracy task metrics.",
+   "experiment.py writes results.json and fairness.json with all splits and tried settings."
+  ],
+  "doubts": [
+   "This is a continuous one-step Gaussian toy, not multi-step LLM text generation; it does not test exposure bias, teacher-mixed sampling, single-step decomposition, length normalization, or diversity and coverage.",
+   "The metric rewards precision, namely samples near a teacher mode; reverse KL can lose mode coverage by construction, so the result should not be read as reverse KL being better for every generative objective.",
+   "The fixed prior guess is only a reference; other no-learning baselines were not tuned."
+  ]
+ },
+ "numbers": {
+  "method_test_teacher_logprob": {
+   "mean": -1.36251699924469,
+   "values": [
+    -1.3824529647827148,
+    -1.3880714178085327,
+    -1.3170266151428223
+   ]
+  },
+  "baseline_test_teacher_logprob": {
+   "mean": -2.7531779607137046,
+   "values": [
+    -2.8073372840881348,
+    -2.6628711223602295,
+    -2.789325475692749
+   ]
+  }
+ },
+ "problems": [],
+ "returned": [],
+ "events": [
+  {
+   "at": 3.4,
+   "stage": "look",
+   "text": "search: MiniLLM On-Policy Distillation of Large Language Models (0 found)",
+   "usd": 0.00107
+  },
+  {
+   "at": 4.0,
+   "stage": "look",
+   "text": "search: microsoft LMOps minillm (0 found)",
+   "usd": 0.00107
+  },
+  {
+   "at": 6.0,
+   "stage": "look",
+   "text": "list: TokisakiKurumi2001/MiniLLM (0 found)",
+   "usd": 0.00117
+  },
+  {
+   "at": 7.2,
+   "stage": "look",
+   "text": "list: microsoft/LMOps (0 found)",
+   "usd": 0.00117
+  },
+  {
+   "at": 9.6,
+   "stage": "look",
+   "text": "open: github:TokisakiKurumi2001/MiniLLM/minillm/losses.py: Single Step Decomposition Reverse KLD loss (1 found)",
+   "usd": 0.00184
+  },
+  {
+   "at": 10.0,
+   "stage": "look",
+   "text": "open: github:TokisakiKurumi2001/MiniLLM/minillm/trainer.py: single_step_loss long_loss teacher mix alpha clip (1 found)",
+   "usd": 0.00184
+  },
+  {
+   "at": 10.5,
+   "stage": "look",
+   "text": "open: github:TokisakiKurumi2001/MiniLLM/minillm/reward.py: reward (1 found)",
+   "usd": 0.00184
+  },
+  {
+   "at": 10.9,
+   "stage": "look",
+   "text": "open: github:TokisakiKurumi2001/MiniLLM/minillm/storages.py: log_prob logits (1 found)",
+   "usd": 0.00184
+  },
+  {
+   "at": 14.0,
+   "stage": "look",
+   "text": "open: github:TokisakiKurumi2001/MiniLLM/minillm/utils.py: get_rev_kl get_x_entropy get_entropy get_log_probs (1 found)",
+   "usd": 0.0025
+  },
+  {
+   "at": 14.5,
+   "stage": "look",
+   "text": "open: github:TokisakiKurumi2001/MiniLLM/minillm/sampler.py: teacher mix alpha importance weight rev_kl rewards (1 found)",
+   "usd": 0.0025
+  },
+  {
+   "at": 99.3,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import torch, torch.nn as nn, math torch.manual_seed(0) class Student(nn.M\": exit code 1",
+   "usd": 0.00707
+  },
+  {
+   "at": 110.2,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import torch, torch.nn as nn, math torch.manual_seed(0) class Student(nn.M\": exit code 0",
+   "usd": 0.0083
+  },
+  {
+   "at": 121.3,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import torch, math # teacher 0.5 N(-1,0.5)+0.5 N(1,0.5) # Monte Carlo reve\": exit code 0",
+   "usd": 0.00895
+  },
+  {
+   "at": 127.0,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import torch, math torch.manual_seed(0) y=torch.randn(200000) for d in [2,\": exit code 0",
+   "usd": 0.00936
+  },
+  {
+   "at": 138.9,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import torch, torch.nn as nn, math torch.manual_seed(0) class Student(nn.M\": exit code 0",
+   "usd": 0.00999
+  },
+  {
+   "at": 160.0,
+   "stage": "implement",
+   "text": "wrote method.py (143 lines)",
+   "usd": 0.01148
+  },
+  {
+   "at": 172.1,
+   "stage": "implement",
+   "text": "wrote experiment.py (252 lines)",
+   "usd": 0.01254
+  },
+  {
+   "at": 173.4,
+   "stage": "implement",
+   "text": "ran 'time python experiment.py --seed 0': exit code 127",
+   "usd": 0.01283
+  },
+  {
+   "at": 181.1,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.013
+  },
+  {
+   "at": 189.2,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import subprocess, time t=time.time() subprocess.run(['python','experiment\": exit code 0",
+   "usd": 0.01319
+  },
+  {
+   "at": 193.2,
+   "stage": "implement",
+   "text": "ran 'cat results.json': exit code 0",
+   "usd": 0.01341
+  },
+  {
+   "at": 193.2,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import json f=json.load(open('fairness.json')) print({k: len(v) if isinsta\": exit code 0",
+   "usd": 0.01341
+  },
+  {
+   "at": 206.4,
+   "stage": "implement",
+   "text": "ran \"python - <<'PY' import torch from method import * s=GaussianStudent(); t=GaussianMixtureTe\": exit code 1",
+   "usd": 0.0139
+  },
+  {
+   "at": 213.1,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01436
+  },
+  {
+   "at": 221.4,
+   "stage": "implement",
+   "text": "ran \"python experiment.py --seed 0 && python - <<'PY' import json f=json.load(open('fairness.js\": exit code 0",
+   "usd": 0.01455
+  },
+  {
+   "at": 228.0,
+   "stage": "implement",
+   "text": "ran 'python -m py_compile method.py experiment.py && echo OK': exit code 0",
+   "usd": 0.01487
+  },
+  {
+   "at": 234.4,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01535
+  },
+  {
+   "at": 242.2,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.01558
+  },
+  {
+   "at": 243.6,
+   "stage": "implement",
+   "text": "ran 'cat results.json': exit code 0",
+   "usd": 0.01577
+  }
+ ]
+}

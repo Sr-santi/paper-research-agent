@@ -1,0 +1,6 @@
+{
+  "method_test_jsd": 0.14590025891659605,
+  "baseline_test_jsd": 0.14603030419892218,
+  "method_val_jsd": 0.14216061880099132,
+  "baseline_val_jsd": 0.142278408534976
+}

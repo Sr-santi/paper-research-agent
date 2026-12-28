@@ -1,0 +1,59 @@
+{
+  "method_name": "MiniLLM reverse-KL on-policy distillation",
+  "baseline_name": "Forward-KL KD on teacher samples",
+  "method_best_setting": "lr=0.05",
+  "baseline_best_setting": "lr=0.005",
+  "method_val_teacher_logprob": -1.4179736375808716,
+  "baseline_val_teacher_logprob": -2.86588978767395,
+  "method_test_teacher_logprob": -1.3824529647827148,
+  "baseline_test_teacher_logprob": -2.8073372840881348,
+  "method_test_mode_accuracy": 0.8809375166893005,
+  "baseline_test_mode_accuracy": 0.4846875071525574,
+  "guess_test_teacher_logprob": -5.9599432945251465,
+  "guess_test_mode_accuracy": 0.3931249976158142,
+  "method_val_trials": [
+    {
+      "setting": "lr=0.005",
+      "val_teacher_logprob": -1.4791215658187866,
+      "val_mode_accuracy": 0.8396875262260437
+    },
+    {
+      "setting": "lr=0.02",
+      "val_teacher_logprob": -1.5779768228530884,
+      "val_mode_accuracy": 0.8056250214576721
+    },
+    {
+      "setting": "lr=0.05",
+      "val_teacher_logprob": -1.4179736375808716,
+      "val_mode_accuracy": 0.8668749928474426
+    }
+  ],
+  "baseline_val_trials": [
+    {
+      "setting": "lr=0.005",
+      "val_teacher_logprob": -2.86588978767395,
+      "val_mode_accuracy": 0.4803124964237213
+    },
+    {
+      "setting": "lr=0.02",
+      "val_teacher_logprob": -7.158029556274414,
+      "val_mode_accuracy": 0.37156251072883606
+    },
+    {
+      "setting": "lr=0.05",
+      "val_teacher_logprob": -7.50860595703125,
+      "val_mode_accuracy": 0.36937499046325684
+    }
+  ],
+  "n_train": 400,
+  "n_validation": 100,
+  "n_test": 100,
+  "teacher_separation": 3.0,
+  "teacher_sigma": 0.5,
+  "mode_tolerance": 0.75,
+  "steps": 500,
+  "batch_size": 64,
+  "n_samples_train": 4,
+  "n_samples_eval": 32,
+  "hidden": 32
+}

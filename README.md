@@ -2,14 +2,15 @@
 
 Most papers in artificial intelligence describe a method and report good numbers. Checking the idea yourself is a lot of work: you read the paper, find its code, write your own version and compare it with something simpler.
 
-We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tried it with four papers: three about training small models to use tools and search, and one about another topic, to see if the agent also works there.
+We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tested it with 8 papers.
 
 **In short:**
 
-- **It works from start to end.** The agent finished the 4 papers, for US$0.02 to 0.05 and about 3 to 22 minutes each.
-- **The code does what was planned.** It passes 84 of 85 tests that the agent that wrote it never saw.
-- **It does not prove the papers.** Its experiments are tiny. In 1 of 4 the idea of the paper was better than the simple alternative, and in 3 of 4 the difference was too small to say.
-- **The hard part was not the code.** It was to design a fair comparison. An extra check took us from 1 to 3 fair comparisons of 4.
+- **It works from start to end.** It finished the 8 papers, for US$0.02 to 0.05 and 1 to 22 minutes each.
+- **Its code follows its plan.** It passes 142 of 146 tests that the author of the code never saw.
+- **But a good program can be a bad experiment.** Blind readers checked if each comparison can teach something about the paper. Only 2 of 8 can.
+- **A single agent did at least as well as our team of agents.** With the same model and instructions, it got 4 of 8, for 29% less money.
+- **When the experiment was good, we learned something.** In 3 papers the idea won in every repeat. In 2 papers there was no clear winner.
 
 ## How it works
 
@@ -31,74 +32,56 @@ Some ideas of this structure come from [ML Intern](https://github.com/huggingfac
 
 **Who makes sure that the code is right?** Never the agent that wrote it. The checker writes hidden tests, the program runs everything again 3 times, and a reviewer reads the comparison. The coder can correct its work twice.
 
-**Are several agents worth it?** For checking, yes: the tests and the questions of a separate agent found problems that the coder left. But we did not compare the team with a single agent that does everything. And not every extra agent helps: a reviewer that read the same facts as the coder accepted 8 of 8 wrong programs.
+**Is a team better than one agent?** Not in our test: see [the results](#the-results-with-eight-papers). The single agent is in [`single.py`](single.py).
 
-## What happened with the four papers
+## The results with eight papers
 
-Some words first:
+**What the agent has to do.** For each paper it invents a tiny experiment, because the real ones need large computers. The experiment compares two sides:
 
-- **Method:** our small version of the idea of the paper.
-- **Baseline:** the simple alternative, and it is different in each paper. If the method does not beat it, we cannot say that the idea helps.
-- **Hidden tests:** checks of the code that the coder never sees.
-- **Fair comparison:** both sides have the same training and the same number of tries, and the final questions are new for both. We decided this by reading the code of each experiment.
+- **Method:** a small version of the idea of the paper.
+- **Baseline:** the simple alternative. If the method does not beat it, we cannot say that the idea helps.
 
-**What we compare in each paper:**
+**What is a good experiment?** One that is fair and is about the main idea of the paper. Fair means that both sides have the same training, information and number of tries, that the final questions are new, and that either side could win.
 
-| Paper | Method | Baseline | What both sides share |
-|:--|:--|:--|:--|
-| Agent distillation | Calls a tool that multiplies, and uses its result to answer | Answers without the result of the tool | The same small model and 600 training questions |
-| Search-R1 | Decides when to search, up to 4 steps, and can use the first result in the next search | Receives 2 searches at the start, made only from the question | The same small model, 300 training questions and reward for a right answer |
-| DGPO | Practises, and the teacher guides it when it is wrong | Practises, and only knows if it was right or wrong | The same start, copied from 15 examples of the teacher, and 300 practice steps |
-| AdamW | AdamW: makes the numbers of the model smaller in a separate step | Adam with L2: mixes that same change with the learning step | The same 32 examples, 400 steps and 4 settings to choose from |
+**Who decides.** Not us. Readers got the code of each experiment without knowing who wrote it, and answered the same 8 questions. They are another AI model (Claude), so they can be wrong too.
 
-Our agent planned these baselines, and they are tiny. So their numbers cannot be compared with the numbers in the papers.
+**Who we compare.** Our **team** of agents, against a **single agent** that does all the work alone. Both have the same model, instructions, price limit and automatic checks.
 
-![Method and baseline in the four papers. Each point is one of the three repeats](experiments/plots/papers.png)
+![The eight papers, with the verdict of the blind readers for the team and for the single agent](experiments/plots/verdicts.png)
 
-*Each bar is the average of 3 repeats, and each point is one repeat. In AdamW the number is an error, so lower is better.*
+*Each box has the verdict, the result of the method against its baseline, and the reason. One run per box, and the average of 3 repeats. Do not compare the numbers of the team and the single agent: each one invented its own task.*
 
-### 1. Agent distillation
+| | Team of agents | Single agent |
+|:--|--:|--:|
+| Good experiments, first 4 papers | 2 | 1 |
+| Good experiments, 4 new papers | 0 | 3 |
+| **Good experiments, all** | **2 of 8** | **4 of 8** |
+| Price of the 8 papers | US$0.26 | US$0.19 |
 
-*Distilling LLM Agent into Small Models with Retrieval and Code Tools* ([arXiv 2505.17612](https://arxiv.org/abs/2505.17612), 2025).
+- **The team did well only on the papers that we used to improve it.** On papers that it had never seen, none of its experiments was good.
+- **Its own checks did not see the problem.** The judge of the team approved the 4 plans for the new papers, and its code passed 58 of 61 hidden tests.
+- **We cannot say that the single agent is better.** It was better in 3 papers and worse in 1. With 8 papers, that can be luck (p = 0.63).
+
+### What the good experiments say about the papers
+
+| Paper | The idea, in simple words | Method | Baseline | What we can say |
+|:--|:--|--:|--:|:--|
+| [GKD](https://arxiv.org/abs/2306.13649) | A small model learns from its own sentences, corrected by a large one | 71.1% | 64.5% | The idea won in the 3 repeats |
+| [Distilling Step-by-Step](https://arxiv.org/abs/2305.02301) | A small model also learns to write the explanation, and not only the answer | 76.6% | 43.9% | The idea won in the 3 repeats |
+| [ToolRL](https://arxiv.org/abs/2504.13958) | A model that uses tools gets points for each right part, and not only when all is right | 69.2% | 26.8% | The idea won in the 3 repeats |
+| [DGPO](https://arxiv.org/abs/2508.20324) | A teacher guides the small model only when it is wrong | 87.1% | 87.2% | A tie: the help of the teacher was very weak here, and for this reason another reader called it only partly fair |
+| [AdamW](https://arxiv.org/abs/1711.05101) (error, lower is better) | A small change in how a training algorithm keeps the numbers of a model small | 0.407 | 0.353 | No clear winner. In the other experiment: 0.293 against 0.305 |
+
+**Do these results confirm or reject the papers? No.** The papers use real data and much larger models. Our tests use invented data and take less than a minute on one processor. They are a first look at the idea.
+
+### The paper that we studied most: agent distillation
 
 - **The problem:** small language models invent facts and make mistakes in calculations.
-- **The idea:** a large model solves problems with tools, such as a search engine and Python. The small model learns by copying those steps, and not only the written reasoning.
+- **The idea:** a large model solves problems with tools, such as a search engine and Python. The small model learns by copying those steps, and not only the written reasoning. [Paper](https://arxiv.org/abs/2505.17612).
 - **What the paper reports:** its model of 7 billion parameters gets 42.7% on average in 8 benchmarks with this idea and two extra techniques, against 33.5% when it only copies the reasoning.
-- **Our small test:** questions such as "what is a × b + c?". The method learns to call a tool that multiplies and then uses its result. The baseline answers without the tool.
-- **Result:** 30.0% right answers against 15.8%. The method won the 3 repeats.
-- **What it means:** using the tool helps here. But the right tool was the same in every question, so the model did not learn *when* to use it. We call this comparison partly fair. [Read the report](reports/paper-2505.17612/report.md).
-
-### 2. Search-R1
-
-- **The idea:** a model learns by trial and error to search while it reasons. [Paper](https://arxiv.org/abs/2503.09516).
-- **Our small test:** questions that need one or two searches. The method decides when to search. The baseline receives two searches at the start.
-- **Result:** 45.0% against 50.7%.
-- **What it means:** the method did not win, and the difference is small. The agent itself warns about 4 weak points of this test. [Read the report](reports/paper-2503.09516/report.md).
-
-### 3. DGPO
-
-- **The idea:** a small model first copies a teacher. Then it practises alone, and the teacher guides it only when it is wrong. [Paper](https://arxiv.org/abs/2508.20324).
-- **Our small test:** choose the right one of 4 actions. In the practice, the baseline only knows if it was right or wrong.
-- **Result:** 87.1% against 87.2%.
-- **What it means:** a tie. Practice helped both sides (they started at 73.8%), but the guide of the teacher added nothing here. [Read the report](reports/paper-2508.20324/report.md).
-
-### 4. AdamW
-
-- **The idea:** a small change in a common training algorithm, in how it keeps the numbers of a model small. [Paper](https://arxiv.org/abs/1711.05101).
-- **Our small test:** predict a number from 64 inputs with only 32 examples. The baseline is Adam with L2, the usual way before AdamW. Each side chooses its own best setting.
-- **Result:** an error of 0.407 against 0.353, and lower is better.
-- **What it means:** the method did not win, and the repeats change as much as the difference. [Read the report](reports/paper-1711.05101/report.md).
-
-**All the numbers together:**
-
-| Paper | Hidden tests passed | Method | Baseline | Fair comparison | Price |
-|:--|--:|--:|--:|:--|--:|
-| Agent distillation | 16 of 16 | 30.0% | 15.8% | Partly | US$0.038 |
-| Search-R1 | 29 of 30 | 45.0% | 50.7% | Yes, with a small help for the method | US$0.050 |
-| DGPO | 21 of 21 | 87.1% | 87.2% | Yes | US$0.030 |
-| AdamW (error) | 18 of 18 | 0.407 | 0.353 | Yes | US$0.016 |
-
-**Do these results say that the papers are wrong? No.** The papers use real data and much larger models. Our tests use invented data and take less than a minute on one processor. They show if the agent can build the idea and test it honestly.
+- **The experiment of the team:** 30.0% against 15.8%, but it is not a good test. The right tool is always the same, and it gives the hard part of the answer. [Read the report](reports/paper-2505.17612/report.md).
+- **The experiment of the single agent:** 97.6% against 49.2%, and it is closer to the paper. The small model learns when to use a tool and when to stop. But half of the answers can only be known with the tool, so the size of the win was decided before the training. [See the code](reports/single-agent/2505.17612/code).
+- **What it means:** a tiny model can learn to use a tool by copying the steps of a teacher. We cannot say how much this helps.
 
 ## What a report looks like
 
@@ -140,23 +123,13 @@ We did not guess. For each part we asked one question, fixed a rule, tried it ch
 
 ![Coding tasks solved with each tool](experiments/plots/coding.png)
 
-**Fairness: check the plan before the code.** Code can pass its tests and still compare two things in an unfair way. This happened in 3 of our first 4 experiments. So now a judge asks fixed questions about the plan before any code exists, and the program checks that the final questions are new. The baseline here is the same agent without the check. We ran the same 4 papers again:
+**Fairness: a check that did not hold.** Code can pass its tests and still compare two things in an unfair way. So we added a judge that asks seven questions about the plan. By our own reading, it took us from 1 to 3 fair comparisons of 4, and we kept it. Then we tried new papers and blind readers. They called only 2 of those 4 comparisons good, and none of the 4 new ones. We had tested the check with the same papers that we used to design it, and we had judged our own work. The details are in [Experiment 26](experiments/agent.md#experiment-26-a-fairness-check) and [Experiment 27](experiments/agent.md#experiment-27-new-papers-and-one-agent-against-the-team).
 
-![For each paper, if the comparison was fair before and with the check, and why](experiments/plots/fairness.png)
-
-*We decided what is fair by reading the code of each experiment. One run per paper.*
-
-The questions come from our own mistakes, and published work describes the same problems: [final questions seen in the training](https://arxiv.org/abs/2207.07048), [badly chosen settings](https://arxiv.org/abs/1707.05589), [a different number of tries](https://arxiv.org/abs/1909.03004) and [shortcuts](https://arxiv.org/abs/2004.07780). The [seven questions and their references](experiments/agent.md#experiment-26-a-fairness-check) are in Experiment 26.
-
-- **Two comparisons became fair:** Search-R1 and AdamW.
-- **One was still not fair:** agent distillation. We added one more question for the judge and ran this paper again. That last run is partly fair, and it is the one in the results above.
-- **The code did not get worse:** it passed 88 of 89 hidden tests, against 65 of 70 before.
-
-**What we tried and dropped:** planning all the searches at the start, reading fewer results, a reviewer with the same facts as the coder, and training our own small model to search. The [guide of the experiments](experiments/README.md) has the 27 experiments, with their data and the [procedure step by step](experiments/README.md#the-procedure-that-we-followed).
+**What we tried and dropped:** planning all the searches at the start, reading fewer results, a reviewer with the same facts as the coder, and training our own small model to search. The [guide of the experiments](experiments/README.md) has the 28 experiments, with their data and the [procedure step by step](experiments/README.md#the-procedure-that-we-followed).
 
 ## How much it cost
 
-US$6.65 for all the model calls of the project, and about US$1.56 for rented graphics cards. Most of it was for comparing ways to search.
+US$6.96 for all the model calls of the project, and about US$1.56 for rented graphics cards. Most of it was for comparing ways to search.
 
 ![Where the money went](experiments/plots/money.png)
 
@@ -173,45 +146,43 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 
 ## Conclusions
 
-**Can a cheap agent read a paper and test its idea? Yes, as a first look.** For US$0.02 to 0.05 it finds the main idea, writes code that follows its plan, and runs a small comparison. It cannot say if the paper is right: its experiments are too small, and a person must still read them.
+**Can a cheap agent read a paper and test its idea? It can do the work, but a person must check the experiment.** For a few cents it reads the paper, writes working code and reports the result honestly. The weak point is the design of the experiment: at most half of them can teach something about the paper.
 
-### The final results, and what we compared them with
+### The final results
 
-| Question | Our choice | Compared with | How sure we are |
+| Question | Result | Compared with | How sure we are |
 |:--|:--|:--|:--|
-| Does the code follow the plan? | 84 of 85 hidden tests passed | Nothing: this is a check, not a comparison | One run per paper |
-| Does the idea of the paper win in our small test? | 1 of 4 papers | The baseline of each paper | Low: 3 differences are too small, and the one that wins is only partly fair |
-| Are the comparisons fair? | 3 of 4 | 1 of 4 without the fairness check | Low: 4 papers, and we judged them ourselves |
-| Is the plan about the main idea of the paper? | 5 of 5 plans, after a judge | 2 of 5 before the judge | Low: 5 papers, and we judged them ourselves |
+| Does it finish the work? | 8 of 8 papers | Nothing: this is a check | High for papers like these |
+| Does the code follow the plan? | 142 of 146 hidden tests | Nothing: this is a check | High, but it does not say if the plan is good |
+| Are the experiments of the team good? | 2 of 8 | 4 of 8 for a single agent | Medium that the team is not better. Low that the single agent is better: p = 0.63 |
+| Does our fairness judge work on new papers? | 0 of 4 good experiments, and it approved the 4 plans | Our rule asked for 3 of 4 | Medium: 4 papers, and two readers agree |
 | Which way to search is better? | 78.3% with several searches at once | 67.0% with one search at a time (ReAct) | High: 100 new questions, p = 0.004 |
 | Does thinking help to write code? | 16 of 28 tasks | 12 of 28 without thinking | Medium: it lost no task, but p = 0.125 |
 | Are its answers to questions right? | 8 of 9 | Nothing: we checked each answer | Low: 9 questions |
 
-*p is the probability of a difference this large only by luck. Lower is better, and 0.05 is the usual limit.*
+*p is the probability of a difference at least this large if both options were equally good. Lower is better, and below 0.05 is the usual limit to believe a difference.*
 
-### What we learned about the structure of an agent
+### What we learned
 
-- **Decide after you see results.** Planning all the searches at the start (ReWOO) got 51.7%, against 75.0% for ReAct on the same 60 questions. The plan cannot use what it has not found yet.
-- **Search for several things at once.** This was the best improvement for its price. It makes about twice as many searches, with almost the same number of calls to the model.
-- **More searches are not enough.** Searching with Python code (CodeAct) made more searches than our choice, and got 78.3% against 86.7%.
-- **Combining several runs probably helps, but it is expensive.** Three runs and a judge (AggAgent) got 84.0% against 78.3% on the new questions, for 3 times the price. With 100 questions, the difference can still be luck.
-- **A checker needs new information.** Hidden tests and fixed questions about the plan found real problems. A reviewer that read the same facts as the coder accepted the 8 wrong programs.
-- **The model matters more than the coding tool.** Three tools solved 10, 12 and 12 of 28 tasks, and 12 tasks failed with all of them.
-- **A small model is not a cheap replacement yet.** Without training, Qwen 9B solved 40% of 20 linked questions, against 80% for DeepSeek. We did not train it.
+1. **Start with one agent, and add another only if it wins a test.** We built a team of agents first, and compared it with a single one at the end. The team cost more and was not better. The instructions and the automatic checks, which both had, may matter more than the number of agents.
+2. **Tests of the code do not test the experiment.** The answer was inside the input in one experiment, and all the checks of the team missed it.
+3. **A check must be tested on new cases, by somebody else.** Our fairness judge looked good on the papers that we used to design it.
+4. **Search for several things at once.** This was the best improvement for its price: 78.3% against 67.0%, with almost the same number of calls to the model.
+5. **Decide after you see results.** Planning all the searches at the start (ReWOO) got 51.7%, against 75.0% for ReAct on the same 60 questions.
+6. **The model matters more than the coding tool.** Three tools solved 10, 12 and 12 of 28 tasks, and 12 tasks failed with all of them.
+7. **A checker needs new information.** A reviewer that read the same facts as the coder accepted 8 of 8 wrong programs.
+8. **Repeat before you believe.** A short list of facts for the coder looked useful in the first round (20 tasks against 18). The second round said the opposite (17 against 19).
 
-### What we learned about experiments
+### What we would do next
 
-- **Good code can give a false conclusion.** In our first AdamW experiment all the tests passed, and the method looked much worse than the baseline: an error of 1.56 against 0.005. The setting was bad for the method. In the fair experiment, the errors are 0.407 and 0.353.
-- **Repeat before you believe.** A short list of facts for the coder looked useful in the first round (20 tasks against 18). The second round said the opposite (17 against 19).
-- **Use new questions at the end.** Every search design scored lower on the 100 new questions than on the 60 that we used to choose.
-- **"We do not know" is a result.** In 3 of 4 papers the difference was too small to choose a winner, and the report says so.
+- **Use the single agent as the base,** and add to it one part of the team at a time, only if blind readers see better experiments.
+- **Run each paper several times.** Now there is one run per paper and side.
+- **Ask people who know each paper** to judge the experiments. Our blind readers are an AI model, and in 3 of the 12 experiments that two of them read, they did not agree on how fair it was.
 
 ### What we did not check
 
-- **One agent against several.** We tested some roles, but we never ran the complete work with a single agent. So we cannot say that a team is better.
-- **Our agent against another research agent.** We compared parts, such as the search and the coding tool, and not the complete agent.
-- **Other models and more runs.** The final agent uses one model from one provider, and each paper has one run per version.
-- **An independent test of the last fairness check.** We improved it after we saw the result of agent distillation, and only that paper used the last version.
+- **Another complete research agent.** We only compared our own two versions.
+- **Other models.** Everything uses one cheap model.
 
 ## References
 
@@ -221,6 +192,10 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 - Jin et al., 2025. [Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning](https://arxiv.org/abs/2503.09516).
 - Kotoge et al., 2025. [Can Compact Language Models Search Like Agents? Distillation-Guided Policy Optimization for Preserving Agentic RAG Capabilities](https://arxiv.org/abs/2508.20324). *DGPO.*
 - Loshchilov and Hutter, 2017. [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101). *AdamW.*
+- Gu et al., 2023. [MiniLLM: On-Policy Distillation of Large Language Models](https://arxiv.org/abs/2306.08543).
+- Agarwal et al., 2023. [On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes](https://arxiv.org/abs/2306.13649). *GKD.*
+- Hsieh et al., 2023. [Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes](https://arxiv.org/abs/2305.02301).
+- Qian et al., 2025. [ToolRL: Reward is All Tool Learning Needs](https://arxiv.org/abs/2504.13958).
 
 **The structures that we compared**
 
@@ -259,3 +234,5 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 ## Try it
 
 [GUIDE.md](GUIDE.md) says how to run the agent on your computer, what each file does, and how we keep it safe.
+
+Licence of our code: [Apache 2.0](LICENSE).

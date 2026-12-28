@@ -1,0 +1,16 @@
+{
+  "method_test_accuracy": 0.9966666666666667,
+  "baseline_test_accuracy": 0.48,
+  "method_val_accuracy": 1.0,
+  "baseline_val_accuracy": 0.45,
+  "method_best_lr": 0.003,
+  "baseline_best_lr": 0.001,
+  "method_rationale_test_accuracy": 1.0,
+  "n_train": 800,
+  "n_val": 200,
+  "n_test": 300,
+  "epochs": 45,
+  "batch_size": 64,
+  "alpha": 0.5,
+  "chance_accuracy": 0.2
+}

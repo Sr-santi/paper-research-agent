@@ -1,0 +1,16 @@
+{
+  "seed": 0,
+  "method_test_error": 0.27799999713897705,
+  "baseline_test_error": 0.30299997329711914,
+  "method_test_accuracy": 0.722000002861023,
+  "baseline_test_accuracy": 0.6970000267028809,
+  "method_validation_accuracy": 0.7239999771118164,
+  "baseline_validation_accuracy": 0.7059999704360962,
+  "method_selected_weight_decay": 0.003,
+  "baseline_selected_weight_decay": 0.0001,
+  "n_train": 100,
+  "n_validation": 1000,
+  "n_test": 1000,
+  "n_steps": 2500,
+  "learning_rate": 0.005
+}

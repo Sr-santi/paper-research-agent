@@ -16,3 +16,7 @@ paper,design,thinking,tests,passed,failed,dismissed,comparison_problems,correcti
 2505.17612,fairness check,code,20,20,0,0,3,2,0.0297,196,108
 2505.17612,fairness check + seventh question,code,19,19,0,0,0,1,0.0277,190,59
 2505.17612,fairness check + seventh question + two corrections of the plan,code,16,16,0,0,0,2,0.0377,322,200
+2306.08543,final version on a new paper,code,16,15,0,1,0,1,0.0298,402,87
+2306.13649,final version on a new paper,code,16,15,1,0,0,2,0.0338,509,304
+2305.02301,final version on a new paper,code,15,13,2,0,1,2,0.0434,682,448
+2504.13958,final version on a new paper,code,15,15,0,0,0,0,0.0197,283,116

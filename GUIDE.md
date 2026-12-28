@@ -40,11 +40,13 @@ Checks without key or cost: `uv run python test_pipeline.py`. To repeat the sear
 | `llm.py` | The only place that calls the paid API: saved answers, cost and the spending limit |
 | `context.py` | The pack of checked facts (an option) |
 | `app.py` | The page |
-| `test_pipeline.py`, `test_all.py` | Checks without network or cost |
+| `test_pipeline.py` | Checks of the agent, without network or cost |
+| `test_all.py` | Checks of the search experiments, without cost. It needs their data first (`./fetch_data.sh`, several GB) |
 
 | Code of the experiments | What it does |
 |:--|:--|
 | `scenarios.py` | The 9 questions and 4 papers |
+| `single.py` | One agent that does everything, to compare it with the team |
 | `code_bench.py` | The 28 coding tasks |
 | `run.py`, `compare.py`, `analyze.py` | Run and compare the search designs |
 | `data.py`, `search.py`, `sandbox.py`, `fetch_data.sh` | Their data, their search index and the container of CodeAct |

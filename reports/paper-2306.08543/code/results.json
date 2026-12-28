@@ -1,0 +1,6 @@
+{
+  "method_test_expected_logp": -3.6068677477427213,
+  "method_test_mean_length": 3.337004198380171,
+  "baseline_test_expected_logp": -3.8769950321163185,
+  "baseline_test_mean_length": 3.33061253633413
+}

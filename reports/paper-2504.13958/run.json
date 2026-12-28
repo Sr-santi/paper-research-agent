@@ -1,0 +1,738 @@
+{
+ "setup": {
+  "task": "paper",
+  "input": "2504.13958",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.25
+ },
+ "usd": 0.019659988,
+ "calls": 32,
+ "stages": {
+  "read": {
+   "usd": 0.0036952960000000003,
+   "seconds": 27.848726987838745
+  },
+  "look at the code": {
+   "usd": 0.003971048,
+   "seconds": 29.054661750793457
+  },
+  "plan": {
+   "usd": 0.005463379999999999,
+   "seconds": 72.70278191566467
+  },
+  "write hidden tests": {
+   "usd": 0.0005518999999999993,
+   "seconds": 6.420830965042114
+  },
+  "implement": {
+   "usd": 0.004611484000000001,
+   "seconds": 116.0737087726593
+  },
+  "check": {
+   "usd": 0.00025296199999999894,
+   "seconds": 16.9020938873291
+  },
+  "report": {
+   "usd": 0.001113918000000002,
+   "seconds": 14.021338939666748
+  }
+ },
+ "events": [
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "ToolRL: Reward is All Tool Learning Needs: 9,971 words",
+   "usd": 0.0
+  },
+  {
+   "at": 27.9,
+   "stage": "read",
+   "text": "finished in 28 s",
+   "usd": 0.0037
+  },
+  {
+   "at": 27.9,
+   "stage": "look at the code",
+   "text": "started",
+   "usd": 0.0037
+  },
+  {
+   "at": 28.6,
+   "stage": "look at the code",
+   "text": "search: qiancheng0/ToolRL (0 found)",
+   "usd": 0.00377
+  },
+  {
+   "at": 28.9,
+   "stage": "look at the code",
+   "text": "search: ToolRL Reward is All Tool Learning Needs (0 found)",
+   "usd": 0.00377
+  },
+  {
+   "at": 29.5,
+   "stage": "look at the code",
+   "text": "list: qiancheng0/ToolRL (0 found)",
+   "usd": 0.0038
+  },
+  {
+   "at": 30.4,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/utils/reward_score/rlla.py: reward format correctness match name param value cli (1 found)",
+   "usd": 0.00405
+  },
+  {
+   "at": 30.6,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/README.md: reward training data (1 found)",
+   "usd": 0.00405
+  },
+  {
+   "at": 31.5,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/examples/grpo_trainer/run_grpo.sh: batch n rollout lr kl temperature max length (1 found)",
+   "usd": 0.00437
+  },
+  {
+   "at": 31.7,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/train_grpo.sh: batch n rollout lr kl temperature max length (1 found)",
+   "usd": 0.00437
+  },
+  {
+   "at": 33.1,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/main_ppo.py: reward_fn rlla CustomRewardManager compute_score (1 found)",
+   "usd": 0.0045
+  },
+  {
+   "at": 33.5,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/utils/reward_score/__init__.py: rlla compute_score (1 found)",
+   "usd": 0.0045
+  },
+  {
+   "at": 34.7,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/ppo/core_algos.py: grpo advantage_estimator (1 found)",
+   "usd": 0.00471
+  },
+  {
+   "at": 35.1,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/utils/dataset/rl_dataset.py: prompt ground_truth reward_model chat template (1 found)",
+   "usd": 0.00471
+  },
+  {
+   "at": 36.1,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/dataset/rlla_4k_raw/rlla.py: history prompt tool_call obs answer (1 found)",
+   "usd": 0.00503
+  },
+  {
+   "at": 36.1,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/ppo/ray_trainer.py: grpo adv_estimator reward_fn compute_advantage rewar (1 found)",
+   "usd": 0.00503
+  },
+  {
+   "at": 37.0,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/ppo/ray_trainer.py: reward_fn(token_level_scores format_tensor correctne (1 found)",
+   "usd": 0.00541
+  },
+  {
+   "at": 37.9,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/ppo/ray_trainer.py: global_steps reward tensor assign token_level_scores (1 found)",
+   "usd": 0.00576
+  },
+  {
+   "at": 39.1,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/config/ppo_trainer.yaml: temperature rollout n response_length gamma lam (1 found)",
+   "usd": 0.00612
+  },
+  {
+   "at": 39.5,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/config/generation.yaml: temperature (1 found)",
+   "usd": 0.00612
+  },
+  {
+   "at": 41.5,
+   "stage": "look at the code",
+   "text": "open: github:qiancheng0/ToolRL/verl/workers/actor/dp_actor.py: kl_loss compute_policy_loss entropy_coeff (1 found)",
+   "usd": 0.00637
+  },
+  {
+   "at": 57.0,
+   "stage": "look at the code",
+   "text": "qiancheng0/ToolRL, 15 files opened",
+   "usd": 0.00767
+  },
+  {
+   "at": 57.0,
+   "stage": "look at the code",
+   "text": "finished in 29 s",
+   "usd": 0.00767
+  },
+  {
+   "at": 57.0,
+   "stage": "plan",
+   "text": "started",
+   "usd": 0.00767
+  },
+  {
+   "at": 103.7,
+   "stage": "plan",
+   "text": "plan: I will implement a tiny synthetic one-step tool-call GRPO experiment comparing fine-grained name/key/value correctness reward against coarse exact-match correctness reward while keeping policy, data, GRPO advantage, validation selection and test measurement identical.",
+   "usd": 0.01116
+  },
+  {
+   "at": 107.8,
+   "stage": "plan",
+   "text": "the comparison of the plan is fair",
+   "usd": 0.01149
+  },
+  {
+   "at": 109.5,
+   "stage": "plan",
+   "text": "5 unclear points in the contract, sent back",
+   "usd": 0.01158
+  },
+  {
+   "at": 129.7,
+   "stage": "plan",
+   "text": "finished in 73 s",
+   "usd": 0.01313
+  },
+  {
+   "at": 129.7,
+   "stage": "write hidden tests",
+   "text": "started",
+   "usd": 0.01313
+  },
+  {
+   "at": 136.1,
+   "stage": "write hidden tests",
+   "text": "finished in 6 s",
+   "usd": 0.01368
+  },
+  {
+   "at": 136.6,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.01368
+  },
+  {
+   "at": 171.6,
+   "stage": "implement",
+   "text": "wrote method.py (97 lines)",
+   "usd": 0.01623
+  },
+  {
+   "at": 171.6,
+   "stage": "implement",
+   "text": "wrote experiment.py (144 lines)",
+   "usd": 0.01623
+  },
+  {
+   "at": 172.4,
+   "stage": "implement",
+   "text": "ran 'time python experiment.py --seed 0': exit code 127",
+   "usd": 0.01666
+  },
+  {
+   "at": 178.0,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess t=time.time(); subprocess.run([\\'python\\',\\'experiment.py\\'': exit code 0",
+   "usd": 0.01671
+  },
+  {
+   "at": 202.3,
+   "stage": "implement",
+   "text": "ran 'for s in 1 2 3 4; do python experiment.py --seed $s | python -c \"import json,sys; d=json.l': exit code 0",
+   "usd": 0.01704
+  },
+  {
+   "at": 234.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, torch, experiment as E (Xtr,ytr),(Xva,yva),(Xte,yte)=E.mak': exit code 0",
+   "usd": 0.01743
+  },
+  {
+   "at": 240.6,
+   "stage": "implement",
+   "text": "ran 'python -c \" from method import * g={\\'name\\':\\'add\\',\\'parameters\\':{\\'a\\':1,\\'b\\':2}} t=\\'<tool_call': exit code 0",
+   "usd": 0.01779
+  },
+  {
+   "at": 248.4,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 > /dev/null && python -c \" import json f=json.load(open(\\'fai': exit code 0",
+   "usd": 0.01806
+  },
+  {
+   "at": 252.6,
+   "stage": "implement",
+   "text": "finished in 116 s",
+   "usd": 0.01829
+  },
+  {
+   "at": 267.7,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.01829
+  },
+  {
+   "at": 284.6,
+   "stage": "check",
+   "text": "finished in 17 s",
+   "usd": 0.01855
+  },
+  {
+   "at": 284.6,
+   "stage": "check",
+   "text": "15 of 15 hidden tests passed, 0 tests judged wrong, experiment ran, 0 problems in the comparison",
+   "usd": 0.01855
+  },
+  {
+   "at": 284.9,
+   "stage": "check",
+   "text": "version 1 of 1 is the one with the fewest failures",
+   "usd": 0.01855
+  },
+  {
+   "at": 284.9,
+   "stage": "report",
+   "text": "started",
+   "usd": 0.01855
+  },
+  {
+   "at": 298.9,
+   "stage": "report",
+   "text": "finished in 14 s",
+   "usd": 0.01966
+  }
+ ],
+ "paper": {
+  "answer": "The paper proposes a fine-grained rule-based reward for tool-integrated reasoning (format plus partially-credit tool-name, parameter-name and parameter-value matching, scaled to [-3,3]) and trains LLMs with GRPO (no KL penalty) from the raw instruct model, showing it beats SFT and SFT-initialized RL baselines.",
+  "problem": "SFT on tool-use trajectories generalizes poorly and over-thinks, while coarse answer-matching rewards give too little signal for multi-tool, multi-parameter tool calling; the paper needs a reward design that trains and generalizes tool selection and application under RL.",
+  "method": [
+   "Task setup: each step k is a tuple (r_k, T_k, o_k) of reasoning text, a set of tool calls, and the observation returned; the policy maps history s_k to (r_{k+1}, T_{k+1}), and the objective is to maximize the expected sum over steps of R(s_k, T_{k+1}, o_{k+1}) using per-step ground-truth tool calls.",
+   "Rollout format: a system prompt lists the tool set T and requires  followed by <tool_call> (one or more JSON objects, each {\"name\": ..., \"parameters\": {...}}) and/or <response>; <tool_call> and <response> may co-occur. Parse each JSON tool call, execute it with the predicted parameters, append each result into <obs> and append it to the dialogue history, then generate the next turn.",
+   "Format reward: R_format = 1 if all required special tokens appear in the correct order, else 0.",
+   "Correctness reward components given predicted calls P={P_1..P_m} and ground truth G={G_1..G_n}: r_name = |N_G intersect N_P| / |N_G union N_P| in [0,1] on tool names; r_param = sum over ground-truth calls of |keys(P_G) intersect keys(P_P)| / |keys(P_G) union keys(P_P)| in [0, |G|] on parameter names; r_value = sum over ground-truth calls and over keys k of indicator[P_G[k] == P_P[k]] in [0, sum |keys(G_j)|] on parameter values.",
+   "Match and normalization: compute r_match = r_name + r_param + r_value by finding the optimal matching between P and G that maximizes total match score; S_max = 1 + |G| + sum_{G_j in G} |keys(G_j)|; R_correct = 6 * (R_max / S_max) - 3, clipped to [-3,3]; total R_final = R_format + R_correct in [-3,4]. Correctness weight is deliberately 3x format weight.",
+   "GRPO update: for each query Q sample n=4 responses, form rewards r_i = R_format + R_correct, compute group mean mu_Q and std sigma_Q, advantage A_i = (r_i - mu_Q) / (sigma_Q + eta), and apply the clipped surrogate J = E[min(ratio * A_i, clip(ratio, 1-eps, 1+eps) * A_i)] with ratio = pi_theta(s_i|Q) / pi_old(s_i|Q); omit the KL penalty to a reference model.",
+   "Training config: 2 A100 80G GPUs, batch 512, 4 rollouts per query, learning rate 1e-6, PPO mini-batch 128, max prompt 2048 tokens, max response 1024 tokens, temperature 1.0, vLLM rollout, 15 epochs, no KL loss (PPO baseline uses critic lr 1e-5 and KL coeff 0.001).",
+   "Data: 4K single-step instances decomposed from multi-step trajectories (2K ToolACE, 1K Hammer with masked/randomized tool and parameter names, 1K xLAM compositional multi-call); prior dialogue history injected into the user prompt (history format: <user>...</user>, thought, tool_call/response, <obs>...) to preserve context. No gold thought is required for GRPO.",
+   "Ablations run with the same pipeline: length reward R_length = min(L_think / L_target, 1) with L_target=512 and dynamic version min(L_think / (L_target*(1+p)), 1) where p = S_current/S_total; equal-max scaling R_correct = 2*R_max/S_max - 1 in [-1,1]; two-stage scaling (first 30 steps format [0,1] and correct [-1,1], then format [0,0.5] and correct [-3,3]); fine-grained dynamic scaling format [-2+p, 2-p] and correct [-2-p, 2+p]; and finer/coarser granularity variants (exact tool-name and key-set match; whole-dictionary exact match; whole-call-set exact match)."
+  ],
+  "recipes": [
+   {
+    "result": "Qwen2.5-7B-Instruct BFCL V3 overall accuracy 58.38%, up from 41.97% raw; API-Bank 64.66% from 62.48%; Bamboogle 72.0% from 69.6%.",
+    "how": "GRPO cold start (no SFT) on 4K mixed ToolACE/Hammer/xLAM single-step data, format + fine-grained correctness reward, no KL, 4 rollouts, batch 512, lr 1e-6, 15 epochs, evaluated on BFCL V3, API-Bank, Bamboogle with the same format-trained prompt."
+   },
+   {
+    "result": "Overall gains of about 17% over base models and 15% over SFT models.",
+    "how": "Aggregated comparison of GRPO cold start against raw instruct and SFT baselines across BFCL V3, API-Bank and Bamboogle for Qwen2.5-1.5B/3B/7B and Llama-3.2-3B."
+   },
+   {
+    "result": "Qwen2.5-3B GRPO cold start BFCL overall 52.98% vs 34.08% SFT400 and 46.42% SFT400+GRPO.",
+    "how": "Same GRPO reward setup; SFT baselines use 400 or 4K points with DeepSeek-R1-distilled thoughts; SFT-initialized RL uses GRPO on top of the SFT model."
+   },
+   {
+    "result": "Length reward drops Qwen2.5-1.5B BFCL overall from 46.20% to 33.23% (irrelevance detection 56.44% to 4.52%); dynamic length reward gives 28.51%.",
+    "how": "Add R_length = min(L_think/512, 1) to format+correctness reward and retrain with the same GRPO settings."
+   },
+   {
+    "result": "Equal-max reward scale drops Qwen2.5-1.5B BFCL overall from 46.20% to 39.47%; fine-grained dynamic scaling gives 45.71% for 1.5B and improves 3B to 53.81%; two-stage coarse scaling gives 38.85% / 50.66%.",
+    "how": "Correctness recomputed as 2*R_max/S_max - 1, or piecewise/dynamic rescaling over training progress p, then same GRPO training."
+   },
+   {
+    "result": "Coarser reward granularity degrades BFCL overall: Qwen2.5-1.5B goes 46.20% (original) > 40.71% (exact name/key fine-grained) > 37.65% (intermediate exact dictionary) > 36.72% (coarse exact set).",
+    "how": "Replace partial-credit match terms with indicator exact matches at increasing levels of entanglement while keeping all other reward and GRPO settings fixed."
+   }
+  ],
+  "limits": [
+   "Ground-truth tool calls are required at each step, so the reward is process-oriented and needs annotated tool calls; free-form goals are shown to work only qualitatively on Bamboogle.",
+   "All training data are single-step decomposed instances with JSON tool calls; multi-step credit assignment is assumed rather than solved.",
+   "Results are limited to 1.5B-7B instruct models on 4K samples; Llama-3.2 gains are inconsistent and GRPO-style training was less effective there.",
+   "SFT-initialized RL can reach higher training rewards but generalize worse; the paper offers a hypothesis (memorization/overfitting) rather than a fix.",
+   "Dynamic reward scaling and length rewards were tested only at a few settings (switch at 30 steps, L_target=512); no solution is given for over-thinking beyond avoiding length rewards."
+  ],
+  "learned": [
+   "Fine-grained partial-credit decomposition (tool name, parameter names, parameter values via optimal matching) gives denser, more stable learning than binary exact-match rewards in multi-tool agent tasks.",
+   "Reward scaling should weight correctness more than format; smooth continuous schedule from format to correctness outperforms abrupt two-stage switching.",
+   "Longer thinking traces are not inherently better for tool use: length rewards can severely degrade performance.",
+   "Cold-start RL can beat SFT-initialized RL even when the SFT model scores higher training reward, so high training reward need not imply generalization.",
+   "Group-normalized advantages allow KL-free training to converge faster in this structured format setting."
+  ],
+  "claims": [
+   {
+    "claim": "The paper conducts the first systematic study of reward design for tool selection and application under RL.",
+    "doc": "arxiv:2504.13958",
+    "quote": "we present the first comprehensive study on reward design for tool selection and application tasks within the RL paradigm"
+   },
+   {
+    "claim": "The proposed reward decomposes correctness into tool name, parameter name and parameter value matching.",
+    "doc": "arxiv:2504.13958",
+    "quote": "our design captures the nuanced structure of tool calls by evaluating multiple interdependent components including tool names, parameter schemas, and parameter values"
+   },
+   {
+    "claim": "Correctness is decomposed into three graded components rather than a single binary criterion.",
+    "doc": "arxiv:2504.13958",
+    "quote": "it includes three components"
+   },
+   {
+    "claim": "GRPO training omits the KL penalty to a reference model.",
+    "doc": "arxiv:2504.13958",
+    "quote": "we omit the KL penalty term against a reference model"
+   },
+   {
+    "claim": "Training uses 4K mixed single-step examples from ToolACE, masked Hammer and xLAM.",
+    "doc": "arxiv:2504.13958",
+    "quote": "we sample 2K examples from ToolACE and 1K each from Hammer and xLAM"
+   },
+   {
+    "claim": "The approach yields 17% improvement over base models and 15% over SFT models.",
+    "doc": "arxiv:2504.13958",
+    "quote": "achieving a 17% improvement over base models and a 15% gain over SFT models"
+   },
+   {
+    "claim": "Adding a length reward reduces performance for smaller models.",
+    "doc": "arxiv:2504.13958",
+    "quote": "adding a length reward does not consistently improve task performance, and in smaller-scale models, it can even cause substantial degradation"
+   },
+   {
+    "claim": "Finer-grained reward decomposition improves stable learning.",
+    "doc": "arxiv:2504.13958",
+    "quote": "finer-grained reward decomposition leads to better training outcomes and higher final task performance"
+   },
+   {
+    "claim": "Smooth dynamic reward scaling outperforms an abrupt two-stage switch.",
+    "doc": "arxiv:2504.13958",
+    "quote": "abrupt shifts in reward scale may negatively impact the training dynamics"
+   },
+   {
+    "claim": "Higher training reward from SFT initialization does not guarantee better generalization.",
+    "doc": "arxiv:2504.13958",
+    "quote": "higher training rewards do not necessarily translate to better generalization"
+   }
+  ],
+  "title": "ToolRL: Reward is All Tool Learning Needs",
+  "url": "https://arxiv.org/abs/2504.13958",
+  "date": "2025-04-16",
+  "links": [
+   "qiancheng0/ToolRL"
+  ]
+ },
+ "code": {
+  "answer": "The repository qiancheng0/ToolRL (linked from the paper, built on veRL/TinyZero) contains the ToolRL reward function with format/correctness/length components and all ablation switches in verl/utils/reward_score/rlla.py, the reward manager and GRPO/PPO trainer wiring in verl/trainer, data preprocessing for the 4K dataset, and the training shell scripts. It does not contain any tool-execution or multi-turn rollout loop: every training instance is a single generated response scored at its last token.",
+  "repo": "qiancheng0/ToolRL",
+  "license": "Apache-2.0",
+  "map": [
+   {
+    "idea": "Task setup: single-step instance with ground-truth tool calls and history in the prompt",
+    "file": "dataset/rlla_4k_raw/rlla.py",
+    "how": "wraps each raw item into a system/user chat pair and stores the gold tool-call string in reward_model.ground_truth; 2% of the shuffled data becomes test.parquet"
+   },
+   {
+    "idea": "Format reward R_format = 1 if required special tokens in correct order, else 0",
+    "file": "verl/utils/reward_score/rlla.py",
+    "how": "customize_format_reward_func selects one of four full-string regexes (think+response, think+tool_call, think+tool_call+response, think only) based on which tags the gold answer has, and also demands each tag appear exactly once; gives max_possible_reward (1) or min_possible_reward (0)"
+   },
+   {
+    "idea": "Correctness reward: name, parameter-name and parameter-value match with relative normalisation",
+    "file": "verl/utils/reward_score/rlla.py",
+    "how": "compute_tool_call_reward sums match_score on tool-name multisets plus, per ground-truth tool, the best unused name-equal predicted tool's key-overlap and exactly-equal value count, divided by an incrementally built local_max and affinely mapped from [-3,3]"
+   },
+   {
+    "idea": "Total reward R_final = R_format + R_correct and assignment to token-level scores",
+    "file": "verl/trainer/main_ppo.py",
+    "how": "RewardManager calls rlla.compute_score per item and writes score to reward_tensor[i, valid_response_length - 1], returning reward/format/correctness/length tensors"
+   },
+   {
+    "idea": "GRPO: n=4 rollouts per query, group mean/std advantage, clipped surrogate, no reference-model KL",
+    "file": "verl/trainer/ppo/core_algos.py",
+    "how": "compute_grpo_outcome_advantage groups token-level scores by uid, whitens with (score-mean)/(std+1e-6) and broadcasts over the response mask; dp_actor.update_policy applies compute_policy_loss with clip 0.2; ray_trainer applies the KL penalty unless use_kl_loss and skips the KL loss when use_kl_loss=False"
+   },
+   {
+    "idea": "Training configuration (batch 512, n=4, lr 1e-6, mini-batch 128, 2048/1024, vLLM, 15 epochs)",
+    "file": "examples/grpo_trainer/run_grpo.sh",
+    "how": "hydra overrides passed to verl.trainer.main_ppo with algorithm.adv_estimator=grpo, use_kl_loss=False, rollout.n=4, total_epochs=15, n_gpus_per_node=2"
+   },
+   {
+    "idea": "Ablation reward variants (length, equal-max, two-stage, dynamic scale, finer/coarser granularity)",
+    "file": "verl/utils/reward_score/rlla.py",
+    "how": "environment switches WITHLENGTH, SCHEDULELENGTH, CORRECTMAX1, MAX1STEP30MAX3, SCHEDULEREWARD, REFINEDREWARD, INTERMEDIATEREWARD, COARSEREWARD modify the max/min bounds, scaling and matching strictness"
+   }
+  ],
+  "differences": [
+   "Paper says the KL penalty is omitted for GRPO; the code sets use_kl_loss=False (no KL in the loss) but still computes ref_log_prob and subtracts kl_coef*low_var_kl from token-level rewards via apply_kl_penalty, and keeps entropy_coeff 0.001 in the actor loss.",
+   "Matching is greedy over ground-truth calls in order and only among name-equal unused predictions, not an optimal matching over all pairs; ties keep the earliest candidate.",
+   "Name/key overlap uses multiset (Counter) intersection and union, not set overlap, so repeated names or keys change both numerator and denominator.",
+   "Format reward requires exactly one occurrence of each expected tag and the set of allowed tags is chosen from the tags present in the gold answer, so a gold with only <response> penalises any <tool_call>.",
+   "Leaf gold answers without <tool_call> get correctness 0.0, and any parse failure drops to min possible (-3); gold and prediction JSON objects are split on newlines, so one object per line is assumed.",
+   "Length reward counts words in the think span, not tokens, and the dynamic variant uses a hardcoded (640-384)*step/105+384 schedule instead of L_target*(1+p) with p = S_current/S_total.",
+   "The paper's two-stage scaling (format [-1,1] then [0,0.5]; correct [-3,3]) appears as MAX1STEP30MAX3 which keeps format max 1 and halves both bounds after step 30, and an extra CORRECTMAX1 variant (max 1) exists; STRICTMATCH is exported but never read by rlla.py.",
+   "No multi-turn rollout, tool execution, <obs> appending or history construction exists in the code; prompts are plain system+user chat templates and each response is scored once as a single step.",
+   "GRPO std is computed with torch.std over a single nested-list tensor per group and the single-sample case forces mean 0/std 1."
+  ],
+  "claims": [
+   {
+    "claim": "The format reward distinguishes four possible tag combinations based on the gold answer and requires each tag to occur exactly once.",
+    "doc": "github:qiancheng0/ToolRL/verl/utils/reward_score/rlla.py",
+    "quote": "if re.search(pattern, response, re.DOTALL) and response.count(\"<tool_call>\") == 1 and response.count(\"</tool_call>\") == 1"
+   },
+   {
+    "claim": "Tool-call correctness is partly computed by greedily matching each ground-truth call to the best unused prediction with the same name.",
+    "doc": "github:qiancheng0/ToolRL/verl/utils/reward_score/rlla.py",
+    "quote": "Find the best matching unused pd_tool"
+   },
+   {
+    "claim": "Correctness is rescaled to the configured range using an incrementally accumulated local maximum.",
+    "doc": "github:qiancheng0/ToolRL/verl/utils/reward_score/rlla.py",
+    "quote": "return (max_possible_reward - min_possible_reward) * score / local_max_possible + min_possible_reward"
+   },
+   {
+    "claim": "The tool-call reward is skipped with a zero score when the ground truth contains no tool call.",
+    "doc": "github:qiancheng0/ToolRL/verl/utils/reward_score/rlla.py",
+    "quote": "if \"<tool_call>\" not in ans: # if \"<tool_call>\" not in response and \"</tool_call>\" not in response:"
+   },
+   {
+    "claim": "The reward is stored only at the last valid response token of each sequence.",
+    "doc": "github:qiancheng0/ToolRL/verl/trainer/main_ppo.py",
+    "quote": "reward_tensor[i, valid_response_length - 1] = score"
+   },
+   {
+    "claim": "GRPO advantages are group-normalised by prompt index and broadcast over the response mask.",
+    "doc": "github:qiancheng0/ToolRL/verl/trainer/ppo/core_algos.py",
+    "quote": "scores[i] = (scores[i] - id2mean[index[i]]) / (id2std[index[i]] + epsilon)"
+   },
+   {
+    "claim": "The default GRPO training script turns off the KL loss term and uses four rollouts per prompt.",
+    "doc": "github:qiancheng0/ToolRL/examples/grpo_trainer/run_grpo.sh",
+    "quote": "actor_rollout_ref.actor.use_kl_loss=False"
+   }
+  ]
+ },
+ "pack": null,
+ "spec": {
+  "answer": "I will implement a tiny synthetic one-step tool-call GRPO experiment comparing fine-grained name/key/value correctness reward against coarse exact-match correctness reward while keeping policy, data, GRPO advantage, validation selection and test measurement identical.",
+  "functions": [
+   {
+    "signature": "def parse_tool_calls(text: str) -> list[dict[str, object]]",
+    "behaviour": "Finds blocks with the case-sensitive non-greedy pattern '<tool_call>(.*?)</tool_call>' under re.DOTALL: each block runs from an opening tag to the earliest following closing tag. A nested opening tag inside a block remains literal text and normally causes that line to fail JSON parsing; an extra closing tag after the first is outside the captured block and ignored; later complete opening-closing pairs are processed in order, with no recursive parsing and no overlapping matches. For each block, split on newline characters, strip each line, skip empty or whitespace-only lines, then json.loads the stripped line; malformed JSON lines are skipped. A parsed value is kept iff it is a dict whose 'name' is a str and whose 'parameters' is a dict; extra top-level keys are allowed but discarded, so each returned dict has exactly keys 'name' and 'parameters', while keys inside parameters are preserved unchanged. Non-object JSON (list, str, number, null, bool), dicts missing valid name/parameters, and malformed lines are skipped. Calls are returned in block order and then line order, with no deduplication or sorting; no valid call returns []. Example: one block whose line is {'name':'add','parameters':{'a':1}} returns [{'name':'add','parameters':{'a':1}}]."
+   },
+   {
+    "signature": "def format_reward(text: str) -> int",
+    "behaviour": "Returns 1 iff text.count('<tool_call>') == 1, text.count('</tool_call>') == 1, the single opening occurs before the single closing (text.find('<tool_call>') < text.find('</tool_call>')), and parse_tool_calls(text) is non-empty; otherwise returns 0. Counts are case-sensitive substring counts; tags may not appear multiple times in any form, and changed-case tags do not count as tags. Example: a string with one opening tag, one closing tag and parseable one-tool-call content gives 1; two opening tags, two closing tags, changed case, reversed order, or no parseable call gives 0."
+   },
+   {
+    "signature": "def fine_correctness(pred_text: str, gold_call: dict[str, object]) -> float",
+    "behaviour": "gold_call has keys 'name': str and 'parameters': dict[str, object]. Parses pred_text with parse_tool_calls, uses the first predicted call, and returns -3.0 if none parse. Otherwise computes name_equal (1 if names equal else 0), key_jaccard over parameter key sets with empty-empty defined as 1.0, and value_matches counting gold keys whose values exactly equal the predicted value. With S=2+len(gold parameter keys), ratio=(name_equal+key_jaccard+value_matches)/S, and returns clip(6*ratio-3,-3,3). Example: exact call returns 3.0; gold {'name':'add','parameters':{'a':1,'b':2}} and pred {'name':'add','parameters':{'a':1,'c':9}} gives name_equal=1, jaccard=1/3, value_matches=1, S=4, ratio=7/12, return 0.5. Edge: no parameter keys and equal empty keys use jaccard=1.0."
+   },
+   {
+    "signature": "def exact_correctness(pred_text: str, gold_call: dict[str, object]) -> float",
+    "behaviour": "gold_call has keys 'name': str and 'parameters': dict[str, object]. Parses pred_text and uses the first call; returns 3.0 iff its 'name' equals gold_call['name'] and its 'parameters' dict equals gold_call['parameters'], otherwise returns -3.0. No parsed call returns -3.0. Example: exact call gives 3.0; same name but one changed value gives -3.0."
+   },
+   {
+    "signature": "def grpo_advantages(rewards: list[float], eta: float = 1e-6) -> list[float]",
+    "behaviour": "Returns group-normalized advantages for one query. Empty rewards returns []. Otherwise computes mean and population standard deviation (divide by n); if std==0 returns zeros of the same length; else returns (r-mean)/(std+eta) for each r. Example: [0.0,1.0] returns approximately [-0.999998, 0.999998]; higher reward gets positive advantage."
+   }
+  ],
+  "experiment": "A tiny linear softmax policy chooses one of six fixed tool-call actions. Method uses total reward format_reward + fine_correctness; baseline uses format_reward + exact_correctness. Both use identical data order, policy initialization, n=4 rollouts per query, grpo_advantages group normalization, one PPO-style clipped surrogate update per mini-batch with eps=0.2, SGD, 40 epochs, batch size 32, and the same three learning-rate candidates. For each candidate each side trains freshly and selects the candidate with highest exact-match accuracy on validation examples; the selected model is then measured once by exact-match accuracy on test examples. The only difference is correctness-reward granularity.",
+  "data": "There are six latent intents and six fixed tool calls built from two tool names, overlapping parameter-key sets and overlapping values. Each example consists of x=one_hot(intent)+Gaussian noise N(0,0.35^2 I_6) and gold_call=ACTIONS[intent], with gold converted to a valid '<tool_call>...</tool_call>' string. Training has 300 examples, validation 100, and test 100. Each split is drawn with an independent seed from the command-line seed, so the feature vectors and (x,gold) examples are unique to each split; no test example appears in train or validation. The same six intent labels occur across splits as the task classes, but each split contains fresh noisy examples.",
+  "settings": {
+   "method": [
+    "learning_rate=0.02",
+    "learning_rate=0.05",
+    "learning_rate=0.1"
+   ],
+   "baseline": [
+    "learning_rate=0.02",
+    "learning_rate=0.05",
+    "learning_rate=0.1"
+   ]
+  },
+  "results": {
+   "method_test_accuracy": "Fraction of test examples where the selected method model's argmax action exactly equals the gold tool call; higher is better.",
+   "baseline_test_accuracy": "Fraction of test examples where the selected baseline model's argmax action exactly equals the gold tool call; higher is better.",
+   "method_val_accuracy": "Fraction of validation examples correctly exact-matched by the method's selected learning rate; higher is better.",
+   "baseline_val_accuracy": "Fraction of validation examples correctly exact-matched by the baseline's selected learning rate; higher is better.",
+   "method_selected_lr": "Learning rate chosen by the method on validation; this is a setting, not a score.",
+   "baseline_selected_lr": "Learning rate chosen by the baseline on validation; this is a setting, not a score."
+  },
+  "compare": [
+   "method_test_accuracy",
+   "baseline_test_accuracy"
+  ],
+  "simplified": [
+   "Uses a six-intent synthetic single-step tool-call task with six fixed candidate actions instead of real BFCL/API-Bank/Bamboogle data and free-form 7B LLM generation.",
+   "Policy is a tiny linear softmax over six actions rather than GRPO on a language model; no multi-turn rollout, tool execution, <obs> appending, vLLM, or reference-model KL is included.",
+   "Only the correctness-reward granularity claim is tested: fine-grained name/key/value partial credit versus coarse exact-call match; format reward is present but constant because all candidate actions are valid formatted calls.",
+   "GRPO group normalization and clipped surrogate are kept, but at one update per mini-batch the PPO ratio is 1 at the gradient point, so clipping is inactive in practice.",
+   "Candidate settings are only learning rates, with three candidates per side, selected on validation and measured once on test."
+  ],
+  "expected": "The paper predicts the fine-grained name/key/value correctness reward should achieve higher test exact-match accuracy than the coarse exact-call reward under the same GRPO budget, because partial credit gives denser learning signal while the coarse baseline remains solvable but slower."
+ },
+ "notes": {
+  "answer": "Implemented the RLLA reward/parsing utilities (parse_tool_calls, format_reward, fine_correctness, exact_correctness, grpo_advantages) and a runnable experiment training a linear softmax 6-action policy with GRPO, comparing fine-grained vs exact correctness reward under identical data, init, rollouts, clipping and learning-rate selection.",
+  "how": [
+   "Rewards for training are precomputed as a 6x6 (predicted action, gold intent) matrix by calling the real format_reward/fine_correctness/exact_correctness on the exact emitted '<tool_call>{json}</tool_call>' strings, so the loop is fast but still uses the contract functions.",
+   "Each minibatch does one PPO-clipped surrogate step with logp_old taken from the sampling policy (ratio=1 at the step) and SGD on a torch tensor W, matching 'one clipped update per mini-batch'.",
+   "Splits are drawn with independent numpy generators seeded from [seed, 0/1/2]; the three learning-rate initializations are derived deterministically from [seed, 100+i] so method and baseline share identical initial weights per candidate.",
+   "fairness.json lists the 6-dim feature vector of every one of the 300/100/100 examples (the model input, rounded to 3 decimals, no answer) plus the three learning-rate settings tried by each side."
+  ],
+  "problems": [
+   "The method did not beat the baseline: val/test exact-match accuracy is ~0.84-0.94 for both sides across seeds 0-4 (seed 0: method 0.86, baseline 0.90), because with noise 0.35 and 300 training examples both policies reach the near-Bayes ceiling within 40 epochs, so the reward-granularity effect the paper predicts is not visible at this budget.",
+   "Learning-curve spot checks suggest partial credit can actually reward a wrong action with positive group advantage (up to reward 2.5 vs 4.0 for the correct one), which can slightly slow the fine-grained side rather than speed it up.",
+   "With batch size 32 and one clipped step per minibatch the clipping bound never binds (ratio is exactly 1), so the surrogate is effectively REINFORCE with group-normalized advantages."
+  ]
+ },
+ "checks": {
+  "test_parse_single_valid_block_line": null,
+  "test_parse_skips_empty_and_malformed_lines_and_keeps_order": null,
+  "test_parse_extra_closing_tag_ignored_and_multiple_blocks_in_order": null,
+  "test_parse_rejects_non_dicts_and_bad_name_or_parameters": null,
+  "test_parse_discards_extra_top_level_keys_but_preserves_parameters": null,
+  "test_parse_no_valid_calls_returns_empty": null,
+  "test_format_reward_valid_single_call_is_one": null,
+  "test_format_reward_counts_case_order_and_parseability": null,
+  "test_fine_correctness_exact_and_no_call": null,
+  "test_fine_correctness_partial_example": null,
+  "test_fine_correctness_empty_keys_and_uses_first_call": null,
+  "test_exact_correctness_matches_and_mismatches": null,
+  "test_grpo_advantages_empty_and_zero_variance": null,
+  "test_grpo_advantages_values_and_sign": null,
+  "test_grpo_advantages_eta_effect": null
+ },
+ "problems": [],
+ "numbers": {
+  "method_val_accuracy": {
+   "mean": 0.8766666666666666,
+   "values": [
+    0.84,
+    0.92,
+    0.87
+   ]
+  },
+  "baseline_val_accuracy": {
+   "mean": 0.8866666666666667,
+   "values": [
+    0.84,
+    0.93,
+    0.89
+   ]
+  },
+  "method_selected_lr": {
+   "mean": 0.10000000000000002,
+   "values": [
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
+  "baseline_selected_lr": {
+   "mean": 0.08333333333333333,
+   "values": [
+    0.1,
+    0.1,
+    0.05
+   ]
+  },
+  "method_test_accuracy": {
+   "mean": 0.89,
+   "values": [
+    0.86,
+    0.87,
+    0.94
+   ]
+  },
+  "baseline_test_accuracy": {
+   "mean": 0.9033333333333333,
+   "values": [
+    0.9,
+    0.88,
+    0.93
+   ]
+  }
+ },
+ "error": null,
+ "dropped": {},
+ "history": [
+  {
+   "passed": 15,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [],
+   "numbers": {
+    "method_val_accuracy": {
+     "mean": 0.8766666666666666,
+     "values": [
+      0.84,
+      0.92,
+      0.87
+     ]
+    },
+    "baseline_val_accuracy": {
+     "mean": 0.8866666666666667,
+     "values": [
+      0.84,
+      0.93,
+      0.89
+     ]
+    },
+    "method_selected_lr": {
+     "mean": 0.10000000000000002,
+     "values": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    "baseline_selected_lr": {
+     "mean": 0.08333333333333333,
+     "values": [
+      0.1,
+      0.1,
+      0.05
+     ]
+    },
+    "method_test_accuracy": {
+     "mean": 0.89,
+     "values": [
+      0.86,
+      0.87,
+      0.94
+     ]
+    },
+    "baseline_test_accuracy": {
+     "mean": 0.9033333333333333,
+     "values": [
+      0.9,
+      0.88,
+      0.93
+     ]
+    }
+   }
+  }
+ ],
+ "version": 1,
+ "steps": 8
+}

@@ -1,0 +1,20 @@
+{
+ "method_test_acc": 1.0,
+ "baseline_test_acc": 0.5983333587646484,
+ "chance": 0.1,
+ "method_val_acc": 1.0,
+ "baseline_val_acc": 0.5630000233650208,
+ "method_val_tried": [
+  1.0,
+  1.0
+ ],
+ "baseline_val_tried": [
+  0.3370000123977661,
+  0.5630000233650208
+ ],
+ "seed": 0,
+ "n_train": 3000,
+ "n_val": 1000,
+ "n_test": 3000,
+ "seconds": 3.631809711456299
+}

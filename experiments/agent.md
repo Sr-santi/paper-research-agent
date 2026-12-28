@@ -264,6 +264,8 @@ The rule, fixed before the test: the check stays if at least 3 of the 4 comparis
 
 ![Is the experiment a fair comparison?](diagrams/29-fair-comparison.gif)
 
+> **Correction.** "Fair" in this experiment is our own reading. In [Experiment 27](#experiment-27-new-papers-and-one-agent-against-the-team), blind readers called only 2 of these 4 comparisons good, and the check did not hold on new papers.
+
 **Results.** The same 4 papers, one run each ([data](../results/paper-runs.csv)). The first round:
 
 | Paper | Hidden tests, before | Hidden tests, now | Method | Baseline | Fair before | Fair now, by our reading | US$ |
@@ -312,3 +314,59 @@ The exact questions are in [`pipeline.py`](../pipeline.py), in `FAIR`. The check
 - **A fair comparison often says "we do not know".** The gains of a paper are hard to see in seconds of training. This is more honest than a large difference from an unfair experiment.
 - **Slowest run:** Search-R1, about 22 minutes. The coder had to correct a task that nobody could learn.
 - The hidden tests change in every run, so 88 of 89 against 65 of 70 is a signal, not a proof.
+
+## Experiment 27: new papers, and one agent against the team
+
+**Questions.** Does the final agent also work with papers that we never used? Are several agents better than one that does everything?
+
+**Procedure, written before the runs.**
+
+- **Four new papers** about distillation and tool use, chosen before any run: MiniLLM (2306.08543), GKD (2306.13649), Distilling Step-by-Step (2305.02301) and ToolRL (2504.13958). One run per paper and side, and nothing changes in the agent after we see a result.
+- **The baseline is a single agent** ([`single.py`](../single.py)). It has the same model, thinking, tools, price limit and number of calls, and the same seven questions about a fair comparison. The program also returns its work twice if it does not run or if test examples repeat. Only the separate agents are missing: nobody else plans, judges, writes hidden tests or reviews.
+- **A blind reader** decides if each comparison is fair and is about the main idea. It is another model (Claude), and it gets the code of the 8 experiments without knowing who wrote each one.
+
+**The rules.** The fairness check holds if at least 3 of the 4 comparisons of the team are fair. We say that the team is better only if it has at least 2 more good comparisons than the single agent. A good comparison is fair and about the main idea.
+
+**Added after the first result, before the next runs.** The single agent had 3 good comparisons of 4, and the team 0 of 4. So we also run the single agent on the first four papers, with no change. A blind reader gets those 4 experiments mixed with the 4 of the team.
+
+**Results.** One run per paper and side ([data](../results/single-vs-team.csv)). "Fair?" has one answer per reader. The first one, or both in the new papers, saw the experiments of the two sides mixed. For error, distance and probability the units are different in each experiment, so only compare a method with its own baseline.
+
+![The verdict of the blind readers for the eight papers](plots/verdicts.png)
+
+| Paper | Side | Method | Baseline | Fair? | Main idea? | Good | Why | US$ |
+|:--|:--|--:|--:|:--|:--|:--|:--|--:|
+| Agent distillation | Team | 0.300 | 0.158 | partly, no | no | No | The tool always gives the hard part of the answer to the method | 0.038 |
+| Agent distillation | Single | 0.976 | 0.492 | partly | yes | No | It learns when to use the tool, but half of the answers can only be known with the tool | 0.028 |
+| Search-R1 | Team | 0.450 | 0.507 | no, no | yes | No | Nothing says if a question needs 1 or 2 searches, so both sides stay near 50% | 0.050 |
+| Search-R1 | Single | 0.358 | 0.270 | no | no | No | The final version of both sides never searches | 0.042 |
+| DGPO | Team | 0.871 | 0.872 | yes, partly | yes | **Yes** | Same start and training. The help of the teacher was very weak | 0.030 |
+| DGPO | Single | 1.000 | 0.406 | partly | yes | No | Copying the teacher already gives 100%, so the practice adds nothing | 0.015 |
+| AdamW | Team | 0.407 | 0.353 | yes, yes | yes | **Yes** | Only the place of the change differs | 0.016 |
+| AdamW | Single | 0.293 | 0.305 | yes | yes | **Yes** | Only the place of the change differs | 0.020 |
+| MiniLLM | Team | -3.631 | -3.893 | partly, partly | yes | No | The method also sees more information from the teacher | 0.030 |
+| MiniLLM | Single | -1.363 | -2.753 | partly, partly | yes | No | The measure favours the method | 0.017 |
+| GKD | Team | 0.149 | 0.149 | no, no | no | No | The baseline is not the one of the paper, and both sides learn very little | 0.034 |
+| GKD | Single | 0.711 | 0.645 | yes, yes | yes | **Yes** | Only who writes the practice sentences differs | 0.024 |
+| Distilling Step-by-Step | Team | 0.831 | 0.834 | no, no | yes | No | The answer is already in the input, so there is nothing to reason about | 0.043 |
+| Distilling Step-by-Step | Single | 0.766 | 0.439 | yes, yes | yes | **Yes** | Only the extra training with explanations differs | 0.022 |
+| ToolRL | Team | 0.890 | 0.903 | partly, no | yes | No | The baseline is already at the best possible score | 0.020 |
+| ToolRL | Single | 0.692 | 0.268 | yes, yes | yes | **Yes** | Only the detail of the reward differs | 0.018 |
+
+| | Team | Single agent |
+|:--|--:|--:|
+| Good, 4 new papers (the test that we planned) | 0 | 3 |
+| Good, first 4 papers (added later) | 2 | 1 |
+| Good, all | 2 of 8 | 4 of 8 |
+| Hidden tests on the new papers | 58 of 61 | it has none |
+| US$, 8 papers | 0.261 | 0.186 |
+
+**Observations.**
+
+- **The fairness check does not hold on new papers.** The rule asked for 3 of 4, and the team got 0. Its judge approved the 4 plans. We looked at the code of three of them, and the problems are real.
+- **By the rule, the team is not better.** It needed 2 more good comparisons than the single agent, and it had 3 fewer.
+- **We do not say that the single agent is better.** It is better in 3 papers, worse in 1 and equal in 4 (sign test, p = 0.63). On the first four papers, which we used to improve the team, the team has one more.
+- **Hidden tests check the code against the plan.** They cannot see that the plan is bad.
+- **Our own reading was too kind.** We had called 3 of the first 4 comparisons fair. The blind readers call AdamW fair, DGPO fair or partly fair, and Search-R1 not fair.
+- **Search-R1 is hard for both sides.** Neither experiment is good.
+
+**Limits.** One run per paper and side. The readers are the same model (Claude), so they can share mistakes. They ran small checks, and one of them could not repeat one value of our Search-R1 experiment. The team saw the first four papers while we improved it, and the single agent got questions that we wrote from those papers.

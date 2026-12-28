@@ -4,12 +4,20 @@ Every folder has `report.md` (what the agent wrote) and `run.json` (its setup, s
 
 ## Papers
 
-| Paper | Hidden tests passed | Fair comparison, by our reading |
+The last column is the verdict of blind readers ([Experiment 27](../experiments/agent.md#experiment-27-new-papers-and-one-agent-against-the-team)).
+
+| Paper | Hidden tests passed | Is the comparison fair? |
 |:--|--:|:--|
-| [Distilling LLM Agent into Small Models with Retrieval and Code Tools](paper-2505.17612/report.md) (agent distillation) | 16 of 16 | Partly |
-| [Search-R1](paper-2503.09516/report.md) | 29 of 30 | Yes, with a small help for the method |
-| [Can Compact Language Models Search Like Agents? (DGPO)](paper-2508.20324/report.md) | 21 of 21 | Yes |
+| [Distilling LLM Agent into Small Models with Retrieval and Code Tools](paper-2505.17612/report.md) (agent distillation) | 16 of 16 | One says partly, one says no |
+| [Search-R1](paper-2503.09516/report.md) | 29 of 30 | No |
+| [Can Compact Language Models Search Like Agents? (DGPO)](paper-2508.20324/report.md) | 21 of 21 | One says yes, one says partly |
 | [Decoupled Weight Decay Regularization (AdamW)](paper-1711.05101/report.md) | 18 of 18 | Yes |
+| [MiniLLM](paper-2306.08543/report.md) | 15 of 15 | Partly |
+| [On-Policy Distillation of Language Models (GKD)](paper-2306.13649/report.md) | 15 of 16 | No |
+| [Distilling Step-by-Step](paper-2305.02301/report.md) | 13 of 15 | No |
+| [ToolRL](paper-2504.13958/report.md) | 15 of 15 | One says partly, one says no |
+
+The same 8 papers by a single agent are in [`single-agent/`](single-agent): its code, and `run.json` with its answer, numbers and cost. It writes no `report.md`.
 
 ## Research questions
 

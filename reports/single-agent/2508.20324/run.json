@@ -1,0 +1,265 @@
+{
+ "title": "Can Compact Language Models Search Like Agents? Distillation-Guided Policy Optimization for Preserving Agentic RAG Capabilities",
+ "usd": 0.014900391999999998,
+ "calls": 35,
+ "seconds": 468,
+ "notes": {
+  "answer": "DGPO's teacher guidance and cold-start distillation let a tiny search-and-answer student reach 1.0 test accuracy, while the same RL loop without any teacher signals reaches only 0.60 (chance 0.10).",
+  "main_idea": "Compact models fail at agentic RAG because sparse rewards give no signal; DGPO first distils correct teacher trajectories (cold-start KD) and then runs RL on the student's own rollouts with a selective KL penalty toward the teacher applied only to failed attempts, so failures become a mimicry signal while successes get a plain reward.",
+  "experiment": "Synthetic agentic-RAG task: the agent picks one symbol to 'search' (receiving that symbol's class) and must output the right class of 10; switching between the memorisable x0 route and the generalisable relation-z route. Method: KD on correct teacher trajectories then REINFORCE on student rollouts with reward 1 if correct else -beta*KL(student||teacher). Baseline: identical RL loop with reward 1 if correct else 0 and no cold start. Measured: exact-match accuracy on 3000 held-out test questions, each side selecting its setting on 1000 validation questions from 2 candidates.",
+  "compare": [
+   "method_test_acc",
+   "baseline_test_acc"
+  ],
+  "higher_is_better": true,
+  "learned": [
+   "Teacher-guided failures (selective KL penalty) plus cold-start distillation yield near-perfect accuracy on a tiny synthetic agentic-RAG task.",
+   "Without any teacher signal the same RL loop with the same step budget learns only partially (0.17-0.60 across seeds)."
+  ],
+  "implemented": [
+   "Synthetic world with a shared-symbol route and an ambiguous-symbol route",
+   "Tiny two-headed policy: search head over symbols, answer head over classes",
+   "KD cold start on correct teacher trajectories (hard CE + soft KL)",
+   "RL phase on student rollouts with selective teacher KL penalty for wrong answers",
+   "Baseline: same RL loop with plain 0/1 reward and no teacher",
+   "Validation-based model selection, single test evaluation, fairness.json bookkeeping"
+  ],
+  "doubts": [
+   "This is a tiny synthetic proxy, not the 0.5B-1B LLM, real retriever or QA benchmarks of the paper.",
+   "Test accuracy 1.0 for the method suggests the task saturates; a difference in stability or a non-saturated comparison is not measured here.",
+   "The baseline's advantage (0.6 vs chance 0.1) shows plain RL does learn something; the conclusion is about the size of the gap, not about the baseline being a no learner."
+  ]
+ },
+ "numbers": {
+  "method_test_acc": {
+   "mean": 1.0,
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "baseline_test_acc": {
+   "mean": 0.40555556615193683,
+   "values": [
+    0.5983333587646484,
+    0.17399999499320984,
+    0.44433334469795227
+   ]
+  }
+ },
+ "problems": [],
+ "returned": [],
+ "events": [
+  {
+   "at": 1.9,
+   "stage": "look",
+   "text": "search: 2508.20324 (0 found)",
+   "usd": 0.00062
+  },
+  {
+   "at": 2.3,
+   "stage": "look",
+   "text": "search: dgpo distillation guided policy optimization agentic rag omron-sinicx (0 found)",
+   "usd": 0.00062
+  },
+  {
+   "at": 3.0,
+   "stage": "look",
+   "text": "list: sohmxdd/DGPO (0 found)",
+   "usd": 0.00069
+  },
+  {
+   "at": 3.9,
+   "stage": "look",
+   "text": "open: github:sohmxdd/DGPO/README.md: DGPO (1 found)",
+   "usd": 0.00077
+  },
+  {
+   "at": 4.2,
+   "stage": "look",
+   "text": "search: omron-sinicx dgpo (0 found)",
+   "usd": 0.00077
+  },
+  {
+   "at": 261.2,
+   "stage": "implement",
+   "text": "ran 'python -c \"import torch, numpy, sklearn; print(torch.__version__, numpy.__version__)\"; npr': exit code 127",
+   "usd": 0.00646
+  },
+  {
+   "at": 264.7,
+   "stage": "implement",
+   "text": "wrote method.py (45 lines)",
+   "usd": 0.0067
+  },
+  {
+   "at": 271.2,
+   "stage": "implement",
+   "text": "wrote method.py (148 lines)",
+   "usd": 0.00727
+  },
+  {
+   "at": 279.4,
+   "stage": "implement",
+   "text": "wrote method.py (201 lines)",
+   "usd": 0.00816
+  },
+  {
+   "at": 283.6,
+   "stage": "implement",
+   "text": "wrote experiment.py (111 lines)",
+   "usd": 0.00868
+  },
+  {
+   "at": 285.3,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0089
+  },
+  {
+   "at": 286.1,
+   "stage": "implement",
+   "text": "ran 'cd /tmp 2>/dev/null; cd - >/dev/null; time python experiment.py --seed 0': exit code 127",
+   "usd": 0.00899
+  },
+  {
+   "at": 293.1,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.00906
+  },
+  {
+   "at": 296.3,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.00936
+  },
+  {
+   "at": 304.8,
+   "stage": "implement",
+   "text": "wrote method.py (212 lines)",
+   "usd": 0.01026
+  },
+  {
+   "at": 308.3,
+   "stage": "implement",
+   "text": "wrote experiment.py (94 lines)",
+   "usd": 0.01077
+  },
+  {
+   "at": 317.1,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.0109
+  },
+  {
+   "at": 320.7,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import json, torch, numpy as np import method as M SEED=0; N_AMB=\": exit code 0",
+   "usd": 0.01105
+  },
+  {
+   "at": 324.5,
+   "stage": "implement",
+   "text": "wrote experiment.py (102 lines)",
+   "usd": 0.01149
+  },
+  {
+   "at": 332.7,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.01163
+  },
+  {
+   "at": 336.4,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' import json, numpy as np, torch from collections import Counter r=json.lo\": exit code 0",
+   "usd": 0.01177
+  },
+  {
+   "at": 347.8,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' import time, numpy as np, torch import method as M print(\"C,V,D,AMBIG\", M': exit code 0",
+   "usd": 0.01196
+  },
+  {
+   "at": 360.5,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' import time, numpy as np, torch import method as M for lr in [3e-2, 1e-1]\": exit code 0",
+   "usd": 0.01219
+  },
+  {
+   "at": 364.4,
+   "stage": "implement",
+   "text": "wrote experiment.py (99 lines)",
+   "usd": 0.01264
+  },
+  {
+   "at": 370.3,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.01278
+  },
+  {
+   "at": 373.6,
+   "stage": "implement",
+   "text": "wrote experiment.py (95 lines)",
+   "usd": 0.01319
+  },
+  {
+   "at": 390.4,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 && python experiment.py --seed 1 && python experiment.py --s': exit code 0",
+   "usd": 0.01334
+  },
+  {
+   "at": 397.7,
+   "stage": "implement",
+   "text": "ran \"python experiment.py --seed 0 >/dev/null && python - <<'EOF' import json r=json.load(open(\": exit code 0",
+   "usd": 0.0135
+  },
+  {
+   "at": 399.2,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01371
+  },
+  {
+   "at": 400.6,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01388
+  },
+  {
+   "at": 407.0,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 && python - <<\\'EOF\\' import json r=json.load(open(\"results.js': exit code 0",
+   "usd": 0.01403
+  },
+  {
+   "at": 434.0,
+   "stage": "implement",
+   "text": "ran 'for s in 1 2 3; do python experiment.py --seed $s | python -c \"import json,sys; r=json.loa': exit code 0",
+   "usd": 0.01416
+  },
+  {
+   "at": 441.9,
+   "stage": "implement",
+   "text": "ran \"python experiment.py --seed 0 && python - <<'EOF' import json, torch import method as M f=\": exit code 0",
+   "usd": 0.01429
+  },
+  {
+   "at": 446.8,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' # hidden-test-style sanity checks of the public functions import torch, n\": exit code 0",
+   "usd": 0.0145
+  },
+  {
+   "at": 447.7,
+   "stage": "implement",
+   "text": "ran 'ls -l results.json fairness.json method.py experiment.py && python -c \" import json;r=json': exit code 0",
+   "usd": 0.01464
+  }
+ ]
+}

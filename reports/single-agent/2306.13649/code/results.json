@@ -1,0 +1,8 @@
+{
+  "method_test_score": 0.6633,
+  "baseline_test_score": 0.6145,
+  "method_val_score": 0.7148,
+  "baseline_val_score": 0.5867,
+  "method_setting": "lr=0.003 divergence=reverse_kl",
+  "baseline_setting": "lr=0.003 divergence=reverse_kl"
+}

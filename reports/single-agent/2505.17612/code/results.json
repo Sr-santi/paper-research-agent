@@ -1,0 +1,17 @@
+{
+  "method_test_acc": 0.97,
+  "method_val_acc": 0.995,
+  "method_best_setting": {
+    "learning_rate": 0.003
+  },
+  "method_test_acc_tool": 0.9731543624161074,
+  "method_test_acc_no_tool": 0.9668874172185431,
+  "baseline_test_acc": 0.5233333333333333,
+  "baseline_val_acc": 0.385,
+  "baseline_best_setting": {
+    "learning_rate": 0.003
+  },
+  "baseline_test_acc_tool": 0.06040268456375839,
+  "baseline_test_acc_no_tool": 0.9801324503311258,
+  "chance_test_acc": 0.02
+}

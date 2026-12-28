@@ -2,11 +2,12 @@
 
 One row per run, numbers only. The text of the questions is not here, because one of the datasets asks not to publish it.
 
-**The research agent** ([experiments 20 to 26](../experiments/agent.md))
+**The research agent** ([experiments 20 to 27](../experiments/agent.md))
 
 | File | Content | Experiment |
 |:--|:--|:-:|
-| [paper-runs.csv](paper-runs.csv) | Every paper run: tests, problems, price and time | 20, 25, 26 |
+| [paper-runs.csv](paper-runs.csv) | Every paper run: tests, problems, price and time | 20, 25, 26, 27 |
+| [single-vs-team.csv](single-vs-team.csv) | The 8 papers for the team and for a single agent: results, verdict of each blind reader, price | 27 |
 | [scenarios.csv](scenarios.csv) | The 9 questions, and the last run of each paper | 25, 26 |
 | [code-bench.csv](code-bench.csv) | The 28 coding tasks for each tool and version | 21, 23 |
 

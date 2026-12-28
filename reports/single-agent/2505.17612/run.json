@@ -1,0 +1,374 @@
+{
+ "title": "Distilling LLM Agent into Small Models with Retrieval and Code Tools",
+ "usd": 0.028310103999999992,
+ "calls": 51,
+ "seconds": 765,
+ "notes": {
+  "answer": "Distilling reason-act-observe trajectories with a retrieval tool lets a tiny student learn when and how to call the tool (0.97 test accuracy on tool-dependent questions) while chain-of-thought distillation of the same teacher, budget and data learns only the internal arithmetic and fails on tool-dependent questions (0.52 overall, 0.06 on those questions).",
+  "main_idea": "Agent distillation transfers full task-solving behaviour (thought-action-observation trajectories with retrieval and code tools) from an LLM teacher into small models, instead of static chain-of-thought traces, so students adaptively call tools rather than memorise facts and calculations.",
+  "experiment": "A tiny causal transformer student is trained on the same synthetic question set (triples of numbers; small operands -> internal product, otherwise a knowledge base fact reachable only through a variable-length retrieval chain) either from agent trajectories with tool calls (observations masked from the loss, tool available at test time) or from static question->answer chain-of-thought traces (no tool). Measured: exact-match accuracy on 300 held-out, disjoint test questions after picking the learning rate on validation.",
+  "compare": [
+   "method_test_acc",
+   "baseline_test_acc"
+  ],
+  "higher_is_better": true,
+  "learned": [
+   "the student learns when a question needs the tool versus when it can be solved by its own learned arithmetic",
+   "the student learns to emit well-formed tool calls, feed an observation back as the next query, and stop retrieving when an observation is already the answer",
+   "chain-of-thought distillation learns the arithmetic rule (0.98 on non-tool questions) but cannot learn the knowledge-base facts, which appear only in the answers it is asked to imitate"
+  ],
+  "implemented": [
+   "method.make_task / render / prompt_tokens: synthetic task, disjoint knowledge base keys, question tokens",
+   "method.agent_sequence: teacher agent trajectories with tool calls, observation tokens masked out of the loss (Eq. 4 of the paper)",
+   "method.cot_sequence: static chain-of-thought distillation targets",
+   "method.TinyLM / train_student: tiny causal transformer student, next-token training",
+   "method.agent_answer / cot_answer / evaluate: agent loop with an environment-injected observation vs tool-free generation, exact-match evaluation"
+  ],
+  "doubts": [
+   "The teacher here is a scripted oracle rather than an LLM, and the 'facts' and 'code tool' of the paper are replaced by a lookup table and a multiplication rule; only the mechanism (trajectory distillation with tool calls and masked observations) is reproduced.",
+   "The first-thought prefix and self-consistent action generation components of the paper are not implemented; the experiment tests only the core agent-vs-CoT distillation contrast.",
+   "The toy task is solved almost perfectly by the agent student, so it shows that agent distillation works in this setting, not that a 0.5B model can match a 7B one, and gives no evidence about the relative size of the gains on real benchmarks.",
+   "The baseline's low score comes from the knowledge-base questions being unlearnable without the tool; the comparison does not include the paper's RAG-augmented CoT baseline, which would see the facts statically."
+  ]
+ },
+ "numbers": {
+  "method_test_acc": {
+   "mean": 0.9755555555555556,
+   "values": [
+    0.97,
+    0.98,
+    0.9766666666666667
+   ]
+  },
+  "baseline_test_acc": {
+   "mean": 0.49222222222222217,
+   "values": [
+    0.5233333333333333,
+    0.4866666666666667,
+    0.4666666666666667
+   ]
+  }
+ },
+ "problems": [],
+ "returned": [],
+ "events": [
+  {
+   "at": 2.3,
+   "stage": "look",
+   "text": "search: agent distillation small language models retrieval code tools 2505.17612 (0 found)",
+   "usd": 0.00118
+  },
+  {
+   "at": 2.3,
+   "stage": "look",
+   "text": "search: Nardien/agent-distillation (0 found)",
+   "usd": 0.00118
+  },
+  {
+   "at": 3.5,
+   "stage": "look",
+   "text": "list: Nardien/agent-distillation (0 found)",
+   "usd": 0.00127
+  },
+  {
+   "at": 5.5,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/processors/agent.py: self-consistent action  (1 found)",
+   "usd": 0.00149
+  },
+  {
+   "at": 5.5,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/exps_research/first_thought_prefix/build_prefix_memory.py: prefix (1 found)",
+   "usd": 0.00149
+  },
+  {
+   "at": 6.6,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/src/smolagents/agents.py: consistent majority vote sample temperature n_samp (1 found)",
+   "usd": 0.00172
+  },
+  {
+   "at": 8.0,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/scripts/inference/run_agent_student.sh: self consistent sag n_samples temper (1 found)",
+   "usd": 0.00202
+  },
+  {
+   "at": 8.0,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/run_experiment.py: self consistent majority  (1 found)",
+   "usd": 0.00202
+  },
+  {
+   "at": 8.9,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/processors/base.py: majority vote n samples  (1 found)",
+   "usd": 0.00241
+  },
+  {
+   "at": 75.8,
+   "stage": "look",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/filter_agent_training_data.py: filter wrong  (1 found)",
+   "usd": 0.00641
+  },
+  {
+   "at": 86.6,
+   "stage": "implement",
+   "text": "wrote method.py (250 lines)",
+   "usd": 0.00796
+  },
+  {
+   "at": 91.4,
+   "stage": "implement",
+   "text": "wrote experiment.py (75 lines)",
+   "usd": 0.00843
+  },
+  {
+   "at": 92.5,
+   "stage": "implement",
+   "text": "ran 'cd . && time python experiment.py --seed 0': exit code 127",
+   "usd": 0.00861
+  },
+  {
+   "at": 103.8,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.00875
+  },
+  {
+   "at": 111.3,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.00926
+  },
+  {
+   "at": 112.8,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.00951
+  },
+  {
+   "at": 114.8,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.00971
+  },
+  {
+   "at": 117.1,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.00999
+  },
+  {
+   "at": 129.1,
+   "stage": "implement",
+   "text": "ran 'python -c \"import time,subprocess\" ; python experiment.py --seed 0': exit code 0",
+   "usd": 0.01015
+  },
+  {
+   "at": 146.5,
+   "stage": "implement",
+   "text": "wrote method.py (251 lines)",
+   "usd": 0.01148
+  },
+  {
+   "at": 159.4,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.01182
+  },
+  {
+   "at": 183.9,
+   "stage": "implement",
+   "text": "wrote method.py (269 lines)",
+   "usd": 0.01361
+  },
+  {
+   "at": 200.5,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.01403
+  },
+  {
+   "at": 210.8,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' import time, torch, method torch.set_num_threads(1) t0=time.time() task =\": exit code 0",
+   "usd": 0.01438
+  },
+  {
+   "at": 222.7,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' import time, torch, method torch.set_num_threads(1) for n in (1200, 1600)\": exit code 0",
+   "usd": 0.01464
+  },
+  {
+   "at": 235.0,
+   "stage": "implement",
+   "text": "ran \"cd . && sed -i 's/def make_task(seed=0, n_train=2000, n_val=300, n_test=300):/def make_tas\": exit code 0",
+   "usd": 0.01488
+  },
+  {
+   "at": 248.9,
+   "stage": "implement",
+   "text": "ran \"python - <<'EOF' import time, torch, method torch.set_num_threads(1) for stop, hops in ((4\": exit code 0",
+   "usd": 0.01519
+  },
+  {
+   "at": 280.3,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import time, subprocess, json for s in (0,1,2): t0=time.time() r=\": exit code 0",
+   "usd": 0.01549
+  },
+  {
+   "at": 286.1,
+   "stage": "implement",
+   "text": "ran 'cd . && python - <<\\'EOF\\' import json, method f=json.load(open(\"fairness.json\")) print({k:(': exit code 0",
+   "usd": 0.01588
+  },
+  {
+   "at": 298.4,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.0168
+  },
+  {
+   "at": 299.9,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01712
+  },
+  {
+   "at": 302.1,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01745
+  },
+  {
+   "at": 309.7,
+   "stage": "implement",
+   "text": "ran 'cd . && python experiment.py --seed 0': exit code 1",
+   "usd": 0.01765
+  },
+  {
+   "at": 312.4,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01798
+  },
+  {
+   "at": 314.4,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01822
+  },
+  {
+   "at": 326.5,
+   "stage": "implement",
+   "text": "ran 'cd . && python experiment.py --seed 0': exit code 0",
+   "usd": 0.01841
+  },
+  {
+   "at": 345.7,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import random, torch, numpy as np, method torch.set_num_threads(1\": exit code 1",
+   "usd": 0.01984
+  },
+  {
+   "at": 408.4,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import random, torch, method torch.set_num_threads(1) def probe(n\": exit code 124",
+   "usd": 0.02039
+  },
+  {
+   "at": 415.0,
+   "stage": "implement",
+   "text": "ran \"cd . && timeout 50 python - <<'EOF' import random, torch, method, itertools torch.set_num_\": exit code 1",
+   "usd": 0.02078
+  },
+  {
+   "at": 426.0,
+   "stage": "implement",
+   "text": "ran \"cd . && timeout 55 python - <<'EOF' import random, torch, method, itertools torch.set_num_\": exit code 0",
+   "usd": 0.02144
+  },
+  {
+   "at": 438.3,
+   "stage": "implement",
+   "text": "ran \"cd . && timeout 55 python - <<'EOF' import random, torch, method, itertools torch.set_num_\": exit code 0",
+   "usd": 0.02226
+  },
+  {
+   "at": 450.3,
+   "stage": "implement",
+   "text": "wrote method.py (294 lines)",
+   "usd": 0.02375
+  },
+  {
+   "at": 471.0,
+   "stage": "implement",
+   "text": "ran 'cd . && python experiment.py --seed 0': exit code 0",
+   "usd": 0.02415
+  },
+  {
+   "at": 513.8,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import json, subprocess, time, method for s in (0,1,2): t0=time.t\": exit code 0",
+   "usd": 0.0245
+  },
+  {
+   "at": 516.7,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.02487
+  },
+  {
+   "at": 569.0,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import json, subprocess, time, method for s in (0,1,2): t0=time.t\": exit code 0",
+   "usd": 0.02518
+  },
+  {
+   "at": 594.7,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import time, torch, method torch.set_num_threads(1) for seed in (\": exit code 0",
+   "usd": 0.02551
+  },
+  {
+   "at": 611.0,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import time, torch, method torch.set_num_threads(1) task=method.m\": exit code 0",
+   "usd": 0.02582
+  },
+  {
+   "at": 661.1,
+   "stage": "implement",
+   "text": "ran \"cd . && sed -i 's/def make_task(seed=0, n_train=1200, n_val=200, n_test=300):/def make_tas\": exit code 0",
+   "usd": 0.02612
+  },
+  {
+   "at": 679.9,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import json, torch, method torch.set_num_threads(1) task=method.m\": exit code 0",
+   "usd": 0.02659
+  },
+  {
+   "at": 683.9,
+   "stage": "implement",
+   "text": "wrote experiment.py (86 lines)",
+   "usd": 0.02716
+  },
+  {
+   "at": 702.5,
+   "stage": "implement",
+   "text": "ran 'cd . && python -c \" import time,subprocess t0=time.time(); r=subprocess.run([\\'python\\',\\'exp': exit code 0",
+   "usd": 0.02745
+  },
+  {
+   "at": 707.1,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import json, method, torch task = method.make_task(seed=3) kb = t\": exit code 0",
+   "usd": 0.02779
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Experiments: guide
 
-**Status: December 28, 2026.** The agent is finished. 26 test questions of the search are still unused.
+**Status: December 28, 2026.** The agent is finished, and a single agent did at least as well as the team ([Experiment 27](agent.md#experiment-27-new-papers-and-one-agent-against-the-team)). 26 test questions of the search are still unused.
 
 Each experiment has four parts: the question, the procedure, the results and the observations. We started with the search, because every task needs it. Then we built the agent for papers. The numbers follow that order in time, and this page puts the agent first.
 
@@ -18,7 +18,8 @@ Each experiment has four parts: the question, the procedure, the results and the
 | 6 | Built the agent for papers (20) | The bottleneck is writing the code | We compared coding tools and thinking |
 | 7 | Tested tools, thinking, context and a reviewer on 28 tasks (21, 23) | Only thinking gives a good signal | We kept thinking and dropped the reviewer |
 | 8 | Tested live questions, PDFs and 13 situations (22, 24, 25) | The code is right, but the comparisons are not fair | We added the fairness check |
-| 9 | Checked the plan before the code (26) | From 1 to 3 of 4 fair comparisons | The check stays |
+| 9 | Checked the plan before the code (26) | From 1 to 3 of 4 fair comparisons, by our own reading | The check stays |
+| 10 | Tried new papers, a single agent and blind readers (27) | Good experiments: 2 of 8 for the team, 4 of 8 for a single agent | The check does not hold on new papers. We say so in the results |
 
 The pattern is always the same: find the weakest stage, change one thing there, measure, and look for the next weak stage.
 
@@ -31,7 +32,8 @@ The pattern is always the same: find the weakest stage, change one thing there, 
 | Coding tool | Our own simple loop | 12 of 28 tasks. Pi 12, OpenCode 10 | [21](agent.md#experiment-21-which-coding-tool) |
 | Thinking | Only in the plan and the code | 16 of 28 tasks, against 12 without it | [21](agent.md#experiment-21-which-coding-tool) |
 | Plan judge: main idea | Yes | From 2 to 5 of 5 plans about the main idea | [25](agent.md#experiment-25-the-agent-in-different-situations) |
-| Plan judge: fair comparison | Yes | From 1 to 3 of 4 fair comparisons. Hidden tests: from 65 of 70 to 88 of 89 | [26](agent.md#experiment-26-a-fairness-check) |
+| Plan judge: fair comparison | It stays in the code, but it did not hold on new papers | By our reading, from 1 to 3 of 4. With blind readers, 2 of 4, and 0 of 4 new papers | [26](agent.md#experiment-26-a-fairness-check), [27](agent.md#experiment-27-new-papers-and-one-agent-against-the-team) |
+| Several agents | Not justified by our data | Good experiments: 2 of 8, against 4 of 8 for a single agent that costs 29% less | [27](agent.md#experiment-27-new-papers-and-one-agent-against-the-team) |
 | PDF without web version | OCRia-nano, as a backup | It reads 98.6% to 100% of the numbers of the tables. Formulas can break | [24](agent.md#experiment-24-papers-that-are-only-a-pdf) |
 
 **What we tried and left out:**
@@ -57,7 +59,8 @@ From a paper to a checked report. This is the main work of the project: [agent.m
 | 23 | [A context pack and a reviewer](agent.md#experiment-23-a-context-pack-and-a-reviewer) | Do checked facts help the coder? | No: 37 of 56 tasks with and without them. The reviewer found 0 of 8 errors |
 | 24 | [Papers that are only a PDF](agent.md#experiment-24-papers-that-are-only-a-pdf) | Can it read a PDF or a scan? | Text and tables yes, formulas only in part |
 | 25 | [The agent in different situations](agent.md#experiment-25-the-agent-in-different-situations) | Does it work outside of the cases that we used? | Questions: 8 of 9 right. Papers: 4 of 4 finished, 1 of 4 with a fair comparison |
-| 26 | [A fairness check](agent.md#experiment-26-a-fairness-check) | Can the agent design a fair comparison? | From 1 to 3 of 4 fair comparisons, at the limit of our rule |
+| 26 | [A fairness check](agent.md#experiment-26-a-fairness-check) | Can the agent design a fair comparison? | From 1 to 3 of 4 by our own reading. Experiment 27 corrects it |
+| 27 | [New papers, and one agent against the team](agent.md#experiment-27-new-papers-and-one-agent-against-the-team) | Does it hold on new papers? Is a team better than one agent? | No, and not in our data: 2 of 8 good experiments for the team, 4 of 8 for a single agent |
 
 ## 2. How the agent searches
 

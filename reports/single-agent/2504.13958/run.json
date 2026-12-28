@@ -1,0 +1,233 @@
+{
+ "title": "ToolRL: Reward is All Tool Learning Needs",
+ "usd": 0.018424793999999998,
+ "calls": 29,
+ "seconds": 352,
+ "notes": {
+  "answer": "With an identical tiny tool-call policy, data, budget and hyper-parameter grid, the paper's fine-grained correctness reward (tool name + parameter names + parameter values, scaled to [-3,3]) reaches 74% exact tool-call accuracy on 200 held-out queries versus 34.5% for a coarse exact-match reward (chance 0.37%), and the same ordering holds on seeds 1-3 (0.65/0.28, 0.69/0.18, 0.49/0.12).",
+  "main_idea": "For RL (GRPO) training of LLM tool use, the reward must be decomposed: a format reward for structural compliance plus a fine-grained correctness reward that credits tool-name match, parameter-name match and parameter-value match separately (each normalised to [-3,3]) instead of a single binary/coarse answer match, giving dense, stable learning signal.",
+  "experiment": "Synthetic tool-calling task (hidden random mapping from query 'intent+4 attributes' to a tool call: 1 of 5 tool names, 2 of 3 parameter names, 2 values in {0..4}); 300 train / 100 validation / 200 test distinct queries (648 possible). A tiny PyTorch policy emits the call autoregressively (tool head, two param-name heads, two value heads); both sides are trained with GRPO-style group-normalised advantages, no KL, same seeds. Method uses the paper's fine-grained correctness reward, baseline the coarse exact-match reward; each side picks lr (0.003/0.01) x temperature (0.7/1.2) on validation only, then is scored once on test by exact-match accuracy of the whole tool call.",
+  "compare": [
+   "method_test_acc",
+   "baseline_test_acc"
+  ],
+  "higher_is_better": true,
+  "learned": [
+   "Fine-grained reward gives a much denser learning signal: groups of rollouts almost always contain partial credit, so group-normalised advantages are non-zero; the coarse binary reward makes most groups flat (all-fail) and therefore silent.",
+   "Under the same 300-step budget the fine reward reaches 0.74 test exact-match vs 0.345 for the coarse reward, with the coarse side visibly more sensitive to the learning rate (one candidate collapsed to 0.05 validation accuracy).",
+   "Reward implementation details matter: the paper's S_max = 1 + |G| + sum|keys| is needed for the reward to hit exactly +3 at a perfect match (a wrong constant mis-scaled every partial-credit level)."
+  ],
+  "implemented": [
+   "method.py: task spec and query encoding, format_reward, correctness_reward (match_score, fine and coarse variants, [-3,3]), total_reward, ToolPolicy with sequential tool/param/value heads, rollout with temperature sampling and greedy decoding, GRPO-style train_policy (group mean/std normalisation, no KL), predict_calls, accuracy.",
+   "experiment.py: builds disjoint train/val/test query splits, runs 4 candidates per side with validation-only selection, evaluates test once, writes results.json and fairness.json (per-example input texts and real tried-setting lists)."
+  ],
+  "doubts": [
+   "The task is a one-step synthetic mapping, not multi-turn tool use with real tool schemas or free-form language; the paper's format reward is effectively constant here (the decoder always emits a well-formed call), so the experiment isolates only the correctness-reward granularity (Table 7 style), not format handling or multi-turn trajectories.",
+   "The policy is trained from scratch with a single inner epoch (no PPO clipping, no KL, no pretrained LLM priors), so numbers are not comparable to the paper's BFCL/API-Bank results; only the direction of the reward-granularity effect is tested.",
+   "Part of the gap reflects that a sparse binary reward is very hard for a from-scratch tiny policy under a short budget; the coarse baseline might close some distance with much more compute or with a warm start, which this experiment does not test.",
+   "Single-task, single-synthetic generator with one random hidden mapping per seed; the result should not be read as a claim about other reward-shaping choices (length reward, dynamic scaling, reward scale ablations) that the paper also studies."
+  ]
+ },
+ "numbers": {
+  "method_test_acc": {
+   "mean": 0.6916666666666668,
+   "values": [
+    0.74,
+    0.65,
+    0.685
+   ]
+  },
+  "baseline_test_acc": {
+   "mean": 0.2683333333333333,
+   "values": [
+    0.345,
+    0.28,
+    0.18
+   ]
+  }
+ },
+ "problems": [],
+ "returned": [],
+ "events": [
+  {
+   "at": 2.8,
+   "stage": "look",
+   "text": "search: ToolRL reward is all tool learning needs (0 found)",
+   "usd": 0.00107
+  },
+  {
+   "at": 3.5,
+   "stage": "look",
+   "text": "search: qiancheng0/ToolRL (0 found)",
+   "usd": 0.00107
+  },
+  {
+   "at": 5.1,
+   "stage": "look",
+   "text": "list: qiancheng0/ToolRL (0 found)",
+   "usd": 0.00114
+  },
+  {
+   "at": 6.6,
+   "stage": "look",
+   "text": "open: github:qiancheng0/ToolRL/verl/utils/reward_score/rlla.py: def compute_score reward format correctness (1 found)",
+   "usd": 0.00143
+  },
+  {
+   "at": 7.0,
+   "stage": "look",
+   "text": "open: github:qiancheng0/ToolRL/examples/grpo_trainer/run_grpo.sh: reward (1 found)",
+   "usd": 0.00143
+  },
+  {
+   "at": 66.0,
+   "stage": "look",
+   "text": "open: github:qiancheng0/ToolRL/verl/trainer/ppo/ray_trainer.py: reward_fn compute_score score (1 found)",
+   "usd": 0.00638
+  },
+  {
+   "at": 66.4,
+   "stage": "look",
+   "text": "open: github:qiancheng0/ToolRL/dataset/rlla_4k_raw/rlla.py: tool_call answer prompt (1 found)",
+   "usd": 0.00638
+  },
+  {
+   "at": 78.6,
+   "stage": "implement",
+   "text": "wrote method.py (208 lines)",
+   "usd": 0.00973
+  },
+  {
+   "at": 84.3,
+   "stage": "implement",
+   "text": "wrote experiment.py (101 lines)",
+   "usd": 0.0104
+  },
+  {
+   "at": 85.3,
+   "stage": "implement",
+   "text": "ran 'cd . && time python experiment.py --seed 0': exit code 127",
+   "usd": 0.0106
+  },
+  {
+   "at": 93.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess,sys t=time.time() r=subprocess.run([sys.executable,\\'exp': exit code 0",
+   "usd": 0.01074
+  },
+  {
+   "at": 105.8,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import time, numpy as np, method as M spec = M.task_spec(1234) im\": exit code 0",
+   "usd": 0.01122
+  },
+  {
+   "at": 121.2,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import importlib, itertools, time, numpy as np import method as M\": exit code 1",
+   "usd": 0.01223
+  },
+  {
+   "at": 124.3,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01266
+  },
+  {
+   "at": 131.8,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import itertools, time, numpy as np import method as M def trial(\": exit code 0",
+   "usd": 0.01295
+  },
+  {
+   "at": 134.9,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01371
+  },
+  {
+   "at": 142.7,
+   "stage": "implement",
+   "text": "ran 'cd . && python -c \" import time,subprocess,sys t=time.time() r=subprocess.run([sys.executa': exit code 0",
+   "usd": 0.01389
+  },
+  {
+   "at": 163.9,
+   "stage": "implement",
+   "text": "ran 'cd . && python -c \" import time,subprocess,sys,json for s in (1,2,3): t=time.time(); subpr': exit code 0",
+   "usd": 0.0141
+  },
+  {
+   "at": 175.5,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import itertools, time, numpy as np import method as M spec = M.t\": exit code 0",
+   "usd": 0.01441
+  },
+  {
+   "at": 177.5,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01465
+  },
+  {
+   "at": 204.3,
+   "stage": "implement",
+   "text": "ran 'cd . && python -c \" import time,subprocess,sys,json for s in (0,1,2): t=time.time(); subpr': exit code 0",
+   "usd": 0.01484
+  },
+  {
+   "at": 238.1,
+   "stage": "implement",
+   "text": "ran \"cd . && sed -i 's/STEPS, BATCH, GROUP = 400, 16, 12/STEPS, BATCH, GROUP = 300, 16, 12/' ex\": exit code 0",
+   "usd": 0.01513
+  },
+  {
+   "at": 244.5,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import method as M spec = M.task_spec(1234) q = (1, 0, 2, 1, 2) g\": exit code 0",
+   "usd": 0.0156
+  },
+  {
+   "at": 246.7,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.01593
+  },
+  {
+   "at": 250.2,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import method as M spec = M.task_spec(1234) q = (1, 0, 2, 1, 2) g\": exit code 0",
+   "usd": 0.0162
+  },
+  {
+   "at": 252.4,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01644
+  },
+  {
+   "at": 278.9,
+   "stage": "implement",
+   "text": "ran 'cd . && python -c \" import time,subprocess,sys,json for s in (0,1,2,3): t=time.time(); sub': exit code 0",
+   "usd": 0.01664
+  },
+  {
+   "at": 305.8,
+   "stage": "implement",
+   "text": "ran 'cd . && python experiment.py --seed 0 && cat results.json && python -c \" import json; f=js': exit code 0",
+   "usd": 0.01686
+  },
+  {
+   "at": 314.4,
+   "stage": "implement",
+   "text": "ran \"cd . && python - <<'EOF' import itertools, numpy as np, method as M spec = M.task_spec(123\": exit code 0",
+   "usd": 0.01736
+  },
+  {
+   "at": 325.4,
+   "stage": "implement",
+   "text": "ran 'cd . && python -c \" import time,subprocess,sys t=time.time(); subprocess.run([sys.executab': exit code 0",
+   "usd": 0.01794
+  }
+ ]
+}

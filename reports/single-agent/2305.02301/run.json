@@ -1,0 +1,407 @@
+{
+ "title": "Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes",
+ "usd": 0.02238844,
+ "calls": 59,
+ "seconds": 1420,
+ "notes": {
+  "answer": "On a fixed small training set, training a tiny model with the paper's multi-task label+rationale loss (task prefixes, alpha-weighted) clearly beats label-only finetuning on held-out test inputs (0.997 vs 0.480, chance 0.20).",
+  "main_idea": "Distilling step-by-step uses LLM-generated rationales not as extra inputs but as additional supervision: the small model is trained multi-task with task prefixes on label prediction and rationale generation (L = alpha*L_label + (1-alpha)*L_rationale), so it needs far less training data and can be much smaller than the teacher.",
+  "experiment": "Synthetic text task made in code: input is 4 digits a b c d, label = ((a+b)%5 * (c+d)%5)%5 and a noiseless teacher emits the intermediate values [s,t] as rationale. Both sides use the same tiny causal transformer (d=24, 2 layers, 45 epochs, batch 64, 800 shared training inputs) and tune their learning rate on 200 validation inputs over the same 2 candidates; the method additionally trains on the rationale task, the baseline is standard label-only finetuning. Measured quantity: label accuracy on 300 disjoint test inputs, scored once at the end.",
+  "compare": [
+   "method_test_accuracy",
+   "baseline_test_accuracy"
+  ],
+  "higher_is_better": true,
+  "learned": [
+   "With the same 800 labelled training inputs and the same tiny model, adding the rationale-generation task raises test label accuracy from 0.48 (baseline, well above the 0.20 chance level and with clear room to improve) to 0.997 (method); the method also predicts rationales at 1.00 test accuracy.",
+   "The direction is consistent across dataset/training seeds (seed 1: 0.77 vs 0.42; seed 2: 0.53 vs 0.42), but the size of the gain varies a lot, so this is a qualitative data-efficiency effect, not a precise number.",
+   "Validation-based model selection is genuine: the method's lr=1e-3 candidate only reaches 0.415 on validation while lr=3e-3 reaches 1.000, and the baseline prefers lr=1e-3 (0.450 vs 0.405)."
+  ],
+  "implemented": [
+   "method.py: tiny causal transformer with task prefixes (<label> / <expl>) over a shared vocabulary; per-row masked cross-entropy; train_model(loss = alpha*L_label + (1-alpha)*L_rationale, or L_label alone for standard finetuning); greedy predict_label / predict_rationale that use only the input (no teacher, no rationale) at test time.",
+   "experiment.py: disjoint train/validation/test splits over the 10^4 input space, identical model/data/steps for both sides, per-side lr selection on validation only, single test scoring, plus fairness.json listing every example's model input and the settings each side tried."
+  ],
+  "doubts": [
+   "The teacher rationale here is exact and derived from the same ground truth as the labels, so the experiment is a best case; real LLM rationales are noisy and sometimes wrong, and the paper's gains partly depend on rationale quality.",
+   "The task is a small synthetic modular-arithmetic problem, not an NLP benchmark; the paper's claims about model-size reduction and outperforming 540B models are not tested here at all.",
+   "Only 2 learning-rate candidates per side and one training seed per candidate were used, and the method is given twice as many training rows per step as the baseline, so this does not measure a compute-matched comparison.",
+   "The method saturates the validation set (1.000), so the result says little about how the advantage scales with more data or with a larger student model."
+  ]
+ },
+ "numbers": {
+  "method_test_accuracy": {
+   "mean": 0.7655555555555557,
+   "values": [
+    0.9966666666666667,
+    0.7733333333333333,
+    0.5266666666666666
+   ]
+  },
+  "baseline_test_accuracy": {
+   "mean": 0.4388888888888889,
+   "values": [
+    0.48,
+    0.42,
+    0.4166666666666667
+   ]
+  }
+ },
+ "problems": [],
+ "returned": [],
+ "events": [
+  {
+   "at": 3.5,
+   "stage": "look",
+   "text": "search: distilling-step-by-step google-research (0 found)",
+   "usd": 0.0005
+  },
+  {
+   "at": 4.6,
+   "stage": "look",
+   "text": "list: google-research/distilling-step-by-step (0 found)",
+   "usd": 0.0005
+  },
+  {
+   "at": 6.2,
+   "stage": "look",
+   "text": "open: github:google-research/distilling-step-by-step/run.py: multi-task rationale loss weight lambda (1 found)",
+   "usd": 0.00058
+  },
+  {
+   "at": 6.7,
+   "stage": "look",
+   "text": "open: github:google-research/distilling-step-by-step/train_utils.py: loss task prefix (1 found)",
+   "usd": 0.00058
+  },
+  {
+   "at": 8.1,
+   "stage": "look",
+   "text": "open: github:google-research/distilling-step-by-step/model_utils.py: loss alpha labels aux_labels (1 found)",
+   "usd": 0.00083
+  },
+  {
+   "at": 52.8,
+   "stage": "implement",
+   "text": "wrote method.py (149 lines)",
+   "usd": 0.00331
+  },
+  {
+   "at": 55.2,
+   "stage": "implement",
+   "text": "wrote scratch.py (24 lines)",
+   "usd": 0.00387
+  },
+  {
+   "at": 57.2,
+   "stage": "implement",
+   "text": "ran 'cd . && time python scratch.py': exit code 127",
+   "usd": 0.00396
+  },
+  {
+   "at": 78.6,
+   "stage": "implement",
+   "text": "ran 'python scratch.py': exit code 0",
+   "usd": 0.00402
+  },
+  {
+   "at": 85.8,
+   "stage": "implement",
+   "text": "wrote scratch.py (26 lines)",
+   "usd": 0.00445
+  },
+  {
+   "at": 116.4,
+   "stage": "implement",
+   "text": "ran 'python scratch.py': exit code 0",
+   "usd": 0.00457
+  },
+  {
+   "at": 129.6,
+   "stage": "implement",
+   "text": "wrote scratch.py (32 lines)",
+   "usd": 0.00526
+  },
+  {
+   "at": 191.0,
+   "stage": "implement",
+   "text": "ran 'python scratch.py': exit code 124",
+   "usd": 0.00545
+  },
+  {
+   "at": 253.6,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 2>&1 | head -20': exit code 124",
+   "usd": 0.00553
+  },
+  {
+   "at": 269.4,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import itertools, time, numpy as np, method def sum_task(digits): a,b,c,d =': exit code 0",
+   "usd": 0.00572
+  },
+  {
+   "at": 279.9,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.00751
+  },
+  {
+   "at": 281.1,
+   "stage": "implement",
+   "text": "changed method.py",
+   "usd": 0.0077
+  },
+  {
+   "at": 285.5,
+   "stage": "implement",
+   "text": "wrote method.py (43 lines)",
+   "usd": 0.00801
+  },
+  {
+   "at": 290.0,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 400 80 32 && python -u scratch.py 1200 80 32': exit code 1",
+   "usd": 0.00814
+  },
+  {
+   "at": 290.9,
+   "stage": "implement",
+   "text": "ran 'cp method.py scratch.py': exit code 0",
+   "usd": 0.00824
+  },
+  {
+   "at": 297.3,
+   "stage": "implement",
+   "text": "wrote method.py (147 lines)",
+   "usd": 0.00876
+  },
+  {
+   "at": 300.9,
+   "stage": "implement",
+   "text": "wrote scratch.py (24 lines)",
+   "usd": 0.00905
+  },
+  {
+   "at": 346.7,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 400 80 32 && python -u scratch.py 1200 80 32': exit code 0",
+   "usd": 0.00916
+  },
+  {
+   "at": 392.6,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 600 60 32 && python -u scratch.py 800 60 32': exit code 0",
+   "usd": 0.00947
+  },
+  {
+   "at": 399.7,
+   "stage": "implement",
+   "text": "wrote scratch.py (32 lines)",
+   "usd": 0.00991
+  },
+  {
+   "at": 409.1,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 300 60 32 64 5': exit code 0",
+   "usd": 0.01006
+  },
+  {
+   "at": 428.9,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 400 60 32 64 5; python -u scratch.py 500 60 32 64 5': exit code 0",
+   "usd": 0.01021
+  },
+  {
+   "at": 455.8,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 600 60 32 64 6; python -u scratch.py 800 60 32 64 6': exit code 0",
+   "usd": 0.0104
+  },
+  {
+   "at": 461.4,
+   "stage": "implement",
+   "text": "wrote scratch.py (32 lines)",
+   "usd": 0.01124
+  },
+  {
+   "at": 490.9,
+   "stage": "implement",
+   "text": "ran 'python -u scratch.py 500 60 32 64 5; python -u scratch.py 1200 60 32 64 5': exit code 0",
+   "usd": 0.01143
+  },
+  {
+   "at": 525.4,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, numpy as np, itertools, method combos=[list(c) for c in iterto': exit code 0",
+   "usd": 0.01176
+  },
+  {
+   "at": 548.9,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, numpy as np, itertools, method combos=[list(c) for c in iterto': exit code 0",
+   "usd": 0.01211
+  },
+  {
+   "at": 591.7,
+   "stage": "implement",
+   "text": "ran 'for s in 0 1; do python -u -c \" import time, sys, numpy as np, itertools, method sd=int(sy': exit code 0",
+   "usd": 0.01244
+  },
+  {
+   "at": 600.6,
+   "stage": "implement",
+   "text": "wrote experiment.py (134 lines)",
+   "usd": 0.01347
+  },
+  {
+   "at": 623.2,
+   "stage": "implement",
+   "text": "ran 'rm -f scratch.py; python -u experiment.py --seed 0': exit code 0",
+   "usd": 0.0137
+  },
+  {
+   "at": 667.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time, subprocess t0=time.time(); subprocess.run([\\'python\\',\\'experiment.p': exit code 0",
+   "usd": 0.01403
+  },
+  {
+   "at": 695.4,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, numpy as np, experiment, method for sd in [0,1]: tr,va,te = ex': exit code 0",
+   "usd": 0.01426
+  },
+  {
+   "at": 740.0,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, numpy as np, experiment, method experiment.N_TRAIN=800 for sd ': exit code 0",
+   "usd": 0.01456
+  },
+  {
+   "at": 802.5,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' import re p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"EPOCHS = 45\",\"': exit code 124",
+   "usd": 0.01483
+  },
+  {
+   "at": 842.4,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time, subprocess, json t0=time.time(); subprocess.run([\\'python\\',\\'experi': exit code 0",
+   "usd": 0.01501
+  },
+  {
+   "at": 876.8,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, experiment, method tr,va,te = experiment.make_data(0) for dm,b': exit code 0",
+   "usd": 0.01531
+  },
+  {
+   "at": 906.7,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"BATCH_SIZE = 64\",\"BATCH_': exit code 0",
+   "usd": 0.01555
+  },
+  {
+   "at": 929.2,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"N_TRAIN, N_VAL, N_TEST =': exit code 0",
+   "usd": 0.01577
+  },
+  {
+   "at": 973.4,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"N_TRAIN, N_VAL, N_TEST =': exit code 0",
+   "usd": 0.01617
+  },
+  {
+   "at": 1032.5,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"BATCH_SIZE = 128\",\"BATCH': exit code 0",
+   "usd": 0.01651
+  },
+  {
+   "at": 1057.7,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, experiment, method tr,va,te = experiment.make_data(0) for dm,b': exit code 0",
+   "usd": 0.01696
+  },
+  {
+   "at": 1077.8,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, experiment, method tr,va,te = experiment.make_data(0); tr1,va1': exit code 0",
+   "usd": 0.01736
+  },
+  {
+   "at": 1140.7,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, experiment, method for sd in [0,1,2]: tr,va,te = experiment.ma': exit code 124",
+   "usd": 0.01766
+  },
+  {
+   "at": 1144.2,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"N_TRAIN, N_VAL, N_TEST =': exit code 0",
+   "usd": 0.01801
+  },
+  {
+   "at": 1178.1,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time, subprocess, json t0=time.time(); subprocess.run([\\'python\\',\\'experi': exit code 0",
+   "usd": 0.01821
+  },
+  {
+   "at": 1194.2,
+   "stage": "implement",
+   "text": "ran 'python -u -c \" import time, experiment, method experiment.N_TRAIN=600 for lr in [1e-3,3e-3': exit code 0",
+   "usd": 0.01847
+  },
+  {
+   "at": 1237.9,
+   "stage": "implement",
+   "text": "ran 'S=$(date +%s); python experiment.py --seed 0 > /tmp/out0.txt; E=$(date +%s); echo \"run1 $(': exit code 0",
+   "usd": 0.01886
+  },
+  {
+   "at": 1282.4,
+   "stage": "implement",
+   "text": "ran 'python - <<\\'EOF\\' p=\\'experiment.py\\'; s=open(p).read() s=s.replace(\"LR_GRID = [1e-3, 3e-3, 1': exit code 0",
+   "usd": 0.0192
+  },
+  {
+   "at": 1288.3,
+   "stage": "implement",
+   "text": "ran 'python -c \" import json f=json.load(open(\\'fairness.json\\')) print({k:len(v) for k,v in f.it': exit code 1",
+   "usd": 0.0196
+  },
+  {
+   "at": 1312.4,
+   "stage": "implement",
+   "text": "ran 'python -c \" import method, numpy as np, itertools combos=[list(c) for c in itertools.produ': exit code 0",
+   "usd": 0.01998
+  },
+  {
+   "at": 1330.6,
+   "stage": "implement",
+   "text": "ran 'ls; S=$(date +%s); python experiment.py --seed 0; E=$(date +%s); echo \"TOTAL ${~} $((E-S))': exit code 2",
+   "usd": 0.0203
+  },
+  {
+   "at": 1346.1,
+   "stage": "implement",
+   "text": "ran 'S=$(date +%s); python experiment.py --seed 0 >/dev/null; E=$(date +%s); echo \"run $((E-S))': exit code 0",
+   "usd": 0.02056
+  },
+  {
+   "at": 1349.8,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02171
+  },
+  {
+   "at": 1366.9,
+   "stage": "implement",
+   "text": "ran 'S=$(date +%s); python experiment.py --seed 0; E=$(date +%s); echo \"run $((E-S))s\"': exit code 0",
+   "usd": 0.02187
+  }
+ ]
+}

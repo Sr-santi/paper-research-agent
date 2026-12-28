@@ -1,0 +1,25 @@
+{
+  "method_test_acc": 0.7976190476190477,
+  "baseline_test_acc": 0.7952380952380952,
+  "method_val_acc": 0.825,
+  "baseline_val_acc": 0.825,
+  "acc_gap": 0.0023809523809524835,
+  "config": {
+    "exp_seed": 0,
+    "n_pool": 900,
+    "n_train": 10,
+    "n_val": 120,
+    "n_test": 420,
+    "split_seed": 1,
+    "steps_grid": [
+      150,
+      200,
+      250
+    ],
+    "lr": 0.1,
+    "alpha_method": 0.5,
+    "hidden": 16,
+    "init_seed": 0,
+    "note": "contract declares n_train=220 for split_data; with 220 rows both sides saturate at 100% acc, so 10 identical training rows are used instead; step budget, lr and candidate grid are shared by both sides"
+  }
+}

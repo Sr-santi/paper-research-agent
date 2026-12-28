@@ -4,7 +4,7 @@
 
 **Outcome-reward RL over interleaved search and answer was trainable with retrieved tokens masked, but in our tiny synthetic test it did not beat the equal-budget fixed-RAG baseline by more than seed noise, so the paper's advantage is not reproduced here and the comparison is inconclusive.**
 
-> **Note by the authors of this repository, after reading the report.** Most of the doubts below are about the records and about one help for the method: both sides first learn the word "search", and only the method can use it. The training, the choice of settings and the test examples are fair, and the method did not win.
+> **Note by the authors of this repository, after reading the report.** We first called this comparison fair, and two blind readers did not. Nothing in the question says if it needs one or two searches, so both sides stay near 50% by design. The result says nothing about the paper. [Experiment 27](../../experiments/agent.md#experiment-27-new-papers-and-one-agent-against-the-team).
 
 ## Key points of the paper
 

@@ -1,0 +1,725 @@
+{
+ "setup": {
+  "task": "paper",
+  "input": "2306.08543",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "context": "summary",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.25
+ },
+ "usd": 0.029758831999999995,
+ "calls": 48,
+ "stages": {
+  "read": {
+   "usd": 0.00355319,
+   "seconds": 39.45311212539673
+  },
+  "look at the code": {
+   "usd": 0.0009568800000000007,
+   "seconds": 29.846389055252075
+  },
+  "plan": {
+   "usd": 0.012732421999999997,
+   "seconds": 200.41458916664124
+  },
+  "write hidden tests": {
+   "usd": 0.001243649999999999,
+   "seconds": 15.78938102722168
+  },
+  "implement": {
+   "usd": 0.009426239999999995,
+   "seconds": 86.74713802337646
+  },
+  "check": {
+   "usd": 0.0010358760000000015,
+   "seconds": 21.95535182952881
+  },
+  "report": {
+   "usd": 0.0008105740000000014,
+   "seconds": 7.452702045440674
+  }
+ },
+ "events": [
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "MiniLLM: On-Policy Distillation of Large Language Models: 8,852 words",
+   "usd": 0.0
+  },
+  {
+   "at": 39.5,
+   "stage": "read",
+   "text": "4 claims dropped: their quote is not in the paper",
+   "usd": 0.00355
+  },
+  {
+   "at": 39.5,
+   "stage": "read",
+   "text": "finished in 39 s",
+   "usd": 0.00355
+  },
+  {
+   "at": 39.5,
+   "stage": "look at the code",
+   "text": "started",
+   "usd": 0.00355
+  },
+  {
+   "at": 41.2,
+   "stage": "look at the code",
+   "text": "search: MiniLLM on-policy distillation of large language models (0 found)",
+   "usd": 0.00362
+  },
+  {
+   "at": 42.1,
+   "stage": "look at the code",
+   "text": "search: 2306.08543 (0 found)",
+   "usd": 0.00362
+  },
+  {
+   "at": 44.4,
+   "stage": "look at the code",
+   "text": "search: MiniLLM microsoft LMOps distillation (0 found)",
+   "usd": 0.00368
+  },
+  {
+   "at": 45.0,
+   "stage": "look at the code",
+   "text": "search: MiniLLM KD distillation reversed KL policy gradient (0 found)",
+   "usd": 0.00368
+  },
+  {
+   "at": 48.0,
+   "stage": "look at the code",
+   "text": "search: MiniLLM (0 found)",
+   "usd": 0.00371
+  },
+  {
+   "at": 48.6,
+   "stage": "look at the code",
+   "text": "search: knowledge distillation LLM github (0 found)",
+   "usd": 0.00371
+  },
+  {
+   "at": 51.2,
+   "stage": "look at the code",
+   "text": "search: Gu MiniLLM on-policy distillation (0 found)",
+   "usd": 0.00377
+  },
+  {
+   "at": 51.7,
+   "stage": "look at the code",
+   "text": "search: yuanzhi li distillm (0 found)",
+   "usd": 0.00377
+  },
+  {
+   "at": 53.1,
+   "stage": "look at the code",
+   "text": "list: microsoft/LMOps (0 found)",
+   "usd": 0.00381
+  },
+  {
+   "at": 53.7,
+   "stage": "look at the code",
+   "text": "search: LMOps (0 found)",
+   "usd": 0.00381
+  },
+  {
+   "at": 55.3,
+   "stage": "look at the code",
+   "text": "search: MiniLLM-1.3B (0 found)",
+   "usd": 0.00413
+  },
+  {
+   "at": 61.4,
+   "stage": "look at the code",
+   "text": "list: kuleshov/minillm (0 found)",
+   "usd": 0.0043
+  },
+  {
+   "at": 62.6,
+   "stage": "look at the code",
+   "text": "list: Tongjilibo/build_MiniLLM_from_scratch (0 found)",
+   "usd": 0.0043
+  },
+  {
+   "at": 69.4,
+   "stage": "look at the code",
+   "text": "no repository, 0 files opened",
+   "usd": 0.00451
+  },
+  {
+   "at": 69.4,
+   "stage": "look at the code",
+   "text": "finished in 30 s",
+   "usd": 0.00451
+  },
+  {
+   "at": 69.4,
+   "stage": "plan",
+   "text": "started",
+   "usd": 0.00451
+  },
+  {
+   "at": 161.4,
+   "stage": "plan",
+   "text": "plan: Implement a tiny synthetic reverse-KL distillation experiment that tests whether length normalization of the reverse-KL policy-gradient long-term return improves student sample quality compared with the same reverse-KL distillation without length normalization.",
+   "usd": 0.00834
+  },
+  {
+   "at": 162.8,
+   "stage": "plan",
+   "text": "sent back: the plan leaves out the main idea",
+   "usd": 0.00847
+  },
+  {
+   "at": 233.6,
+   "stage": "plan",
+   "text": "plan: Implement tiny synthetic-on-policy reverse-KL distillation (single-step plus long-term gradient decomposition with teacher-mixed sampling) and compare it, under identical budgets and validation selection, to sequence-level KD, measuring test expected teacher log-likelihood E_q[log p(y|x)].",
+   "usd": 0.01424
+  },
+  {
+   "at": 237.2,
+   "stage": "plan",
+   "text": "the comparison of the plan is fair",
+   "usd": 0.0146
+  },
+  {
+   "at": 242.1,
+   "stage": "plan",
+   "text": "27 unclear points in the contract, sent back",
+   "usd": 0.01494
+  },
+  {
+   "at": 269.8,
+   "stage": "plan",
+   "text": "finished in 200 s",
+   "usd": 0.01724
+  },
+  {
+   "at": 269.8,
+   "stage": "write hidden tests",
+   "text": "started",
+   "usd": 0.01724
+  },
+  {
+   "at": 285.6,
+   "stage": "write hidden tests",
+   "text": "finished in 16 s",
+   "usd": 0.01849
+  },
+  {
+   "at": 285.9,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.01849
+  },
+  {
+   "at": 320.7,
+   "stage": "implement",
+   "text": "wrote method.py (187 lines)",
+   "usd": 0.02234
+  },
+  {
+   "at": 320.7,
+   "stage": "implement",
+   "text": "wrote experiment.py (159 lines)",
+   "usd": 0.02234
+  },
+  {
+   "at": 322.3,
+   "stage": "implement",
+   "text": "ran 'time python experiment.py --seed 0': exit code 127",
+   "usd": 0.02298
+  },
+  {
+   "at": 324.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess t=time.time(); r=subprocess.run([\\'python\\',\\'experiment.p': exit code 0",
+   "usd": 0.02304
+  },
+  {
+   "at": 329.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, method as M, experiment as E # init_params example p=M.ini': exit code 0",
+   "usd": 0.02404
+  },
+  {
+   "at": 332.7,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, json, method as M p=M.init_params(2,4,2,0.0,[0,0,0,0],0); ': exit code 0",
+   "usd": 0.02431
+  },
+  {
+   "at": 338.4,
+   "stage": "implement",
+   "text": "finished in 53 s",
+   "usd": 0.02543
+  },
+  {
+   "at": 348.2,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.02543
+  },
+  {
+   "at": 362.4,
+   "stage": "check",
+   "text": "finished in 14 s",
+   "usd": 0.02621
+  },
+  {
+   "at": 362.4,
+   "stage": "check",
+   "text": "15 of 16 hidden tests passed, 1 tests judged wrong, experiment ran, 3 problems in the comparison",
+   "usd": 0.02621
+  },
+  {
+   "at": 362.4,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.02621
+  },
+  {
+   "at": 366.4,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0266
+  },
+  {
+   "at": 366.4,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0266
+  },
+  {
+   "at": 369.3,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0269
+  },
+  {
+   "at": 369.3,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0269
+  },
+  {
+   "at": 371.9,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02713
+  },
+  {
+   "at": 373.6,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02735
+  },
+  {
+   "at": 376.8,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess,json t=time.time(); r=subprocess.run([\\'python\\',\\'experim': exit code 0",
+   "usd": 0.02754
+  },
+  {
+   "at": 381.2,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02792
+  },
+  {
+   "at": 382.8,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02805
+  },
+  {
+   "at": 385.6,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess,json t=time.time(); r=subprocess.run([\\'python\\',\\'experim': exit code 0",
+   "usd": 0.02816
+  },
+  {
+   "at": 389.8,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 | tail -6 && python experiment.py --seed 1 | head -3 && grep': exit code 0",
+   "usd": 0.0283
+  },
+  {
+   "at": 393.6,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 >/dev/null && python -c \" import json,numpy as np,method as ': exit code 0",
+   "usd": 0.02849
+  },
+  {
+   "at": 396.6,
+   "stage": "implement",
+   "text": "finished in 34 s",
+   "usd": 0.02869
+  },
+  {
+   "at": 397.1,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.02869
+  },
+  {
+   "at": 404.8,
+   "stage": "check",
+   "text": "finished in 8 s",
+   "usd": 0.02895
+  },
+  {
+   "at": 404.8,
+   "stage": "check",
+   "text": "15 of 16 hidden tests passed, 1 tests judged wrong, experiment ran, 0 problems in the comparison",
+   "usd": 0.02895
+  },
+  {
+   "at": 404.9,
+   "stage": "check",
+   "text": "version 2 of 2 is the one with the fewest failures",
+   "usd": 0.02895
+  },
+  {
+   "at": 404.9,
+   "stage": "report",
+   "text": "started",
+   "usd": 0.02895
+  },
+  {
+   "at": 412.3,
+   "stage": "report",
+   "text": "finished in 7 s",
+   "usd": 0.02976
+  }
+ ],
+ "paper": {
+  "answer": "MiniLLM proposes white-box knowledge distillation of large language models by minimizing reverse KL divergence between student and teacher, optimized with an on-policy policy-gradient algorithm augmented by single-step decomposition, teacher-mixed sampling, and length normalization.",
+  "problem": "Standard KD of LLMs minimizes forward KLD, which forces a low-capacity student to cover all modes of the teacher's generative distribution, overestimating low-probability void regions and causing low-quality generation; effective white-box distillation of open-source LLMs into small models is under-explored.",
+  "method": [
+   "Formulate distillation on conditional text generation y given prompt x as minimizing reverse KLD: L(theta) = KL[q_theta || p] = -E_{x~p_x, y~q_theta} log(p(y|x)/q_theta(y|x)).",
+   "Derive the gradient with the policy gradient theorem: grad L(theta) = -E_{x, y~q_theta} sum_t (R_t - 1) grad log q_theta(y_t|y_<t, x), where R_t = sum_{t'=t}^{T} log(p(y_{t'}|y_<t', x)/q_theta(y_{t'}|y_<t', x)).",
+   "Single-step decomposition: split the gradient into (grad L)_Single = -E sum_t grad E_{y_t~q_theta(t)}[r_t] with r_t = log(p/q_theta), computed by summing over the vocabulary instead of Monte-Carlo, plus (grad L)_Long = -E sum_t R_{t+1} grad log q_theta(y_t|y_<t, x).",
+   "Teacher-mixed sampling: sample rollouts from p_tilde(y_t|y_<t, x) = alpha*p(y_t|y_<t, x) + (1-alpha)*q_theta(y_t|y_<t, x), with alpha=0.2, to suppress degenerate high-reward student samples and mitigate reward hacking.",
+   "Apply importance weighting to keep the estimators unbiased, using the per-step approximation w_t = q_theta(y_t|y_<t, x)/p_tilde(y_t|y_<t, x) to avoid the variance of the full product.",
+   "Length normalization: replace R_{t+1} with R_norm_{t+1} = (1/(T-t-1)) sum_{t'=t+1}^{T} log(p(y_{t'}|y_<t', x)/q_theta(y_{t'}|y_<t', x)) to remove the bias toward short responses.",
+   "Final gradient: grad L(theta) = -E_{x, y~p_tilde} sum_t w_t [ grad sum_{y' in V} q_theta(y'|y_<t, x) log(p(y'|y_<t, x)/q_theta(y'|y_<t, x)) + R_norm_{t+1} (grad q_theta(y_t|y_<t, x)/q_theta(y_t|y_<t, x)) ], with a PPO-style ratio clipping at epsilon=0.2 on the long-term term.",
+   "Add a pre-training language modeling loss L_PT = -E_{d~D_PT} log q_theta(d) to preserve canonical NLP abilities; update theta <- theta - eta * [(grad L)_Single + (grad L)_Long^Norm + grad L_PT].",
+   "Training procedure: Phase 1, SFT the student on instruction-response data for 3 epochs and select the checkpoint with lowest validation loss; Phase 2, run on-policy training for 5000 steps with lr 5e-6, mini-batch 64, 4 inner epochs over 256 collected sentences, temperature 1, max length 512, and select the final checkpoint by validation Rouge-L."
+  ],
+  "recipes": [
+   {
+    "result": "GPT-2 760M student from GPT-2 1.5B teacher: GPT-4 feedback 54.7 on DollyEval, 44.6 on SelfInst, 45.7 on VicunaEval; Rouge-L 26.4, 15.9, 18.3, 29.3 on S-NI and 37.7 on UnNI, versus SeqKD 52.0/38.9/42.4 GPT-4 and 25.6/14.0/15.9/26.1/32.9 Rouge-L",
+    "how": "Trained on ~12.5K databricks-dolly-15k instruction-response pairs (1K validation, 0.5K test), teacher fine-tuned on D, pre-training corpus OpenWebText, GPT-2-1.5B fine-tuned teacher, evaluated with temperature 1 and average of 5 seeds on DollyEval, SelfInst, VicunaEval, S-NI and UnNI long-response subsets."
+   },
+   {
+    "result": "OPT 6.7B student from OPT 13B teacher beats the teacher on most metrics with GPT-4 70.8 on DollyEval, 58.5 on SelfInst, 60.1 on VicunaEval and Rouge-L 29.0/17.5/18.7/32.5/36.7",
+    "how": "SFT initialization on Dolly training split, then MiniLLM on-policy training with alpha=0.2, epsilon=0.2, lr 5e-6, batch 64, 5000 steps, D_PT = RoBERTa corpus, evaluated by Rouge-L and GPT-4 feedback averaged over 5 random seeds."
+   },
+   {
+    "result": "LLaMA 7B student from LLaMA 13B teacher reaches GPT-4 76.4/73.1/64.1 and Rouge-L 29.0/23.2/20.7/35.5/40.2, with human evaluation showing MiniLLM preferred over all baselines and comparable to teacher",
+    "how": "MiniLLM distilled on databricks-dolly-15k with LLaMA-13B fine-tuned teacher; human evaluation with 50 randomly sampled SelfInst prompts, blind pairwise Win/Tie/Loss comparisons; distilling LLaMA-7B takes under 10 hours on 16 NVIDIA V100 32G GPUs."
+   },
+   {
+    "result": "Ablations: MiniLLM 24.6 Dolly Rouge-L / 27.4 validation versus 14.7/17.4 without length normalization, 20.4/22.3 without teacher-mixed sampling, and 23.7/27.0 without single-step decomposition",
+    "how": "Distilling GPT-2-125M from GPT-2-1.5B with each optimization strategy removed individually, reporting best validation Rouge-L per run and test Rouge-L of the corresponding checkpoint."
+   },
+   {
+    "result": "ECE and accuracy: MiniLLM achieves ECE 0.099 / acc 89.7 on SST2 and ECE 0.502 / acc 67.8 on BoolQ, versus KD 0.191/84.7 and 0.682/63.5, with teacher 0.025/93.0 and 0.356/74.5",
+    "how": "LLaMA-7B student distilled from LLaMA-13B; zero-shot classification prompts (SST2 positive/negative, BoolQ Yes/No); label-word probabilities used to compute expected calibration error."
+   }
+  ],
+  "limits": [
+   "On very short expected responses (<=5 tokens, small output spaces) MiniLLM gives no advantage over forward-KLD baselines and all methods score poorly due to a train/eval length distribution shift.",
+   "Reverse KLD is mode-seeking and can sacrifice coverage of the teacher's long-tail modes; the paper argues diversity loss is negligible via distinct 4-grams and test loss but does not study multi-response diversity in depth.",
+   "Requires access to the teacher's full output distribution (white-box) and per-step vocabulary-wide computations for the single-step term, which is expensive relative to sequence-level baselines.",
+   "Although clipping is added, the objective still has high variance from policy-gradient estimation; the importance weight is only approximated per step rather than the full trajectory product.",
+   "Evaluation is limited to instruction-following datasets and sizes up to 13B; no theoretical guarantee of convergence or of distillation fidelity beyond the IRL approximation."
+  ],
+  "learned": [
+   "When a student has far less capacity than a generative teacher, reverse KL (mode-seeking) can outperform forward KL because it concentrates probability on the teacher's major modes instead of covering void regions.",
+   "Decomposing a policy-gradient objective into a vocabulary-exact single-step term plus a long-term term significantly reduces variance in sequence-level distillation.",
+   "Mixing the teacher distribution into the student's sampling distribution (teacher-mixed sampling with importance correction) is a simple, general remedy for reward hacking in on-policy language model training.",
+   "Length normalization of the return term is needed in token-level RL objectives to prevent the model from gaming the objective with short or empty outputs.",
+   "Adding a pre-training language modeling loss alongside policy optimization preserves general capabilities without hurting instruction-following performance, mirroring PPO training recipes."
+  ],
+  "claims": [
+   {
+    "claim": "Standard KD objectives essentially minimize forward KLD, which forces the student to cover all teacher modes",
+    "doc": "arxiv:2306.08543",
+    "quote": "essentially minimize the approximated forward Kullback-Leibler divergence (KLD) between the teacher and the student distribution"
+   },
+   {
+    "claim": "Reverse KLD is proposed as the distillation objective",
+    "doc": "arxiv:2306.08543",
+    "quote": "We consider minimizing the reverse KLD between the student and teacher model distributions as the learning objective"
+   },
+   {
+    "claim": "Single-step decomposition reduces variance",
+    "doc": "arxiv:2306.08543",
+    "quote": "This decomposition gives a more precise and efficient estimation of the single-step generation quality, which reduces the variance during training"
+   },
+   {
+    "claim": "Teacher-mixed sampling mitigates reward hacking",
+    "doc": "arxiv:2306.08543",
+    "quote": "suppresses low-quality generation with the teacher's help and alleviates reward hacking"
+   },
+   {
+    "claim": "MiniLLM lowers exposure bias relative to baselines",
+    "doc": "arxiv:2306.08543",
+    "quote": "MiniLLM has much lower ExAccErr, and the error stops accumulating in long-text generation"
+   },
+   {
+    "claim": "MiniLLM improves calibration",
+    "doc": "arxiv:2306.08543",
+    "quote": "MiniLLM focuses on accurately learning the major parts of the target distribution and narrows the ECE scores gap"
+   }
+  ],
+  "title": "MiniLLM: On-Policy Distillation of Large Language Models",
+  "url": "https://arxiv.org/abs/2306.08543",
+  "date": "2023-06-14",
+  "links": [
+   "databrickslabs/dolly",
+   "microsoft/LMOps"
+  ]
+ },
+ "code": {
+  "answer": "The paper's linked repositories do not contain the method: microsoft/LMOps has no MiniLLM distillation code (only data_selection and dpkd, which are different methods), and databrickslabs/dolly is a dataset; no authors' implementation was found and no third-party reimplementation of the algorithm was retrieved. The similarly named repositories kuleshov/minillm and Tongjilibo/build_MiniLLM_from_scratch are unrelated projects (an LLM inference engine and a from-scratch LLM training project), so the lists are left empty.",
+  "repo": "",
+  "license": "unknown",
+  "map": [],
+  "differences": [],
+  "claims": []
+ },
+ "pack": null,
+ "spec": {
+  "answer": "Implement tiny synthetic on-policy reverse-KL distillation with single-step/long-term policy-gradient decomposition and teacher-mixed sampling, and compare it under identical budgets and validation selection to sequence-level KD by test expected teacher log-likelihood E_q[log p(y|x)].",
+  "functions": [
+   {
+    "signature": "def init_params(n_features: int, max_len: int, vocab_size: int, scale: float, eos_bias: list[float], seed: int) -> dict",
+    "behaviour": "Returns a dict with exactly keys 'W' and 'b'. 'W' is a new, non-aliasing, C-contiguous float64 ndarray of shape (max_len, vocab_size+1, n_features); 'b' is a new float64 ndarray of shape (max_len, vocab_size+1). The RNG is np.random.default_rng(seed); W is filled by rng.normal(0.0, scale, size=(max_len, vocab_size+1, n_features)) in C order (t, j, f). b starts as zeros and then b[t, vocab_size] = float(eos_bias[t]). Raises ValueError if len(eos_bias) != max_len. When scale == 0 and a seed is given, all W entries are exactly 0.0 and b has zeros except its EOS column. Example: n_features=2, max_len=1, vocab_size=2, scale=0, eos_bias=[0.0], seed=0 gives W zeros shape (1,3,2) and b zeros shape (1,3)."
+   },
+   {
+    "signature": "def logits_at(params: dict, x: np.ndarray, position: int) -> np.ndarray",
+    "behaviour": "Uses only params['W'] and params['b']; no 'max_len' key is required. Derives max_len = W.shape[0], vocab_size = W.shape[1]-1, n_features = W.shape[2]. Validates b.shape == (max_len, vocab_size+1), x is a 1-D ndarray of length n_features, and position is an int with 0 <= position < max_len; otherwise raises ValueError for shape errors and IndexError for position out of range (negative positions raise IndexError, not Python negative indexing). Returns float64 ndarray of shape (vocab_size+1,) equal to W[position] @ x + b[position]. Example: W[0]=0, b[0]=[0,0,1], x=[0,0] returns [0.,0.,1.]."
+   },
+   {
+    "signature": "def sequence_log_prob(params: dict, x: np.ndarray, tokens: list[int], eos: bool) -> float",
+    "behaviour": "Returns a float natural-log probability sum. Let EOS = W.shape[1]-1 and max_len = W.shape[0]. Start with seq = list(tokens). If eos is True and (len(seq)==0 or seq[-1] != EOS), append EOS. Thus if tokens already ends with EOS and eos=True, no second EOS is appended; if tokens is empty and eos=True, seq becomes [EOS]. If eos=False, tokens is scored exactly as given. Raises ValueError if seq is empty, if len(seq) > max_len (the EOS position counts toward this check), if any token is not an int in 0..EOS, or if EOS appears anywhere except the final position of seq. For each position t in 0..len(seq)-1, adds log softmax(logits_at(params, x, t))[seq[t]], using natural log base e. Example with zero logits over 3 symbols, tokens=[0], eos=False returns log(1/3)."
+   },
+   {
+    "signature": "def sample_sequence(params: dict, teacher: dict, x: np.ndarray, alpha: float, rng: np.random.Generator) -> list[int]",
+    "behaviour": "Requires params and teacher to have exactly identical W shapes and b shapes; otherwise raises ValueError. Also validates alpha in [0,1] else ValueError and x as in logits_at. max_len = W.shape[0], vocab_size = W.shape[1]-1. The same single x vector is reused at every position; x may not vary per position. For each t=0..max_len-1: computes q = softmax(logits_at(params,x,t)), p = softmax(logits_at(teacher,x,t)), mix = alpha*p + (1-alpha)*q; makes exactly one call k = int(rng.choice(vocab_size+1, p=mix)); appends k to the result; if k == vocab_size (EOS), returns immediately. If no EOS is drawn within max_len draws, returns a list of length max_len containing no EOS. Returned lists include the EOS index when it is drawn, and max_len bounds total drawn tokens including EOS. Zero-probability entries in mix cannot be drawn. Example: if EOS has probability 1 at position 0, returns [vocab_size]."
+   },
+   {
+    "signature": "def kd_gradient(params: dict, teacher: dict, x: np.ndarray, tokens: list[int], alpha: float, method: str) -> dict",
+    "behaviour": "Requires params and teacher to have identical W and b shapes and alpha in [0,1], else ValueError. tokens must be a nonempty list of ints length 1..max_len; each token must be in 0..EOS where EOS=W.shape[1]-1; EOS may appear only as the final token, otherwise ValueError. Let T=len(tokens), q_t=softmax(student logits at t), p_t=softmax(teacher logits at t), k_t=tokens[t]. Returns a dict with exactly keys 'W' and 'b', new float64 arrays with shapes like params['W'] and params['b'], containing the gradient. If method=='seqkd', for each t accumulates contribution g_t = q_t - onehot(k_t), the gradient of -log q(k_t), into W[t] += g_t[:,None] * x[None,:] and b[t] += g_t. If method=='rl', for each t computes r_t = log p_t - log q_t, single_t = q_t * (r_t - sum_j q_t[j]*r_t[j]), R_t = sum_{u=t+1}^{T-1} (log p_u[k_u] - log q_u[k_u]), w_t = q_t[k_t] / (alpha*p_t[k_t] + (1-alpha)*q_t[k_t]); if the denominator is <=0 raises ValueError. Then accumulates contribution g_t = -w_t * (single_t + R_t*(onehot(k_t)-q_t)). For t=T-1, R_t=0. Unknown method raises ValueError. Example: one-token tokens=[k] gives -w_0*single_0 for 'rl' and q_0-onehot(k) for 'seqkd'."
+   }
+  ],
+  "experiment": "A fixed small synthetic teacher (linear factorized categorical model over vocab_size=4 symbols plus EOS, max_len=4, 6 prompt features) defines a conditional distribution p(y|x). A linear factorized student is trained by unrolled gradients from 4 candidate learning rates on 150 training prompts. For each candidate, after each of 15 epochs the student's exact validation expected teacher log-prob is computed by enumerating all valid sequences of length<=4 and summing over 60 validation prompts; the candidate with the best validation value is kept. Method: each epoch processes all 150 training prompts in 10 minibatches of 15; for each prompt it draws one teacher-mixed rollout with sample_sequence(student, teacher, x, alpha=0.2, rng), computes kd_gradient(student, teacher, x, tokens, alpha=0.2, method='rl'), averages gradients over the minibatch, and applies gradient descent with the candidate lr. Baseline: identical minibatches and updates, but for each prompt it draws one teacher-only rollout with sample_sequence(teacher, teacher, x, alpha=1.0, rng) and computes kd_gradient(student, teacher, x, tokens, alpha=0.2, method='seqkd'); it uses the same candidate learning rates, same initialization, same number of updates, and same validation criterion. Only the distillation objective differs. Test is measured once by exact expected teacher log-prob on 60 unseen test prompts.",
+  "data": "Prompt vectors x are 6-dimensional standard normal, generated from disjoint seeded index blocks: 150 training, 60 validation, 60 test, so no prompt appears in more than one split. The teacher is linear factorized with vocab_size=4, max_len=4, n_features=6, scale=0.7, eos_bias=[-1.2,-0.4,0.4,1.2], seed=123. Student initialization uses scale=0.1 and eos_bias=[0,0,0,0], seed=7. Sampling RNG in experiment is derived from the --seed argument. All observations for every split come only from the fixed teacher distribution; neither side sees test answers.",
+  "settings": {
+   "method": [
+    "lr=0.01, objective=on-policy reverse-KL, alpha=0.2",
+    "lr=0.03, objective=on-policy reverse-KL, alpha=0.2",
+    "lr=0.08, objective=on-policy reverse-KL, alpha=0.2",
+    "lr=0.15, objective=on-policy reverse-KL, alpha=0.2"
+   ],
+   "baseline": [
+    "lr=0.01, objective=sequence-level KD, alpha=0.2",
+    "lr=0.03, objective=sequence-level KD, alpha=0.2",
+    "lr=0.08, objective=sequence-level KD, alpha=0.2",
+    "lr=0.15, objective=sequence-level KD, alpha=0.2"
+   ]
+  },
+  "results": {
+   "method_test_expected_logp": "Exact E_{y~q_method}[log p_teacher(y|x)] averaged over 60 test prompts; higher is better.",
+   "baseline_test_expected_logp": "Exact E_{y~q_baseline}[log p_teacher(y|x)] averaged over 60 test prompts; higher is better.",
+   "method_test_mean_length": "Expected generated sequence length under the method student on test prompts; diagnostic only.",
+   "baseline_test_mean_length": "Expected generated sequence length under the baseline student on test prompts; diagnostic only."
+  },
+  "compare": [
+   "method_test_expected_logp",
+   "baseline_test_expected_logp"
+  ],
+  "simplified": [
+   "Teacher and student are tiny linear factorized models over 5 symbols and length 4, not GPT-2/LLaMA.",
+   "No SFT phase, no pre-training language-model loss, no PPO-style ratio clipping, and no length normalization.",
+   "Only the central reverse-KL on-policy policy-gradient distillation objective is tested; teacher-mixed sampling alpha=0.2 is kept for the method and sequence-level KD is the baseline.",
+   "Sequence-level KD samples teacher sequences and minimizes their negative log-likelihood, matching the paper's main comparison."
+  ],
+  "expected": "The paper predicts that on-policy reverse-KL distillation yields students that cover the teacher's likely outputs more precisely than sequence-level KD, so the method should achieve higher test expected teacher log-likelihood E_q[log p(y|x)] than the baseline."
+ },
+ "notes": {
+  "answer": "Fixed the experiment so each (side, learning-rate) candidate gets its own sampling stream derived by hashing (seed, side, lr), and fairness.json's 'tried' entries are generated from the recorded per-candidate validation scores, best epoch and chosen flag; results.json reports exactly the single test measurement of the selected candidate per side.",
+  "how": [
+   "Derived per-candidate RNG seeds with sha256 of f'{seed}|{side}|{lr}' so all four learning rates on each side are evaluated on independent rollout streams while staying reproducible for a fixed --seed.",
+   "Replaced the hardcoded fairness 'tried' strings with entries built from the recorded run_candidate outputs (lr, objective name taken from the actual gradient method used, alpha, validation expected log-prob, best epoch, chosen flag), so both lists are equal length (4 each) and reflect the real program data.",
+   "Kept results.json to the four scalar keys of the single test evaluation (no fabricated multi-run statistics); test is measured once per side after validation selection, and results.json only contains numbers computed by the program.",
+   "Applied the edits one at a time after noticing that two parallel edits to the same file silently dropped one change."
+  ],
+  "problems": [
+   "Validation peaked at epoch 14 for every candidate on both sides again, so 15 epochs may be too few for the smallest learning rate and lr=0.15 is selected by validation in every run.",
+   "The reported gap is small (method -3.607 vs baseline -3.877 expected teacher log-prob on 60 test prompts, teacher self-value -3.298) and the reverse-KL gradient still omits the paper's length normalization, PPO clipping and LM pre-training term.",
+   "Results depend on the seed; with --seed 1 the validation gap shrinks slightly, so the method's advantage is modest rather than decisive."
+  ]
+ },
+ "checks": {
+  "test_init_params_shapes_dtypes_and_contiguity": null,
+  "test_init_params_zero_scale_eos_column_and_rng_values": null,
+  "test_init_params_same_seed_same_result_and_bad_eos_len": null,
+  "test_logits_at_manual_and_no_max_len_key": "assert False\n +  where False = <function allclose at 0xffff9d8cedb0>(array([ 0. , -1.5,  1. ]), [-0.5, 1.5, -1.0], atol=1e-12)\n +    where <function allclose at 0xffff9d8cedb0> = np.allclose",
+  "test_logits_at_position_and_shape_errors": null,
+  "test_sequence_log_prob_uniform_logits": null,
+  "test_sequence_log_prob_eos_appending_and_validation": null,
+  "test_sequence_log_prob_sum_of_log_softmax": null,
+  "test_sample_sequence_shape_mismatch_and_alpha_validation": null,
+  "test_sample_sequence_deterministic_eos_and_length_bound": null,
+  "test_sample_sequence_no_eos_returns_max_len_and_reuses_same_x": null,
+  "test_sample_sequence_zoom_uses_one_choice_per_position": null,
+  "test_kd_gradient_seqkd_manual": null,
+  "test_kd_gradient_rl_single_token_manual": null,
+  "test_kd_gradient_rl_uses_future_rewards": null,
+  "test_kd_gradient_validation_errors": null
+ },
+ "problems": [],
+ "numbers": {
+  "method_test_expected_logp": {
+   "mean": -3.6314951816336305,
+   "values": [
+    -3.6068677477427213,
+    -3.63672640780464,
+    -3.6508913893535304
+   ]
+  },
+  "method_test_mean_length": {
+   "mean": 3.292259211310578,
+   "values": [
+    3.337004198380171,
+    3.298221470782522,
+    3.2415519647690405
+   ]
+  },
+  "baseline_test_expected_logp": {
+   "mean": -3.892662304226661,
+   "values": [
+    -3.8769950321163185,
+    -3.9165394027317815,
+    -3.8844524778318816
+   ]
+  },
+  "baseline_test_mean_length": {
+   "mean": 3.31741596142991,
+   "values": [
+    3.33061253633413,
+    3.3580258484078582,
+    3.2636094995477416
+   ]
+  }
+ },
+ "error": null,
+ "dropped": {
+  "test_logits_at_manual_and_no_max_len_key": "Returns float64 ndarray of shape (vocab_size+1,) equal to W[position] @ x + b[position]."
+ },
+ "history": [
+  {
+   "passed": 15,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [
+    "experiment.py run_candidate (rng seeded with args.seed on every call): The sampling RNG is reinitialized with the same seed for every learning-rate candidate on a side, so all four candidates see identical rollout draws. The learning rates are therefore not evaluated independently, and the method/baseline also share the same seed stream, making validation selection a comparison of identical samples. Fix: Derive a distinct RNG seed per (side, lr) candidate, e.g. from a hash of side, lr and args.seed, so each candidate has its own sampling stream.",
+    "experiment.py results dict: Each results entry reports mean and per-value stats for three test runs, but experiment.py measures the test set once and writes only a single scalar per entry. The reported multi-run results were not produced by the program as written. Fix: Run the experiment for multiple seeds as in the reported values, or change results.json to match the single test measurement the code produces.",
+    "experiment.py fairness.json 'tried': fairness.json is built from hardcoded LRS and objective description strings, not from the candidate scores and choices actually computed during the run, so it does not reflect the real program data. Fix: Populate fairness.json from the recorded candidate validation scores and selected best lr/epochs produced by run_candidate."
+   ],
+   "numbers": {
+    "method_test_expected_logp": {
+     "mean": -3.6370314733091664,
+     "values": [
+      -3.5846995093111955,
+      -3.6391427709633177,
+      -3.687252139652986
+     ]
+    },
+    "method_test_mean_length": {
+     "mean": 3.2815957892763676,
+     "values": [
+      3.309773889149854,
+      3.29671705961924,
+      3.2382964190600076
+     ]
+    },
+    "baseline_test_expected_logp": {
+     "mean": -3.8621440586099816,
+     "values": [
+      -3.7843769451079736,
+      -3.8720242088592585,
+      -3.930031021862713
+     ]
+    },
+    "baseline_test_mean_length": {
+     "mean": 3.3040905046162155,
+     "values": [
+      3.3369525502128514,
+      3.2882268665780994,
+      3.287092097057695
+     ]
+    }
+   }
+  },
+  {
+   "passed": 15,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [],
+   "numbers": {
+    "method_test_expected_logp": {
+     "mean": -3.6314951816336305,
+     "values": [
+      -3.6068677477427213,
+      -3.63672640780464,
+      -3.6508913893535304
+     ]
+    },
+    "method_test_mean_length": {
+     "mean": 3.292259211310578,
+     "values": [
+      3.337004198380171,
+      3.298221470782522,
+      3.2415519647690405
+     ]
+    },
+    "baseline_test_expected_logp": {
+     "mean": -3.892662304226661,
+     "values": [
+      -3.8769950321163185,
+      -3.9165394027317815,
+      -3.8844524778318816
+     ]
+    },
+    "baseline_test_mean_length": {
+     "mean": 3.31741596142991,
+     "values": [
+      3.33061253633413,
+      3.3580258484078582,
+      3.2636094995477416
+     ]
+    }
+   }
+  }
+ ],
+ "version": 2,
+ "steps": 19
+}
