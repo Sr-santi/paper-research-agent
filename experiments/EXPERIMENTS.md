@@ -549,6 +549,123 @@ Trying again, on the same 30 questions with 4 runs each:
 - Gemma still passes the rule to learn with RL: 7 of 30 questions (23%).
 - The GPU cost about US$0.29, calculated from the time that the job ran.
 
+## Experiment 20: the research agent
+
+**Question.** Can the agent read a paper, study its code, implement the method and report results that we can trust?
+
+**Procedure.** One agent does each stage, with its own context (`pipeline.py`):
+
+| Agent | What it does | Why it is separate |
+|:--|:--|:--|
+| Reader | Reads the whole paper and writes its method | The other agents do not need the 19,000 words |
+| Code analyst | Finds the repository and says which file does each step | Same reason |
+| Architect | Writes the contract: the functions and the experiment | The coder and the checker need the same text |
+| Coder | Writes and runs the code | It never sees the hidden tests |
+| Checker | Writes the hidden tests and reviews the comparison | It does not trust the coder |
+| Reporter | Writes the text | Code puts the numbers, so the model cannot invent them |
+
+The papers are [2505.17612](https://arxiv.org/abs/2505.17612) and [2508.20324](https://arxiv.org/abs/2508.20324). The experiments are small: synthetic data, tiny models, 20 seconds on one CPU, 3 seeds.
+
+![From a paper to a checked report](diagrams/25-research-agent.gif)
+
+**Results.** One run per row ([data](../results/paper-runs.csv)):
+
+| Paper | Design | Thinking | Hidden tests passed | Dismissed by the judge | Problems left in the comparison | US$ | Minutes |
+|:--|:--|:--|--:|--:|--:|--:|--:|
+| 2505.17612 | First design | off | 5 of 13 | 8 | 0 | 0.017 | 4.4 |
+| 2505.17612 | Clear contract, strict judge | off | 14 of 16 | 0 | 3 | 0.025 | 8.3 |
+| 2508.20324 | Clear contract, strict judge | off | 19 of 21 | 2 | 0 | 0.022 | 5.8 |
+| 2505.17612 | Baseline must learn | off | 9 of 15 | 3 | 3 | 0.027 | 8.9 |
+| 2508.20324 | Baseline must learn | off | 14 of 18 | 3 | 0 | 0.034 | 12.1 |
+| 2505.17612 | Baseline must learn | on | 29 of 30 | 1 | 0 | 0.014 | 2.8 |
+| 2508.20324 | Baseline must learn | on | running | | | | |
+
+The last run of the first paper implements the vote of the paper: the model proposes 8 actions, and the most common result wins. It is right in 52.7% of the tasks, against 43.9% for the first action. The vote is better with the 3 seeds. [Read the report](../reports/paper-2505.17612/report.md).
+
+**Where the bottleneck is.**
+
+- **Time:** writing the code takes 65 to 73% of the time of the runs without thinking. Reading the paper and its code takes 7 to 21%.
+- **Accuracy:** writing the code too. The three coding tools fail the same 12 of 28 tasks ([Experiment 21](#experiment-21-which-coding-tool)). We read those 12, and this is our own judgement: in about 7, the hidden part needs a name, a shape or an order that the paper does not say. In about 5, the code is wrong.
+- **Thinking is the best candidate to fix it.** The model thinks only in the plan and the code. On the first paper it went from 9 of 15 to 29 of 30 hidden tests, with no correction and in a third of the time. But the two runs are not equal: with thinking, the agent chose the vote, which is easier to implement than the training that it chose before. The fair comparison is Experiment 21, with the same tasks: 16 of 28 against 12.
+
+**Observations.**
+
+- A judge that is too soft hides errors. In the first design it dismissed 8 of 13 tests, and its own reasons said that some were right. Now it can dismiss a quarter at most, once.
+- Two agents that work from a vague contract guess different things. Another agent now looks for unclear points before the code.
+- Two sides with 0% are not a comparison. Code now sends that back.
+- The best run is small: it tests the vote, not the training of the small model, which is the main idea of the paper.
+- Each design has one run per paper, and the contract and tests change in every run. So the difference between two rows is a signal, not a proof.
+- In the first run of the second paper, the report said that a copy by other people was the code of the authors. Now the report says it only if the paper links the repository.
+
+## Experiment 21: which coding tool
+
+**Question.** Does a public coding tool complete the code of a paper better than our simple loop, with the same model?
+
+**Procedure.** We take 10 papers of [ResearchCodeBench](https://github.com/PatrickHua/ResearchCodeBench), the ones whose code runs without a GPU or more packages. In the main file of each paper we hide one part at a time, the 3 longest ones. This gives 28 tasks (`code_bench.py`). Before the test, code checks each task: the original must pass the tests of the authors, and the file with the hole must fail.
+
+Each tool gets the file, the paper and the same instruction, in its own container without internet. It never sees the tests. The limits are the same: 50 calls to the model, 10 minutes and US$0.06. A task is right when all its tests pass.
+
+![The same task for three coding tools](diagrams/26-coding-tools.gif)
+
+**Results.** The same 28 tasks, one run each:
+
+| Tool | Tasks right | Tests passed | Calls to the model | US$ per task | Seconds |
+|:--|--:|--:|--:|--:|--:|
+| **Our loop** (default) | 12 of 28 | 57% | 13.2 | 0.0017 | 24 |
+| [Pi](https://github.com/earendil-works/pi) 1.10.0 | 12 of 28 | 57% | 10.5 | 0.0016 | 23 |
+| [OpenCode](https://github.com/anomalyco/opencode) 1.19.6 | 10 of 28 | 54% | 12.9 | 0.0017 | 28 |
+
+**With thinking.** Our loop again on the same 28 tasks, and the model thinks before each step:
+
+| Our loop | Tasks right | Tests passed | Calls to the model | US$ per task | Seconds |
+|:--|--:|--:|--:|--:|--:|
+| Thinking off | 12 of 28 | 57% | 13.2 | 0.0017 | 24 |
+| **Thinking on** | 16 of 28 | 68% | 10.1 | 0.0042 | 56 |
+
+**Observations.**
+
+- Thinking solves 4 tasks more and loses none (p = 0.125). It costs 2.5 times more per task.
+- There is no clear winner between the tools. Our loop and OpenCode disagree on 4 tasks (3 to 1, p = 0.62), and our loop and Pi on 6 (3 to 3).
+- The rule was fixed before the test: within one task, the cheaper wins. Pi costs US$0.0001 less per task. We keep our loop because that difference is too small to matter and our loop needs no extra program. The other two can be chosen in the page.
+- 12 of the 28 tasks fail with the three tools, and 8 are right with the three. So the limit is more in the model, or in papers that do not say a detail, than in the tool.
+- One run per task is little: a tool that is a bit better could be hidden by luck.
+- We tried first with all the parts hidden at once. That was not fair: the code needed names that no text gives. We stopped it and used one part at a time, as the benchmark does.
+- We found no public harness adapter for DeepSeek with these tools (December 27, 2026).
+- These public tasks may be in the training data of the model. This affects the three tools equally.
+
+## Experiment 22: research and finance questions
+
+**Question.** Does the same agent work with live sources: papers and company filings?
+
+**Procedure.** The agent uses parallel search over arXiv and GitHub, or over the filings of the SEC (`sources.py`). It can calculate in a container. Every fact needs an exact quote, and code removes the claims whose quote is not in the source. For finance, we took the figures from the SEC data with a separate program and compared them with the answers.
+
+**Results.** Finance, 5 questions:
+
+| Question | Answer of the agent | Checked | US$ | Seconds |
+|:--|:--|:--|--:|--:|
+| Operating margin of Apple | 32.0% in 2025, 33.0% in 2026 | Right | 0.001 | 8 |
+| Share of revenue that Microsoft spends on R&D | 11.5% in 2025, 10.7% in 2026 | Right | 0.001 | 22 |
+| Growth of Nvidia's revenue, and why | 65%, data center products | Figures right | 0.001 | 11 |
+| Higher operating margin, Coca-Cola or Pepsi | Coca-Cola, 28.7% against 12.2% | Right | 0.001 | 17 |
+| Tesla's revenue in 2028 | Says that no filing gives it | Right | 0.001 | 13 |
+
+![A finance answer in the page](images/page-finance.png)
+
+Research, one question with two versions of the search: "Which reward works best to train a search agent with less than 1 billion parameters?"
+
+| Search | Answer | Checked |
+|:--|:--|:--|
+| Only papers that have every word | "No source tests models under 1 billion" | Wrong: there is one |
+| If there are few, also papers that have most of the words | Partial credit is better than "right or wrong", from a [study with a 0.8B model](https://arxiv.org/abs/2609.28765) | Right |
+
+**Observations.**
+
+- A true quote does not mean a complete answer. In the wrong answer every quote was real: the agent had not found the paper.
+- The list of steps in the page showed the problem: many searches had 0 results.
+- That study changes our training plan ([the reward](ADAPTER.md#the-reward)).
+- 5 finance questions show that it works, not how accurate it is. We need a larger set for that.
+- The finance answers inform. They are not advice to invest.
+
 ## Common procedure
 
 **How to read the tables.** All the designs in a table answer the same questions. Every table of designs has the same columns: accuracy in total and per type of question, searches per question, and price. Searches and price include every run that a design needs. If the number of runs is not the same, the procedure says it.
@@ -594,7 +711,7 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 **Files.** `results/*.csv` has one row per run (numbers only). `results/comparison-*.csv` has the summaries, `results/spending.csv` the money, and [PROMPTS.md](PROMPTS.md) the exact prompts.
 
-**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$5.19 of 8 ([detail](../results/spending.csv)).
+**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$5.79 of 8 ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 

@@ -1,0 +1,123 @@
+{
+ "setup": {
+  "task": "finance",
+  "input": "How did the operating margin of AAPL change in its last two fiscal years?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.000566192,
+ "calls": 4,
+ "stages": {
+  "search": {
+   "usd": 0.000566192,
+   "seconds": 0.31852293014526367
+  }
+ },
+ "events": [
+  {
+   "at": 0.3,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.4,
+   "stage": "search",
+   "text": "open: sec-facts:AAPL/OperatingIncomeLoss (1 found)",
+   "usd": 7e-05
+  },
+  {
+   "at": 0.4,
+   "stage": "search",
+   "text": "open: sec-facts:AAPL/Revenues (1 found)",
+   "usd": 7e-05
+  },
+  {
+   "at": 0.4,
+   "stage": "search",
+   "text": "open: sec-facts:AAPL/RevenueFromContractWithCustomerExcludingAssessedTax (1 found)",
+   "usd": 7e-05
+  },
+  {
+   "at": 0.6,
+   "stage": "search",
+   "text": "calculated: 31.510222870075566 31.970799762591884 33.00997840587761\n25 vs 24 chg 0.4605768925163183\n26 vs 25 chg 1.0391786432857266",
+   "usd": 0.00023
+  },
+  {
+   "at": 0.6,
+   "stage": "search",
+   "text": "calculated: 1.499755535802045",
+   "usd": 0.00031
+  },
+  {
+   "at": 0.7,
+   "stage": "search",
+   "text": "finished in 0 s",
+   "usd": 0.00057
+  }
+ ],
+ "result": {
+  "answer": "Apple's operating margin rose from about 31.5% in fiscal 2024 (operating income $123.216B on revenue $391.035B) to about 32.0% in fiscal 2025 (operating income $133.050B on revenue $416.161B), and then to about 33.0% in fiscal 2026 (operating income $158.063B on revenue $478.834B) — an increase of roughly 1.5 percentage points over the two years, with fiscal 2026 up about 1.0 point from fiscal 2025.",
+  "claims": [
+   {
+    "claim": "Apple's operating income for fiscal 2024 (2023-10-01 to 2024-09-28) was $123.216 billion.",
+    "doc": "sec-facts:AAPL/OperatingIncomeLoss",
+    "quote": "AAPL OperatingIncomeLoss from 2023-10-01 to 2024-09-28: 123216000000 USD (form 10-K, filed 2026-11-03)"
+   },
+   {
+    "claim": "Apple's revenue for fiscal 2024 (2023-10-01 to 2024-09-28) was $391.035 billion.",
+    "doc": "sec-facts:AAPL/RevenueFromContractWithCustomerExcludingAssessedTax",
+    "quote": "AAPL RevenueFromContractWithCustomerExcludingAssessedTax from 2023-10-01 to 2024-09-28: 391035000000 USD (form 10-K, filed 2026-11-03)"
+   },
+   {
+    "claim": "Apple's operating income for fiscal 2025 (2024-09-29 to 2025-09-27) was $133.050 billion.",
+    "doc": "sec-facts:AAPL/OperatingIncomeLoss",
+    "quote": "AAPL OperatingIncomeLoss from 2024-09-29 to 2025-09-27: 133050000000 USD (form 10-K, filed 2026-11-03)"
+   },
+   {
+    "claim": "Apple's revenue for fiscal 2025 (2024-09-29 to 2025-09-27) was $416.161 billion.",
+    "doc": "sec-facts:AAPL/RevenueFromContractWithCustomerExcludingAssessedTax",
+    "quote": "AAPL RevenueFromContractWithCustomerExcludingAssessedTax from 2024-09-29 to 2025-09-27: 416161000000 USD (form 10-K, filed 2026-11-03)"
+   },
+   {
+    "claim": "Apple's operating income for fiscal 2026 (2025-09-28 to 2026-09-26) was $158.063 billion.",
+    "doc": "sec-facts:AAPL/OperatingIncomeLoss",
+    "quote": "AAPL OperatingIncomeLoss from 2025-09-28 to 2026-09-26: 158063000000 USD (form 10-K, filed 2026-11-03)"
+   },
+   {
+    "claim": "Apple's revenue for fiscal 2026 (2025-09-28 to 2026-09-26) was $478.834 billion.",
+    "doc": "sec-facts:AAPL/RevenueFromContractWithCustomerExcludingAssessedTax",
+    "quote": "AAPL RevenueFromContractWithCustomerExcludingAssessedTax from 2025-09-28 to 2026-09-26: 478834000000 USD (form 10-K, filed 2026-11-03)"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "open",
+   "input": "sec-facts:AAPL/OperatingIncomeLoss",
+   "docs": [
+    "sec-facts:AAPL/OperatingIncomeLoss"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AAPL/Revenues",
+   "docs": [
+    "sec-facts:AAPL/Revenues"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:AAPL/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "docs": [
+    "sec-facts:AAPL/RevenueFromContractWithCustomerExcludingAssessedTax"
+   ]
+  }
+ ]
+}

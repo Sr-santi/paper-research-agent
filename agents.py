@@ -110,9 +110,9 @@ class Tools:
         return {"doc": doc, "title": d["title"], "date": d["date"], "text": passage(d["text"], find, 900)} if d else {"error": f"no document {doc}"}
 
 
-def agent(name, llm, instruction, tools=()):
+def agent(name, llm, instruction, tools=(), thinking=0):  # thinking: the most tokens that it can think before each reply
     return LlmAgent(name=name, model=llm, instruction=lambda _: instruction, tools=list(tools),
-                    generate_content_config=types.GenerateContentConfig(temperature=1.0, thinking_config=types.ThinkingConfig(thinking_budget=0)))
+                    generate_content_config=types.GenerateContentConfig(temperature=1.0, thinking_config=types.ThinkingConfig(thinking_budget=thinking)))
 
 
 class Chat:
@@ -125,7 +125,7 @@ class Chat:
         async for e in self.runner.run_async(user_id="u", session_id=self.session.id, run_config=RunConfig(max_llm_calls=turns),
                                              new_message=types.Content(role="user", parts=[types.Part(text=text)])):
             if e.error_code: raise RuntimeError(f"{e.error_code}: {e.error_message}")
-            if e.is_final_response() and e.content: out = "".join(p.text or "" for p in e.content.parts)
+            if e.is_final_response() and e.content: out = "".join(p.text or "" for p in e.content.parts if not p.thought)
         return out
 
 

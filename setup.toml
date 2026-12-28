@@ -1,0 +1,11 @@
+# One setup for the page and for the experiments. `python pipeline.py` reads it; the page writes the same choices.
+task = "paper"            # paper, research or finance
+input = "2505.17612"      # an arXiv id for paper, a question for the others
+model = "deepseek"        # deepseek (measured) or gemma (needs a GPU server, see gpu.py)
+search = "parallel"       # parallel (78.3% on 100 questions) or react (67.0%)
+coder = "loop"            # loop; opencode and pi are added in the comparison
+thinking = "code"         # code: the model thinks before it plans and writes code; or off
+checker = "hidden_tests"  # hidden_tests or none
+send_back = 2             # how many times the checker can return the work
+language = "English"      # of the report
+budget_usd = 0.60         # the whole run stops here

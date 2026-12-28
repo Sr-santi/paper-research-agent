@@ -1,0 +1,681 @@
+{
+ "setup": {
+  "task": "paper",
+  "input": "2505.17612",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "thinking": "code",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.6
+ },
+ "usd": 0.01428053,
+ "calls": 26,
+ "stages": {
+  "read": {
+   "usd": 0.001449918,
+   "seconds": 18.766882181167603
+  },
+  "look at the code": {
+   "usd": 0.0036861700000000008,
+   "seconds": 22.169090747833252
+  },
+  "plan": {
+   "usd": 0.004245888,
+   "seconds": 67.90248608589172
+  },
+  "write hidden tests": {
+   "usd": 0.0007609999999999995,
+   "seconds": 7.060450077056885
+  },
+  "implement": {
+   "usd": 0.0029965040000000005,
+   "seconds": 37.559720277786255
+  },
+  "check": {
+   "usd": 0.0004580499999999998,
+   "seconds": 8.410369873046875
+  },
+  "report": {
+   "usd": 0.0006829999999999996,
+   "seconds": 8.308214902877808
+  }
+ },
+ "events": [
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 0.1,
+   "stage": "read",
+   "text": "Distilling LLM Agent into Small Models with Retrieval and Code Tools: 18,917 words",
+   "usd": 0.0
+  },
+  {
+   "at": 18.8,
+   "stage": "read",
+   "text": "finished in 19 s",
+   "usd": 0.00145
+  },
+  {
+   "at": 18.8,
+   "stage": "look at the code",
+   "text": "started",
+   "usd": 0.00145
+  },
+  {
+   "at": 19.7,
+   "stage": "look at the code",
+   "text": "search: Nardien/agent-distillation (0 found)",
+   "usd": 0.00151
+  },
+  {
+   "at": 19.7,
+   "stage": "look at the code",
+   "text": "search: 2505.17612 (0 found)",
+   "usd": 0.00151
+  },
+  {
+   "at": 20.5,
+   "stage": "look at the code",
+   "text": "list: Nardien/agent-distillation (0 found)",
+   "usd": 0.00155
+  },
+  {
+   "at": 21.7,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/README.md: SAG self-consistent training (1 found)",
+   "usd": 0.00168
+  },
+  {
+   "at": 21.7,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/processors/agent.py: SAG majority vote actio (1 found)",
+   "usd": 0.00168
+  },
+  {
+   "at": 23.0,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/src/smolagents/agents.py: self_consistent (1 found)",
+   "usd": 0.00194
+  },
+  {
+   "at": 23.0,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/scripts/inference/run_agent_student.sh: self (1 found)",
+   "usd": 0.00194
+  },
+  {
+   "at": 24.7,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/processors/reasoning.py: majority vote consi (1 found)",
+   "usd": 0.00228
+  },
+  {
+   "at": 24.7,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/processors/base.py: self consistent majority (1 found)",
+   "usd": 0.00228
+  },
+  {
+   "at": 26.2,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/src/smolagents/agents.py: sample_n (1 found)",
+   "usd": 0.00266
+  },
+  {
+   "at": 26.2,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/run_experiment.py: n temperature (1 found)",
+   "usd": 0.00266
+  },
+  {
+   "at": 27.6,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/src/smolagents/agents.py: majority (1 found)",
+   "usd": 0.00311
+  },
+  {
+   "at": 27.6,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/src/smolagents/agents.py: register_prefix (1 found)",
+   "usd": 0.00311
+  },
+  {
+   "at": 29.0,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/train_utils/preprocess.py: observation mask loss (1 found)",
+   "usd": 0.00357
+  },
+  {
+   "at": 29.0,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/finetune_sft.py: lora rank learning rate epochs (1 found)",
+   "usd": 0.00357
+  },
+  {
+   "at": 30.3,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/train_utils/utils.py: DataCollatorForCompletionOnlyLMMultiTurn (1 found)",
+   "usd": 0.00399
+  },
+  {
+   "at": 30.3,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/unified_framework/filter_agent_training_data.py: filter correc (1 found)",
+   "usd": 0.00399
+  },
+  {
+   "at": 31.8,
+   "stage": "look at the code",
+   "text": "open: github:Nardien/agent-distillation/exps_research/build_prefix_memory.py: prefix (1 found)",
+   "usd": 0.00439
+  },
+  {
+   "at": 41.0,
+   "stage": "look at the code",
+   "text": "Nardien/agent-distillation, 15 files opened",
+   "usd": 0.00514
+  },
+  {
+   "at": 41.0,
+   "stage": "look at the code",
+   "text": "finished in 22 s",
+   "usd": 0.00514
+  },
+  {
+   "at": 41.0,
+   "stage": "plan",
+   "text": "started",
+   "usd": 0.00514
+  },
+  {
+   "at": 92.3,
+   "stage": "plan",
+   "text": "19 unclear points in the contract, sent back",
+   "usd": 0.008
+  },
+  {
+   "at": 108.9,
+   "stage": "plan",
+   "text": "finished in 68 s",
+   "usd": 0.00938
+  },
+  {
+   "at": 108.9,
+   "stage": "write hidden tests",
+   "text": "started",
+   "usd": 0.00938
+  },
+  {
+   "at": 116.0,
+   "stage": "write hidden tests",
+   "text": "finished in 7 s",
+   "usd": 0.01014
+  },
+  {
+   "at": 116.3,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.01014
+  },
+  {
+   "at": 137.9,
+   "stage": "implement",
+   "text": "wrote experiment.py (108 lines)",
+   "usd": 0.01219
+  },
+  {
+   "at": 137.9,
+   "stage": "implement",
+   "text": "wrote method.py (140 lines)",
+   "usd": 0.01219
+  },
+  {
+   "at": 139.0,
+   "stage": "implement",
+   "text": "ran 'time python experiment.py --seed 0': exit code 127",
+   "usd": 0.01253
+  },
+  {
+   "at": 142.5,
+   "stage": "implement",
+   "text": "ran 'python experiment.py --seed 0 && python -c \" import time,subprocess t=time.time();subproce': exit code 0",
+   "usd": 0.01258
+  },
+  {
+   "at": 144.3,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.01268
+  },
+  {
+   "at": 150.0,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np from method import * rng=np.random.default_rng(0) print(sam': exit code 0",
+   "usd": 0.01291
+  },
+  {
+   "at": 153.9,
+   "stage": "implement",
+   "text": "finished in 38 s",
+   "usd": 0.01314
+  },
+  {
+   "at": 159.1,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.01314
+  },
+  {
+   "at": 167.5,
+   "stage": "check",
+   "text": "finished in 8 s",
+   "usd": 0.0136
+  },
+  {
+   "at": 167.5,
+   "stage": "check",
+   "text": "29 of 30 hidden tests passed, 1 tests judged wrong, experiment ran, 0 problems in the comparison",
+   "usd": 0.0136
+  },
+  {
+   "at": 167.7,
+   "stage": "report",
+   "text": "started",
+   "usd": 0.0136
+  },
+  {
+   "at": 176.0,
+   "stage": "report",
+   "text": "finished in 8 s",
+   "usd": 0.01428
+  }
+ ],
+ "paper": {
+  "answer": "Agent Distillation trains small language models to imitate reason-act-observe trajectories from a large LLM agent using retrieval and code tools, enhanced by first-thought prefix trajectory generation and self-consistent action generation at test time.",
+  "problem": "CoT distillation into small language models fails when tasks require rare factual knowledge or precise computation, because static reasoning traces lead small models to hallucinate facts and miscalculate; the paper transfers interactive tool-using agent behavior so small models reason, act, observe, and adapt.",
+  "method": [
+   "Collect teacher trajectories: given input x and agent instruction prompt I_agent (CodeAct style: cycle of Thought, Code ending with <end_code>, Observation), sample trajectory tau = ((r_1,a_1,o_1),...,(r_L,a_L,o_L)) from teacher p_T(.|x,I_agent); observations o come from a tool environment (Wikipedia retriever + Python interpreter), not the model. Train data: 1,000 HotPotQA (hard) and 2,000 MATH (levels 2-3 and 4-5), one trajectory per question, filtered to keep only correct trajectories (~2,000 kept).",
+   "Optional first-thought prefix (FTP) for trajectory generation only: first sample y_1 ~ p_T(.|x,I_CoT) with a CoT prompt, then generate the agent trajectory conditioned on x, y_1, I_agent, where the first thought r_1' completes y_1. Student does not use FTP at inference.",
+   "Student distillation objective: fine-tune student p_S with LoRA (rank 64 on all linear layers) for 2 epochs, batch size 8, lr 2e-4, to maximize sum over steps t of log p_S(r_t, a_t | x, tau_<t), excluding observation tokens o_t from the loss; 4x A100 80GB.",
+   "Inference: greedy decoding, max 5 agent steps; agent and retrieval tool is CodeAct via smolagents, retrieval over Wikipedia 2018 with e5-base-v2 embeddings (tool name web_search); math answers in \\boxed{LaTeX}, final answer via final_answer tool.",
+   "Self-consistent action generation (SAG) at test time: at each step sample N=8 thought-action sequences with nucleus sampling at temperature 0.4; execute each candidate code in a lightweight interpreter; discard sequences with parse or execution errors; majority-vote over the resulting observations and select one of the actions producing the most consistent output; if all fail, keep a random failed action and feed its error message back as observation so the model can self-correct next step.",
+   "Evaluation metric: exact match for math, LLM-as-a-judge with gpt-4o-mini for factual QA; tests on HotPotQA(500), MATH500(500), MuSiQue(500), Bamboogle(125), 2WikiMultiHopQA(500), GSM-Hard(500), AIME(90), OlymMATH(200)."
+  ],
+  "recipes": [
+   {
+    "result": "1.5B agent distilled with FTP+SAG averages 30.55 across 8 tasks, vs 21.28 for 1.5B CoT distillation, 20.33 for CoT prompting, and 24.64 for CoT+RAG on 1.5B",
+    "how": "Qwen2.5-32B-Instruct teacher on ~2,000 filtered trajectories; Qwen2.5-1.5B-Instruct student, LoRA rank 64, 2 epochs, batch 8, lr 2e-4; SAG N=8, T=0.4, max 5 steps, greedy final decoding."
+   },
+   {
+    "result": "0.5B agent with FTP+SAG avg 21.90, comparable to the 1.5B CoT-distilled baseline (21.28)",
+    "how": "Same setup as above with Qwen2.5-0.5B-Instruct student; teacher Qwen2.5-32B-Instruct; ~2,000 trajectories of HotPotQA and MATH."
+   },
+   {
+    "result": "7B agent with FTP+SAG avg 42.68, above 7B CoT-distilled (33.54) and 32B CoT prompting (39.54)",
+    "how": "Qwen2.5-7B-Instruct student, same training and SAG settings."
+   },
+   {
+    "result": "3B agent with FTP+SAG avg 36.60 vs 27.72 for 3B CoT distillation; AIME jumps from 6.7 to 15.6",
+    "how": "Qwen2.5-3B-Instruct student; SAG N=8, T=0.4; exact match on AIME's 90 problems."
+   },
+   {
+    "result": "SAG sampling temperature 0.2-1.0 changes 1.5B math average only from 29.87 to 31.24; T=1.0 best (avg 31.24, MATH500 51.0)",
+    "how": "Qwen2.5-1.5B-Instruct distilled with FTP, evaluated with SAG at T in {0.2,0.4,0.6,0.8,1.0} on MATH500, GSM-Hard, AIME, OlymMATH."
+   }
+  ],
+  "limits": [
+   "Only one teacher (Qwen2.5-32B-Instruct) and mainly the Qwen2.5 family were tested; other families only partially checked (Llama-3.2-1B, Phi-4-mini in Table 4), proprietary teachers not used.",
+   "Distillation does not improve core reasoning ability; RL in tool-augmented environments is left for future work.",
+   "FTP sometimes hurts factual tasks by encouraging the model to generate facts internally instead of retrieving, raising hallucination risk.",
+   "Performance on MATH500 lags CoT for 3B and 7B students, and analytic problems (e.g., precalculus) remain hard for code-tool agents.",
+   "Number of trajectories per question not ablated; only retrieval and code tools studied; safety of executing model-generated code not addressed (sandboxing suggested)."
+  ],
+  "learned": [
+   "Distilling interactive trajectories (not static CoT) teaches a small model to delegate facts and math to tools, which improves out-of-domain generalization more than the in-domain score.",
+   "Prefixing the teacher's first CoT step as the first agent thought (a prefix-attack-style trick) aligns agentic generation with instruction-tuned reasoning distribution without any fine-tuning.",
+   "Majority voting over tool outputs (not text) with a code interpreter as a validity filter is a cheap, effective test-time robustness method for small code agents.",
+   "Filtering teacher trajectories to correct ones and excluding observation tokens from the loss is a clean imitation recipe.",
+   "LoRA outperformed full fine-tuning (29.11 vs 26.24 average at 1.5B), suggesting parameter-efficient adaptation reduces overfitting for agent distillation."
+  ],
+  "claims": [
+   {
+    "claim": "Agent distillation transfers agentic behavior and tool use from LLMs to small language models.",
+    "doc": "arxiv:2505.17612",
+    "quote": "transferring agentic behavior and tool use from LLMs to small language models"
+   },
+   {
+    "claim": "Small models distilled as agents can match models 2-4x larger trained with CoT distillation.",
+    "doc": "arxiv:2505.17612",
+    "quote": "the 0.5B agent matches the performance of a 1.5B CoT-distilled model"
+   },
+   {
+    "claim": "Agent distillation improves generalization to out-of-domain tasks over CoT distillation.",
+    "doc": "arxiv:2505.17612",
+    "quote": "our distilled agents outperform CoT-distilled counterparts, particularly on out-of-domain tasks"
+   },
+   {
+    "claim": "First-thought prefix uses the first CoT step as a prefix to the teacher's first agent thought.",
+    "doc": "arxiv:2505.17612",
+    "quote": "integrates the initial reasoning step from a CoT prompting as a prefix to the agent's first thought"
+   },
+   {
+    "claim": "Student training excludes observations from the loss.",
+    "doc": "arxiv:2505.17612",
+    "quote": "fine-tune the student model on generated trajectories, excluding observations from the loss"
+   },
+   {
+    "claim": "Self-consistent action generation samples multiple actions and selects the one with consistent outcomes.",
+    "doc": "arxiv:2505.17612",
+    "quote": "The agent generates multiple candidate actions and selects the one with consistent outcomes"
+   },
+   {
+    "claim": "Self-consistent action generation reduces parse and execution errors, especially for 0.5B and AIME.",
+    "doc": "arxiv:2505.17612",
+    "quote": "SAG consistently reduces code parse (dark) and code execution (light) errors, especially for smaller models"
+   },
+   {
+    "claim": "Larger agents make more retrieval calls while first-thought prefix reduces them.",
+    "doc": "arxiv:2505.17612",
+    "quote": "We analyze how frequently agents use the retrieval tool across different model sizes and factual reasoning benchmarks"
+   },
+   {
+    "claim": "Distillation enhances behavior but does not directly improve core reasoning ability.",
+    "doc": "arxiv:2505.17612",
+    "quote": "while agent distillation enhances the sLMs through agentic behavior, it does not directly improve their core reasoning abilities"
+   }
+  ],
+  "title": "Distilling LLM Agent into Small Models with Retrieval and Code Tools",
+  "url": "https://arxiv.org/abs/2505.17612",
+  "date": "2025-05-23",
+  "links": [
+   "Nardien/agent-distillation",
+   "huggingface/smolagents"
+  ]
+ },
+ "code": {
+  "answer": "Nardien/agent-distillation is the authors' repository (it is the link given in the paper and its about-field states it is the official code for the paper). It contains a modified vendored copy of smolagents (CodeAgent with self-consistent action generation and first-thought-prefix injection), trajectory-collection and filtering scripts, an SFT (LoRA) training pipeline with an observation-masked multi-turn collator, a retrieval server and inference/evaluation scripts for the eight benchmarks.",
+  "repo": "Nardien/agent-distillation",
+  "license": "Apache-2.0",
+  "map": [
+   {
+    "idea": "Collect teacher trajectories: CodeAct cycle Thought/Code(<end_code>)/Observation with retrieval + Python tools, one trajectory per question",
+    "file": "exps_research/unified_framework/processors/agent.py",
+    "how": "Builds a smolagents CodeAgent with WikipediaRetrieverTool (or DuckDuckGo) and additional_authorized_imports numpy/sympy, appends an 'IMPORTANT: Always provide a Thought ... Code ... <end_code>' instruction (plus \\boxed{} for math) to the question, runs agent.run with max_steps (default 5) and set_timeout, returns the result with the full log_data and cost."
+   },
+   {
+    "idea": "Filter to keep only correct trajectories",
+    "file": "exps_research/unified_framework/filter_agent_training_data.py",
+    "how": "filter_agent_trajectories keeps an entry only if score == 1 and no tool-response contains 'Error in code parsing' or 'Reached max steps'; execution-failed ('Code execution failed') trajectories are counted but deliberately kept for reflection."
+   },
+   {
+    "idea": "Optional first-thought prefix (FTP) for trajectory generation",
+    "file": "exps_research/build_prefix_memory.py",
+    "how": "Reads CoT logs, takes the first paragraph of the CoT response (split on '\\n\\n') and stores 'Thought: ' + that paragraph per question in a prefix_memory JSON; agent.py then registers it via agent.register_prefix so it is fed as a generation prefix only in the first step."
+   },
+   {
+    "idea": "Student distillation objective: LoRA (rank 64, all linear layers), lr 2e-4, 2 epochs, batch 8, loss only on assistant tokens (excluding observations)",
+    "file": "exps_research/finetune_sft.py",
+    "how": "TRL SFTTrainer with LoraConfig(r=64, lora_alpha=128, target_modules='all-linear', lora_dropout=0.05, bias='none'), bf16, lr/batch/epochs from CLI; for agent data it uses DataCollatorForCompletionOnlyLMMultiTurn with the model's assistant/user chat templates."
+   },
+   {
+    "idea": "Mask observation tokens out of the loss",
+    "file": "exps_research/train_utils/utils.py",
+    "how": "DataCollatorForCompletionOnlyLMMultiTurn first sets all labels to -100, finds every assistant response-template span and every user/tool instruction-template span, and unmasks only the tokens between each response start and the next instruction start (i.e. Thought+Code, not observations/tool responses)."
+   },
+   {
+    "idea": "Trajectory logs -> SFT messages with the CodeAct system prompt and tool/observation flattened as user turns",
+    "file": "exps_research/train_utils/preprocess.py",
+    "how": "preprocess_logs takes log_data['messages'], converts roles, removes tool_call entries, maps tool-response->user and tool-call->assistant with flatten_messages_as_text=True, strips <reference> tags and the trailing user message, replaces the system prompt with the rendered code_agent.yaml 'system_prompt_short', and also emits planning-step sub-trajectories as extra samples."
+   },
+   {
+    "idea": "Self-consistent action generation (SAG): sample N thought-action sequences, execute each candidate, discard parse/execution errors, majority-vote observations",
+    "file": "src/smolagents/agents.py",
+    "how": "CodeAgent.step receives a list of n completions from the model, runs check_code_integrity (parse + execute in the local Python interpreter) on each, drops failures, and get_most_common_output_code groups candidates by execution output and returns the first code of the most frequent output (all-different => first candidate)."
+   },
+   {
+    "idea": "Inference settings: greedy/eval config, max 5 steps, web_search retriever tool, final_answer tool",
+    "file": "scripts/inference/run_agent_student.sh",
+    "how": "Starts a retriever server (search/retriever_server.py), 4 vLLM servers with --lora-modules finetune=..., and runs run_experiment with n=8, temperature 0.4, top_p 0.8, max_tokens 1024 for each of the 8 benchmark JSONs (max_steps defaults to 5); final_answer tool is added automatically by _setup_tools."
+   }
+  ],
+  "differences": [
+   "The paper says greedy decoding at inference, but the default student evaluation script samples N=8 with temperature 0.4 and top_p 0.8 (SAG is on by default), so greedy is not the default configuration.",
+   "SAG's majority vote is computed on the raw execution output string, not on a normalized observation, and ties are broken deterministically by taking the first candidate that has the maximal count; only parse/execution failures are discarded, no explicit 'random failed action' is chosen — when all fail the first candidate is kept so its error message is fed back.",
+   "The paper says to exclude observation tokens from the loss; the code does so by masking everything except spans between an assistant response template and the next user/instruction template, which also masks tool-call markers and the chat-template special tokens; samples whose templates are not found are dropped entirely (labels all -100).",
+   "Trajectory filtering is stricter/different: besides correctness it removes trajectories containing parse errors or 'Reached max steps', yet deliberately keeps execution-error trajectories (comment: 'Keep the code error for reflection and further revise'), which the paper does not mention.",
+   "FTP is implemented as a literal text prefix forced during the first generation step ('Thought: ' + first CoT paragraph) instead of a separate initial conditioning prompt, and the same CoT text can also be injected via a '<reference>' block (cot_memory) that contains a castigation not to mention it.",
+   "An extra instruction suffix is appended to every question (Thought:/Code:<end_code> requirement and LaTeX \\boxed{} exact-value formatting), and 'set_timeout' is always enabled for code execution in the eval processor.",
+   "LoRA settings include lora_alpha=128 and dropout 0.05 which are not stated in the paper; batch size and epochs come from CLI defaults (4 and 5) so the paper's batch 8 / 2 epochs must be passed explicitly by the training scripts."
+  ],
+  "claims": [
+   {
+    "claim": "The agent prompt appended to every question requires a Thought sequence and code ending with end_code, and boxed LaTeX for math.",
+    "doc": "github:Nardien/agent-distillation/exps_research/unified_framework/processors/agent.py",
+    "quote": "Always provide a 'Thought:' sequence, and a 'Code:\\n```py' sequence ending with '```<end_code>' sequence, else you will fail."
+   },
+   {
+    "claim": "Trajectories with code execution errors are kept during filtering.",
+    "doc": "github:Nardien/agent-distillation/exps_research/unified_framework/filter_agent_training_data.py",
+    "quote": "Keep the code error for reflection and further revise"
+   },
+   {
+    "claim": "Trajectories are filtered to those scored correct with no parsing or max-steps error.",
+    "doc": "github:Nardien/agent-distillation/exps_research/unified_framework/filter_agent_training_data.py",
+    "quote": "Keep result if it's correct and has no errors"
+   },
+   {
+    "claim": "The first-thought prefix is the first paragraph of the CoT response prefixed by 'Thought:'.",
+    "doc": "github:Nardien/agent-distillation/exps_research/build_prefix_memory.py",
+    "quote": "q_to_prefix[question] = \"Thought: \" + first_prefix"
+   },
+   {
+    "claim": "Self-consistent action generation picks the code whose execution output appears most often, defaulting to the first code on ties.",
+    "doc": "github:Nardien/agent-distillation/src/smolagents/agents.py",
+    "quote": "return output_to_codes[most_common_output][0] # return the first code with the most common output"
+   },
+   {
+    "claim": "LoRA is configured at rank 64 with alpha twice the rank on all linear layers.",
+    "doc": "github:Nardien/agent-distillation/exps_research/finetune_sft.py",
+    "quote": "lora_r = 64\n        lora_alpha = lora_r * 2\n        peft_config = LoraConfig("
+   },
+   {
+    "claim": "The student evaluation script samples 8 completions at temperature 0.4 with top_p 0.8.",
+    "doc": "github:Nardien/agent-distillation/scripts/inference/run_agent_student.sh",
+    "quote": "--n $N --temperature $TEMP --top_p 0.8"
+   }
+  ],
+  "repo_license_note": "Apache-2.0 per repository license field"
+ },
+ "spec": {
+  "answer": "Implement and test a tiny single-step version of self-consistent action generation (SAG): sample multiple action candidates from the same small policy, execute them in a safe lookup interpreter, and compare majority voting over observations against a first-candidate baseline with the same candidate budget.",
+  "functions": [
+   {
+    "signature": "def sample_action_candidates(probabilities: list[float], actions: list[str], n: int, temperature: float, top_p: float, rng: numpy.random.Generator) -> list[str]",
+    "behaviour": "Requires probabilities and actions to be lists; if either is not a list raise TypeError('probabilities and actions must be lists'). If lengths differ raise ValueError('probabilities and actions must have the same length'). If actions is empty return []. If n <= 0 return []. Validates that every probability is finite and >= 0; otherwise raise ValueError('probabilities must be finite and non-negative'). If sum(probabilities) == 0 treat as uniform over all indices; else attempt to temper p_i**(1/temperature) for temperature > 0 and normalize. If temperature <= 0 choose the first index of maximum original probability (lowest index on ties) and return actions[index] repeated n times. For temperature > 0, sort indices by descending tempered weight with ties broken by original index; clamp top_p to [0,1]. If top_p <= 0 keep only the first sorted index; otherwise keep the smallest prefix of sorted indices whose cumulative normalized weight reaches top_p, and if top_p == 1 keep all indices. Renormalize retained weights to sum 1, sample n independent indices with rng using those weights, and return the action strings as-is in sampling order with no deduplication. Example: sample_action_candidates([1.0, 0.0], ['a', 'b'], 3, 1.0, 1.0, rng) returns ['a', 'a', 'a']; top_p=0 with probabilities [0.2, 0.8] and actions ['a','b'] returns ['b'] repeated n times."
+   },
+   {
+    "signature": "def execute_action(action: str, env: dict[str, str]) -> tuple[bool, str]",
+    "behaviour": "Parses action with ast.parse(action, mode='eval'). Leading/trailing whitespace and parentheses are accepted by the parser (a parenthesized call is still an ast.Call). Only a single ast.Call whose function is a Name 'lookup' or 'add' is allowed; any other AST, syntax error, empty/whitespace action, extra expression, or statement returns (False, 'Error in code parsing'). For lookup require exactly one argument that is an ast.Constant with a str value; the key is that string. If key is in env and env[key] is a str return (True, env[key]). If key is missing return (False, 'Code execution failed: key not found'). If key is present but the value is not a str return (False, 'Code execution failed: value is not a string'). For add require exactly two arguments, each an ast.Constant whose value is an int and not a bool; negative integers written with unary minus are not plain ast.Constant and are treated as unsupported. Return (True, str(a + b)). Example: execute_action(\"lookup('alpha')\", {'alpha': '42'}) returns (True, '42'); execute_action(\"lookup('missing')\", {}) returns (False, 'Code execution failed: key not found'); execute_action(\"add(2,3)\", {}) returns (True, '5')."
+   },
+   {
+    "signature": "def sag_select(candidates: list[str], env: dict[str, str]) -> dict",
+    "behaviour": "Executes every candidate in order with execute_action. Discards candidates whose success flag is False; only successful observations are voted on. Counts occurrences among successful candidates of each observation string. Selects the observation with the largest count; ties are broken by the first successful candidate in candidate order that produced that observation. Returns a dict with exactly the keys 'action', 'observation', 'n_valid', 'count'. If candidates is empty returns {'action': '', 'observation': 'Error: no candidates', 'n_valid': 0, 'count': 0}. If all candidates fail, returns the first candidate as action, its error observation as observation, n_valid=0, count=0. Otherwise count is the number of successful candidates with the winning observation, so a successful observation whose text equals an error string is still valid and counted. Example: sag_select([\"lookup('a')\", \"lookup('b')\", \"lookup('c')\"], {'a': '42', 'b': '42', 'c': '7'}) returns {'action': \"lookup('a')\", 'observation': '42', 'n_valid': 3, 'count': 2}."
+   },
+   {
+    "signature": "def baseline_select(candidates: list[str], env: dict[str, str]) -> dict",
+    "behaviour": "Executes only candidates[0] with execute_action. If candidates is empty returns {'action': '', 'observation': 'Error: no candidates', 'n_valid': 0, 'count': 0}. If execution succeeds returns action=candidates[0], observation=returned string, n_valid=1, count=1. If execution fails returns action=candidates[0], observation=error string, n_valid=0, count=0. Example: baseline_select([\"lookup('a')\", \"lookup('b')\"], {'a': '42', 'b': '42'}) returns {'action': \"lookup('a')\", 'observation': '42', 'n_valid': 1, 'count': 1}."
+   }
+  ],
+  "experiment": "Synthetic single-step lookup tasks with K=8 possible keys. A tiny multinomial logistic regression policy is trained on 400 noisy feature/label examples and evaluated on 300 held-out tasks. Each test task has one correct key whose observation is '42'; wrong keys have unique wrong values, and some wrong keys are omitted from the environment so sampling them causes execution errors. For each task, 8 candidates are sampled once with temperature 0.4 and top_p 1.0 from the policy and passed to both methods. method.py uses sag_select (majority vote over successful observations); the baseline uses baseline_select (first candidate only) on the identical candidate list and environment. The measured outcome is exact-match accuracy where the selected observation equals '42'.",
+  "results": {
+   "method_accuracy": "Fraction of test tasks where SAG selects observation '42'; higher is better.",
+   "baseline_accuracy": "Fraction of test tasks where the first-candidate baseline selects observation '42'; higher is better.",
+   "accuracy_gain": "method_accuracy minus baseline_accuracy; higher is better.",
+   "mean_valid_candidates": "Mean number of the 8 candidates that execute without parse or lookup error; diagnostic, not a quality score.",
+   "n_test": "Number of test tasks evaluated; constant."
+  },
+  "compare": [
+   "method_accuracy",
+   "baseline_accuracy"
+  ],
+  "simplified": [
+   "Single-step lookup tasks instead of multi-step CodeAct trajectories with Wikipedia retrieval and a Python interpreter.",
+   "Tiny logistic-regression policy instead of an LLM trained by LoRA distillation from teacher trajectories.",
+   "No first-thought prefix, no teacher filtering, no LoRA, no multi-turn loss masking, and no LLM-as-a-judge evaluation.",
+   "Nucleus sampling is implemented but the experiment uses top_p=1.0, so only temperature sampling and majority voting are tested.",
+   "Only one decision point per task is evaluated rather than up to five agent steps."
+  ],
+  "expected": "The paper predicts that self-consistent action generation should improve task success by selecting the most consistent executed observation. In this tiny test, SAG should have higher exact-match accuracy than the first-candidate baseline using the same sampled candidates."
+ },
+ "notes": {
+  "answer": "Implemented the SAG core (tempered/nucleus candidate sampling, AST-restricted lookup/add execution, observation-majority selection, and the first-candidate baseline) and a synthetic 8-key lookup experiment comparing them on identical sampled candidates.",
+  "how": [
+   "Chose LOGIT_SCALE=0.6 and 400 noisy training tasks so the logistic-regression baseline lands around 0.45-0.50 (far above the 1/8 guess rate) while still leaving room for SAG to gain ~0.09.",
+   "Test tasks are drawn from the same noisy generative distribution, wrong keys are dropped from the environment with prob 0.3 so some candidates fail with lookup errors, and each wrong key gets a unique value so only correct-key observations can accumulate a count.",
+   "Tie-breaking in sag_select is by first appearance of the observation among successful candidates, matching the contract's 'first successful candidate in candidate order' rule.",
+   "Temperature <= 0 returns the argmax with lowest index; top_p>=1.0 is special-cased to keep all indices, and prop sums of 0 fall back to uniform weights before tempering."
+  ],
+  "problems": [
+   "The tokenizer/clamp semantics for top_p are implemented with a 1e-12 cumulative tolerance, which could differ from a strict test at the boundary.",
+   "In this synthetic setup SAG wins essentially whenever the correct key is sampled at least once and appears no later than a competing singleton, so the task is easier than real agentic majority voting; the reported gain is small because the 400-example policy is only moderately confident.",
+   "No real teacher trajectories, LoRA distillation or multi-step CodeAct loop are exercised: only the single-step selection machinery from the paper is tested."
+  ]
+ },
+ "checks": {
+  "test_sample_candidates_deterministic_with_single_nonzero_probability": null,
+  "test_sample_candidates_top_p_zero_keeps_single_best": null,
+  "test_sample_candidates_masks_action_outside_top_p": null,
+  "test_sample_candidates_top_p_one_keeps_all_and_honours_weights": null,
+  "test_sample_candidates_temperature_zero_greedy_repeats": null,
+  "test_sample_candidates_temperature_changes_distribution": null,
+  "test_sample_candidates_same_seed_same_result": null,
+  "test_sample_candidates_edge_cases_empty_and_nonpositive_n": null,
+  "test_sample_candidates_validation_errors": null,
+  "test_sample_candidates_zero_sum_is_uniform": null,
+  "test_execute_action_lookup_found_and_missing": null,
+  "test_execute_action_lookup_non_string_value": null,
+  "test_execute_action_add_and_negative_rejected": null,
+  "test_execute_action_invalid_actions[]": null,
+  "test_execute_action_invalid_actions[   ]": null,
+  "test_execute_action_invalid_actions[1 + 2]": null,
+  "test_execute_action_invalid_actions[lookup('a') + lookup('b')]": null,
+  "test_execute_action_invalid_actions[open('x')]": null,
+  "test_execute_action_invalid_actions[lookup()]": null,
+  "test_execute_action_invalid_actions[lookup('a', 'b')]": null,
+  "test_execute_action_invalid_actions[def f(): pass]": null,
+  "test_execute_action_invalid_actions[lookup(name)]": null,
+  "test_execute_action_invalid_actions[add(1)]": null,
+  "test_execute_action_invalid_actions[add(1, 2, 3)]": null,
+  "test_execute_action_invalid_actions[lookup('a',)]": "assert True is False",
+  "test_sag_select_majority": null,
+  "test_sag_select_tie_breaks_by_first_successful_candidate": null,
+  "test_sag_select_empty_and_all_failing": null,
+  "test_baseline_select_only_uses_first_candidate": null,
+  "test_baseline_select_empty_and_failure": null
+ },
+ "dropped": {
+  "test_execute_action_invalid_actions[lookup('a',)]": "For lookup require exactly one argument that is an ast.Constant with a str value; the key is that string."
+ },
+ "problems": [],
+ "history": [
+  {
+   "passed": 29,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [],
+   "numbers": {
+    "method_accuracy": {
+     "mean": 0.5266666666666667,
+     "values": [
+      0.58,
+      0.44666666666666666,
+      0.5533333333333333
+     ]
+    },
+    "baseline_accuracy": {
+     "mean": 0.4388888888888889,
+     "values": [
+      0.4866666666666667,
+      0.3566666666666667,
+      0.47333333333333333
+     ]
+    },
+    "accuracy_gain": {
+     "mean": 0.08777777777777775,
+     "values": [
+      0.09333333333333327,
+      0.08999999999999997,
+      0.08000000000000002
+     ]
+    },
+    "mean_valid_candidates": {
+     "mean": 6.683333333333334,
+     "values": [
+      6.663333333333333,
+      6.56,
+      6.826666666666667
+     ]
+    },
+    "n_test": {
+     "mean": 300.0,
+     "values": [
+      300,
+      300,
+      300
+     ]
+    }
+   }
+  }
+ ],
+ "numbers": {
+  "method_accuracy": {
+   "mean": 0.5266666666666667,
+   "values": [
+    0.58,
+    0.44666666666666666,
+    0.5533333333333333
+   ]
+  },
+  "baseline_accuracy": {
+   "mean": 0.4388888888888889,
+   "values": [
+    0.4866666666666667,
+    0.3566666666666667,
+    0.47333333333333333
+   ]
+  },
+  "accuracy_gain": {
+   "mean": 0.08777777777777775,
+   "values": [
+    0.09333333333333327,
+    0.08999999999999997,
+    0.08000000000000002
+   ]
+  },
+  "mean_valid_candidates": {
+   "mean": 6.683333333333334,
+   "values": [
+    6.663333333333333,
+    6.56,
+    6.826666666666667
+   ]
+  },
+  "n_test": {
+   "mean": 300.0,
+   "values": [
+    300,
+    300,
+    300
+   ]
+  }
+ },
+ "error": null,
+ "steps": 6
+}

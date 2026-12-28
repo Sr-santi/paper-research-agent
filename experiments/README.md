@@ -26,6 +26,9 @@ A research agent receives a question, searches a collection of documents and ans
 | 17 | [Small models on a rented GPU](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu) | Which small model should we train? | Qwen 9B (40%) or Gemma E4B (42.5%, with 3.4 times fewer searches) |
 | 18 | [Gemma with thinking off and on](EXPERIMENTS.md#experiment-18-gemma-with-thinking-off-and-on) | Can Gemma learn with RL? Does thinking help? | Yes: 30% of the questions have right and wrong runs. Thinking on 41.1%, off 29.2% |
 | 19 | [How many runs fit on one GPU](EXPERIMENTS.md#experiment-19-how-many-runs-fit-on-one-gpu) | How many runs at a time give the best price? | 40: 2.5 times more work per minute than 10, at US$0.60 per 1,000 runs |
+| 20 | [The research agent](EXPERIMENTS.md#experiment-20-the-research-agent) | Can it implement a paper with results that we can trust? | With thinking, 29 of 30 hidden tests on the first paper. Before, 9 of 15 |
+| 21 | [Which coding tool](EXPERIMENTS.md#experiment-21-which-coding-tool) | Our loop, OpenCode or Pi? | No clear winner: 12, 10 and 12 of 28 tasks. Thinking gives 16 |
+| 22 | [Research and finance questions](EXPERIMENTS.md#experiment-22-research-and-finance-questions) | Does it work with live sources? | 5 of 5 finance questions right |
 
 | File | Content |
 |:--|:--|

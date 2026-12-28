@@ -1,0 +1,7 @@
+paper,design,thinking,tests,passed,failed,dismissed,comparison_problems,corrections,usd,seconds,seconds_writing_code
+2505.17612,first design,off,13,5,0,8,0,0,0.0171,264,173
+2505.17612,"clear contract, strict judge",off,16,14,2,0,3,2,0.0254,499,327
+2508.20324,"clear contract, strict judge",off,21,19,0,2,0,0,0.022,346,235
+2505.17612,baseline must learn,off,15,9,3,3,3,2,0.0271,537,385
+2508.20324,baseline must learn,off,18,14,1,3,0,2,0.0343,723,528
+2505.17612,baseline must learn,code,30,29,0,1,0,0,0.0143,170,38

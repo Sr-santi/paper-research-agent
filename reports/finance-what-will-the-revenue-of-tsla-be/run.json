@@ -1,0 +1,156 @@
+{
+ "setup": {
+  "task": "finance",
+  "input": "What will the revenue of TSLA be in fiscal year 2028?",
+  "model": "deepseek",
+  "search": "parallel",
+  "coder": "loop",
+  "checker": "hidden_tests",
+  "send_back": 2,
+  "language": "English",
+  "budget_usd": 0.08
+ },
+ "usd": 0.000750772,
+ "calls": 5,
+ "stages": {
+  "search": {
+   "usd": 0.000750772,
+   "seconds": 12.331219911575317
+  }
+ },
+ "events": [
+  {
+   "at": 0.2,
+   "stage": "search",
+   "text": "started",
+   "usd": 0.0
+  },
+  {
+   "at": 2.0,
+   "stage": "search",
+   "text": "open: sec-facts:TSLA/Revenues (1 found)",
+   "usd": 5e-05
+  },
+  {
+   "at": 3.0,
+   "stage": "search",
+   "text": "search: TSLA 10-K (0 found)",
+   "usd": 5e-05
+  },
+  {
+   "at": 4.1,
+   "stage": "search",
+   "text": "open: sec-facts:TSLA/RevenueFromContractWithCustomerExcludingAssessedTax (1 found)",
+   "usd": 5e-05
+  },
+  {
+   "at": 6.5,
+   "stage": "search",
+   "text": "open: sec:1318605/000162828026003952/tsla-20251231.htm: forward-looking statements revenue guidance 2028 (1 found)",
+   "usd": 0.00021
+  },
+  {
+   "at": 7.8,
+   "stage": "search",
+   "text": "open: sec:1318605/000162828026003952/tsla-20251231.htm: does not provide financial guidance revenue outlook (1 found)",
+   "usd": 0.00021
+  },
+  {
+   "at": 8.9,
+   "stage": "search",
+   "text": "open: sec:1318605/000162828026003952/tsla-20251231.htm: Management's Discussion and Analysis of Financial Condition  (1 found)",
+   "usd": 0.00039
+  },
+  {
+   "at": 9.8,
+   "stage": "search",
+   "text": "open: sec:1318605/000162828026003952/tsla-20251231.htm: 2026 Outlook energy generation and storage revenue growth ex (1 found)",
+   "usd": 0.0005
+  },
+  {
+   "at": 12.6,
+   "stage": "search",
+   "text": "finished in 12 s",
+   "usd": 0.00075
+  }
+ ],
+ "result": {
+  "answer": "Tesla's SEC filings do not provide revenue guidance or a projection for fiscal year 2028, so the figure cannot be stated from official filings. The most recent 10-K, covering fiscal year 2025 and filed 2026-01-29, offers only qualitative commentary, discussing opportunities, challenges and a 2026 outlook without quantified revenue targets, noting that its forward-looking statements concerning future revenues are not guarantees. For reference, reported revenues were $94.827 billion for fiscal year 2025 and $97.69 billion for fiscal year 2024, with $78.669 billion for the nine months ended September 30, 2026.",
+  "claims": [
+   {
+    "claim": "Tesla's FY2025 10-K presents qualitative outlook commentary rather than quantified revenue guidance.",
+    "doc": "sec:1318605/000162828026003952/tsla-20251231.htm",
+    "quote": "Management Opportunities, Challenges and Uncertainties and 2026 Outlook"
+   },
+   {
+    "claim": "Forward-looking statements about future revenues involve risks and are not guarantees.",
+    "doc": "sec:1318605/000162828026003952/tsla-20251231.htm",
+    "quote": "Forward-looking statements are based on assumptions with respect to the future and management’s current expectations, involve certain risks and uncertainties and are not guarantees."
+   },
+   {
+    "claim": "Tesla reported revenues of $94.83 billion for fiscal year 2025.",
+    "doc": "sec-facts:TSLA/Revenues",
+    "quote": "TSLA Revenues from 2025-01-01 to 2025-12-31: 94827000000 USD (form 10-K, filed 2026-01-29)"
+   },
+   {
+    "claim": "Tesla reported revenues of $97.69 billion for fiscal year 2024.",
+    "doc": "sec-facts:TSLA/Revenues",
+    "quote": "TSLA Revenues from 2024-01-01 to 2024-12-31: 97690000000 USD (form 10-K, filed 2026-01-29)"
+   },
+   {
+    "claim": "Tesla reported revenues of $78.669 billion for the nine months ended September 30, 2026.",
+    "doc": "sec-facts:TSLA/Revenues",
+    "quote": "TSLA Revenues from 2026-01-01 to 2026-09-30: 78669000000 USD (form 10-Q, filed 2026-10-22)"
+   }
+  ]
+ },
+ "searches": [
+  {
+   "tool": "open",
+   "input": "sec-facts:TSLA/Revenues",
+   "docs": [
+    "sec-facts:TSLA/Revenues"
+   ]
+  },
+  {
+   "tool": "search",
+   "input": "TSLA 10-K",
+   "docs": []
+  },
+  {
+   "tool": "open",
+   "input": "sec-facts:TSLA/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "docs": [
+    "sec-facts:TSLA/RevenueFromContractWithCustomerExcludingAssessedTax"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1318605/000162828026003952/tsla-20251231.htm: forward-looking statements revenue guidance 2028",
+   "docs": [
+    "sec:1318605/000162828026003952/tsla-20251231.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1318605/000162828026003952/tsla-20251231.htm: does not provide financial guidance revenue outlook",
+   "docs": [
+    "sec:1318605/000162828026003952/tsla-20251231.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1318605/000162828026003952/tsla-20251231.htm: Management's Discussion and Analysis of Financial Condition and Results of Operations overview outlook",
+   "docs": [
+    "sec:1318605/000162828026003952/tsla-20251231.htm"
+   ]
+  },
+  {
+   "tool": "open",
+   "input": "sec:1318605/000162828026003952/tsla-20251231.htm: 2026 Outlook energy generation and storage revenue growth expectations",
+   "docs": [
+    "sec:1318605/000162828026003952/tsla-20251231.htm"
+   ]
+  }
+ ]
+}

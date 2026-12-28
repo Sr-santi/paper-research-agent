@@ -1,0 +1,68 @@
+...@style
+# Source: code_bench.py, coders.py.
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "The same task for three coding tools" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+q: "Real code with\na missing part" {class: store}
+l: "Our loop" {class: llm; style.opacity: 0.2}
+u: "OpenCode" {class: llm; style.opacity: 0.2}
+i: "Pi" {class: llm; style.opacity: 0.2}
+d: "Our door:\nkey and limits" {class: check; style.opacity: 0.2}
+m: "DeepSeek" {class: llm; style.opacity: 0.2}
+x: "Tests of\nthe authors" {class: check; style.opacity: 0.2}
+o: "Tasks right,\nprice" {class: out; style.opacity: 0.2}
+q -> l: "" {class: e; style.opacity: 1}
+q -> u: "" {class: e; style.opacity: 1}
+q -> i: "" {class: e; style.opacity: 1}
+l -> d: "" {class: e; style.opacity: 1}
+u -> d: "" {class: e; style.opacity: 1}
+i -> d: "" {class: e; style.opacity: 1}
+d -> m: "" {class: e; style.opacity: 1}
+l -> x: "" {class: e; style.opacity: 1}
+u -> x: "" {class: e; style.opacity: 1}
+i -> x: "" {class: e; style.opacity: 1}
+x -> o: "" {class: e; style.opacity: 1}
+status: "1. We remove one part from the code of a real paper" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+
+steps: {
+  s2: {
+    status: "2. Each tool gets the same code and the same paper,\nin its own closed container"
+    l.style.opacity: 1
+    u.style.opacity: 1
+    i.style.opacity: 1
+    (q -> l)[0].style: {opacity: 1; animated: true}
+    (q -> u)[0].style: {opacity: 1; animated: true}
+    (q -> i)[0].style: {opacity: 1; animated: true}
+  }
+  s3: {
+    status: "3. All of them ask the same model through our door.\nThe tools never see the key"
+    (q -> l)[0].style.animated: false
+    (q -> u)[0].style.animated: false
+    (q -> i)[0].style.animated: false
+    d.style.opacity: 1
+    m.style.opacity: 1
+    (l -> d)[0].style: {opacity: 1; animated: true}
+    (u -> d)[0].style: {opacity: 1; animated: true}
+    (i -> d)[0].style: {opacity: 1; animated: true}
+    (d -> m)[0].style: {opacity: 1; animated: true}
+  }
+  s4: {
+    status: "4. The tests of the authors check the finished code.\nThe tools never saw them"
+    (l -> d)[0].style.animated: false
+    (u -> d)[0].style.animated: false
+    (i -> d)[0].style.animated: false
+    (d -> m)[0].style.animated: false
+    x.style.opacity: 1
+    (l -> x)[0].style: {opacity: 1; animated: true}
+    (u -> x)[0].style: {opacity: 1; animated: true}
+    (i -> x)[0].style: {opacity: 1; animated: true}
+  }
+  s5: {
+    status: "5. We compare the tasks that are right, and the price"
+    (l -> x)[0].style.animated: false
+    (u -> x)[0].style.animated: false
+    (i -> x)[0].style.animated: false
+    o.style.opacity: 1
+    (x -> o)[0].style: {opacity: 1; animated: true}
+  }
+}

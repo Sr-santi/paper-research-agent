@@ -4,6 +4,11 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = ["google-adk", "anthropic", "tantivy", "pyarrow", "numpy", "sentence-transformers", "python-dotenv"]
 
+[project.optional-dependencies]
+page = [
+    "gradio>=6.34.0",
+]
+
 [tool.uv]
 # Skip anything published in the last days: malicious uploads are usually caught within hours.
 exclude-newer = "2026-12-19T00:00:00Z"

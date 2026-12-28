@@ -61,9 +61,9 @@ class Transport(httpx.AsyncBaseTransport):
         usage = data["usage"]
         meter.calls += 1
         meter.usd += usage["cost"]
-        meter.input += usage.get("input_tokens", 0)
-        meter.cached += usage.get("cache_read_input_tokens") or 0
-        meter.output += usage.get("output_tokens", 0)
+        meter.input += usage.get("input_tokens", usage.get("prompt_tokens", 0))
+        meter.cached += usage.get("cache_read_input_tokens") or (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+        meter.output += usage.get("output_tokens", usage.get("completion_tokens", 0))
         return httpx.Response(200, json=data, request=request)
 
     async def _pay(self, request, body, meter, path):
@@ -140,6 +140,14 @@ async def embed(texts):
     saved = [json.loads(p.read_text()) for p in paths]
     meter.usd += sum(s["usd"] for s in saved)
     return [s["v"] for s in saved]
+
+
+async def chat(body):
+    """One call in the OpenAI format, for the coding tools that speak it. Same cap, ledger and saved answers."""
+    global _transport
+    t = _transport = _transport or Transport()
+    r = await t.handle_async_request(httpx.Request("POST", "https://openrouter.ai/api/v1/chat/completions", headers={"Authorization": f"Bearer {key()}"}, content=json.dumps(body).encode(), extensions={"timeout": dict.fromkeys(("connect", "read", "write", "pool"), 180)}))
+    return r.status_code, await r.aread()
 
 
 def model(transport=None):

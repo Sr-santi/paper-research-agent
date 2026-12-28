@@ -74,6 +74,8 @@ In this plan, "Qwen" means the chosen model.
 - **S** is the number of searches and **D** the number of different documents. S* and D* are those of the best right run of the same question. Each fraction is 1 at most.
 - Being right is worth 1, and searching less adds 0.10 at most. So a wrong answer is never better than a right one.
 - Time is not in the reward.
+- **Change to test first:** a very small model is rarely right, so "right or wrong" gives almost no signal. A [study from September 2026](https://arxiv.org/abs/2609.28765) trained Qwen 0.8B to search with GRPO and compared three rewards, 3 times each. "Right or wrong" was the worst in all of them. **Partial credit** worked better: F1, the share of words that the answer and the correct answer have in common. Our own agent found this paper ([Experiment 22](EXPERIMENTS.md#experiment-22-research-and-finance-questions)).
+- So the first training will compare `R = F1` with `R = correct`, both with real quotes and without the bonus for fewer searches. The same study cites another one where F1 alone made larger models stop answering, so we will watch the empty answers.
 - [Harness Adapters at Scale](https://huggingface.co/blog/harness-adapters-at-scale) also uses correctness plus a tool-efficiency bonus of 0.1.
 - The algorithm is GRPO: it compares several tries of the same question. The text of the documents does not count for the training, only what Qwen writes, as in [Search-R1](https://arxiv.org/abs/2503.09516).
 

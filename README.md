@@ -1,6 +1,47 @@
 # Paper research agent
 
-A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. Every design choice is measured before it stays. **Partial results:** the next step is to train a small model to search better ([plan](experiments/ADAPTER.md)). The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
+A low-cost research agent built with [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash. It does three tasks:
+
+- **Paper:** reads an arXiv paper, studies its public code, implements the method in Python, tests it and writes a report.
+- **Research:** answers a question from arXiv papers and GitHub, with quotes.
+- **Finance:** answers a question from the filings of a company at the SEC, with quotes and calculations.
+
+Every design choice is measured before it stays. **Partial results:** the next step is to train a small model to search better ([plan](experiments/ADAPTER.md)). The procedure, data and reasons of every experiment are in [experiments/](experiments/README.md).
+
+![From a paper to a checked report](experiments/diagrams/25-research-agent.gif)
+
+## The page
+
+```sh
+uv sync --extra page
+cp .env.example .env                                              # write your OpenRouter key in it
+docker build -t paper-agent-box box                               # the closed container
+docker build -t paper-agent-coders -f box/coders.Dockerfile box   # only for OpenCode and Pi
+uv run python app.py                                              # http://127.0.0.1:7860
+```
+
+It only answers on your computer. Each option of the setup says what we measured.
+
+![The setup of the agent](experiments/images/page-setup.png)
+
+The steps show every search and what it costs:
+
+![The steps of a research question](experiments/images/page-steps.png)
+
+Without the page: `uv run python pipeline.py input=2505.17612 budget_usd=0.40`. The choices are in `setup.toml`.
+
+## Results of the agent
+
+| Task | Result | US$ | Time |
+|:--|:--|--:|--:|
+| [Implement a paper](reports/paper-2505.17612/report.md) | 29 of 30 hidden tests passed. The vote of the paper is right in 52.7% of the small tasks, against 43.9% without it | 0.014 | 3 min |
+| [Research question](reports/research-which-reward-works-best-to-train-a/report.md) | Found the right study | 0.002 | 47 s |
+| Finance questions | 5 of 5 right | 0.001 each | 8 to 22 s |
+
+- **Bottleneck:** writing the code. It takes about 70% of the time, and most errors are there.
+- **Best improvement so far:** the model thinks before it plans and writes code. On the same 28 coding tasks it goes from 12 to 16 right (one run each, so luck is still possible).
+- **What did not matter:** the coding tool. Our loop, Pi and OpenCode solve 12, 12 and 10 of the 28.
+- **Limits:** the paper result is one run of a small test of one part of the paper. Details in [Experiments 20 to 22](experiments/EXPERIMENTS.md#experiment-20-the-research-agent).
 
 ## Results on 100 new questions
 
@@ -90,6 +131,7 @@ uv sync
 ./fetch_data.sh                    # public datasets, several GB
 uv run python data.py              # builds the search indexes
 uv run python test_all.py          # offline, no key and no cost
+uv run python test_pipeline.py
 cp .env.example .env               # write your OpenRouter key in it
 uv run python run.py architectures
 uv run python run.py repeat && uv run python analyze.py
@@ -108,6 +150,12 @@ uv run python compare.py
 | `compare.py` | Every design: accuracy, price and difference with ReAct |
 | `pilot.py` | The small model without training, and the examples to train it |
 | `gpu.py`, `gpu_job.sh` | Run open models on a rented GPU with the same agent |
+| `app.py` | The page |
+| `pipeline.py`, `setup.toml` | The stages of the agent and its setup |
+| `sources.py` | Reads arXiv, GitHub and the SEC, and no other site |
+| `coders.py`, `code_bench.py` | The three coding tools, and their comparison |
+| `workspace.py`, `box/` | The closed container where the agent writes and runs code |
+| `reports/` | The reports of the agent, with their code and data |
 | `sandbox.py` | Runs the model's Python in a container with no network, no files and limited memory (needs Docker) |
 | `experiments/` | The register of experiments, the prompts and the early checks |
 | `results/` | One row per run |

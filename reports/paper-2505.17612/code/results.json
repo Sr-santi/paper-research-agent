@@ -1,0 +1,7 @@
+{
+  "method_accuracy": 0.58,
+  "baseline_accuracy": 0.4866666666666667,
+  "accuracy_gain": 0.09333333333333327,
+  "mean_valid_candidates": 6.663333333333333,
+  "n_test": 300
+}
