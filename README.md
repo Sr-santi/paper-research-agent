@@ -2,7 +2,7 @@
 
 Most papers in artificial intelligence describe a method and report good numbers. Checking the idea yourself is a lot of work: you read the paper, find its code, write your own version and compare it with something simpler.
 
-We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tried it with four papers. The first one, [*Distilling LLM Agent into Small Models with Retrieval and Code Tools*](https://arxiv.org/abs/2505.17612) (2025), was given by the course. We chose the other three.
+We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tried it with four papers: three about training small models to use tools and search, and one about another topic, to see if the agent also works there.
 
 **In short:**
 
@@ -10,8 +10,6 @@ We built an agent that does this alone. You give it the number of a paper in [ar
 - **The code does what was planned.** It passes 84 of 85 tests that the agent that wrote it never saw.
 - **It does not prove the papers.** Its experiments are tiny. In 1 of 4 the idea of the paper was better than the simple alternative, and in 3 of 4 the difference was too small to say.
 - **The hard part was not the code.** It was to design a fair comparison. An extra check took us from 1 to 3 fair comparisons of 4.
-
-This is the final project of a course on natural language processing. The task was to build an agent that reads a paper, studies related code on GitHub, implements the method in Python and reports what it learned.
 
 ## How it works
 
@@ -46,7 +44,7 @@ Some words first:
 
 *Each bar is the average of 3 repeats, and each point is one repeat. In AdamW the number is an error, so lower is better.*
 
-### 1. Agent distillation, the paper that the course gave us
+### 1. Agent distillation
 
 *Distilling LLM Agent into Small Models with Retrieval and Code Tools* ([arXiv 2505.17612](https://arxiv.org/abs/2505.17612), 2025).
 

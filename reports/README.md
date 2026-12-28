@@ -6,7 +6,7 @@ Every folder has `report.md` (what the agent wrote) and `run.json` (its setup, s
 
 | Paper | Hidden tests passed | Fair comparison, by our reading |
 |:--|--:|:--|
-| [Distilling LLM Agent into Small Models with Retrieval and Code Tools](paper-2505.17612/report.md) (agent distillation, the paper that the course gave us) | 16 of 16 | Partly |
+| [Distilling LLM Agent into Small Models with Retrieval and Code Tools](paper-2505.17612/report.md) (agent distillation) | 16 of 16 | Partly |
 | [Search-R1](paper-2503.09516/report.md) | 29 of 30 | Yes, with a small help for the method |
 | [Can Compact Language Models Search Like Agents? (DGPO)](paper-2508.20324/report.md) | 21 of 21 | Yes |
 | [Decoupled Weight Decay Regularization (AdamW)](paper-1711.05101/report.md) | 18 of 18 | Yes |

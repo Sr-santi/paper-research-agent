@@ -2,7 +2,7 @@
 
 **Status: December 28, 2026.** The agent is finished. 26 test questions of the search are still unused.
 
-Each experiment has four parts: the question, the procedure, the results and the observations. We started with the search, because every task needs it. Then we built the agent of the challenge. The numbers follow that order in time, and this page puts the agent first.
+Each experiment has four parts: the question, the procedure, the results and the observations. We started with the search, because every task needs it. Then we built the agent for papers. The numbers follow that order in time, and this page puts the agent first.
 
 ## The procedure that we followed
 
@@ -47,7 +47,7 @@ The pattern is always the same: find the weakest stage, change one thing there, 
 
 ## 1. The research agent
 
-From a paper to a checked report. This is the work that answers the challenge: [agent.md](agent.md).
+From a paper to a checked report. This is the main work of the project: [agent.md](agent.md).
 
 | # | Experiment | Question | Result |
 |:-:|:--|:--|:--|

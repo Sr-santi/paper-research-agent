@@ -2,7 +2,7 @@
 
 [Index of the experiments](README.md) · [Common procedure](method.md)
 
-Experiments 20 to 26: from a paper to a checked report. This is the work that answers the challenge.
+Experiments 20 to 26: from a paper to a checked report. This is the main work of the project.
 
 - [Experiment 20: the research agent](#experiment-20-the-research-agent)
 - [Experiment 21: which coding tool](#experiment-21-which-coding-tool)
