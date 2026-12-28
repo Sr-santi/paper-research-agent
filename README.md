@@ -92,7 +92,7 @@ The single agent works in the **ReAct** way: it thinks, does one action, reads t
 - **The single agent tries more, and the team reads more.** The team read more code of the authors, and that did not give better experiments. A possible reason: the single agent can change its plan when it sees a bad result. In the team, the coder cannot change the plan.
 - **The team did well only on the papers that we used to improve it.** On the new ones, its judge approved the 4 plans and its code passed 58 of 61 hidden tests, but no experiment was good.
 - **Both make the same main mistake:** the result is decided before the training. The judge of the team asks about this, but it only reads the plan. This problem has to be checked in the program, after it runs.
-- **We cannot say that the single agent is better in general.** It was better in 3 papers and worse in 1. With 8 papers, that can be luck (p = 0.63).
+- **We cannot say that the single agent is better in general.** It was better in 3 papers and worse in 1. With only 8 papers, that can be luck.
 
 ### What the good experiments say about the papers
 
@@ -178,22 +178,24 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 
 ## Conclusions
 
-**Can a cheap agent read a paper and test its idea? It can do the work, but a person must check the experiment.** For a few cents it reads the paper, writes working code and reports the result honestly. The weak point is the design of the experiment: at most half of them can teach something about the paper.
+**Can a cheap agent read a paper and test its idea? Only in part.**
+
+- **It does the work.** It finished the 8 papers, and its code follows the plan.
+- **Most of its experiments are not good.** A [good experiment](#the-results-with-eight-papers) is fair and tests the main idea of the paper. The team made 2 of 8, and the single agent 4 of 8.
+- **The team did not give better experiments.** It was faster, but it cost more.
 
 ### The final results
 
-| Question | Result | Compared with | How sure we are |
+| What we measured | Our result | Compared with | Tested on |
 |:--|:--|:--|:--|
-| Does it finish the work? | 8 of 8 papers | Nothing: this is a check | High for papers like these |
-| Does the code follow the plan? | 142 of 146 hidden tests | Nothing: this is a check | High, but it does not say if the plan is good |
-| Are the experiments of the team good? | 2 of 8 | 4 of 8 for a single agent | Medium that the team is not better. Low that the single agent is better: p = 0.63 |
-| Which one is cheaper and faster? | Single agent: US$0.023 per paper. Team: 8.0 minutes per paper | Team: US$0.033. Single agent: 12.6 minutes | Medium for the price: the single agent was cheaper in 7 of 8 papers (p = 0.07). Low for the time: the team was faster in 3 of only 4 papers |
-| Does our fairness judge work on new papers? | 0 of 4 good experiments, and it approved the 4 plans | Our rule asked for 3 of 4 | Medium: 4 papers, and two readers agree |
-| Which way to search is better? | 78.3% with several searches at once | 67.0% with one search at a time (ReAct) | High: 100 new questions, p = 0.004 |
-| Does thinking help to write code? | 16 of 28 tasks | 12 of 28 without thinking | Medium: it lost no task, but p = 0.125 |
-| Are its answers to questions right? | 8 of 9 | Nothing: we checked each answer | Low: 9 questions |
-
-*p is the probability of a difference at least this large if both options were equally good. Lower is better, and below 0.05 is the usual limit to believe a difference.*
+| Papers finished | 8 of 8 | – | 8 papers |
+| Hidden tests that the code passes | 142 of 146 | – | 8 papers |
+| Good experiments | Team: 2 of 8 | Single agent: 4 of 8 | 8 papers |
+| Price per paper | Team: US$0.033 | Single agent: US$0.023 | 8 papers |
+| Time per paper | Team: 8.0 minutes | Single agent: 12.6 minutes | 4 papers |
+| Right answers, searching for several things at once | 78.3% | One search at a time (ReAct): 67.0% | 100 questions |
+| Coding tasks solved, thinking first | 16 of 28 | Without thinking: 12 of 28 | 28 tasks |
+| Right answers to research and finance questions | 8 of 9 | – | 9 questions |
 
 ### What we learned
 
