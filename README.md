@@ -27,6 +27,8 @@ The agent is a team of small agents. All of them use the same cheap language mod
 | Checker | Writes tests before the code exists, and later reviews the comparison | None: the program runs the tests |
 | Reporter | Writes the report | None: the program puts the numbers |
 
+Some ideas of this structure come from [ML Intern](https://github.com/huggingface/ml-intern) of Hugging Face, which now continues inside [Chat UI](https://github.com/huggingface/chat-ui) ([what we took](#references)).
+
 **Who makes sure that the code is right?** Never the agent that wrote it. The checker writes hidden tests, the program runs everything again 3 times, and a reviewer reads the comparison. The coder can correct its work twice.
 
 **Are several agents worth it?** For checking, yes: the tests and the questions of a separate agent found problems that the coder left. But we did not compare the team with a single agent that does everything. And not every extra agent helps: a reviewer that read the same facts as the coder accepted 8 of 8 wrong programs.
@@ -229,6 +231,12 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 - Lee et al., 2026. [Agentic Aggregation for Parallel Scaling of Long-Horizon Agentic Tasks](https://arxiv.org/abs/2604.11753). *AggAgent.*
 - Anthropic. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). *The verifier.*
 
+**The systems that gave us ideas**
+
+- Hugging Face. [ML Intern](https://github.com/huggingface/ml-intern), an agent for machine learning work. It is archived, and it continues as a mode of [Chat UI](https://github.com/huggingface/chat-ui), the code of HuggingChat. *We took three ideas: an agent that reads in its own context and returns a summary, each result next to the data and settings that produced it, and checks that the agent never sees. We wrote our own code.*
+- Hugging Face. [Harness adapters at scale](https://huggingface.co/blog/harness-adapters-at-scale). *The idea of training a small model for our tools. We planned it and did not train it.*
+- Jayadas et al., 2026. [Reinforcement Learning with Verifiable Rewards for Small Search Agents](https://arxiv.org/abs/2609.28765). *It changed the reward in that plan.*
+
 **The questions and tasks**
 
 - Chen et al., 2025. [BrowseComp-Plus](https://arxiv.org/abs/2508.06600). *Research questions.*
@@ -246,7 +254,7 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 
 **The tools**
 
-- [Google ADK](https://github.com/google/adk-python), the framework of the agents. [Pi](https://github.com/earendil-works/pi) and [OpenCode](https://github.com/anomalyco/opencode), the coding tools that we compared. [Lean](https://lean-lang.org), for the proofs.
+- [Google ADK](https://github.com/google/adk-python), the framework of the agents. [Pi](https://github.com/earendil-works/pi) and [OpenCode](https://github.com/anomalyco/opencode), the coding tools that we compared. [OCRia-nano](https://huggingface.co/llamaindex/OCRia-nano), to read a PDF. [Gradio](https://github.com/gradio-app/gradio), for the page. [Lean](https://lean-lang.org), for the proofs.
 
 ## Try it
 
