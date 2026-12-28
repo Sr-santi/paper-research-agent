@@ -35,13 +35,14 @@ Without the page: `uv run python pipeline.py input=2505.17612 budget_usd=0.40`. 
 | Task | Result | US$ | Time |
 |:--|:--|--:|--:|
 | [Implement a paper](reports/paper-2505.17612/report.md) | 29 of 30 hidden tests passed. The vote of the paper is right in 52.7% of the small tasks, against 43.9% without it | 0.014 | 3 min |
+| [Implement a second paper](reports/paper-2508.20324/report.md) | 16 of 16 hidden tests passed. 82.2% against 77.8%: too close to say that the method wins | 0.032 | 6 min |
 | [Research question](reports/research-which-reward-works-best-to-train-a/report.md) | Found the right study | 0.002 | 47 s |
 | Finance questions | 5 of 5 right | 0.001 each | 8 to 22 s |
 
 - **Bottleneck:** writing the code. It takes about 70% of the time, and most errors are there.
 - **Best improvement so far:** the model thinks before it plans and writes code. On the same 28 coding tasks it goes from 12 to 16 right (one run each, so luck is still possible).
 - **What did not matter:** the coding tool. Our loop, Pi and OpenCode solve 12, 12 and 10 of the 28.
-- **Limits:** the paper result is one run of a small test of one part of the paper. Details in [Experiments 20 to 22](experiments/EXPERIMENTS.md#experiment-20-the-research-agent).
+- **Limits:** each paper result is one run of a small test of one part of the paper. Details in [Experiments 20 to 22](experiments/EXPERIMENTS.md#experiment-20-the-research-agent).
 
 ## Results on 100 new questions
 

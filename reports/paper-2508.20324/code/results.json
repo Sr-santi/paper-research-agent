@@ -1,0 +1,5 @@
+{
+  "shared_kd_eval_exact_match": 0.39166666666666666,
+  "method_eval_exact_match": 0.95,
+  "baseline_eval_exact_match": 0.9166666666666666
+}

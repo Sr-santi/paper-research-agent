@@ -578,15 +578,17 @@ The papers are [2505.17612](https://arxiv.org/abs/2505.17612) and [2508.20324](h
 | 2505.17612 | Baseline must learn | off | 9 of 15 | 3 | 3 | 0.027 | 8.9 |
 | 2508.20324 | Baseline must learn | off | 14 of 18 | 3 | 0 | 0.034 | 12.1 |
 | 2505.17612 | Baseline must learn | on | 29 of 30 | 1 | 0 | 0.014 | 2.8 |
-| 2508.20324 | Baseline must learn | on | running | | | | |
+| 2508.20324 | Baseline must learn | on | 16 of 16 | 0 | 0 | 0.032 | 6.4 |
 
 The last run of the first paper implements the vote of the paper: the model proposes 8 actions, and the most common result wins. It is right in 52.7% of the tasks, against 43.9% for the first action. The vote is better with the 3 seeds. [Read the report](../reports/paper-2505.17612/report.md).
+
+The last run of the second paper implements its reward. The method gets 82.2% and the baseline 77.8%. The method is better with the 3 seeds, but only by 3 to 6 points, and the 3 seeds of one side differ by 22. The agent also chose the difficulty after it saw results. So we do not say that the method wins. [Read the report](../reports/paper-2508.20324/report.md).
 
 **Where the bottleneck is.**
 
 - **Time:** writing the code takes 65 to 73% of the time of the runs without thinking. Reading the paper and its code takes 7 to 21%.
 - **Accuracy:** writing the code too. The three coding tools fail the same 12 of 28 tasks ([Experiment 21](#experiment-21-which-coding-tool)). We read those 12, and this is our own judgement: in about 7, the hidden part needs a name, a shape or an order that the paper does not say. In about 5, the code is wrong.
-- **Thinking is the best candidate to fix it.** The model thinks only in the plan and the code. On the first paper it went from 9 of 15 to 29 of 30 hidden tests, with no correction and in a third of the time. But the two runs are not equal: with thinking, the agent chose the vote, which is easier to implement than the training that it chose before. The fair comparison is Experiment 21, with the same tasks: 16 of 28 against 12.
+- **Thinking is the best candidate to fix it.** The model thinks only in the plan and the code. On the first paper it went from 9 of 15 to 29 of 30 hidden tests, with no correction and in a third of the time. On the second paper it went from 14 of 18 to 16 of 16, in half of the time. But the runs are not equal: the tests change in every run, and on the first paper the agent now chose the vote, which is easier to implement than the training that it chose before. The fair comparison is Experiment 21, with the same tasks: 16 of 28 against 12.
 
 **Observations.**
 
@@ -595,7 +597,7 @@ The last run of the first paper implements the vote of the paper: the model prop
 - Two sides with 0% are not a comparison. Code now sends that back.
 - The best run is small: it tests the vote, not the training of the small model, which is the main idea of the paper.
 - Each design has one run per paper, and the contract and tests change in every run. So the difference between two rows is a signal, not a proof.
-- In the first run of the second paper, the report said that a copy by other people was the code of the authors. Now the report says it only if the paper links the repository.
+- In the first run of the second paper, the report said that a copy by other people was the code of the authors. Now code writes a warning when the paper does not link the repository. In the last run the model still wrote that it was "the authors' repository", below that warning. We corrected the instruction after that run and added a note to the report.
 
 ## Experiment 21: which coding tool
 
@@ -711,7 +713,7 @@ The **60 questions** of Experiments 3 to 9 and 11 to 13 are the 16 "decide" ques
 
 **Files.** `results/*.csv` has one row per run (numbers only). `results/comparison-*.csv` has the summaries, `results/spending.csv` the money, and [PROMPTS.md](PROMPTS.md) the exact prompts.
 
-**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$5.79 of 8 ([detail](../results/spending.csv)).
+**Full tables.** The 95% ranges of every design are in `results/comparison-architectures.csv` and `results/comparison-confirm.csv`. Spending so far: US$5.80 of 8 ([detail](../results/spending.csv)).
 
 ## Mistakes found and corrected
 

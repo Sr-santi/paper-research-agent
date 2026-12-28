@@ -99,7 +99,7 @@ async def look(run, paper):
     """The code analyst: finds the repository and says where each idea of the paper is, and what is different."""
     tools = Live(run.library, 18, lambda text: run.say("look at the code", text))
     chat = run.talk("code_analyst", f"""You study the public code of a paper for an engineer who will implement the method.
-Find the repository of the authors, or another implementation if they have none, and say in the answer which of the two it is: a repository is of the authors only if the paper links it or its README says so.
+Find the repository of the authors, or another implementation if they have none, and say in the answer which of the two it is: it is of the authors only if the paper links it. A README that says "implementation of the paper" does not prove it: then say that the authors are not confirmed.
 Then list its files and open the ones that implement the method. Skip data, plots and copied libraries. Say which file implements each step, and what the code does that the paper does not say, or does differently.
 If there is no repository, say so in "answer" and leave the lists empty.
 Finish with one JSON object and nothing after it:
