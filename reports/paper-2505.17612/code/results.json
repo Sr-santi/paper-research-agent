@@ -1,8 +1,6 @@
 {
-  "method_accuracy": 0.21,
-  "baseline_accuracy": 0.515,
-  "method_success_rate": 0.64,
-  "baseline_success_rate": 1.0,
-  "method_avg_steps": 2.365,
-  "baseline_avg_steps": 1.0
+  "method_test_accuracy": 0.4,
+  "baseline_test_accuracy": 0.255,
+  "method_validation_accuracy": 0.475,
+  "baseline_validation_accuracy": 0.305
 }

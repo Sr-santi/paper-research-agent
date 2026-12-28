@@ -1,6 +1,8 @@
 {
-  "mse": 1.6727232514541648,
-  "theta_norm": 1.1878839350815726,
-  "baseline_mse": 0.004804796896012156,
-  "baseline_theta_norm": 2.1977498319518864
+  "method_val_mse": 0.4213647419330796,
+  "method_test_mse": 0.3636678413304397,
+  "method_chosen_lam": 0.1,
+  "baseline_val_mse": 0.42196763544377575,
+  "baseline_test_mse": 0.3541353912340014,
+  "baseline_chosen_lam": 0.05
 }

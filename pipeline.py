@@ -123,15 +123,39 @@ Reply with one JSON object: {"ok": true, "main_idea": "<one sentence>", "plan_te
     return f"The main idea of the paper is: {r.get('main_idea')} The plan only tests: {r.get('plan_tests')} {r.get('why')}" if r.get("same") is False else None
 
 
+FAIR = {  # what we learned to ask from the comparisons that were not fair. Every "no" goes back to the architect
+    "unseen_test": "Are the test examples kept out of the training AND of the choice of settings, and are there enough different examples for that? If the task has only a few possible inputs, the answer is no.",
+    "own_settings": "Does each side choose its own best settings from the same number of candidates, looking only at validation data? One value given to both sides is a no when that setting acts differently in each side, such as a decay, a learning rate or a weight of the loss.",
+    "same_information": "Do both sides learn from the same information? It is a no if one side sees right answers, tools or facts that the other never gets, unless that is exactly what the paper compares.",
+    "same_effort": "Do both sides have the same model, data size, training steps and tries when they answer, except for the one thing that the paper changes?",
+    "learnable": "Can a tiny model learn this task in seconds, so that the baseline is clearly better than guessing and still has room to improve?",
+    "can_fail": "Must each side really learn something to score well? It is a no if a tool or the environment gives the right answer whatever the model does, or if the right action is the same for every example, because then the score is decided before the training.",
+    "right_measure": "Does the compared number say how well the task is done on the test examples? It is a no if it is a side effect that the method changes by construction, such as the size of its weights.",
+}
+
+
+async def unfair_plan(run, paper, spec):
+    """Asks the fixed questions about the plan before anybody writes code. Returns the problems."""
+    chat = run.talk("fairness_judge", f"""You decide if a small experiment is a fair comparison, before anybody writes its code. You read the main idea of the paper and the plan. Answer each question from the words of the plan only. What the plan does not say is a "no".
+{chr(10).join(f"- {k}: {q}" for k, q in FAIR.items())}
+A small or synthetic experiment is fine, and it is fine if the method may lose.
+Reply with one JSON object that has every question: {{"ok": true or false, "questions": {{"<question>": {{"plan_says": "<its words, or nothing>", "verdict": "yes" or "no", "fix": "<the smallest change to the plan>"}}}}}}""")
+    said = lambda r, k: ((r or {}).get("questions") or {}).get(k)
+    r = await ask(chat, json.dumps({"paper": paper["answer"], "plan": {k: spec.get(k) for k in ("answer", "experiment", "data", "settings", "results", "compare", "simplified")}}, ensure_ascii=False), ("questions",),
+                  check=lambda r: [f"answer the question {k}" for k in FAIR if not isinstance(said(r, k), dict) or str(said(r, k).get("verdict")).lower() not in ("yes", "no")])
+    return [f"{k}: {FAIR[k]} The plan says: {a.get('plan_says')} Fix: {a.get('fix')}" for k in FAIR if str((a := said(r, k) if isinstance(said(r, k), dict) else {}).get("verdict")).lower() != "yes"]  # no answer is not a yes
+
+
 async def specify(run, paper, code, pack=None):
     """The contract between who writes the code and who tests it. Both see this and not each other."""
     chat = run.talk("architect", """You decide how to implement the core of a paper as a small and honest experiment. You do not write the code.
 Choose the ONE claim of the paper that a tiny experiment can really test, and leave the rest out. The best plan is the simplest one that somebody can write in 150 lines per file and that surely finishes.
-Limits: Python with numpy, scipy, scikit-learn, pandas and torch, no network, 1 CPU core, 1.5 GB of memory, 20 seconds for the experiment. So the data is synthetic and made in code, and any model is tiny. Keep the real mechanism of the paper: do not replace it with random numbers that imitate its results. The task must be easy enough for a tiny model to learn part of it, and the baseline must be able to solve it too, so that both can win. The method and the baseline differ in ONE thing only, the one that the claim is about.
+Limits: Python with numpy, scipy, scikit-learn, pandas and torch, no network, 1 CPU core, 1.5 GB of memory, 40 seconds for the experiment, with the choice of settings included. So the data is synthetic and made in code, and any model is tiny. Keep the real mechanism of the paper: do not replace it with random numbers that imitate its results. The task must be easy enough for a tiny model to learn part of it, and the baseline must be able to solve it too, so that both can win. The method and the baseline differ in ONE thing only, the one that the claim is about.
+A fair comparison: make three groups of different examples (training, validation, test) from a task with many possible inputs. Each side tries the same number of candidate settings, 2 to 4, chooses its own best one on the validation examples, and is measured once on the test examples. Neither side sees answers or facts that the other does not get, unless that is what the paper compares. The compared number says how well the task is done on the test examples.
 There are two files. `method.py` has the functions of the method: 3 to 5, small, each one testable alone, with exact types and behaviour, including edge cases. Arguments are numbers, strings, lists, dicts, arrays or functions, never objects of a class that you do not define. For a function argument give its exact arguments and what it returns, and for a dict or a list of dicts give every key. Randomness always comes from a `seed` or a generator that is an argument. `experiment.py` runs `python experiment.py --seed N`, compares the method with a fair baseline that has the same budget, and writes `results.json`: one flat object with 3 to 6 numbers.
 Finish with one JSON object and nothing after it:
-{"answer": "<what will be implemented, one sentence>", "functions": [{"signature": "<def name(arg: type, ...) -> type>", "behaviour": "<what it returns, exactly, with one small example>"}], "experiment": "<data, method, baseline and what is measured>", "results": {"<name>": "<what this number means and if higher is better>"}, "compare": ["<name of the result of the method>", "<name of the same result of the baseline>"], "simplified": ["<what is smaller or different from the paper>"], "expected": "<what the paper predicts for this comparison>"}""", thinking=run.thinking)
-    needs = ("answer", "functions", "experiment", "results", "compare")
+{"answer": "<what will be implemented, one sentence>", "functions": [{"signature": "<def name(arg: type, ...) -> type>", "behaviour": "<what it returns, exactly, with one small example>"}], "experiment": "<method, baseline and what is measured>", "data": "<how the training, validation and test examples are made, how many, and why no test example is in the others>", "settings": {"method": ["<each candidate that it tries>"], "baseline": ["<each candidate, the same number>"]}, "results": {"<name>": "<what this number means and if higher is better>"}, "compare": ["<name of the result of the method>", "<name of the same result of the baseline>"], "simplified": ["<what is smaller or different from the paper>"], "expected": "<what the paper predicts for this comparison>"}""", thinking=run.thinking)
+    needs = ("answer", "functions", "experiment", "data", "settings", "results", "compare")
     spec = await ask(chat, json.dumps({"method": paper["method"], "recipes": paper.get("recipes"), "code": {k: code.get(k) for k in ("map", "differences")}, **({"exact_lines": context.notes(pack)} if pack else {})}, ensure_ascii=False), needs)
     for last in (False, True):  # the easy part of a paper is tempting: the plan goes back once
         run.say("plan", f"plan: {spec['answer']}")
@@ -139,12 +163,17 @@ Finish with one JSON object and nothing after it:
         run.say("plan", f"{'the plan still leaves out' if last else 'sent back: the plan leaves out'} the main idea")
         if last: spec["off_topic"] = off; break
         spec = parse(await chat.ask(f"{off}\nMake a new plan that tests the main idea itself, as small as you need, and give the full JSON object again.", 2)) or spec
+    for last in (False, False, True):  # an unfair plan gives an unfair result, even if the code is perfect. A new plan is cheap, so it can go back twice
+        if not (unfair := await unfair_plan(run, paper, spec)): run.say("plan", "the comparison of the plan is fair"); break
+        run.say("plan", f"{'still' if last else 'sent back:'} not fair in {', '.join(u.split(':')[0] for u in unfair)}")
+        if last: spec["unfair"] = unfair; break
+        spec = (parse(await chat.ask("The comparison is not fair yet. Keep the main idea, correct these points as simply as you can, and give the full JSON object again:\n- " + "\n- ".join(unfair), 2)) or spec) | ({"off_topic": spec["off_topic"]} if "off_topic" in spec else {})
     # Two people will work from this text without talking, so a third one says first what they would have to guess
     reader = run.talk("contract_reader", """Two people get this contract. One writes the functions and the other writes their tests, and they cannot talk. List only what they would have to guess and could guess differently: the shape of an argument or a result, the keys of a dict, how a function argument is called, an example that contradicts the text, an edge case that the text mentions without its result.
 Reply with one JSON object: {"ok": true or false, "unclear": ["<function: what is missing>"]}""")
     unclear = (parse(await reader.ask(json.dumps({"functions": spec["functions"]}, ensure_ascii=False), 2)) or {}).get("unclear") or []
     if unclear:
-        run.say("plan", f"{len(unclear)} unclear points in the contract, sent back"); spec = (parse(await chat.ask("Two readers would guess these points differently. Decide each one inside the contract, and give the full JSON object again:\n- " + "\n- ".join(map(str, unclear[:15])), 2)) or spec) | ({"off_topic": spec["off_topic"]} if "off_topic" in spec else {})
+        run.say("plan", f"{len(unclear)} unclear points in the contract, sent back"); spec = (parse(await chat.ask("Two readers would guess these points differently. Decide each one inside the contract, and give the full JSON object again:\n- " + "\n- ".join(map(str, unclear[:15])), 2)) or spec) | {k: spec[k] for k in ("off_topic", "unfair") if k in spec}
     if any(not spec.get(k) for k in needs): raise RuntimeError("the plan is not complete")
     return spec
 
@@ -189,8 +218,9 @@ Reply with one JSON object: {"ok": true, "tests": [{"test": "<name>", "contract_
 CODER = """You implement the core of a paper in Python, following a contract exactly: the same function names, arguments and behaviour.
 Keep it short: simple code that is easy to read. First write `method.py` and a complete `experiment.py` in their simplest form, and make them run from start to end with results.json. Only then improve them, and keep them working after each change. Use only numpy, scipy, scikit-learn, pandas and torch. There is no network.
 Before you look at the method, make the BASELINE learn: its result must be clearly better than guessing and leave room to improve. If it is not, make the task easier or harder, looking only at the baseline. When both sides get 0 or both get everything right, the experiment says nothing.
+The comparison must be fair, and code checks it. `experiment.py` also writes `fairness.json`: {"train": [...], "validation": [...], "test": [...], "tried": {"method": [...], "baseline": [...]}}. The first three lists have one short text for EVERY example that was used, the input exactly as the model gets it, without the answer. "tried" has every setting that each side tried, the same number for both and at least 2. Each side chooses its setting on the validation examples, and the test examples are used only once, at the end. Fill these lists from the real data of the program, never by hand.
 Somebody else tests your functions against the contract with tests that you cannot see. Never fake a result, never write a number by hand in results.json, and do not change the comparison to make the method look better: if the method does not win, that is a valid result.
-When `python experiment.py --seed 0` works and writes results.json in under 20 seconds, finish with one JSON object and nothing after it: {"answer": "<what you implemented, one sentence>", "how": ["<a decision you made and why>"], "problems": ["<what did not work, or what a reader should doubt>"]}"""
+When `python experiment.py --seed 0` works and writes results.json and fairness.json in under 40 seconds, finish with one JSON object and nothing after it: {"answer": "<what you implemented, one sentence>", "how": ["<a decision you made and why>"], "problems": ["<what did not work, or what a reader should doubt>"]}"""
 
 
 async def audit(run, spec, files, numbers):
@@ -200,26 +230,43 @@ async def audit(run, spec, files, numbers):
 - a comparison that one side cannot win: the baseline has less data, less training or no way to get the right answer;
 - the method and the baseline differ in more than the thing that the experiment says it tests;
 - the test data is in the training data, or the right answer leaks into the input;
-- the code does not use the functions of method.py that it says it tests.
+- the code does not use the functions of method.py that it says it tests;
+- a side has settings that it did not choose on validation data, or a setting that acts differently in each side has one value for both;
+- fairness.json does not come from the data that the program really uses.
 A small or simple experiment is not a problem. A result where the method loses is not a problem.
 Reply with one JSON object: {"ok": true or false, "problems": [{"where": "<function or line of the code>", "why": "<one or two sentences>", "fix": "<what to change>"}]}""")
     r = parse(await chat.ask(json.dumps({"contract": spec, "experiment.py": files.get("experiment.py", ""), "method.py": files.get("method.py", ""), "results": numbers}, ensure_ascii=False), 2)) or {}
     return [f"{p.get('where')}: {p.get('why')} Fix: {p.get('fix')}" for p in r.get("problems") or [] if isinstance(p, dict) and not re.fullmatch(r"(?i)\W*(none|no|nothing|n/a|no change.*|not needed.*)?\W*", str(p.get("fix") or ""))][:5]  # a problem without a change is not a problem
 
 
+def unfair_data(record):
+    """What code can prove about a comparison: no test example was seen before, and both sides had the same number of tries."""
+    if not isinstance(record, dict) or not all(isinstance(record.get(k), list) for k in ("train", "validation", "test")) or not isinstance(record.get("tried"), dict): return ["fairness.json is missing or is not complete: it needs the lists train, validation and test, and tried with method and baseline"]
+    seen = {k: {json.dumps(x, sort_keys=True) for x in record[k]} for k in ("train", "validation", "test")}; bad = []
+    if not seen["test"] or not seen["validation"]: bad.append("fairness.json: the validation and test examples cannot be empty")
+    for a, b in (("test", "train"), ("test", "validation"), ("validation", "train")):
+        if both := seen[a] & seen[b]: bad.append(f"{len(both)} of {len(seen[a])} {a} examples are also in {b}. Make the groups different, from a task with more possible inputs")
+    tried = [record["tried"].get(k) for k in ("method", "baseline")]
+    if not all(isinstance(t, list) and len(t) > 1 for t in tried) or len(tried[0]) != len(tried[1]): bad.append("both sides must try the same number of settings, at least 2, and choose the best one on the validation examples")
+    return bad
+
+
 async def experiment(files, wanted=()):
-    """Runs the experiment again from its files, once per seed, in a new container. The report can only use these numbers."""
-    rows = []
+    """Runs the experiment again from its files, once per seed, in a new container. The report can only use these numbers.
+    Returns the numbers, the error, and what code finds unfair."""
+    rows, unfair = [], []
     async with Workspace() as w:
         for path, text in files.items():
-            if path != "results.json": await w.write(path, text)
+            if path not in ("results.json", "fairness.json"): await w.write(path, text)
         for seed in SEEDS:
-            await w.run("rm -f results.json", 10); code, out = await w.run(f"python experiment.py --seed {seed}", 60)
+            await w.run("rm -f results.json fairness.json", 10); code, out = await w.run(f"python experiment.py --seed {seed}", 90)
             try: row = json.loads(await w.read("results.json"))
-            except ValueError: return None, f"seed {seed}: exit code {code}, no results.json. {out[-500:]}"
+            except ValueError: return None, f"seed {seed}: exit code {code}, no results.json. {out[-500:]}", []
+            try: unfair += unfair_data(json.loads(await w.read("fairness.json", 5_000_000)))
+            except ValueError: unfair += unfair_data(None)
             rows.append({k: v for k, v in row.items() if isinstance(v, (int, float)) and not isinstance(v, bool)})
     keys = [k for k in rows[0] if all(k in r for r in rows)]; keys = [k for k in keys if k in wanted] or keys
-    return ({k: {"mean": statistics.fmean(r[k] for r in rows), "values": [r[k] for r in rows]} for k in keys}, None) if keys else (None, "results.json has no numbers")
+    return ({k: {"mean": statistics.fmean(r[k] for r in rows), "values": [r[k] for r in rows]} for k in keys}, None, list(dict.fromkeys(unfair))) if keys else (None, "results.json has no numbers", [])
 
 
 def says_nothing(spec, numbers):
@@ -239,21 +286,21 @@ async def implement(run, paper, code, spec, tests, pack=None):
     tool = CODERS[run.setup["coder"]]
     async with tool.place() as box:
         coder, dropped, history, versions = tool(run, box), {}, [], []
-        brief = json.dumps({"contract": {k: spec.get(k) for k in ("functions", "experiment", "results", "compare", "expected")}, "method": paper["method"], "public_code": code.get("map")}, ensure_ascii=False) + (f"\n\nThe lines of the paper and of its code that decide each step. When they disagree with the contract, the contract wins:\n\n{context.notes(pack)}" if pack else "")
+        brief = json.dumps({"contract": {k: spec.get(k) for k in ("functions", "experiment", "data", "settings", "results", "compare", "expected")}, "method": paper["method"], "public_code": code.get("map")}, ensure_ascii=False) + (f"\n\nThe lines of the paper and of its code that decide each step. When they disagree with the contract, the contract wins:\n\n{context.notes(pack)}" if pack else "")
         async def work(text, instruction=""):
             said = await coder.ask(text, instruction); return parse(said) or {"answer": said[-1500:]}
         fix = lambda problems: work("The checker found these problems. Fix the code, run the experiment again and give the final JSON object again:\n- " + "\n- ".join(problems))
         notes, problems = await run.stage("implement", work(brief, CODER)), []
         for _ in range(2):  # the code must finish by itself before anybody reviews it
-            _, error = await experiment(await box.files(), spec["results"])
+            _, error, _ = await experiment(await box.files(), spec["results"])
             if not error: break
             run.say("implement", "the experiment does not finish yet"); notes = await run.stage("implement", fix([f"python experiment.py must finish for the seeds {SEEDS} and write results.json. {error}"]))
         for turn in range(run.setup["send_back"] + 1):
             files = await box.files()
             async def check():
-                checks, (numbers, error) = (await test(files, tests)) if tests else {}, await experiment(files, spec["results"]); failed = {t: e for t, e in checks.items() if e and t not in dropped}
+                checks, (numbers, error, unfair) = (await test(files, tests)) if tests else {}, await experiment(files, spec["results"]); failed = {t: e for t, e in checks.items() if e and t not in dropped}
                 if failed and not dropped: dropped.update(await judge_tests(run, spec, tests, failed))  # once, so tests cannot disappear little by little
-                return checks, numbers, error, says_nothing(spec, numbers) + (await audit(run, spec, files, numbers) if tests and numbers else [])
+                return checks, numbers, error, says_nothing(spec, numbers) + unfair + (await audit(run, spec, files, numbers) if tests and numbers else [])
             checks, numbers, error, problems = await run.stage("check", check())
             failed = {t: e for t, e in checks.items() if e and t not in dropped}; history.append({"passed": sum(not e for e in checks.values()), "failed": failed, "experiment": error or "ran", "problems": problems, "numbers": numbers})
             run.say("check", f"{history[-1]['passed']} of {len(checks)} hidden tests passed, {len(dropped)} tests judged wrong, experiment {'ran' if numbers else 'failed'}, {len(problems)} problems in the comparison")
@@ -273,7 +320,7 @@ async def write_report(run, paper, code, spec, work):
     """The model writes the words. Code writes every number of our results, the checks and the cost."""
     numbers = work["numbers"] or {}
     given = {"proposes": paper["answer"], "problem": paper.get("problem"), "claims": [c["claim"] for c in paper["claims"]], "learned": paper.get("learned"), "limits": paper.get("limits"), "code_differences": code.get("differences"),
-             "contract": spec, "coder": work["notes"], "failed_tests": work["history"][work["version"] - 1]["failed"], "problems_in_the_comparison": work["problems"] + ([spec["off_topic"]] if "off_topic" in spec else []), "results": {k: round(v["mean"], 4) for k, v in numbers.items()}}
+             "contract": spec, "coder": work["notes"], "failed_tests": work["history"][work["version"] - 1]["failed"], "problems_in_the_comparison": work["problems"] + ([spec["off_topic"]] if "off_topic" in spec else []) + spec.get("unfair", []), "results": {k: round(v["mean"], 4) for k, v in numbers.items()}}
     known = set(re.findall(r"\d+(?:[.,]\d+)*", json.dumps({k: v for k, v in given.items() if k != "results"}, ensure_ascii=False)))
     parts = ("learned", "implemented", "how", "results", "doubts")
 
@@ -347,6 +394,7 @@ Finish with one JSON object and nothing after it:
 ## Checks
 
 - {tests}
+- Fairness of the plan, checked before the code: {f"{len(spec['unfair'])} of {len(FAIR)} questions still fail" if spec.get("unfair") else f"it passes the {len(FAIR)} questions"}.
 - Review of the comparison: {len(work['problems'])} serious problems left, {sum(len(h['problems']) for h in work['history']) - len(work['problems'])} found earlier and sent back.
 - {len(paper['claims'])} claims about the paper and {len(code.get('claims') or [])} about its code have an exact quote, checked by code.
 - The numbers come from running the final files again in a new container, not from the model.

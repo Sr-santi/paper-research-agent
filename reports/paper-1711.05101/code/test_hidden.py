@@ -1,147 +1,199 @@
-import math
 import numpy as np
 import pytest
 
-from method import adamw_step, adam_l2_step, train_model, cosine_eta
+from method import adam_step, l2_gradient, decoupled_decay, train_adam_variant, evaluate
 
 
-def test_adamw_step_contract_example():
-    theta, m, v = adamw_step([1.0], [0.0], [0.0], [0.0], 1, 0.001, 0.1, 0.9, 0.999, 1e-8, 1.0)
-    assert theta == pytest.approx([0.8990000001], abs=1e-6)
-    assert m == pytest.approx([0.01], abs=1e-12)
-    assert v == pytest.approx([1e-5], abs=1e-12)
+# ---------------- adam_step ----------------
+
+def test_adam_step_example():
+    theta, m, v = adam_step(np.array([1.0]), np.array([0.5]), np.zeros(1), np.zeros(1), 1, 0.1)
+    np.testing.assert_allclose(theta, np.array([0.9]), atol=1e-9)
+    np.testing.assert_allclose(m, np.array([0.05]), atol=1e-12)
+    np.testing.assert_allclose(v, np.array([0.00025]), atol=1e-12)
 
 
-def test_adam_l2_step_contract_example():
-    theta, m, v = adam_l2_step([1.0], [0.0], [0.0], [0.0], 1, 0.001, 0.1, 0.9, 0.999, 1e-8, 1.0)
-    assert theta == pytest.approx([0.9990000001], abs=1e-6)
-    assert m == pytest.approx([0.01], abs=1e-12)
-    assert v == pytest.approx([1e-5], abs=1e-12)
+def test_adam_step_raw_moments_uncorrected():
+    # beta1=0.9, beta2=0.999: new_m = 0.9*0.1 + 0.1*2.0 = 0.29; new_v = 0.999*0.5 + 0.001*4 = 0.5035
+    new_theta, new_m, new_v = adam_step(
+        np.array([0.0]), np.array([2.0]), np.array([0.1]), np.array([0.5]), 3, 0.01
+    )
+    np.testing.assert_allclose(new_m, np.array([0.29]), atol=1e-12)
+    np.testing.assert_allclose(new_v, np.array([0.5035]), atol=1e-12)
 
 
-def test_decoupled_vs_l2_only_differs_by_extra_decay_term():
-    kwargs = dict(t=3, alpha=0.01, lambda_wd=0.2, beta1=0.8, beta2=0.95, eps=1e-8, eta=0.5)
-    theta = [1.0, -2.0]
-    grad = [0.3, 0.4]
-    m = [0.1, -0.1]
-    v = [0.2, 0.3]
-    theta_w, m_w, v_w = adamw_step(theta, grad, m, v, **kwargs)
-    theta_l, m_l, v_l = adam_l2_step(theta, grad, m, v, **kwargs)
-    assert m_w == pytest.approx(m_l, abs=1e-15)
-    assert v_w == pytest.approx(v_l, abs=1e-15)
-    assert theta_w == pytest.approx([theta_l[i] - 0.5 * 0.2 * theta[i] for i in range(2)], abs=1e-12)
+def test_adam_step_bias_correction_uses_t():
+    # grad=1, m=v=0. t=1: mhat=1, vhat=1 -> update = lr*1/(1+eps)
+    th1, _, _ = adam_step(np.array([0.0]), np.array([1.0]), np.zeros(1), np.zeros(1), 1, 0.1)
+    np.testing.assert_allclose(th1, np.array([-0.1]), atol=1e-6)
+    # t=2 same raw moments: mhat=0.1/(1-0.81)=0.5263..., vhat=0.001/(1-0.998001)=0.5005...
+    th2, _, _ = adam_step(np.array([0.0]), np.array([1.0]), np.zeros(1), np.zeros(1), 2, 0.1)
+    mhat = 0.1 / (1 - 0.9**2)
+    vhat = 0.001 / (1 - 0.999**2)
+    expected = -0.1 * mhat / (np.sqrt(vhat) + 1e-8)
+    np.testing.assert_allclose(th2, np.array([expected]), atol=1e-6)
 
 
-def test_both_steps_do_not_mutate_inputs_and_return_floats():
-    theta = [1, 2]
-    grad = [0.5, 0.5]
-    m = [0, 0]
-    v = [0, 0]
-    for fn in (adamw_step, adam_l2_step):
-        theta_before = list(theta)
-        grad_before = list(grad)
-        m_before = list(m)
-        v_before = list(v)
-        out_theta, out_m, out_v = fn(theta, grad, m, v, 1, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0)
-        assert theta == theta_before
-        assert grad == grad_before
-        assert m == m_before
-        assert v == v_before
-        assert all(isinstance(x, float) for x in out_theta + out_m + out_v)
+def test_adam_step_zero_gradient_no_update():
+    theta = np.array([2.0, -3.0])
+    out, m, v = adam_step(theta, np.zeros(2), np.zeros(2), np.zeros(2), 1, 0.5)
+    np.testing.assert_allclose(out, theta, atol=1e-12)
+    np.testing.assert_allclose(m, np.zeros(2), atol=1e-12)
+    np.testing.assert_allclose(v, np.zeros(2), atol=1e-12)
 
 
-def test_both_steps_empty_lists_return_empty():
-    for fn in (adamw_step, adam_l2_step):
-        out = fn([], [], [], [], 1, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0)
-        assert out == ([], [], [])
+def test_adam_step_does_not_mutate_inputs_and_copies():
+    theta = np.array([1.0])
+    grad = np.array([0.5])
+    m = np.array([0.2])
+    v = np.array([0.3])
+    theta0, grad0, m0, v0 = theta.copy(), grad.copy(), m.copy(), v.copy()
+    out, new_m, new_v = adam_step(theta, grad, m, v, 1, 0.1)
+    np.testing.assert_array_equal(theta, theta0)
+    np.testing.assert_array_equal(grad, grad0)
+    np.testing.assert_array_equal(m, m0)
+    np.testing.assert_array_equal(v, v0)
+    assert out is not theta and new_m is not m and new_v is not v
 
 
-def test_both_steps_validate_lengths_and_t():
-    for fn in (adamw_step, adam_l2_step):
-        with pytest.raises(ValueError):
-            fn([1.0], [], [0.0], [0.0], 1, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0)
-        with pytest.raises(ValueError):
-            fn([1.0], [0.0], [0.0], [0.0], 0, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0)
+def test_adam_step_empty_arrays():
+    out, m, v = adam_step(np.zeros(0), np.zeros(0), np.zeros(0), np.zeros(0), 1, 0.1)
+    assert out.shape == (0,) and m.shape == (0,) and v.shape == (0,)
 
 
-def test_both_steps_hand_t_ge_1_and_second_step_values():
-    # t=2, beta1=0.5, beta2=0.5, alpha=1, lambda_wd=0, eta=1, eps=0
-    for fn in (adamw_step, adam_l2_step):
-        theta_new, m_new, v_new = fn([1.0], [2.0], [1.0], [1.0], 2, 1.0, 0.0, 0.5, 0.5, 0.0, 1.0)
-        # g=2; m_new=0.5*1+0.5*2=1.5; v_new=0.5*1+0.5*4=2.5
-        # mhat=1.5/(1-0.25)=2; vhat=2.5/0.75=10/3
-        # theta_new = 1 - (2/sqrt(10/3))
-        assert m_new == pytest.approx([1.5], abs=1e-12)
-        assert v_new == pytest.approx([2.5], abs=1e-12)
-        assert theta_new == pytest.approx([1.0 - 2.0 / math.sqrt(10.0 / 3.0)], abs=1e-9)
-
-
-def test_cosine_eta_endpoints_and_midpoint():
-    assert cosine_eta(0, 10, 0.0, 1.0) == pytest.approx(1.0, abs=1e-12)
-    assert cosine_eta(10, 10, 0.0, 1.0) == pytest.approx(0.0, abs=1e-12)
-    assert cosine_eta(5, 10, 0.0, 1.0) == pytest.approx(0.5, abs=1e-12)
-    assert cosine_eta(2 * 10, 10, 0.0, 1.0) == pytest.approx(1.0, abs=1e-12)
-
-
-def test_cosine_eta_invalid_T_i():
+def test_adam_step_validation_errors():
     with pytest.raises(ValueError):
-        cosine_eta(0, 0, 0.0, 1.0)
+        adam_step(np.zeros(2), np.zeros(3), np.zeros(2), np.zeros(2), 1, 0.1)
     with pytest.raises(ValueError):
-        cosine_eta(0, -5, 0.0, 1.0)
-
-
-def test_train_model_validation_and_theta_init_copy():
+        adam_step(np.zeros((2, 2)), np.zeros((2, 2)), np.zeros(4), np.zeros(4), 1, 0.1)
     with pytest.raises(ValueError):
-        train_model([1.0], [1.0, 2.0], [0.0, 0.0], 1, 1, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0, True, 0)
+        adam_step(np.zeros(1), np.zeros(1), np.zeros(1), np.zeros(1), 0, 0.1)
+
+
+# ---------------- l2_gradient ----------------
+
+def test_l2_gradient_example_and_zero_lam_copy():
+    out = l2_gradient(np.array([2.0, 1.0]), np.array([0.1, 0.2]), 0.5)
+    np.testing.assert_allclose(out, np.array([1.1, 0.7]), atol=1e-12)
+    dg = np.array([1.0, 2.0])
+    out0 = l2_gradient(np.array([5.0, 5.0]), dg, 0.0)
+    np.testing.assert_array_equal(out0, dg)
+    assert out0 is not dg
+
+
+def test_l2_gradient_validation_and_empty():
     with pytest.raises(ValueError):
-        train_model([1.0], [1.0], [0.0], 1, 1, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0, True, 0)
+        l2_gradient(np.zeros(2), np.zeros(3), 0.5)
     with pytest.raises(ValueError):
-        train_model([1.0], [1.0], [0.0, 0.0], -1, 1, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0, True, 0)
+        l2_gradient(np.zeros(2), np.zeros(2), -0.1)
+    out = l2_gradient(np.zeros(0), np.zeros(0), 0.5)
+    assert out.shape == (0,)
+
+
+# ---------------- decoupled_decay ----------------
+
+def test_decoupled_decay_example_and_negative_factor():
+    out = decoupled_decay(np.array([1.0, 2.0]), 0.1, 0.5)
+    np.testing.assert_allclose(out, np.array([0.95, 1.9]), atol=1e-12)
+    # factor = 1 - 2*1 = -1, no clipping
+    out2 = decoupled_decay(np.array([3.0]), 2.0, 1.0)
+    np.testing.assert_allclose(out2, np.array([-3.0]), atol=1e-12)
+
+
+def test_decoupled_decay_validation():
     with pytest.raises(ValueError):
-        train_model([1.0], [1.0], [0.0, 0.0], 1, 0, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0, True, 0)
+        decoupled_decay(np.zeros((2, 2)), 0.1, 0.5)
+    with pytest.raises(ValueError):
+        decoupled_decay(np.zeros(2), -0.1, 0.5)
+    with pytest.raises(ValueError):
+        decoupled_decay(np.zeros(2), 0.1, float("inf"))
 
 
-def test_train_model_zero_steps_returns_theta_init_copy():
-    theta_init = [1, 2]
-    x = [0.0, 1.0]
-    y = [0.0, 1.0]
-    res = train_model(x, y, theta_init, 0, 2, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0, True, 0)
-    assert res["theta"] == [1.0, 2.0]
-    assert theta_init == [1, 2]
-    assert all(isinstance(v, float) for v in res["theta"])
-    # MSE over all points: mean((1+2x - y)^2) = mean((1+0)^2, (3-1)^2) = mean(1,4)=2.5
-    assert res["loss"] == pytest.approx(2.5, abs=1e-12)
-    assert res["theta_norm"] == pytest.approx(math.sqrt(5.0), abs=1e-12)
+# ---------------- train_adam_variant ----------------
+
+def _quadratic_task(theta, rng):
+    # loss = 0.5 * sum(theta^2), grad = theta
+    return 0.5 * float(np.sum(theta ** 2)), theta.copy()
 
 
-def test_train_model_empty_data():
-    res = train_model([], [], [1.0, 2.0], 5, 2, 0.01, 0.1, 0.9, 0.999, 1e-8, 1.0, True, 0)
-    assert res["theta"] == [1.0, 2.0]
-    assert res["loss"] == 0.0
-    assert res["theta_norm"] == pytest.approx(math.sqrt(5.0), abs=1e-12)
+def test_train_steps_zero_returns_copy():
+    theta0 = np.array([1.0, -2.0])
+    out = train_adam_variant(_quadratic_task, theta0, 0, 0.1, 0.0, True, 0)
+    np.testing.assert_array_equal(out, theta0)
+    assert out is not theta0
 
 
-def test_train_model_same_seed_same_result_and_different_seed_differs():
-    x = [float(i) for i in range(10)]
-    y = [2.0 + 3.0 * xi for xi in x]
-    kwargs = dict(steps=6, batch_size=3, alpha=0.01, lambda_wd=0.1, beta1=0.9, beta2=0.999,
-                  eps=1e-8, eta=1.0, decoupled=True, seed=42)
-    r1 = train_model(x, y, [0.0, 0.0], **kwargs)
-    r2 = train_model(x, y, [0.0, 0.0], **kwargs)
-    assert r1["theta"] == pytest.approx(r2["theta"], abs=1e-15)
-    assert r1["loss"] == pytest.approx(r2["loss"], abs=1e-15)
-
-    kwargs_seed = dict(kwargs)
-    kwargs_seed["seed"] = 43
-    r3 = train_model(x, y, [0.0, 0.0], **kwargs_seed)
-    assert r3["theta"] != pytest.approx(r1["theta"], abs=1e-9)
+def test_train_same_seed_same_result_and_no_weight_decay_matches():
+    out1 = train_adam_variant(_quadratic_task, np.array([1.0, 2.0]), 5, 0.1, 0.0, False, 7)
+    out2 = train_adam_variant(_quadratic_task, np.array([1.0, 2.0]), 5, 0.1, 0.0, False, 7)
+    np.testing.assert_allclose(out1, out2, atol=1e-12)
+    # with wd=0 the two variants must agree
+    out3 = train_adam_variant(_quadratic_task, np.array([1.0, 2.0]), 5, 0.1, 0.0, True, 7)
+    np.testing.assert_allclose(out1, out3, atol=1e-12)
 
 
-def test_train_model_decoupled_flag_changes_theta():
-    x = [float(i) for i in range(8)]
-    y = [1.0 + xi for xi in x]
-    common = dict(steps=5, batch_size=4, alpha=0.01, lambda_wd=0.5, beta1=0.9, beta2=0.999,
-                  eps=1e-8, eta=1.0, seed=7)
-    r_dec = train_model(x, y, [0.0, 0.0], decoupled=True, **common)
-    r_l2 = train_model(x, y, [0.0, 0.0], decoupled=False, **common)
-    assert r_dec["theta"] != pytest.approx(r_l2["theta"], abs=1e-9)
+def test_train_rng_passed_same_and_advances():
+    seen = []
+
+    def task(theta, rng):
+        seen.append(rng.random())
+        return 0.0, np.zeros_like(theta)
+
+    train_adam_variant(task, np.zeros(1), 3, 0.1, 0.0, False, 42)
+    assert len(seen) == 3
+    expected = np.random.default_rng(42).random(3)
+    np.testing.assert_allclose(seen, expected, atol=1e-12)
+
+
+def test_train_variant_differs_with_wd():
+    out_l2 = train_adam_variant(_quadratic_task, np.array([1.0]), 1, 0.1, 0.5, False, 0)
+    out_dec = train_adam_variant(_quadratic_task, np.array([1.0]), 1, 0.1, 0.5, True, 0)
+    assert not np.allclose(out_l2, out_dec, atol=1e-12)
+    # decoupled: adam step on grad=1 (theta=1) then multiply by (1-lr*wd)
+    th_step, _, _ = adam_step(np.array([1.0]), np.array([1.0]), np.zeros(1), np.zeros(1), 1, 0.1)
+    expected_dec = (1.0 - 0.1 * 0.5) * th_step
+    np.testing.assert_allclose(out_dec, expected_dec, atol=1e-9)
+
+
+def test_train_validation_and_theta_copy_protection():
+    def bad_task(theta, rng):
+        theta[:] = 99.0
+        return 0.0, np.zeros(1)
+
+    out = train_adam_variant(bad_task, np.array([1.0]), 1, 0.1, 0.0, False, 0)
+    # zero grad -> theta unchanged (task mutation must not leak)
+    np.testing.assert_allclose(out, np.array([1.0]), atol=1e-12)
+
+    with pytest.raises(ValueError):
+        train_adam_variant(_quadratic_task, np.zeros((2, 2)), 1, 0.1, 0.0, False, 0)
+    with pytest.raises(ValueError):
+        train_adam_variant(_quadratic_task, np.zeros(1), -1, 0.1, 0.0, False, 0)
+    with pytest.raises(ValueError):
+        train_adam_variant(lambda th, rng: (0.0, np.zeros(2)), np.zeros(1), 1, 0.1, 0.0, False, 0)
+    with pytest.raises(ValueError):
+        train_adam_variant(_quadratic_task, np.zeros(1), 1, 0.1, 0.0, 1, 0)
+
+
+# ---------------- evaluate ----------------
+
+def test_evaluate_example_and_single_call():
+    calls = []
+
+    def task(theta):
+        calls.append(theta.copy())
+        return float(np.sum(theta ** 2)), np.zeros_like(theta)
+
+    res = evaluate(task, np.array([3.0]))
+    assert isinstance(res, float)
+    np.testing.assert_allclose(res, 9.0, atol=1e-12)
+    assert len(calls) == 1
+
+
+def test_evaluate_empty_and_validation():
+    def task(theta):
+        assert theta.shape == (0,)
+        return 1.5, np.zeros(0)
+
+    assert evaluate(task, []) == 1.5
+    with pytest.raises(ValueError):
+        evaluate(lambda th: (0.0, np.zeros(1)), np.zeros((2, 2)))

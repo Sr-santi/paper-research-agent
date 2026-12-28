@@ -28,9 +28,9 @@ class Workspace:
         code, out = await self._docker("exec", "-i", self.name, "sh", "-c", 'mkdir -p "$(dirname "$1")" && cat > "$1"', "sh", path, stdin=content.encode())
         if code: raise ValueError(out[-300:])
 
-    async def read(self, path):
+    async def read(self, path, size=200_000):
         if not NAME.fullmatch(path): raise ValueError("use a simple relative path, such as method.py")
-        code, out = await self._docker("exec", self.name, "head", "-c", "200000", path)
+        code, out = await self._docker("exec", self.name, "head", "-c", str(size), path)
         if code: raise ValueError(f"there is no file {path}")
         return out
 

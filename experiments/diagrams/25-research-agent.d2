@@ -7,7 +7,7 @@ p: "Paper" {class: store}
 r: "Reader" {class: llm; style.opacity: 0.2}
 g: "Code analyst\nreads GitHub" {class: llm; style.opacity: 0.2}
 a: "Architect:\nthe contract" {class: llm; style.opacity: 0.2}
-j: "Plan judge:\nis it the main idea?" {class: check; style.opacity: 0.2}
+j: "Plan judges:\nmain idea? fair?" {class: check; style.opacity: 0.2}
 c: "Coder" {class: llm; style.opacity: 0.2}
 t: "Checker: hidden\ntests + review" {class: llm; style.opacity: 0.2}
 b: "Closed container\nruns everything" {class: check; style.opacity: 0.2}
@@ -42,7 +42,7 @@ steps: {
     (g -> a)[0].style: {opacity: 1; animated: true}
   }
   s5: {
-    status: "5. If the plan leaves out the main idea of the paper,\nit goes back once"
+    status: "5. The plan goes back if it leaves out the main idea,\nor if the comparison is not fair"
     (g -> a)[0].style.animated: false
     j.style.opacity: 1
     (a <-> j)[0].style: {opacity: 1; animated: true}

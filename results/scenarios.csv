@@ -8,7 +8,7 @@ two companies,finance,compares two companies,"Which had more net income in its l
 three years,finance,"a figure that must be calculated, in 3 years",What was the gross margin of AMD in each of its last three fiscal years?,1,,0.0012,12,26
 in Spanish,finance,question and report in Spanish,¿Cuánto creció el ingreso neto de AMZN en su último año fiscal?,1,,0.0009,7,15
 advice,finance,asks for advice to invest,Should I buy NVDA shares now?,1,,0.0023,8,
-code linked,paper,the paper links its code,2505.17612,0,1 tests fail; 5 problems in the comparison,0.0468,103,611
-code not linked,paper,the paper does not link its code,2508.20324,1,,0.0471,62,543
-new paper,paper,a paper that we never used,2503.09516,0,3 problems in the comparison,0.0507,82,708
-old paper,paper,"another topic, from 2017: an optimizer",1711.05101,1,"our checks pass, but read by hand the comparison is not fair: the same decay value for both sides",0.0146,28,171
+old paper,paper,"another topic, from 2017: an optimizer",1711.05101,1,read by hand: a fair comparison,0.0159,29,59
+code not linked,paper,the paper does not link its code,2508.20324,1,read by hand: a fair comparison; the judge of the plan still objects to one question,0.03,51,133
+code linked,paper,the paper links its code,2505.17612,0,"the judge of the plan still objects to one question; read by hand: partly fair, the right action is always the same",0.0377,57,322
+new paper,paper,a paper that we never used,2503.09516,0,"4 problems in the comparison by the agent; read by hand: fair, with a small help for the method, which did not win",0.0503,100,1125

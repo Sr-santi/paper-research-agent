@@ -1,8 +1,7 @@
 {
-  "em_method": 0.5890625,
-  "search_rate_method": 0.771875,
-  "kl_teacher_method": 0.6037946906819859,
-  "em_baseline": 0.5609375,
-  "search_rate_baseline": 0.54375,
-  "kl_teacher_baseline": 0.796264041634764
+  "method_val_success": 0.8866666666666667,
+  "method_test_success": 0.8933333333333333,
+  "kd_only_test_success": 0.8,
+  "baseline_val_success": 0.88,
+  "baseline_test_success": 0.8933333333333333
 }

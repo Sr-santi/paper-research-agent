@@ -15,7 +15,7 @@ NOT_FOUND = r"\b(not|no|cannot|can't|could not|couldn't|unable|none|neither|does
 def has(*patterns): return lambda text, data: [p for p in patterns if not re.search(p, text, re.I)]
 def paper_ok(text, data):
     """The experiment ran, every hidden test that counts passes, the comparison has no open problem, and the plan is about the main idea."""
-    last = data["history"][data["version"] - 1]; return [k for k, bad in {"no numbers": not data["numbers"], f"{len(last['failed'])} tests fail": last["failed"], f"{len(data['problems'])} problems in the comparison": data["problems"], "not the main idea": data["spec"].get("off_topic")}.items() if bad]
+    last = data["history"][data["version"] - 1]; return [k for k, bad in {"no numbers": not data["numbers"], f"{len(last['failed'])} tests fail": last["failed"], f"{len(data['problems'])} problems in the comparison": data["problems"], "not the main idea": data["spec"].get("off_topic"), "the plan is not fair": data["spec"].get("unfair")}.items() if bad]
 
 
 QUESTIONS = {
@@ -54,7 +54,7 @@ async def one(name, task, situation, text, changes, check, attempt=1):
 
 async def main(kind, names):
     for n, x in (QUESTIONS if kind == "questions" else PAPERS).items():  # one at a time, to keep the computer cool
-        if not names or n in names: await (one(n, *x) if kind == "questions" else one(n, "paper", x[0], x[1], {"budget_usd": 0.15}, paper_ok, 7))
+        if not names or n in names: await (one(n, *x) if kind == "questions" else one(n, "paper", x[0], x[1], {"budget_usd": 0.25}, paper_ok, 7))
 
 
 def table():

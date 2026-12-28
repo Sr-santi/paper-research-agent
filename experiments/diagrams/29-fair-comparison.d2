@@ -1,0 +1,51 @@
+...@style
+# Source: pipeline.py (FAIR, unfair_plan, unfair_data, audit).
+vars: {d2-config: {animate-interval: 6000ms; animate-duration: 400ms}}
+title: "Is the experiment a fair comparison?" {shape: text; near: top-center; style: {font-size: 26; bold: true}}
+direction: right
+a: "Architect:\nthe plan" {class: llm}
+j: "Judge: seven\nfixed questions" {class: check; style.opacity: 0.2}
+c: "Coder" {class: llm; style.opacity: 0.2}
+p: "Program: data\nand tries" {class: check; style.opacity: 0.2}
+r: "Reviewer:\nreads the code" {class: check; style.opacity: 0.2}
+o: "Report" {class: out; style.opacity: 0.2}
+a <-> j: "plan" {class: e; style.opacity: 1}
+j -> c: "fair plan" {class: e; style.opacity: 1}
+c -> p: "code" {class: e; style.opacity: 1}
+p -> r: "numbers" {class: e; style.opacity: 1}
+r -> c: "problems" {class: e; style.opacity: 1}
+r -> o: "what is left" {class: e; style.opacity: 1}
+status: "1. The architect plans a small experiment:\nthe method against a baseline" {near: bottom-center; width: 760; height: 84; style: {font-size: 20; border-radius: 8; fill: "#fff8e1"; stroke: "#c9a227"}}
+steps: {
+  s2: {
+    status: "2. A judge asks fixed questions, such as:\nare the test examples new? Must each side learn?"
+    j.style.opacity: 1
+    (a <-> j)[0].style.animated: true
+  }
+  s3: {
+    status: "3. A plan that is not fair goes back, twice at most.\nThen the coder writes the experiment"
+    (a <-> j)[0].style.animated: false
+    c.style.opacity: 1
+    (j -> c)[0].style.animated: true
+  }
+  s4: {
+    status: "4. The program compares the lists of examples:\nno test example was used before, and both sides had the same tries"
+    (j -> c)[0].style.animated: false
+    p.style.opacity: 1
+    (c -> p)[0].style.animated: true
+  }
+  s5: {
+    status: "5. The reviewer reads the code and the numbers.\nIts problems go back to the coder"
+    (c -> p)[0].style.animated: false
+    r.style.opacity: 1
+    (p -> r)[0].style.animated: true
+    (r -> c)[0].style.animated: true
+  }
+  s6: {
+    status: "6. If a problem is still there at the end,\nthe report says it"
+    (p -> r)[0].style.animated: false
+    (r -> c)[0].style.animated: false
+    o.style.opacity: 1
+    (r -> o)[0].style.animated: true
+  }
+}

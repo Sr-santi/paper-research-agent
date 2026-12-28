@@ -33,6 +33,9 @@ def main():
     assert p.cell("KL(a||b)") == "KL(a\\|\\|b)"  # a formula cannot break the table
     got = sources.listing([{"type": "blob", "path": q, "size": 1} for q in ("a.py", "adam.lua", "w.bin")])
     assert got["files"] == ["a.py (1)", "adam.lua (1)"] and "w.bin" in got["not_shown"]  # a hidden file is not a missing file
+    # code proves that no test example was seen before and that both sides had the same tries
+    fair = {"train": ["1+2"], "validation": ["2+2"], "test": ["3+2"], "tried": {"method": [1, 2], "baseline": [1, 2]}}
+    assert not p.unfair_data(fair) and p.unfair_data(None) and p.unfair_data({**fair, "test": ["1+2"]}) and p.unfair_data({**fair, "tried": {"method": [1, 2], "baseline": [1]}}) and p.unfair_data({**fair, "test": []})
     # two equal results are not a comparison
     n = lambda *v: {"mean": 0, "values": list(v)}; assert p.says_nothing({"compare": ["a", "b"]}, {"a": n(0, 0), "b": n(0, 0)}) and not p.says_nothing({"compare": ["a", "b"]}, {"a": n(.5, .4), "b": n(.4, .4)}) and not p.says_nothing({"compare": ["a", "b"]}, None)
     if subprocess.run(["docker", "image", "inspect", "paper-agent-box"], capture_output=True).returncode: print("no container image: the last check was skipped"); return print("all checks passed")
@@ -40,8 +43,8 @@ def main():
     tests = "from method import add\ndef test_ok(): assert add(1, 2) == 3\ndef test_bad(): assert add(1, 2) == 4\n"
 
     async def box(): return await asyncio.gather(p.test(good, tests), p.test({"method.py": "import nothing_here"}, tests), p.experiment(good), p.experiment({"experiment.py": "print(1)"}))
-    a, b, (numbers, error), (none, why) = asyncio.run(box())
-    assert a["test_ok"] is None and a["test_bad"] and any(b.values()) and error is None and numbers == {"x": {"mean": 2, "values": [0, 2, 4]}} and none is None and "no results.json" in why
+    a, b, (numbers, error, unfair), (none, why, _) = asyncio.run(box())
+    assert a["test_ok"] is None and a["test_bad"] and any(b.values()) and error is None and numbers == {"x": {"mean": 2, "values": [0, 2, 4]}} and "fairness.json is missing" in unfair[0] and none is None and "no results.json" in why
     print("all checks passed")
 
 

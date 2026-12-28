@@ -1,43 +1,65 @@
 # Experiments: guide
 
-**Status: partial results, December 27, 2026.** 26 test questions are still unused. The plan to train a small model is stopped.
+**Status: December 28, 2026.** The agent is finished. 26 test questions of the search are still unused.
 
-A research agent receives a question, searches a collection of documents and answers with quotes. We look for the design with the best accuracy at the lowest price.
+Each experiment has four parts: the question, the procedure, the results and the observations. We started with the search, because every task needs it. Then we built the agent of the challenge. The numbers follow that order in time, and this page puts the agent first.
+
+## 1. The research agent
+
+From a paper to a checked report. This is the work that answers the challenge: [agent.md](agent.md).
 
 | # | Experiment | Question | Result |
 |:-:|:--|:--|:--|
-| 0 | [Checks before building](EXPERIMENTS.md#experiment-0-checks-before-building) | Which tools and rules, before paying? | tantivy, a prompt that only grows, no price per search |
-| 1 | [Pilot](EXPERIMENTS.md#experiment-1-pilot) | Does it work, and at what cost? | Yes, for US$0.0004 to 0.0012 per run |
-| 2 | [Comparison of search methods](EXPERIMENTS.md#experiment-2-comparison-of-search-methods) | Which method finds the needed documents? | Research: vectors 33%, BM25 12%. The reranker does not help |
-| 3 | [ReWOO, ReAct and ReAct + verifier](EXPERIMENTS.md#experiment-3-rewoo-react-and-react--verifier) | Plan first, or step by step? | ReAct + verifier 48 of 60, ReAct 45, ReWOO 31 |
-| 4 | [Five runs of the same question](EXPERIMENTS.md#experiment-4-five-runs-of-the-same-question) | How much is luck? | ReAct solves 13 of 30 research questions only sometimes |
-| 5 | [Parallel search](EXPERIMENTS.md#experiment-5-parallel-search) | Several searches at once? | 86.7%, and 77.2% for ReAct. **Default design** |
-| 6 | [Vector search inside the agent](EXPERIMENTS.md#experiment-6-vector-search-inside-the-agent) | Does the agent answer better with vectors? | No clear gain |
-| 7 | [CodeAct](EXPERIMENTS.md#experiment-7-codeact) | Is it better to search with code? | No clear gain: 78.3% |
-| 8 | [AggAgent](EXPERIMENTS.md#experiment-8-aggagent) | Can it combine finished runs? | 92.2% with 3 parallel runs |
-| 9 | [AggAgent only when two runs differ](EXPERIMENTS.md#experiment-9-aggagent-only-when-two-runs-differ) | Can we skip it when two runs agree? | 90.6%, for 21% less money |
-| 10 | [Test on new questions](EXPERIMENTS.md#experiment-10-test-on-new-questions) | Do the gains hold? | 2 runs with AggAgent 85%, parallel search 78.3%, ReAct 67% |
-| 11 | [Clue list](EXPERIMENTS.md#experiment-11-clue-list) | Fewer searches with one clue each? | 18% fewer, 2.2 points less. Not accepted |
-| 12 | [Stop rule](EXPERIMENTS.md#experiment-12-stop-rule) | Can code say when to stop? | 15% fewer, 1.1 points less. Not accepted |
-| 13 | [Two results per search](EXPERIMENTS.md#experiment-13-two-results-per-search) | Can it read less? | 18% more searches, 7.2 points less. Not accepted |
-| 14 | [Small model without training](EXPERIMENTS.md#experiment-14-small-model-without-training) | Can a small model search? | Same 12 questions: Qwen 9B 58%, DeepSeek 83% |
-| 15 | [Training data pilot](EXPERIMENTS.md#experiment-15-training-data-pilot) | Are there good and bad examples? | 79 of 100 questions are useful, but too easy |
-| 16 | [Training questions with linked facts](EXPERIMENTS.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
-| 17 | [Small models on a rented GPU](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu) | Which small model should we train? | Qwen 9B (40%) or Gemma E4B (42.5%, with 3.4 times fewer searches) |
-| 18 | [Gemma with thinking off and on](EXPERIMENTS.md#experiment-18-gemma-with-thinking-off-and-on) | Can Gemma learn with RL? Does thinking help? | Yes: 30% of the questions have right and wrong runs. Thinking on 41.1%, off 29.2% |
-| 19 | [How many runs fit on one GPU](EXPERIMENTS.md#experiment-19-how-many-runs-fit-on-one-gpu) | How many runs at a time give the best price? | 40: 2.5 times more work per minute than 10, at US$0.60 per 1,000 runs |
-| 20 | [The research agent](EXPERIMENTS.md#experiment-20-the-research-agent) | Can it implement a paper with results that we can trust? | With thinking, it passes 29 of 30 and 16 of 16 hidden tests on two papers. Before, 9 of 15 and 14 of 18 |
-| 21 | [Which coding tool](EXPERIMENTS.md#experiment-21-which-coding-tool) | Our loop, OpenCode or Pi? | No clear winner: 12, 10 and 12 of 28 tasks. Thinking gives 16 |
-| 22 | [Research and finance questions](EXPERIMENTS.md#experiment-22-research-and-finance-questions) | Does it work with live sources? | 5 of 5 finance questions right |
-| 23 | [A context pack and a reviewer](EXPERIMENTS.md#experiment-23-a-context-pack-and-a-reviewer) | Do checked facts help the coder? | No: 37 of 56 tasks with and without them. The reviewer found 0 of 8 errors |
-| 24 | [Papers that are only a PDF](EXPERIMENTS.md#experiment-24-papers-that-are-only-a-pdf) | Can it read a PDF or a scan? | Text and tables yes, formulas only in part |
-| 25 | [The agent in different situations](EXPERIMENTS.md#experiment-25-the-agent-in-different-situations) | Does it work outside of the cases that we used? | Questions: 8 of 9 right. Papers: 4 of 4 finished, 1 of 4 with a fair comparison |
+| 20 | [The research agent](agent.md#experiment-20-the-research-agent) | Can it implement a paper with results that we can trust? | With thinking, it passes 29 of 30 and 16 of 16 hidden tests on two papers. Before, 9 of 15 and 14 of 18 |
+| 21 | [Which coding tool](agent.md#experiment-21-which-coding-tool) | Our loop, OpenCode or Pi? | No clear winner: 12, 10 and 12 of 28 tasks. Thinking gives 16 |
+| 22 | [Research and finance questions](agent.md#experiment-22-research-and-finance-questions) | Does it work with live sources? | 5 of 5 finance questions right |
+| 23 | [A context pack and a reviewer](agent.md#experiment-23-a-context-pack-and-a-reviewer) | Do checked facts help the coder? | No: 37 of 56 tasks with and without them. The reviewer found 0 of 8 errors |
+| 24 | [Papers that are only a PDF](agent.md#experiment-24-papers-that-are-only-a-pdf) | Can it read a PDF or a scan? | Text and tables yes, formulas only in part |
+| 25 | [The agent in different situations](agent.md#experiment-25-the-agent-in-different-situations) | Does it work outside of the cases that we used? | Questions: 8 of 9 right. Papers: 4 of 4 finished, 1 of 4 with a fair comparison |
+| 26 | [A fairness check](agent.md#experiment-26-a-fairness-check) | Can the agent design a fair comparison? | From 1 to 3 of 4 fair comparisons, at the limit of our rule |
+
+## 2. How the agent searches
+
+Which way of searching gives the best accuracy at the lowest price. The agent uses the winner, parallel search: [search.md](search.md).
+
+| # | Experiment | Question | Result |
+|:-:|:--|:--|:--|
+| 0 | [Checks before building](search.md#experiment-0-checks-before-building) | Which tools and rules, before paying? | tantivy, a prompt that only grows, no price per search |
+| 1 | [Pilot](search.md#experiment-1-pilot) | Does it work, and at what cost? | Yes, for US$0.0004 to 0.0012 per run |
+| 2 | [Comparison of search methods](search.md#experiment-2-comparison-of-search-methods) | Which method finds the needed documents? | Research: vectors 33%, BM25 12%. The reranker does not help |
+| 3 | [ReWOO, ReAct and ReAct + verifier](search.md#experiment-3-rewoo-react-and-react--verifier) | Plan first, or step by step? | ReAct + verifier 48 of 60, ReAct 45, ReWOO 31 |
+| 4 | [Five runs of the same question](search.md#experiment-4-five-runs-of-the-same-question) | How much is luck? | ReAct solves 13 of 30 research questions only sometimes |
+| 5 | [Parallel search](search.md#experiment-5-parallel-search) | Several searches at once? | 86.7%, and 77.2% for ReAct. **Default design** |
+| 6 | [Vector search inside the agent](search.md#experiment-6-vector-search-inside-the-agent) | Does the agent answer better with vectors? | No clear gain |
+| 7 | [CodeAct](search.md#experiment-7-codeact) | Is it better to search with code? | No clear gain: 78.3% |
+| 8 | [AggAgent](search.md#experiment-8-aggagent) | Can it combine finished runs? | 92.2% with 3 parallel runs |
+| 9 | [AggAgent only when two runs differ](search.md#experiment-9-aggagent-only-when-two-runs-differ) | Can we skip it when two runs agree? | 90.6%, for 21% less money |
+| 10 | [Test on new questions](search.md#experiment-10-test-on-new-questions) | Do the gains hold? | 2 runs with AggAgent 85%, parallel search 78.3%, ReAct 67% |
+| 11 | [Clue list](search.md#experiment-11-clue-list) | Fewer searches with one clue each? | 18% fewer, 2.2 points less. Not accepted |
+| 12 | [Stop rule](search.md#experiment-12-stop-rule) | Can code say when to stop? | 15% fewer, 1.1 points less. Not accepted |
+| 13 | [Two results per search](search.md#experiment-13-two-results-per-search) | Can it read less? | 18% more searches, 7.2 points less. Not accepted |
+
+## 3. Can a small model do the search?
+
+Stopped, because DeepSeek is better and the search is not the weak point. Nothing was trained: [small-model.md](small-model.md).
+
+| # | Experiment | Question | Result |
+|:-:|:--|:--|:--|
+| 14 | [Small model without training](small-model.md#experiment-14-small-model-without-training) | Can a small model search? | Same 12 questions: Qwen 9B 58%, DeepSeek 83% |
+| 15 | [Training data pilot](small-model.md#experiment-15-training-data-pilot) | Are there good and bad examples? | 79 of 100 questions are useful, but too easy |
+| 16 | [Training questions with linked facts](small-model.md#experiment-16-training-questions-with-linked-facts) | Are harder questions better to train? | Yes: 28% have right and wrong runs, against 9% |
+| 17 | [Small models on a rented GPU](small-model.md#experiment-17-small-models-on-a-rented-gpu) | Which small model should we train? | Qwen 9B (40%) or Gemma E4B (42.5%, with 3.4 times fewer searches) |
+| 18 | [Gemma with thinking off and on](small-model.md#experiment-18-gemma-with-thinking-off-and-on) | Can Gemma learn with RL? Does thinking help? | Yes: 30% of the questions have right and wrong runs. Thinking on 41.1%, off 29.2% |
+| 19 | [How many runs fit on one GPU](small-model.md#experiment-19-how-many-runs-fit-on-one-gpu) | How many runs at a time give the best price? | 40: 2.5 times more work per minute than 10, at US$0.60 per 1,000 runs |
+
+## Other files
 
 | File | Content |
 |:--|:--|
-| [EXPERIMENTS.md](EXPERIMENTS.md) | Question, procedure, results and observations of each experiment |
+| [method.md](method.md) | The common procedure, how to repeat the search experiments, the mistakes that we corrected, and the limits |
+| [PROMPTS.md](PROMPTS.md) | The exact prompts of the search designs. The prompts of the agent are in `pipeline.py` |
+| [ADAPTER.md](ADAPTER.md) | The training plan that we stopped |
 | [`diagrams/`](diagrams) | The diagrams and their sources (`render.sh` draws them) |
-| [ADAPTER.md](ADAPTER.md) | Plan of the adapter experiment (stopped) |
-| [PROMPTS.md](PROMPTS.md) | The exact prompts |
+| [`images/`](images) | Pictures of the page and of the reports |
 | [`checks/`](checks) | The scripts of Experiment 0 |
-| [`../results/`](../results) | The data: one row per run, summaries and spending |
+| [`../results/`](../results/README.md) | The data: one row per run, summaries and spending |

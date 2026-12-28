@@ -2,7 +2,7 @@
 
 [Paper](https://arxiv.org/abs/2508.20324) (2025-08-27) · [Code that the paper does not link](https://github.com/sohmxdd/DGPO) (licence: unknown) · [Our code](code/)
 
-**The selective teacher-KL reward keeps the policy closer to the teacher and preserves search, but in this tiny synthetic test it did not clearly beat the plain binary-reward baseline on exact match.**
+**In this tiny synthetic comparison, RL with the selective teacher-KL reward did not beat plain binary-reward RL from the same distilled start, with a gap smaller than seed-to-seed noise.**
 
 ## Key points of the paper
 
@@ -14,105 +14,104 @@
 The paper does not link this repository, so other people may have written it.
 
 
-The only repository mentioning arXiv:2508.20324 is sohmxdd/DGPO, which contains a README plus two Jupyter notebooks (dgpo.ipynb and a hardened dgpo_practicefinal.ipynb) implementing HotpotQA retrieval, an agentic Think/Search/Answer rollout loop, masked cross-entropy+KL cold-start distillation and a TRL GRPO trainer with a selective KL-to-teacher reward. Because the paper provides no links, the authors are not confirmed; the code is a third-party reimplementation and deviates from the paper by using GRPO instead of PPO with GAE, no value function, no ARCap/7-benchmark evaluation and far smaller data and batch sizes.
+The only implementation is the independent repository sohmxdd/DGPO, which the paper does not link, so the authors are not confirmed; it contains a README, two Jupyter notebooks (a clean reference and a hardened executed version), packaging files and no LICENSE file. The notebooks implement retrieval, the agentic rollout loop, masked cold-start distillation and a GRPOTrainer selective teacher-KL reward, but not the PPO/critic/GAE objective, RL-stage token masking, the threshold-triggered stage switch, or the ARCap evaluations.
 
-- **Formalize agentic RAG as sequential decision making with Think/Search/Answer and <information> observations:** `dgpo.ipynb`. SYSTEM_PROMPT + INSTRUCTION_TEMPLATE with  thinking/<search>/<information>/<answer> delimiters; run_agentic_rollout loops up to MAX_TURNS=4 greedy turns, stops on </search> or </answer> via StopOnStrings, regex-extracts the search query, calls retrieve(query, k=3) and appends an <information> block
-- **Retriever R over a corpus, top-k documents:** `dgpo.ipynb`. Flattens HotpotQA 'context' passages into corpus_docs, encodes with all-MiniLM-L6-v2 (normalized), builds faiss.IndexFlatIP, retrieve() returns top-3 docs formatted as 'Doc N: ...'
-- **Stage 1: filter teacher trajectories to correct ones (TGOs):** `dgpo.ipynb`. Runs the teacher (Qwen2.5-3B-Instruct, 4-bit) with do_sample=False over 250 training questions and keeps only traces where exact_match(pred, gold) is true, storing text plus gen_spans character offsets
-- **Stage 1: L_distill = masked CE + lambda * KL(teacher||student):** `dgpo.ipynb`. build_loss_mask marks tokens whose offsets lie inside gen_spans; loss = masked CE normalized by shift_mask.sum() + LAMBDA_KL(1.0) * masked F.kl_div(s_logp, t_logp, log_target=True), AdamW lr 1e-4 on a LoRA adapter
-- **Token masking: gradient ignores retrieved <information> tokens:** `dgpo.ipynb`. Mask is derived purely from recorded generation spans, so prompt tokens, injected <information> blocks and separators stay False and drop out of both CE and KL via shift_mask.sum() normalization
-- **Stage 2: PPO/RL optimization starting from the distilled student:** `dgpo_practicefinal.ipynb`. Sequentially instantiates TRL GRPOTrainer(model=student, args=GRPOConfig(lr=1e-6, num_generations=4, max_completion_length=256, num_train_epochs=1), reward_funcs=dgpo_reward) on prompts built from train_questions; no threshold check gates the switch
-- **Selective KL reward: +1 for exact match, else -beta * KL(student||teacher):** `dgpo.ipynb`. dgpo_reward regexes <answer> from the completion; on EM appends 1.0, otherwise recomputes student and teacher logits over prompt+completion under no_grad and appends -BETA(0.001) * token-level batchmean KL; hardened notebook adds per-sample try/except with a -0.1 fallback and accumulates _reward_stats
-- **Ablation: plain RL without distillation/teacher KL:** `dgpo.ipynb`. plain_em_reward returns binary 1.0/0.0 and a fresh LoRA student is trained with the same GRPOConfig to demonstrate collapse
-- **Evaluation with exact match:** `dgpo_practicefinal.ipynb`. evaluate() loops held-out questions through run_agentic_rollout and averages normalized EM; the hardened EM drops articles, collapses whitespace and accepts substring containment
+- **Formalise agentic RAG as sequential decision making with Think/Search/Answer and &lt;information> insertion:** `dgpo.ipynb`. SYSTEM_PROMPT and INSTRUCTION_TEMPLATE define the XML tags; run_agentic_rollout iterates up to MAX_TURNS=4, generating with a StoppingCriteriaList built from StopOnStrings over '&lt;/search>' and '&lt;/answer>', and appends an '&lt;information>{info}&lt;/information>' block after each parsed search query
+- **Retriever R with top-k = 3 documents:** `dgpo.ipynb`. SentenceTransformer all-MiniLM-L6-v2 embeddings (normalised) indexed with faiss.IndexFlatIP; retrieve(query, k=3) returns newline-joined 'Doc j: text' lines, called as retrieve(search_query, k=3)
+- **Stage 1: keep only correct teacher trajectories (TGOs):** `dgpo.ipynb`. Loops over 250 HotpotQA training questions, runs the teacher rollout, and appends the trace to teacher_traces only when exact_match(pred, gold) is true; prints how many of 250 were kept
+- **Stage 1 loss: hard-label CE plus lambda times forward KL against the frozen teacher, with masking:** `dgpo.ipynb`. build_loss_mask marks token positions whose offset_mapping lies inside a recorded generation char-span; then ce and kl are each summed over shift_mask and divided by shift_mask.sum(); loss = ce + LAMBDA_KL * kl with LAMBDA_KL=1.0, AdamW lr=1e-4, kl via F.kl_div(s_logp, t_logp, log_target=True)
+- **Stage 2: selective reward 1.0 on exact match else -beta * KL(student || teacher):** `dgpo.ipynb`. dgpo_reward regex-parses &lt;answer>...&lt;/answer>; on match appends 1.0, otherwise recomputes student/teacher logits on the completion slice logits[0, prompt_len-1:-1] and appends float(-BETA * kl.item()) with BETA=0.001 and reduction='batchmean'
+- **RL optimisation of the distilled student instead of PPO:** `dgpo.ipynb`. trl GRPOTrainer(model=student, args=GRPOConfig(per_device_train_batch_size=4, num_generations=4, max_completion_length=256, num_train_epochs=1, learning_rate=1e-6), train_dataset=rl_dataset, reward_funcs=dgpo_reward).train()
+- **Ablation: plain binary reward without teacher guidance to show collapse:** `dgpo.ipynb`. plain_em_reward returns 1.0/0.0 only, and a freshly loaded undistilled student wrapped in the same LORA_CONFIG is trained with the same GRPOConfig before evaluating EM
+- **Hardened end-to-end variant with toy mode, fault isolation, format nudges and reward diagnostics:** `dgpo_practicefinal.ipynb`. Adds TOY_MODE/N_EXAMPLES/N_TRAIN/N_EVAL/KD_EPOCHS/RL_BATCH_SIZE switches, safe_generate with OOM retry at halved max_new_tokens, try/except per example, NaN/Inf loss skipping, grad-norm clipping of 1.0, a FORMAT_NUDGE reminder when no tag is emitted, a one-shot FORMAT_EXAMPLE inside the instruction, and _reward_stats composition printing
 
-- Difference: Phase 2 is GRPO (group-relative, no critic) in the code; the paper specifies PPO with clipped surrogate, GAE and a learned value function.
-- Difference: RL hyperparameters do not match: code uses per_device_train_batch_size 4 (2 in toy mode), num_generations 4/2, max_completion_length 256, 1 epoch; paper states batch 512, 1000 steps, max response 500, critic lr 1e-5.
-- Difference: No critic model or critic learning rate exists anywhere in the code; no token-level advantage or value loss.
-- Difference: The KL penalty is computed as a token-level batchmean KL over the completion span of the student's own output with detached student logits, not the paper's sequence-level D_KL[pi_theta(y|x;R) || pi_g(y|x;R)].
-- Difference: RL phase applies no loss masking to <information> tokens; the masking of indicator(y_t)=0 only appears in the distillation loss.
-- Difference: There is no detection of a performance threshold that triggers the switch from KD to RL; the RL cell simply runs after the distillation cell.
-- Difference: Distillation uses 3 epochs (1 in toy mode) and per-example updates with no batch size 64, whereas the paper states 5 epochs and batch size 64.
-- Difference: Retrieval is all-MiniLM-L6-v2 + FAISS over a few hundred HotpotQA distractor passages owned by 40-300 questions, not E5 over 2018 Wikipedia.
-- Difference: The prompt is augmented beyond the paper's Table 7: a rewritten system prompt with mandatory-tag wording, an inline one-shot FORMAT_EXAMPLE, FORMAT_NUDGE reminders (up to 2), and truncation of earlier turns.
-- Difference: Only HotpotQA is used; no NQ training, no 7-benchmark evaluation, and none of the ARCap diagnostics (source referencing, query rewriting hit ratio, thinking/multi-step search metrics) are implemented.
-- Difference: Student/teacher pair and LoRA (r=16, alpha=32 on q,k,v,o) plus 4-bit teacher quantization are implementation choices not in the paper.
-- Difference: Exact match definition differs across the two notebooks (alphanumeric-only equality vs. article-stripped exact-or-containment).
+- Difference: Paper specifies PPO with a clipped surrogate, GAE and a learned value function (critic lr 1e-5); the code uses TRL GRPOTrainer group-relative optimisation with no critic, no value head and no GAE.
+- Difference: The token mask indicator(y_t)=0 for retrieved &lt;information> tokens is not applied in the RL stage: dgpo_reward takes KL over all completion logits (logits[0, prompt_len-1:-1]) with reduction='batchmean'; only Phase-1 KD masks anything, and it does so from generation character spans rather than by parsing &lt;information> tags.
+- Difference: The staged switch after a detected performance threshold is absent; the notebooks run KD then RL back-to-back with no threshold check or curriculum.
+- Difference: KL direction differs: F.kl_div(student_logprobs, teacher_logprobs, log_target=True) computes D_KL(student||teacher) in both phases, whereas the paper's distillation term writes D_KL[pi_g || pi_theta]; averaging also differs (mean over masked tokens vs batchmean).
+- Difference: Hyperparameters differ: KD epochs 3 instead of 5, one example per step instead of batch 64, LoRA r=16/alpha=32 on q,k,v,o instead of full finetuning, RL max_completion_length=256 instead of max response 500, per_device_train_batch_size=4 with num_generations=4 instead of batch 512, 1 epoch instead of 1000 steps.
+- Difference: No tool environment in the RL stage: GRPOTrainer generates completions from the chat prompt with no search loop, so '&lt;information>' never appears in RL rollouts and the search engine R is absent from the RL objective.
+- Difference: Retriever is all-MiniLM-L6-v2 over a HotpotQA-derived FAISS index of a few hundred passages, not E5 over 2018 Wikipedia; training uses HotpotQA only (no NQ) and only about 20 HotpotQA items are evaluated.
+- Difference: None of the ARCap diagnostics (forcing an immediate &lt;answer> from ground-truth contexts, first-query Hit ratio, extra think block, multi-step hit ratio and average search steps) are implemented; the only metric is a normalised containment-style exact_match.
+- Difference: The paper's max prompt length 4096 appears only as tokenizer truncation guardrails (max_length=4096, MAX_CONTEXT_CHARS=6000), not as a training hyperparameter.
+- Difference: The code adds behaviours the paper does not describe: a one-shot worked example in the instruction, up to two FORMAT_NUDGE reminders on non-compliant turns, truncation of older &lt;information> blocks, OOM retry at half the token budget, and -0.1 fallback rewards with _reward_stats diagnostics.
 
 ## What the agent learned
 
-- Selective teacher-KL guidance only on incorrect rollouts keeps exploration on good attempts and stops collapse on bad ones.
-- Distillation on the soft teacher distribution is stronger than hard-label SFT for tiny models.
-- Masking gradients on retrieved content tokens stops the model from wasting capacity on generating documents.
-- Per-capability evaluation shows trade-offs that final accuracy hides.
+- A passive KL regularizer can become an active corrective signal if KL is applied only to failed attempts, keeping exploration on correct rollouts while preventing collapse on incorrect ones.
+- Cold-start distillation from the full soft teacher distribution is much stronger than hard-label SFT and is what makes later RL stable for tiny models.
+- Masking gradients on environment-inserted tokens stops the model from learning to generate retrieved content.
+- Per-capability evaluation (source referencing, query rewriting, thinking) exposes trade-offs that final-answer accuracy hides.
 
 ## What it implemented
 
-- The five DGPO primitives: clipped-q KL, teacher probabilities, teacher demo tokens and masks, KD loss, selective reward.
-- A tiny GRU policy on synthetic two-step agentic QA, with shared distillation cold start for both runs.
-- Simplified PPO with a linear value head and two generated tokens per rollout.
-- Method reward is the selective KL reward (beta 0.05); baseline reward is binary exact match.
-- Held-out exact match, search rate, and teacher KL measured on 128 questions.
+- teacher_distribution and sample_action: a fixed synthetic softmax teacher and a softmax sampler over 4 actions.
+- distill_step: KD update combining CE on the hard action and KL from teacher to student in logit space.
+- selective_reward: 1.0 on the gold action, else -beta * KL(teacher || student).
+- binary_reward: 1.0 on the gold action, else 0.0.
+- A single-step synthetic 4-action experiment with a 4x4 numpy linear policy, shared KD start, shared state pools, and a shared 3-point learning-rate grid.
 
 ## How
 
-- Both runs start with the same masked KD cold start, so only the PPO reward differs.
-- Method: correct gives 1.0, incorrect gives minus beta times KL(student||teacher).
-- Baseline: 1.0 for exact match, else 0.0.
-- PPO uses clipped surrogate, GAE over two steps, and masks the retrieved info token.
-- Five independent PPO runs per mode with shared question streams and different sampling seeds.
+- All five functions follow the contract exactly, with ValueError checks on shapes and finiteness.
+- The teacher is fixed by seed 0 and defines gold actions as its argmax.
+- The 15 KD trajectories are the first training states where the sampled teacher action equals the gold action.
+- KD is computed once per learning rate and reused by both sides, so the warm start is shared by construction.
+- RL runs REINFORCE-style, one state per step, for a fixed number of steps; each side picks its best learning rate on validation and is scored once on test.
+- The metric is the fraction of states where the greedy policy action equals the gold action.
 
 ## Results
 
-- Exact match of the method is 0.599 and of the baseline is 0.583; the method does not clearly beat the baseline.
-- The gap is as small as the changes between seeds, and one seed favours the baseline.
-- Search rate is higher for the method: 0.618 vs 0.523.
-- Teacher KL is lower for the method: 0.792 vs 0.876.
+- Method test success is 0.871 and validation success is 0.884.
+- Baseline test success is 0.872 and validation success is 0.883.
+- Stopping after distillation alone gives test success 0.738.
+- Both sides improve over the distilled start, but the method does not beat the baseline; the gap is within seed-to-seed variation.
 
 | Result | Mean | Seeds 0, 1, 2 | What it means |
 |:--|--:|:--|:--|
-| em_method | 0.599 | 0.589, 0.589, 0.62 | held-out exact-match accuracy of the selective-KL (DGPO) run, higher is better |
-| search_rate_method | 0.618 | 0.772, 0.445, 0.636 | fraction of held-out rollouts emitting SEARCH under the selective-KL run, higher means search behavior is preserved |
-| kl_teacher_method | 0.792 | 0.604, 0.987, 0.784 | mean KL(student\|\|teacher) at generated decision and answer tokens under the final selective-KL policy, lower means closer to teacher |
-| em_baseline | 0.583 | 0.561, 0.569, 0.619 | held-out exact-match accuracy of the plain binary-EM run, higher is better |
-| search_rate_baseline | 0.523 | 0.544, 0.445, 0.581 | fraction of held-out rollouts emitting SEARCH under the plain binary-EM run, higher means search behavior is preserved |
-| kl_teacher_baseline | 0.876 | 0.796, 1, 0.832 | mean KL(student\|\|teacher) at generated decision and answer tokens under the final plain binary-EM policy, lower means closer to teacher |
+| method_val_success | 0.884 | 0.877, 0.887, 0.89 | method's success fraction on validation states; higher is better |
+| method_test_success | 0.871 | 0.853, 0.893, 0.867 | fraction of test states where the method's greedy action equals the gold action; higher is better |
+| kd_only_test_success | 0.738 | 0.687, 0.8, 0.727 | shared distilled policy before RL, test success fraction; diagnostic, higher is better |
+| baseline_val_success | 0.883 | 0.877, 0.88, 0.893 | baseline's success fraction on validation states; higher is better |
+| baseline_test_success | 0.872 | 0.85, 0.893, 0.873 | same for the baseline; higher is better |
 
 ## What this does not say
 
-- The experiment is tiny and synthetic, so it does not confirm or reject the paper's numbers.
-- The retriever was made deliberately noisy, a deviation from the project sketch.
-- Stage-1 demos use teacher_demo's layout, but the teacher target follows the retrieved class rather than info_answer.
-- At beta 0.05 the selective term changes an incorrect reward only slightly, so the two reward schemes are close.
-- The code differs from the paper: GRPO instead of PPO, no critic, different hyperparameters, and no ARCap diagnostics.
-- A reader should not conclude that DGPO is proven, or that it is useless; only that this test is inconclusive on accuracy.
-- Simplified: Language-model backbone and tokenizer replaced by a tiny GRU over 14 discrete tokens with a fixed two-step action grammar (decision token, optional retrieved info, forced ANSWER marker, answer token).
-- Simplified: Retriever/E5/2018 Wikipedia replaced by a deterministic environment: SEARCH injects an info token whose id encodes the gold answer.
-- Simplified: Teacher is the fixed hand-specified distribution in teacher_probs and teacher_demo, not a trained LLM teacher; teacher demos are always correct search-then-answer trajectories.
-- Simplified: Both method and baseline share the same teacher-distillation cold start (Stage 1), so the experiment isolates the selective teacher-KL reward during PPO (the KD->PPO vs DGPO ablation), not the necessity of cold start itself.
-- Simplified: PPO has only two generated tokens per rollout and uses gamma=1, lambda=1 terminal-reward GAE with a linear value head, instead of long multi-turn LLM trajectories and a learned critic over hundreds of tokens.
-- Simplified: beta=0.05 instead of 0.001; KL is token-level over the masked generated positions (decision and answer) rather than sequence-level.
-- Simplified: No 7-benchmark evaluation and no full ARCap diagnostics; search rate and teacher KL are used as small proxies for the claimed preservation of agentic search behavior.
-- Simplified: ANSWER marker is forced scaffolding with mask 0; mask=1 is only on the generated decision and answer tokens, which still preserves the key masking of retrieved INFO tokens (mask 0).
+- Do not conclude the method fails: the experiment is tiny, synthetic and far from the paper, so it neither confirms nor rejects the paper's numbers.
+- Do not conclude the method helps: the difference is as small as changes between seeds and may be random.
+- With the contract's beta the teacher term is almost negligible next to the 1.0 reward, so this was barely a test of selective guidance.
+- The KD subset was filtered to teacher-correct trajectories, which inflates the shared start; 0.738 is not a typical distillation result.
+- The two sides share the KD trajectories and states, but the fairness check flags that teacher-correct trajectories enter only through KD; the comparison is not clean evidence on selective guidance.
+- The learning rate grid is joint for KD and RL, so the KD rate was never validated separately.
+- The contract's illustrative example for teacher_distribution disagrees with its own formula; the formula was followed.
+- Full PPO/GRPO, token masking, real retrieval, ARCap diagnostics, and LLM students or teachers are not represented here.
+- Simplified: Prompt/instruction template with think/search/answer XML tags is omitted because the toy task is numeric (no text prompt)
+- Simplified: Toy 4-dim single-step decision instead of multi-turn text QA with a real search engine
+- Simplified: Tiny numpy linear policy instead of an LLM with LoRA
+- Simplified: REINFORCE with selective reward instead of full PPO/GRPO with clipping and GAE
+- Simplified: Teacher is a fixed synthetic softmax policy, not an LLM
+- Simplified: No token masking of retrieved content
+- Simplified: Same LR grid is used for KD and RL updates; small model and 40s budget
 
 ## Checks
 
-- 17 of 19 hidden tests pass. A judge that did not see the code decided that 2 of the tests did not follow the contract.
-- Review of the comparison: 0 serious problems left, 3 found earlier and sent back.
+- 21 of 21 hidden tests pass.
+- Fairness of the plan, checked before the code: 1 of 6 questions still fail.
+- Review of the comparison: 0 serious problems left, 5 found earlier and sent back.
 - 2 claims about the paper and 6 about its code have an exact quote, checked by code.
 - The numbers come from running the final files again in a new container, not from the model.
 
 ## Setup and cost
 
-- task: paper, model: deepseek, search: parallel, coder: loop, thinking: code, context: summary, checker: hidden_tests, send_back: 2, language: English, budget_usd: 0.15
-- US$0.047, 62 calls to the model, 557 seconds
+- task: paper, model: deepseek, search: parallel, coder: loop, thinking: code, context: summary, checker: hidden_tests, send_back: 2, language: English, budget_usd: 0.25
+- US$0.030, 51 calls to the model, 137 seconds
 
 | Stage | US$ | Seconds |
 |:--|--:|--:|
 | read | 0.0025 | 0 |
-| look at the code | 0.0058 | 0 |
-| plan | 0.0084 | 0 |
-| write hidden tests | 0.0007 | 6 |
-| implement | 0.0279 | 488 |
-| check | 0.0012 | 43 |
-| report | 0.0006 | 6 |
+| look at the code | 0.0083 | 0 |
+| plan | 0.0080 | 0 |
+| write hidden tests | 0.0008 | 8 |
+| implement | 0.0083 | 96 |
+| check | 0.0009 | 18 |
+| report | 0.0010 | 10 |

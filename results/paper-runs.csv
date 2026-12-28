@@ -10,3 +10,9 @@ paper,design,thinking,tests,passed,failed,dismissed,comparison_problems,correcti
 2508.20324,plan judge,code,19,17,0,2,0,1,0.0471,543,488
 2503.09516,plan judge,code,17,16,0,1,3,2,0.0507,708,519
 1711.05101,plan judge,code,14,14,0,0,0,0,0.0146,171,27
+1711.05101,fairness check,code,18,18,0,0,0,0,0.0159,59,37
+2508.20324,fairness check,code,21,21,0,0,0,2,0.03,133,96
+2503.09516,fairness check,code,30,29,0,1,4,2,0.0503,1125,804
+2505.17612,fairness check,code,20,20,0,0,3,2,0.0297,196,108
+2505.17612,fairness check + seventh question,code,19,19,0,0,0,1,0.0277,190,59
+2505.17612,fairness check + seventh question + two corrections of the plan,code,16,16,0,0,0,2,0.0377,322,200

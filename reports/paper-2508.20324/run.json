@@ -10,466 +10,430 @@
   "checker": "hidden_tests",
   "send_back": 2,
   "language": "English",
-  "budget_usd": 0.15
+  "budget_usd": 0.25
  },
- "usd": 0.047073764,
- "calls": 62,
+ "usd": 0.029969643999999993,
+ "calls": 51,
  "stages": {
   "read": {
    "usd": 0.00251056,
-   "seconds": 0.06092214584350586
+   "seconds": 0.3626089096069336
   },
   "look at the code": {
-   "usd": 0.0058028360000000005,
-   "seconds": 0.2848029136657715
+   "usd": 0.008347437999999999,
+   "seconds": 0.3503108024597168
   },
   "plan": {
-   "usd": 0.008362774,
-   "seconds": 0.011063098907470703
+   "usd": 0.008045672000000002,
+   "seconds": 0.015017986297607422
   },
   "write hidden tests": {
-   "usd": 0.0006824500000000011,
-   "seconds": 5.505060911178589
+   "usd": 0.0008462499999999998,
+   "seconds": 7.651291847229004
   },
   "implement": {
-   "usd": 0.027904437999999986,
-   "seconds": 488.3769657611847
+   "usd": 0.008300725999999994,
+   "seconds": 96.15199279785156
   },
   "check": {
-   "usd": 0.0011820560000000077,
-   "seconds": 42.96866226196289
+   "usd": 0.0009222059999999983,
+   "seconds": 18.355942010879517
   },
   "report": {
-   "usd": 0.0006286500000000014,
-   "seconds": 5.779113054275513
+   "usd": 0.0009967919999999998,
+   "seconds": 9.71875286102295
   }
  },
  "events": [
   {
-   "at": 0.0,
+   "at": 0.1,
    "stage": "read",
    "text": "started",
    "usd": 0.0
   },
   {
-   "at": 0.0,
+   "at": 0.1,
    "stage": "read",
    "text": "Can Compact Language Models Search Like Agents? Distillation-Guided Policy Optimization for Preserving Agentic RAG Capabilities: 6,911 words",
    "usd": 0.0
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "read",
    "text": "1 claims dropped: their quote is not in the paper",
    "usd": 0.00251
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "read",
    "text": "finished in 0 s",
    "usd": 0.00251
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
    "text": "started",
    "usd": 0.00251
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
    "text": "search: 2508.20324 (0 found)",
    "usd": 0.00258
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
    "text": "search: distillation-guided policy optimization agentic RAG compact language models (0 found)",
    "usd": 0.00258
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
    "text": "list: sohmxdd/DGPO (0 found)",
    "usd": 0.0027
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/README.md: implementation paper authors (1 found)",
-   "usd": 0.00278
+   "text": "open: github:sohmxdd/DGPO/README.md: implementation paper linked official code author (1 found)",
+   "usd": 0.00286
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo.ipynb: distill KL loss teacher student (1 found)",
-   "usd": 0.00278
+   "text": "open: github:sohmxdd/DGPO/dgpo.ipynb: distill KL PPO mask reward think search answer (1 found)",
+   "usd": 0.00286
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo.ipynb: GRPO reward function asymmetric KL beta training (1 found)",
-   "usd": 0.00326
+   "text": "open: github:sohmxdd/DGPO/dgpo.ipynb: GRPOTrainer reward_func beta KL asymmetric advantage config training (1 found)",
+   "usd": 0.00334
   },
   {
-   "at": 0.1,
+   "at": 0.5,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: reward teacher KL loss ppo ppo_trainer masked retriever (1 found)",
-   "usd": 0.00355
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: GRPOTrainer reward beta KL mask information advantage (1 found)",
+   "usd": 0.00363
   },
   {
-   "at": 0.2,
+   "at": 0.5,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: retrieve FAISS index MiniLM Wikipedia (1 found)",
-   "usd": 0.00394
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: dgpo_reward rewards.append kl_values fallback GRPOConfig num_gen (1 found)",
+   "usd": 0.00402
   },
   {
-   "at": 0.2,
+   "at": 0.6,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: GRPOConfig max_completion_length num_generations learning_rate t (1 found)",
-   "usd": 0.00434
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: TOY_MODE KD_EPOCHS RL_BATCH_SIZE INSTRUCTION_TEMPLATE retireve r (1 found)",
+   "usd": 0.00522
   },
   {
-   "at": 0.2,
+   "at": 0.6,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: nudge rollout loop max turns format reminder stop criteria (1 found)",
-   "usd": 0.00555
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: def run_agentic_rollout nudge reminder no tag inject format comp (1 found)",
+   "usd": 0.00572
   },
   {
-   "at": 0.3,
+   "at": 0.6,
    "stage": "look at the code",
-   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: TOY_MODE KD_EPOCHS RL_BATCH_SIZE RL_NUM_GENERATIONS (1 found)",
-   "usd": 0.00592
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: eval_questions evaluate ARCap source referencing hit ratio query (1 found)",
+   "usd": 0.00608
   },
   {
-   "at": 0.3,
+   "at": 0.7,
    "stage": "look at the code",
-   "text": "sohmxdd/DGPO, 8 files opened",
-   "usd": 0.00831
+   "text": "open: github:sohmxdd/DGPO/dgpo.ipynb: grpo_trainer = GRPOTrainer (1 found)",
+   "usd": 0.0079
   },
   {
-   "at": 0.3,
+   "at": 0.7,
+   "stage": "look at the code",
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: FORMAT_NUDGE nudges_used (1 found)",
+   "usd": 0.0079
+  },
+  {
+   "at": 0.8,
+   "stage": "look at the code",
+   "text": "open: github:sohmxdd/DGPO/dgpo_practicefinal.ipynb: if exact_match(pred, gold): teacher_traces.append (1 found)",
+   "usd": 0.00961
+  },
+  {
+   "at": 0.8,
+   "stage": "look at the code",
+   "text": "sohmxdd/DGPO, 11 files opened",
+   "usd": 0.01086
+  },
+  {
+   "at": 0.8,
    "stage": "look at the code",
    "text": "finished in 0 s",
-   "usd": 0.00831
+   "usd": 0.01086
   },
   {
-   "at": 0.3,
+   "at": 0.8,
    "stage": "plan",
    "text": "started",
-   "usd": 0.00831
+   "usd": 0.01086
   },
   {
-   "at": 0.3,
+   "at": 0.8,
    "stage": "plan",
-   "text": "plan: A tiny synthetic two-step agentic QA task (decision Think/Search then Answer, retrieved info token inserted with mask 0) trained with a small GRU policy under PPO with GAE, comparing only the reward: DGPO selective KL reward (1 on exact match, else -beta*KL(student||teacher)) against plain binary exact-match reward.",
-   "usd": 0.0109
+   "text": "plan: Implement the paper's core DGPO mechanism — cold-start distillation on correct teacher trajectories followed by RL with a selective teacher-KL reward — and compare it against plain rule-based RL with the identical setup, measuring exact-match on held-out tasks.",
+   "usd": 0.01633
   },
   {
-   "at": 0.4,
+   "at": 0.8,
    "stage": "plan",
-   "text": "sent back: the plan leaves out the main idea",
-   "usd": 0.01102
+   "text": "sent back: not fair in own_settings, same_information, same_effort",
+   "usd": 0.01668
   },
   {
-   "at": 0.4,
+   "at": 0.8,
    "stage": "plan",
-   "text": "plan: A tiny synthetic two-step agentic QA task where both runs first do teacher-distillation cold start (masked CE + teacher KL on teacher demos) and then PPO; the method uses DGPO's selective reward (1 on exact match, else -beta*KL(student||teacher)) while the baseline uses plain binary exact-match reward, isolating teacher-guided rescue of incorrect rollouts and preservation of search behavior.",
-   "usd": 0.01431
+   "text": "still not fair in same_information",
+   "usd": 0.01737
   },
   {
-   "at": 0.4,
+   "at": 0.8,
    "stage": "plan",
    "text": "15 unclear points in the contract, sent back",
-   "usd": 0.01459
+   "usd": 0.01749
   },
   {
-   "at": 0.4,
+   "at": 0.8,
    "stage": "plan",
    "text": "finished in 0 s",
-   "usd": 0.01668
+   "usd": 0.0189
   },
   {
-   "at": 0.4,
+   "at": 0.8,
    "stage": "write hidden tests",
    "text": "started",
-   "usd": 0.01668
+   "usd": 0.0189
   },
   {
-   "at": 5.9,
+   "at": 8.5,
    "stage": "write hidden tests",
-   "text": "finished in 6 s",
-   "usd": 0.01736
+   "text": "finished in 8 s",
+   "usd": 0.01975
   },
   {
-   "at": 6.2,
+   "at": 8.8,
    "stage": "implement",
    "text": "started",
-   "usd": 0.01736
+   "usd": 0.01975
   },
   {
-   "at": 60.8,
+   "at": 37.1,
    "stage": "implement",
-   "text": "wrote method.py (118 lines)",
-   "usd": 0.02181
+   "text": "wrote method.py (76 lines)",
+   "usd": 0.02228
   },
   {
-   "at": 63.1,
+   "at": 37.1,
    "stage": "implement",
-   "text": "ran 'cd . && python -c \" import numpy as np from method import * print(kl_divergence(np.array([': exit code 0",
-   "usd": 0.02264
+   "text": "wrote experiment.py (130 lines)",
+   "usd": 0.02228
   },
   {
-   "at": 72.4,
-   "stage": "implement",
-   "text": "wrote experiment.py (242 lines)",
-   "usd": 0.02362
-  },
-  {
-   "at": 73.5,
+   "at": 38.1,
    "stage": "implement",
    "text": "ran 'cd . && time python experiment.py --seed 0': exit code 127",
-   "usd": 0.02383
+   "usd": 0.02271
   },
   {
-   "at": 78.5,
+   "at": 39.4,
    "stage": "implement",
-   "text": "ran 'cd . && python experiment.py --seed 0': exit code 0",
-   "usd": 0.0239
+   "text": "ran 'python experiment.py --seed 0': exit code 0",
+   "usd": 0.02275
   },
   {
-   "at": 84.5,
+   "at": 42.3,
    "stage": "implement",
-   "text": "ran 'cd . && python -c \" import numpy as np, torch, copy import experiment as E rng = np.random': exit code 0",
-   "usd": 0.02411
+   "text": "ran 'python -c \" import numpy as np from method import * p=teacher_distribution(np.array([1.,0.': exit code 0",
+   "usd": 0.02297
   },
   {
-   "at": 90.6,
+   "at": 48.9,
    "stage": "implement",
-   "text": "ran 'cd . && python -c \" import numpy as np, torch, torch.nn.functional as F import experiment ': exit code 0",
-   "usd": 0.02436
+   "text": "ran 'python -c \" import numpy as np, experiment as E for passes in [5, 10, 20]: E.KD_PASSES = p': exit code 0",
+   "usd": 0.02341
   },
   {
-   "at": 100.6,
+   "at": 51.0,
    "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' import re s = open('experiment.py').read() s = s.replace('''def a\": exit code 0",
-   "usd": 0.02486
+   "text": "changed experiment.py",
+   "usd": 0.02364
   },
   {
-   "at": 151.9,
+   "at": 52.4,
    "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s = open(\\'experiment.py\\').read() s = s.replace(\"\"\"BETA = 0.05\"\"\",': exit code 0",
+   "text": "ran 'python -c \" import time,subprocess,sys t=time.time(); r=subprocess.run([sys.executable,\\'ex': exit code 0",
+   "usd": 0.02374
+  },
+  {
+   "at": 54.9,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np from method import teacher_distribution import experiment a': exit code 0",
+   "usd": 0.02388
+  },
+  {
+   "at": 58.3,
+   "stage": "implement",
+   "text": "finished in 50 s",
+   "usd": 0.0241
+  },
+  {
+   "at": 61.7,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.0241
+  },
+  {
+   "at": 68.1,
+   "stage": "check",
+   "text": "finished in 6 s",
+   "usd": 0.02446
+  },
+  {
+   "at": 68.1,
+   "stage": "check",
+   "text": "21 of 21 hidden tests passed, 0 tests judged wrong, experiment ran, 1 problems in the comparison",
+   "usd": 0.02446
+  },
+  {
+   "at": 68.1,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.02446
+  },
+  {
+   "at": 88.6,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02594
+  },
+  {
+   "at": 90.7,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess,sys,json t=time.time(); r=subprocess.run([sys.executabl': exit code 0",
+   "usd": 0.02627
+  },
+  {
+   "at": 93.2,
+   "stage": "implement",
+   "text": "ran 'python -c \" import numpy as np, experiment as E from method import selective_reward, binar': exit code 0",
+   "usd": 0.02646
+  },
+  {
+   "at": 97.3,
+   "stage": "implement",
+   "text": "finished in 29 s",
+   "usd": 0.02679
+  },
+  {
+   "at": 97.7,
+   "stage": "check",
+   "text": "started",
+   "usd": 0.02679
+  },
+  {
+   "at": 104.6,
+   "stage": "check",
+   "text": "finished in 7 s",
+   "usd": 0.02708
+  },
+  {
+   "at": 104.6,
+   "stage": "check",
+   "text": "21 of 21 hidden tests passed, 0 tests judged wrong, experiment ran, 4 problems in the comparison",
+   "usd": 0.02708
+  },
+  {
+   "at": 104.6,
+   "stage": "implement",
+   "text": "started",
+   "usd": 0.02708
+  },
+  {
+   "at": 108.0,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.02745
+  },
+  {
+   "at": 110.9,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0277
+  },
+  {
+   "at": 112.7,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0279
+  },
+  {
+   "at": 114.9,
+   "stage": "implement",
+   "text": "changed experiment.py",
+   "usd": 0.0281
+  },
+  {
+   "at": 116.5,
+   "stage": "implement",
+   "text": "ran 'python -c \" import time,subprocess,sys,json t=time.time(); r=subprocess.run([sys.executabl': exit code 0",
    "usd": 0.02824
   },
   {
-   "at": 159.6,
+   "at": 118.1,
    "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s = open(\\'experiment.py\\').read() s = s.replace(\"\"\" ap.add_argumen': exit code 0",
-   "usd": 0.02912
+   "text": "ran 'python -c \" import numpy as np, experiment as E from method import selective_reward, binar': exit code 0",
+   "usd": 0.02839
   },
   {
-   "at": 171.6,
+   "at": 122.0,
    "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s = open(\\'experiment.py\\').read() s = s.replace(\"\"\"RETRIEVAL_NOISE': exit code 0",
-   "usd": 0.02976
+   "text": "finished in 17 s",
+   "usd": 0.02871
   },
   {
-   "at": 188.9,
-   "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' s = open('experiment.py').read() s = s.replace('''def encode_info\": exit code 0",
-   "usd": 0.03079
-  },
-  {
-   "at": 199.6,
-   "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s = open(\\'experiment.py\\').read() s = s.replace(\"\"\" info = torch.t': exit code 0",
-   "usd": 0.03141
-  },
-  {
-   "at": 210.3,
-   "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' import numpy as np, torch, copy import experiment as E rng = np.r\": exit code 0",
-   "usd": 0.03199
-  },
-  {
-   "at": 230.9,
-   "stage": "implement",
-   "text": "ran 'cd . && for s in 0 1 2 3; do python experiment.py --seed $s | head -2; done': exit code 0",
-   "usd": 0.03247
-  },
-  {
-   "at": 242.9,
-   "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' import numpy as np, torch, copy import experiment as E rng = np.r\": exit code 0",
-   "usd": 0.03289
-  },
-  {
-   "at": 252.5,
-   "stage": "implement",
-   "text": "changed experiment.py",
-   "usd": 0.03385
-  },
-  {
-   "at": 257.0,
-   "stage": "implement",
-   "text": "ran 'cd . && python -c \" import time,subprocess t=time.time(); subprocess.run([\\'python\\',\\'experi': exit code 0",
-   "usd": 0.03402
-  },
-  {
-   "at": 261.6,
-   "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s = open(\\'experiment.py\\').read() s = s.replace(\"F.softmax(dec_log': exit code 0",
-   "usd": 0.03421
-  },
-  {
-   "at": 263.6,
-   "stage": "implement",
-   "text": "changed experiment.py",
-   "usd": 0.03443
-  },
-  {
-   "at": 268.9,
-   "stage": "implement",
-   "text": "ran 'cd . && python -c \" import time,subprocess t=time.time(); subprocess.run([\\'python\\',\\'experi': exit code 0",
-   "usd": 0.03458
-  },
-  {
-   "at": 283.0,
-   "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s=open(\\'experiment.py\\').read() s=s.replace(\"assert abs(float(loss': exit code 0",
-   "usd": 0.03483
-  },
-  {
-   "at": 287.7,
-   "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' import numpy as np from method import * def bad(fn,*a,**k): try: \": exit code 0",
-   "usd": 0.03529
-  },
-  {
-   "at": 293.9,
-   "stage": "implement",
-   "text": "finished in 288 s",
-   "usd": 0.03581
-  },
-  {
-   "at": 307.3,
+   "at": 122.6,
    "stage": "check",
    "text": "started",
-   "usd": 0.03581
+   "usd": 0.02871
   },
   {
-   "at": 326.3,
+   "at": 127.6,
    "stage": "check",
-   "text": "finished in 19 s",
-   "usd": 0.03668
+   "text": "finished in 5 s",
+   "usd": 0.02897
   },
   {
-   "at": 326.3,
+   "at": 127.6,
    "stage": "check",
-   "text": "17 of 19 hidden tests passed, 2 tests judged wrong, experiment ran, 3 problems in the comparison",
-   "usd": 0.03668
+   "text": "21 of 21 hidden tests passed, 0 tests judged wrong, experiment ran, 0 problems in the comparison",
+   "usd": 0.02897
   },
   {
-   "at": 326.3,
-   "stage": "implement",
-   "text": "started",
-   "usd": 0.03668
-  },
-  {
-   "at": 364.2,
-   "stage": "implement",
-   "text": "wrote experiment.py (293 lines)",
-   "usd": 0.03978
-  },
-  {
-   "at": 378.0,
-   "stage": "implement",
-   "text": "ran 'cd . && for s in 0 1 2; do echo \"== seed $s\"; python experiment.py --seed $s | head -4; do': exit code 0",
-   "usd": 0.04043
-  },
-  {
-   "at": 401.3,
-   "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' import re s=open(\\'experiment.py\\').read() s=s.replace(\" a = (gold ': exit code 0",
-   "usd": 0.04097
-  },
-  {
-   "at": 426.9,
-   "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' s=open('experiment.py').read() s=s.replace(''' * if SEARCH, the e\": exit code 0",
-   "usd": 0.04264
-  },
-  {
-   "at": 435.9,
-   "stage": "implement",
-   "text": "ran \"cd . && python - <<'EOF' s=open('experiment.py').read() s=s.replace('''def ppo(policy, mod\": exit code 0",
-   "usd": 0.04345
-  },
-  {
-   "at": 456.9,
-   "stage": "implement",
-   "text": "ran 'cd . && for s in 0 1 2 3 4; do echo \"== seed $s\"; python experiment.py --seed $s | head -3': exit code 0",
-   "usd": 0.04371
-  },
-  {
-   "at": 468.8,
-   "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s=open(\\'experiment.py\\').read() s=s.replace(\"\"\" ap.add_argument(\\'-': exit code 0",
-   "usd": 0.04427
-  },
-  {
-   "at": 485.9,
-   "stage": "implement",
-   "text": "ran 'cd . && python - <<\\'EOF\\' s=open(\\'experiment.py\\').read() s=s.replace(\"ap.add_argument(\\'--ru': exit code 0",
-   "usd": 0.04465
-  },
-  {
-   "at": 501.7,
-   "stage": "implement",
-   "text": "ran 'cd . && for s in 2 3; do python experiment.py --seed $s | grep -E \"^(method|baseline|disti': exit code 0",
-   "usd": 0.04492
-  },
-  {
-   "at": 520.3,
-   "stage": "implement",
-   "text": "ran 'cd . && python experiment.py --seed 0 | tail -10 && python -c \" import time,subprocess; t=': exit code 0",
-   "usd": 0.04561
-  },
-  {
-   "at": 526.9,
-   "stage": "implement",
-   "text": "finished in 201 s",
-   "usd": 0.04613
-  },
-  {
-   "at": 527.4,
+   "at": 127.7,
    "stage": "check",
-   "text": "started",
-   "usd": 0.04613
+   "text": "version 3 of 3 is the one with the fewest failures",
+   "usd": 0.02897
   },
   {
-   "at": 551.4,
-   "stage": "check",
-   "text": "finished in 24 s",
-   "usd": 0.04645
-  },
-  {
-   "at": 551.4,
-   "stage": "check",
-   "text": "17 of 19 hidden tests passed, 2 tests judged wrong, experiment ran, 0 problems in the comparison",
-   "usd": 0.04645
-  },
-  {
-   "at": 551.6,
+   "at": 127.7,
    "stage": "report",
    "text": "started",
-   "usd": 0.04645
+   "usd": 0.02897
   },
   {
-   "at": 557.4,
+   "at": 137.5,
    "stage": "report",
-   "text": "finished in 6 s",
-   "usd": 0.04707
+   "text": "finished in 10 s",
+   "usd": 0.02997
   }
  ],
  "paper": {
@@ -541,364 +505,398 @@
   "links": []
  },
  "code": {
-  "answer": "The only repository mentioning arXiv:2508.20324 is sohmxdd/DGPO, which contains a README plus two Jupyter notebooks (dgpo.ipynb and a hardened dgpo_practicefinal.ipynb) implementing HotpotQA retrieval, an agentic Think/Search/Answer rollout loop, masked cross-entropy+KL cold-start distillation and a TRL GRPO trainer with a selective KL-to-teacher reward. Because the paper provides no links, the authors are not confirmed; the code is a third-party reimplementation and deviates from the paper by using GRPO instead of PPO with GAE, no value function, no ARCap/7-benchmark evaluation and far smaller data and batch sizes.",
+  "answer": "The only implementation is the independent repository sohmxdd/DGPO, which the paper does not link, so the authors are not confirmed; it contains a README, two Jupyter notebooks (a clean reference and a hardened executed version), packaging files and no LICENSE file. The notebooks implement retrieval, the agentic rollout loop, masked cold-start distillation and a GRPOTrainer selective teacher-KL reward, but not the PPO/critic/GAE objective, RL-stage token masking, the threshold-triggered stage switch, or the ARCap evaluations.",
   "repo": "sohmxdd/DGPO",
   "license": "unknown",
   "map": [
    {
-    "idea": "Formalize agentic RAG as sequential decision making with Think/Search/Answer and <information> observations",
+    "idea": "Formalise agentic RAG as sequential decision making with Think/Search/Answer and <information> insertion",
     "file": "dgpo.ipynb",
-    "how": "SYSTEM_PROMPT + INSTRUCTION_TEMPLATE with  thinking/<search>/<information>/<answer> delimiters; run_agentic_rollout loops up to MAX_TURNS=4 greedy turns, stops on </search> or </answer> via StopOnStrings, regex-extracts the search query, calls retrieve(query, k=3) and appends an <information> block"
+    "how": "SYSTEM_PROMPT and INSTRUCTION_TEMPLATE define the XML tags; run_agentic_rollout iterates up to MAX_TURNS=4, generating with a StoppingCriteriaList built from StopOnStrings over '</search>' and '</answer>', and appends an '<information>{info}</information>' block after each parsed search query"
    },
    {
-    "idea": "Retriever R over a corpus, top-k documents",
+    "idea": "Retriever R with top-k = 3 documents",
     "file": "dgpo.ipynb",
-    "how": "Flattens HotpotQA 'context' passages into corpus_docs, encodes with all-MiniLM-L6-v2 (normalized), builds faiss.IndexFlatIP, retrieve() returns top-3 docs formatted as 'Doc N: ...'"
+    "how": "SentenceTransformer all-MiniLM-L6-v2 embeddings (normalised) indexed with faiss.IndexFlatIP; retrieve(query, k=3) returns newline-joined 'Doc j: text' lines, called as retrieve(search_query, k=3)"
    },
    {
-    "idea": "Stage 1: filter teacher trajectories to correct ones (TGOs)",
+    "idea": "Stage 1: keep only correct teacher trajectories (TGOs)",
     "file": "dgpo.ipynb",
-    "how": "Runs the teacher (Qwen2.5-3B-Instruct, 4-bit) with do_sample=False over 250 training questions and keeps only traces where exact_match(pred, gold) is true, storing text plus gen_spans character offsets"
+    "how": "Loops over 250 HotpotQA training questions, runs the teacher rollout, and appends the trace to teacher_traces only when exact_match(pred, gold) is true; prints how many of 250 were kept"
    },
    {
-    "idea": "Stage 1: L_distill = masked CE + lambda * KL(teacher||student)",
+    "idea": "Stage 1 loss: hard-label CE plus lambda times forward KL against the frozen teacher, with masking",
     "file": "dgpo.ipynb",
-    "how": "build_loss_mask marks tokens whose offsets lie inside gen_spans; loss = masked CE normalized by shift_mask.sum() + LAMBDA_KL(1.0) * masked F.kl_div(s_logp, t_logp, log_target=True), AdamW lr 1e-4 on a LoRA adapter"
+    "how": "build_loss_mask marks token positions whose offset_mapping lies inside a recorded generation char-span; then ce and kl are each summed over shift_mask and divided by shift_mask.sum(); loss = ce + LAMBDA_KL * kl with LAMBDA_KL=1.0, AdamW lr=1e-4, kl via F.kl_div(s_logp, t_logp, log_target=True)"
    },
    {
-    "idea": "Token masking: gradient ignores retrieved <information> tokens",
+    "idea": "Stage 2: selective reward 1.0 on exact match else -beta * KL(student || teacher)",
     "file": "dgpo.ipynb",
-    "how": "Mask is derived purely from recorded generation spans, so prompt tokens, injected <information> blocks and separators stay False and drop out of both CE and KL via shift_mask.sum() normalization"
+    "how": "dgpo_reward regex-parses <answer>...</answer>; on match appends 1.0, otherwise recomputes student/teacher logits on the completion slice logits[0, prompt_len-1:-1] and appends float(-BETA * kl.item()) with BETA=0.001 and reduction='batchmean'"
    },
    {
-    "idea": "Stage 2: PPO/RL optimization starting from the distilled student",
+    "idea": "RL optimisation of the distilled student instead of PPO",
+    "file": "dgpo.ipynb",
+    "how": "trl GRPOTrainer(model=student, args=GRPOConfig(per_device_train_batch_size=4, num_generations=4, max_completion_length=256, num_train_epochs=1, learning_rate=1e-6), train_dataset=rl_dataset, reward_funcs=dgpo_reward).train()"
+   },
+   {
+    "idea": "Ablation: plain binary reward without teacher guidance to show collapse",
+    "file": "dgpo.ipynb",
+    "how": "plain_em_reward returns 1.0/0.0 only, and a freshly loaded undistilled student wrapped in the same LORA_CONFIG is trained with the same GRPOConfig before evaluating EM"
+   },
+   {
+    "idea": "Hardened end-to-end variant with toy mode, fault isolation, format nudges and reward diagnostics",
     "file": "dgpo_practicefinal.ipynb",
-    "how": "Sequentially instantiates TRL GRPOTrainer(model=student, args=GRPOConfig(lr=1e-6, num_generations=4, max_completion_length=256, num_train_epochs=1), reward_funcs=dgpo_reward) on prompts built from train_questions; no threshold check gates the switch"
-   },
-   {
-    "idea": "Selective KL reward: +1 for exact match, else -beta * KL(student||teacher)",
-    "file": "dgpo.ipynb",
-    "how": "dgpo_reward regexes <answer> from the completion; on EM appends 1.0, otherwise recomputes student and teacher logits over prompt+completion under no_grad and appends -BETA(0.001) * token-level batchmean KL; hardened notebook adds per-sample try/except with a -0.1 fallback and accumulates _reward_stats"
-   },
-   {
-    "idea": "Ablation: plain RL without distillation/teacher KL",
-    "file": "dgpo.ipynb",
-    "how": "plain_em_reward returns binary 1.0/0.0 and a fresh LoRA student is trained with the same GRPOConfig to demonstrate collapse"
-   },
-   {
-    "idea": "Evaluation with exact match",
-    "file": "dgpo_practicefinal.ipynb",
-    "how": "evaluate() loops held-out questions through run_agentic_rollout and averages normalized EM; the hardened EM drops articles, collapses whitespace and accepts substring containment"
+    "how": "Adds TOY_MODE/N_EXAMPLES/N_TRAIN/N_EVAL/KD_EPOCHS/RL_BATCH_SIZE switches, safe_generate with OOM retry at halved max_new_tokens, try/except per example, NaN/Inf loss skipping, grad-norm clipping of 1.0, a FORMAT_NUDGE reminder when no tag is emitted, a one-shot FORMAT_EXAMPLE inside the instruction, and _reward_stats composition printing"
    }
   ],
   "differences": [
-   "Phase 2 is GRPO (group-relative, no critic) in the code; the paper specifies PPO with clipped surrogate, GAE and a learned value function.",
-   "RL hyperparameters do not match: code uses per_device_train_batch_size 4 (2 in toy mode), num_generations 4/2, max_completion_length 256, 1 epoch; paper states batch 512, 1000 steps, max response 500, critic lr 1e-5.",
-   "No critic model or critic learning rate exists anywhere in the code; no token-level advantage or value loss.",
-   "The KL penalty is computed as a token-level batchmean KL over the completion span of the student's own output with detached student logits, not the paper's sequence-level D_KL[pi_theta(y|x;R) || pi_g(y|x;R)].",
-   "RL phase applies no loss masking to <information> tokens; the masking of indicator(y_t)=0 only appears in the distillation loss.",
-   "There is no detection of a performance threshold that triggers the switch from KD to RL; the RL cell simply runs after the distillation cell.",
-   "Distillation uses 3 epochs (1 in toy mode) and per-example updates with no batch size 64, whereas the paper states 5 epochs and batch size 64.",
-   "Retrieval is all-MiniLM-L6-v2 + FAISS over a few hundred HotpotQA distractor passages owned by 40-300 questions, not E5 over 2018 Wikipedia.",
-   "The prompt is augmented beyond the paper's Table 7: a rewritten system prompt with mandatory-tag wording, an inline one-shot FORMAT_EXAMPLE, FORMAT_NUDGE reminders (up to 2), and truncation of earlier turns.",
-   "Only HotpotQA is used; no NQ training, no 7-benchmark evaluation, and none of the ARCap diagnostics (source referencing, query rewriting hit ratio, thinking/multi-step search metrics) are implemented.",
-   "Student/teacher pair and LoRA (r=16, alpha=32 on q,k,v,o) plus 4-bit teacher quantization are implementation choices not in the paper.",
-   "Exact match definition differs across the two notebooks (alphanumeric-only equality vs. article-stripped exact-or-containment)."
+   "Paper specifies PPO with a clipped surrogate, GAE and a learned value function (critic lr 1e-5); the code uses TRL GRPOTrainer group-relative optimisation with no critic, no value head and no GAE.",
+   "The token mask indicator(y_t)=0 for retrieved <information> tokens is not applied in the RL stage: dgpo_reward takes KL over all completion logits (logits[0, prompt_len-1:-1]) with reduction='batchmean'; only Phase-1 KD masks anything, and it does so from generation character spans rather than by parsing <information> tags.",
+   "The staged switch after a detected performance threshold is absent; the notebooks run KD then RL back-to-back with no threshold check or curriculum.",
+   "KL direction differs: F.kl_div(student_logprobs, teacher_logprobs, log_target=True) computes D_KL(student||teacher) in both phases, whereas the paper's distillation term writes D_KL[pi_g || pi_theta]; averaging also differs (mean over masked tokens vs batchmean).",
+   "Hyperparameters differ: KD epochs 3 instead of 5, one example per step instead of batch 64, LoRA r=16/alpha=32 on q,k,v,o instead of full finetuning, RL max_completion_length=256 instead of max response 500, per_device_train_batch_size=4 with num_generations=4 instead of batch 512, 1 epoch instead of 1000 steps.",
+   "No tool environment in the RL stage: GRPOTrainer generates completions from the chat prompt with no search loop, so '<information>' never appears in RL rollouts and the search engine R is absent from the RL objective.",
+   "Retriever is all-MiniLM-L6-v2 over a HotpotQA-derived FAISS index of a few hundred passages, not E5 over 2018 Wikipedia; training uses HotpotQA only (no NQ) and only about 20 HotpotQA items are evaluated.",
+   "None of the ARCap diagnostics (forcing an immediate <answer> from ground-truth contexts, first-query Hit ratio, extra think block, multi-step hit ratio and average search steps) are implemented; the only metric is a normalised containment-style exact_match.",
+   "The paper's max prompt length 4096 appears only as tokenizer truncation guardrails (max_length=4096, MAX_CONTEXT_CHARS=6000), not as a training hyperparameter.",
+   "The code adds behaviours the paper does not describe: a one-shot worked example in the instruction, up to two FORMAT_NUDGE reminders on non-compliant turns, truncation of older <information> blocks, OOM retry at half the token budget, and -0.1 fallback rewards with _reward_stats diagnostics."
   ],
   "claims": [
    {
-    "claim": "The notebook implements the two-phase recipe: cold-start distillation then GRPO with a selective KL penalty.",
+    "claim": "The RL stage is built on TRL's GRPOTrainer rather than a PPO implementation with a critic.",
     "doc": "github:sohmxdd/DGPO/dgpo.ipynb",
-    "quote": "Implementation of the paper: *Can Compact Language Models Search Like Agents? Distillation-Guided Policy Optimization for Preserving Agentic RAG Capabilities*"
+    "quote": "from trl import GRPOConfig, GRPOTrainer"
    },
    {
-    "claim": "Loss masking is computed from character offsets of generated spans.",
+    "claim": "The selective reward gives 1.0 on exact match and otherwise minus beta times the student-to-teacher KL.",
     "doc": "github:sohmxdd/DGPO/dgpo.ipynb",
-    "quote": "enc = tokenizer(text, return_offsets_mapping=True, return_tensors=\\\"pt\\\")"
+    "quote": "rewards.append(float(-BETA * kl.item()))"
    },
    {
-    "claim": "The distillation loss is masked cross-entropy plus lambda times masked KL.",
+    "claim": "The distillation objective is masked cross-entropy plus lambda times the KL term.",
     "doc": "github:sohmxdd/DGPO/dgpo.ipynb",
     "quote": "loss = ce + LAMBDA_KL * kl"
    },
    {
-    "claim": "Second phase uses a TRL GRPO trainer with the DGPO reward function.",
-    "doc": "github:sohmxdd/DGPO/dgpo_practicefinal.ipynb",
-    "quote": "reward_funcs=dgpo_reward,"
-   },
-   {
-    "claim": "Correct completions receive reward 1.0, incorrect get a KL-based penalty.",
-    "doc": "github:sohmxdd/DGPO/dgpo_practicefinal.ipynb",
-    "quote": "`1.0` if correct, `-beta * KL(student‖teacher)` on the student's own output if not"
-   },
-   {
-    "claim": "Retrieved passages are inserted as an <information> block after the search query.",
+    "claim": "Generation character spans are recorded during rollout so the KD loss mask can be built later.",
     "doc": "github:sohmxdd/DGPO/dgpo.ipynb",
-    "quote": "info_block = f\"\\n<information>{info}</information>\\n\""
+    "quote": "gen_spans.append((gen_start, len(full_text)))"
+   },
+   {
+    "claim": "Teacher trajectories are retained only when the predicted answer matches the gold answer, in the hardened notebook too.",
+    "doc": "github:sohmxdd/DGPO/dgpo_practicefinal.ipynb",
+    "quote": "if exact_match(pred, gold):"
+   },
+   {
+    "claim": "A reminder text is appended when a turn emits neither tag, capped per rollout.",
+    "doc": "github:sohmxdd/DGPO/dgpo_practicefinal.ipynb",
+    "quote": "MAX_NUDGES = 2 # cap on format-reminder nudges per rollout, so a"
    }
   ]
  },
  "pack": null,
  "spec": {
-  "answer": "A tiny synthetic two-step agentic QA task where both runs first do teacher-distillation cold start (masked CE + teacher KL on teacher demos) and then PPO; the method uses DGPO's selective reward (1 on exact match, else -beta*KL(student||teacher)) while the baseline uses plain binary exact-match reward, isolating teacher-guided rescue of incorrect rollouts and preservation of search behavior.",
+  "answer": "Implement DGPO's core as a small synthetic decision task: cold-start distillation from 15 correct teacher trajectories, then REINFORCE with a selective teacher-KL reward (1.0 on the gold action, else -beta*KL(teacher||student)), compared with an identical pipeline whose only change is a plain binary reward, both measured by exact-match task success on held-out states.",
   "functions": [
    {
-    "signature": "def kl_divergence(p: np.ndarray, q: np.ndarray) -> float",
-    "behaviour": "p and q must be numpy arrays with floating dtype (np.issubdtype(dtype, np.floating); int, bool and object raise ValueError; float16 is accepted). 1-D input of shape (C,) is treated as one row (1,C); 2-D input (R,C) is used as-is; after this normalization shapes must match and size must be > 0, else ValueError. Same shape with different floating dtypes is allowed and computation is done in float64. Clipping applies only to q: q_c = max(q, 1e-12); p is not clipped. Per-cell contribution is 0 where p == 0 (0*log(0) = 0, evaluated before clipping so a zero-probability student entry never creates a huge term); otherwise contribution is p*(log(p) - log(q_c)). Returns float equal to the mean over rows of row sums: mean_r sum_c contribution[r,c] (for 1-D this is just the row sum). Example: kl_divergence(np.array([0.5,0.5]), np.array([0.5,0.5])) -> 0.0; kl_divergence(np.array([1.0,0.0]), np.array([0.5,0.5])) -> 0.6931471805599453; kl_divergence(np.array([0.5,0.5]), np.array([0.0,1.0])) -> 13.122363377404328 (0.5*log(0.5/1e-12) + 0.5*log(0.5/1.0))."
+    "signature": "def teacher_distribution(state: np.ndarray, seed: int) -> np.ndarray",
+    "behaviour": "state must be a 1-D float array of length 4 (else ValueError). Constants: rng = numpy.random.default_rng(seed); W = rng.standard_normal((4, 4)); logits = W @ state; probs = exp(logits - max(logits)) / sum(exp(logits - max(logits))). Returns probs as a 1-D float64 array of length 4 summing to 1. The 'optimal action' is argmax(probs) with ties broken to the lowest index (numpy.argmax). Example: teacher_distribution(np.array([1.0,0.0,0.0,0.0]), 0) returns e.g. array([0.31, 0.12, 0.44, 0.13]) (deterministic for seed 0), optimal action = 2."
    },
    {
-    "signature": "def teacher_probs(stage: str, info_answer: int | None, n_options: int = 4) -> np.ndarray",
-    "behaviour": "Checks stage first: it must be exactly the str 'decision' or 'answer' (case-sensitive); any other value, including non-str, raises ValueError before any other argument is inspected. If stage == 'decision', info_answer is ignored entirely (not validated) and the function returns np.array([0.1, 0.9], dtype=np.float64) of shape (2,). If stage == 'answer', it validates n_options is a Python int >= 1 (bool rejected) and info_answer is None or a Python int with 0 <= info_answer < n_options, raising ValueError otherwise; returns a dtype float64 array of length n_options: np.full(n_options, 1.0/n_options) when info_answer is None (so n_options==1 with info_answer None returns np.array([1.0])), else an array with 0.85 at index info_answer and 0.15/(n_options-1) on every other index (when n_options==1 and info_answer==0 it returns np.array([1.0])). Example: teacher_probs('answer', 1, 4) -> np.array([0.05, 0.85, 0.05, 0.05]); teacher_probs('answer', None, 1) -> np.array([1.0]); teacher_probs('Decision', None) -> raises ValueError."
+    "signature": "def sample_action(policy_logits: np.ndarray, seed: int) -> int",
+    "behaviour": "policy_logits must be a 1-D finite array of length 4 (else ValueError). RNG is numpy.random.default_rng(seed); probs = softmax(policy_logits - max); returns int(rng.choice(4, p=probs)). Deterministic for a fixed numpy version. Example: sample_action(np.array([10.,0.,0.,0.]), 0) -> 0 (with probability ~0.9999)."
    },
    {
-    "signature": "def teacher_demo(q_class: int, gold: int, n_answers: int = 4, max_len: int = 8) -> dict",
-    "behaviour": "Validation order is fixed: q_class (Python int in 0..3), then gold (Python int in 0..n_answers-1), then n_answers (Python int in 1..4), then max_len (Python int >= 7); the first failing check raises ValueError. Token IDs: PAD=0, BOS=1, Q_BASE=2 (q_class 0..3 -> 2..5), THINK=6, SEARCH=7, INFO=8, ANSWER=9, ANS_BASE=10 (answer 0..n_answers-1 -> 10..13, so the answer-token cap is 10+n_answers-1, 13 when n_answers=4). The base token sequence of length 7 is [1, 2+q_class, 7, 8, 10+gold, 9, 10+gold] and base mask is [0, 0, 1, 0, 0, 0, 1] (mask=1 only on the generated decision token and generated answer token; retrieved INFO and info-answer tokens are mask=0). If max_len > 7, exactly max_len-7 zeros are appended to the end of tokens and max_len-7 zeros to the end of mask, so tokens and mask always have length max_len and padding is always trailing. Returns a dict with exactly keys 'tokens' (Python list of Python ints), 'mask' (Python list of Python ints), 'gold' (Python int) and 'info_answer' (Python int, equal to gold); all values are plain Python ints/lists, never numpy types. Example: teacher_demo(0, 1) -> {'tokens': [1, 2, 7, 8, 11, 9, 11, 0], 'mask': [0, 0, 1, 0, 0, 0, 1, 0], 'gold': 1, 'info_answer': 1}; teacher_demo(3, 0, 1, 7) -> {'tokens': [1, 5, 7, 8, 10, 9, 10], 'mask': [0, 0, 1, 0, 0, 0, 1], 'gold': 0, 'info_answer': 0}."
+    "signature": "def distill_step(student_w: np.ndarray, steps: list, lr: float = 1e-2) -> np.ndarray",
+    "behaviour": "student_w is a (4,4) float array W; logits for a state s are z = W @ s. Each item of steps is a dict with keys 'state' (1-D float array length 4), 'action' (int in 0..3), 'teacher_logits' (1-D float array length 4). Per step: p_s = softmax(W@state), p_t = softmax(teacher_logits, natural base); loss_i = CE(hard label at 'action') + KL(p_t || p_s) = -log p_s[action] - sum_k p_t[k]*log p_s[k] + const. Gradient in logit space is g_i = 2*p_s - (p_t + e_action); gradient in W is outer(g_i, state). Update W_new = W - lr * mean_i outer(g_i, state_i). Returns a new (4,4) float array; empty steps returns an unchanged copy; wrong shapes raise ValueError. Example: steps=[{'state': np.array([1.,0.,0.,0.]), 'action': 0, 'teacher_logits': np.zeros(4)}] moves the first column of W so that the logit for action 0 increases. No temperature, natural log, plain mean over steps."
    },
    {
-    "signature": "def kd_loss(student_probs: np.ndarray, teacher_probs: np.ndarray, lambda_kl: float = 1.0) -> float",
-    "behaviour": "lambda_kl is validated first: it must be a real number (Python int or float, not bool) and >= 0, otherwise ValueError; this check happens before any array validation. Then student_probs and teacher_probs must be numpy arrays with floating dtype (np.issubdtype floating; float16 accepted, int/bool/object rejected as ValueError), 1-D (C,) normalized to (1,C), with identical normalized shape and size > 0, else ValueError. Per-cell contribution: if teacher == 0 the cell contributes 0 exactly (0*log(0) = 0, so the entropy term never uses the clipped value in that case); otherwise let s = max(student, 1e-12) and t = max(teacher, 1e-12) and contribution = -teacher*log(s) + lambda_kl*teacher*log(t/s). Returns the float mean over rows of row sums (for 1-D, the single row sum). Example: kd_loss(np.array([0.5,0.5]), np.array([0.5,0.5]), 1.0) -> 0.6931471805599453 (CE = log 2 plus KL = 0); kd_loss(np.array([0.0,1.0]), np.array([1.0,0.0]), 0.0) -> 27.631021115928547 (cell 0 uses s = 1e-12); kd_loss(np.array([0.5,0.5]), np.array([0.5,0.5]), 0.0) -> 0.6931471805599453."
+    "signature": "def selective_reward(action: int, gold_action: int, student_logits: np.ndarray, teacher_logits: np.ndarray, beta: float = 0.1) -> float",
+    "behaviour": "Both logit arrays must be 1-D finite arrays of length 4 (else ValueError). Returns float 1.0 if action == gold_action; otherwise returns float(-beta * KL(teacher || student)) where KL = sum_k p_t[k] * (log p_t[k] - log p_s[k]) with p_t = softmax(teacher_logits), p_s = softmax(student_logits), natural log, 0*log0 treated as 0; no temperature or rescaling of either side. Example: selective_reward(1, 1, logits, logits, 0.1) -> 1.0; selective_reward(0, 1, logits, logits, 0.1) -> -0.0 (or a small negative number if distributions differ)."
    },
    {
-    "signature": "def selective_reward(correct: bool, student_probs: np.ndarray, teacher_probs: np.ndarray, beta: float = 0.05) -> float",
-    "behaviour": "Validation runs before the correct branch, even when correct is True: beta must be a real number (Python int or float, not bool) >= 0, and student_probs and teacher_probs must be numpy arrays with floating dtype (np.issubdtype floating; float16 accepted, int/bool/object rejected) that have identical non-empty shape after 1-D (C,) is normalized to (1,C); identical shape with different floating dtypes (e.g. float32 vs float64) is allowed and all computation is done in float64; any violation raises ValueError. If validation passes and correct is True, returns 1.0 (float). If correct is False, returns float(-beta * kl_divergence(student_probs, teacher_probs)) using the same convention as kl_divergence (student p == 0 cells contribute 0 with 0*log(0) = 0, teacher/q clipped to 1e-12); when that KL is exactly 0.0 the returned value is 0.0 (never -0.0). Example: selective_reward(True, np.array([[0.5,0.5]]), np.array([[0.5,0.5]]), 0.05) -> 1.0; selective_reward(False, np.array([0.5,0.5]), np.array([0.5,0.5]), 0.05) -> 0.0; selective_reward(False, np.array([1.0,0.0]), np.array([0.5,0.5]), 0.05) -> -0.03465735902799726."
+    "signature": "def binary_reward(action: int, gold_action: int) -> float",
+    "behaviour": "Returns float(1.0) if action == gold_action else float(0.0). Always a Python float, never an int. Example: binary_reward(2, 2) -> 1.0; binary_reward(0, 2) -> 0.0."
    }
   ],
-  "experiment": "Synthetic two-step agentic QA with 4 answer classes and 4 question classes. Each question has a random gold answer (seeded). The policy emits a decision token (THINK or SEARCH); if SEARCH, the environment inserts [INFO, ANS_BASE+gold] with mask 0 (external retrieved content), then the policy emits an answer token among 4 classes; reward is binary exact match of answer token to gold. Policy: tiny GRU (embedding 16, hidden 32) with a 2-way decision head and a 4-way answer head, shared over both runs with identical random init seed. Stage 1 (identical for both runs): teacher-distillation cold start using teacher_demo batches of 64, computing masked KD loss (kd_loss with lambda_kl=1.0) over the generated decision and answer positions of the demos for 60 Adam steps at lr 1e-2; this includes masked CE plus teacher KL and teaches SEARCH-then-answer. Stage 2: PPO with clipped surrogate (clip 0.2), learned linear value head, terminal binary reward, GAE gamma=1 lambda=1 over the two generated steps, gradients only on mask=1 positions (so retrieved INFO tokens are ignored), 80 iterations of 64 on-policy rollouts each, lr 5e-3, using the same pre-generated question/gold stream for both runs. Method Stage 2 reward: selective_reward(correct, student_probs_at_generated_positions, teacher_probs_at_generated_positions, beta=0.05), where teacher_probs is teacher_probs('decision', None) at the decision step and teacher_probs('answer', info_answer, 4) at the answer step (info_answer=gold if the rollout searched, else None). Baseline Stage 2 reward: 1.0 if exact match else 0.0. Held-out evaluation on 128 questions with greedy rollouts measures exact match and search rate; 256 sampled rollouts measure mean student||teacher KL at generated decision and answer tokens.",
+  "experiment": "Single-step synthetic decision task: a 4-dim state, 4 discrete actions, and a gold action per state given by the frozen teacher's argmax with a fixed teacher seed (seed=0). Both sides use the same tiny linear policy W (4x4, numpy), the same 15 correct teacher trajectories (states where the teacher's sampled action equals its argmax) for KD via distill_step, the same 2000-state training pool, the same 300 RL steps (one state per step: sample action from softmax(W@state) with a generator seeded by --seed; W += lr*(reward - 0)*(e_action - p_s) outer state), and the same 3 candidate learning rates (0.05, 0.1, 0.2) used for both KD and RL updates, each side picking its best on validation and being scored once on test. The only difference is the RL reward: method uses selective_reward(..., beta=0.1); baseline uses binary_reward. beta=0.1 is fixed for both sides and unused by the baseline; the method uses selective_reward which already exposes beta. Metric: fraction of states whose greedy action (argmax of W@state) equals the gold action.",
+  "data": "One sequential RNG seeded by the run seed produces disjoint index ranges: 2000 training states, 300 validation states, 300 test states (each a 1-D float array of length 4). No test state appears in training or validation. Both sides receive exactly the same states and the same 15 teacher trajectories (the first 15 training states whose sampled teacher action equals the gold action). Gold actions are fixed by teacher argmax with seed 0.",
+  "settings": {
+   "method": [
+    "lr=0.05, beta=0.1",
+    "lr=0.1, beta=0.1",
+    "lr=0.2, beta=0.1"
+   ],
+   "baseline": [
+    "lr=0.05, beta=0.1",
+    "lr=0.1, beta=0.1",
+    "lr=0.2, beta=0.1"
+   ]
+  },
   "results": {
-   "em_method": "held-out exact-match accuracy of the selective-KL (DGPO) run, higher is better",
-   "em_baseline": "held-out exact-match accuracy of the plain binary-EM run, higher is better",
-   "search_rate_method": "fraction of held-out rollouts emitting SEARCH under the selective-KL run, higher means search behavior is preserved",
-   "search_rate_baseline": "fraction of held-out rollouts emitting SEARCH under the plain binary-EM run, higher means search behavior is preserved",
-   "kl_teacher_method": "mean KL(student||teacher) at generated decision and answer tokens under the final selective-KL policy, lower means closer to teacher",
-   "kl_teacher_baseline": "mean KL(student||teacher) at generated decision and answer tokens under the final plain binary-EM policy, lower means closer to teacher"
+   "method_test_success": "fraction of test states where the method's greedy action equals the gold action; higher is better",
+   "baseline_test_success": "same for the baseline; higher is better",
+   "method_val_success": "method's success fraction on validation states; higher is better",
+   "baseline_val_success": "baseline's success fraction on validation states; higher is better",
+   "kd_only_test_success": "shared distilled policy before RL, test success fraction; diagnostic, higher is better"
   },
   "compare": [
-   "em_method",
-   "em_baseline"
+   "method_test_success",
+   "baseline_test_success"
   ],
   "simplified": [
-   "Language-model backbone and tokenizer replaced by a tiny GRU over 14 discrete tokens with a fixed two-step action grammar (decision token, optional retrieved info, forced ANSWER marker, answer token).",
-   "Retriever/E5/2018 Wikipedia replaced by a deterministic environment: SEARCH injects an info token whose id encodes the gold answer.",
-   "Teacher is the fixed hand-specified distribution in teacher_probs and teacher_demo, not a trained LLM teacher; teacher demos are always correct search-then-answer trajectories.",
-   "Both method and baseline share the same teacher-distillation cold start (Stage 1), so the experiment isolates the selective teacher-KL reward during PPO (the KD->PPO vs DGPO ablation), not the necessity of cold start itself.",
-   "PPO has only two generated tokens per rollout and uses gamma=1, lambda=1 terminal-reward GAE with a linear value head, instead of long multi-turn LLM trajectories and a learned critic over hundreds of tokens.",
-   "beta=0.05 instead of 0.001; KL is token-level over the masked generated positions (decision and answer) rather than sequence-level.",
-   "No 7-benchmark evaluation and no full ARCap diagnostics; search rate and teacher KL are used as small proxies for the claimed preservation of agentic search behavior.",
-   "ANSWER marker is forced scaffolding with mask 0; mask=1 is only on the generated decision and answer tokens, which still preserves the key masking of retrieved INFO tokens (mask 0)."
+   "Prompt/instruction template with think/search/answer XML tags is omitted because the toy task is numeric (no text prompt)",
+   "Toy 4-dim single-step decision instead of multi-turn text QA with a real search engine",
+   "Tiny numpy linear policy instead of an LLM with LoRA",
+   "REINFORCE with selective reward instead of full PPO/GRPO with clipping and GAE",
+   "Teacher is a fixed synthetic softmax policy, not an LLM",
+   "No token masking of retrieved content",
+   "Same LR grid is used for KD and RL updates; small model and 40s budget"
   ],
-  "expected": "The paper predicts DGPO beats the no-teacher-guidance KD->PPO ablation (0.329 vs 0.306): em_method should exceed em_baseline, search_rate_method should remain at least as high as search_rate_baseline (plain PPO can collapse search), and kl_teacher_method should be lower than kl_teacher_baseline."
+  "expected": "The paper predicts that RL with selective teacher guidance beats plain binary-reward RL from the same distilled start, so method_test_success should exceed baseline_test_success.",
+  "unfair": [
+   "same_information: Do both sides learn from the same information? It is a no if one side sees right answers, tools or facts that the other never gets, unless that is exactly what the paper compares. The plan says: Both sides use the same tiny numpy MLP student, the same 15 correct teacher trajectories for KD ... the same training/validation/test state pools Fix: Do not run KD trajectories through the method's selective KL term, or train the method from the same warm start without the method seeing the teacher trajectories that the baseline does not get at that point."
+  ]
  },
  "notes": {
-  "answer": "Implemented the DGPO primitives in method.py (clipped-q KL, teacher target probs, teacher demo tokens/masks, KD loss, selective reward) and a synthetic two-step agentic-QA experiment (tiny GRU with decision/answer/value heads, Stage-1 masked KD cold start, Stage-2 PPO with GAE) comparing a binary-EM reward against the selective-KL reward, now with a fully consistent retrieval environment and 5 independent PPO runs per mode.",
+  "answer": "Implemented teacher_distribution, sample_action, distill_step, selective_reward and binary_reward per the contract, plus the single-step synthetic 4-action experiment where method uses selective_reward(beta=0.1) and baseline uses binary_reward from the same shared KD start, with the full config recorded in fairness.json.",
   "how": [
-   "method.py is unchanged and still exact to the contract (validation order, Python-int-only checks, q clipped to 1e-12, 0*log(0)=0 evaluated before clipping); the torch training loss mirrors method.kd_loss cell for cell and I assert equality with method.kd_loss on the first distillation step.",
-   "Made the environment consistent across Stage 1, Stage 2, eval and both runs: if SEARCH the env inserts [INFO, ANS_BASE + r] where r is the class actually retrieved (r == gold for question classes 0-1, r == (gold+1) mod 4 for classes 2-3, i.e. a systematically off-by-one retriever), and teacher_probs('answer', r) is used as the teacher target in both stages, so the teacher distribution is exactly the one implied by the observed retrieval content rather than an out-of-context gold label.",
-   "Per the checker, removed the tie: the baseline now genuinely learns part of the task (distilled EM 0.43-0.52 before PPO, 0.56-0.80 after PPO vs 0.25 chance) and leaves room up to 1.0, because the policy has to learn to distrust the retrieved class for question classes 2-3 (Stage-1 demos use teacher_demo for the trajectory layout - SEARCH decision token and generated-token mask - but the teacher target follows the retrieved class, so distillation only teaches 'copy the retrieval').",
-   "Each mode now averages 5 independent PPO runs (same pre-generated question/gold streams, different sampling seeds) and every run's EM/search/KL is printed, so method and baseline numbers come from genuinely distinct PPO runs (e.g. seed 0: method run EM 0.5234/0.5234/0.6641/..., baseline run EM 0.5703/0.5234/0.6641/...).",
-   "Reward shaping was left exactly as the contract defines it (selective_reward with beta=0.05, per-step, correct -> 1.0, incorrect -> -beta*KL); I did not rescale beta, and the per-seed numbers reported below are the raw outputs."
+   "Removed the KL rescaling/clipping entirely: step_reward now returns selective_reward(action, gold, student_logits, teacher_logits, beta=BETA) for the method and binary_reward(action, gold) for the baseline verbatim, accepting the magnitude difference since the contract fixes both reward functions.",
+   "Kept the contract-mandated oracle-correct KD subset (first 15 training states whose sampled teacher action equals the teacher argmax) but documented it in both the code and fairness.json as an identical shared subset for both sides.",
+   "Moved KD out of the per-side loop: kd_policies[lr] = run_kd(kd_steps, lr) is computed once per candidate lr and reused by both sides, so the distillation start is shared by construction; the candidate grid is recorded as a joint (kd_lr, rl_lr) grid with kd_lr == rl_lr in {0.05, 0.1, 0.2}.",
+   "Kept KD_PASSES=5 (paper's 5 cold-start epochs) as a fixed shared constant, not tuned, and noted in fairness.json that only the single joint lr is selected per side on validation.",
+   "Recorded the actual run configuration (seed, rl_seed, teacher_seed, beta, reward description, reward_rescaled=False, kd_passes, kd_selection, candidate_grid, chosen_lr, n_rl_steps) inside fairness.json alongside the real per-example state texts and the settings each side tried (3 each).",
+   "Verified that method reward equals raw selective_reward output (e.g. -0.04855 for both) and that fairness lists come from the real arrays (2000/300/300), with the run finishing in ~0.25s."
   ],
   "problems": [
-   "The method/baseline gap is small and not systematic across seeds: with 5 runs each, seeds give em_method/em_baseline = 0.589/0.561, 0.589/0.569, 0.620/0.619, 0.778/0.802 (mean over seeds ~equal, seed 3 favours the baseline). search_rate is higher or equal for the method, and kl_teacher_method < kl_teacher_baseline in all four seeds, so the KL arm of the paper's claim holds while the EM arm is within noise.",
-   "Structural reason the effect is weak (a real limitation of this toy, not a tuned number): at beta=0.05 the selective term only changes an incorrect rollout's reward from 0 to about -0.05*KL (~-0.01 at the decision step, ~-0.15 at the answer step), so after advantage normalisation the two reward schemes are close and the policies often converge to the same greedy behaviour; a per-step KL reward at this scale cannot plausibly produce a large EM difference.",
-   "The environment is a deliberate deviation from the contract's experiment sketch (which says SEARCH always inserts ANS_BASE+gold): with a reliable retriever, distillation reaches greedy EM=1.0 for both runs and the comparison degenerates; I also tried symmetric retrieval noise, modular-arithmetic passage encodings (learned to 1.0 with 2 tokens, unlearned at ~0.27 with 3 tokens) and 1/2/4/8 PPO inner epochs, none of which gave both a learnable baseline and a gap.",
-   "Stage-1 demos are built with teacher_demo but their info_answer (=gold) is not used as the teacher target; the target comes from the class actually retrieved, which is what makes the two stages consistent - a deviation from 'teacher_demo ... info_answer=gold' that a reader should note.",
-   "PPO is simplified: one shared Adam optimizer for actor and critic (both lr 5e-3), 2 inner epochs per 64-sample on-policy batch, a linear value head on the GRU state, and the same terminal correctness signal credited to both generated steps; no entropy bonus or clip-fraction diagnostics."
+   "With beta=0.1 the method's teacher term is tiny (~1e-2) next to the baseline's 1.0 reward, so the two sides end up nearly identical: seed 0 gives 0.8533 vs 0.85 test success, which is within noise and does not support the paper's predicted gain.",
+   "The KD subset is selected on the gold action (oracle-correct), so the KD-only diagnostic (~0.687 test) reflects an unusually clean dataset; it is the same for both sides but inflates the shared start relative to a non-filtered teacher set.",
+   "The lr grid is joint (kd_lr = rl_lr), so the reported 'best lr' does not separately validate the KD learning rate; the KD pass count is a fixed assumption rather than tuned.",
+   "The contract's illustrative teacher_distribution example (argmax = 2) disagrees with its own formula (argmax = 0 for [1,0,0,0] with seed 0); I followed the formula."
   ]
  },
  "checks": {
-  "test_kl_identical_is_zero": null,
-  "test_kl_1d_hand_computed": null,
-  "test_kl_clipping_only_q_and_zero_p_cell": null,
-  "test_kl_mean_over_rows": null,
-  "test_kl_different_float_dtypes_allowed": null,
-  "test_kl_rejects_int_and_shape_mismatch": null,
-  "test_teacher_probs_decision_ignores_info_answer": null,
-  "test_teacher_probs_answer_with_info": null,
-  "test_teacher_probs_answer_none_and_single_option": null,
-  "test_teacher_probs_invalid_stage_and_args": null,
-  "test_teacher_demo_example": null,
-  "test_teacher_demo_min_len_and_types": null,
-  "test_teacher_demo_validation": null,
-  "test_kd_loss_examples_and_lambda": "assert 0.6931471805599453 > 0.6931471805599453",
-  "test_kd_loss_teacher_zero_cell_contributes_zero": null,
-  "test_kd_loss_validation_lambda_first": null,
-  "test_selective_reward_correct_and_false": "AssertionError: assert np.False_ is False\n +  where np.False_ = <ufunc 'signbit'>(0.0)\n +    where <ufunc 'signbit'> = np.signbit",
-  "test_selective_reward_kl_term": null,
-  "test_selective_reward_validates_even_when_correct": null
- },
- "dropped": {
-  "test_kd_loss_examples_and_lambda": "otherwise let s = max(student, 1e-12) and t = max(teacher, 1e-12) and contribution = -teacher*log(s) + lambda_kl*teacher*log(t/s). Returns the float mean over rows of row sums",
-  "test_selective_reward_correct_and_false": "when that KL is exactly 0.0 the returned value is 0.0 (never -0.0)"
+  "test_teacher_distribution_shape_dtype_and_sum": null,
+  "test_teacher_distribution_matches_formula_for_seed": null,
+  "test_teacher_distribution_same_seed_same_result": null,
+  "test_teacher_distribution_different_seed_changes_result": null,
+  "test_teacher_distribution_state_changes_result": null,
+  "test_teacher_distribution_scale_of_state_matters": null,
+  "test_teacher_distribution_invalid_state_raises": null,
+  "test_sample_action_deterministic_for_seed": null,
+  "test_sample_action_strong_logit_returns_that_action": null,
+  "test_sample_action_different_seeds_can_differ": null,
+  "test_sample_action_invalid_logits_raise": null,
+  "test_distill_step_empty_steps_returns_unchanged_copy": null,
+  "test_distill_step_gradient_formula_single_step": null,
+  "test_distill_step_moves_column_to_increase_correct_logit": null,
+  "test_distill_step_mean_over_multiple_steps": null,
+  "test_distill_step_wrong_shapes_raise": null,
+  "test_selective_reward_correct_action_is_one": null,
+  "test_selective_reward_incorrect_same_distributions_zero": null,
+  "test_selective_reward_kl_value_and_beta_scaling": null,
+  "test_selective_reward_invalid_logits_raise": null,
+  "test_binary_reward_values_and_types": null
  },
  "problems": [],
+ "numbers": {
+  "method_val_success": {
+   "mean": 0.8844444444444445,
+   "values": [
+    0.8766666666666667,
+    0.8866666666666667,
+    0.89
+   ]
+  },
+  "method_test_success": {
+   "mean": 0.8711111111111111,
+   "values": [
+    0.8533333333333334,
+    0.8933333333333333,
+    0.8666666666666667
+   ]
+  },
+  "kd_only_test_success": {
+   "mean": 0.7377777777777778,
+   "values": [
+    0.6866666666666666,
+    0.8,
+    0.7266666666666667
+   ]
+  },
+  "baseline_val_success": {
+   "mean": 0.8833333333333333,
+   "values": [
+    0.8766666666666667,
+    0.88,
+    0.8933333333333333
+   ]
+  },
+  "baseline_test_success": {
+   "mean": 0.8722222222222222,
+   "values": [
+    0.85,
+    0.8933333333333333,
+    0.8733333333333333
+   ]
+  }
+ },
+ "error": null,
+ "dropped": {},
  "history": [
   {
-   "passed": 17,
+   "passed": 21,
    "failed": {},
    "experiment": "ran",
    "problems": [
-    "The method and the baseline have the same result with every seed ([0.5703125, 0.609375, 0.5390625]), so the experiment compares nothing. Change the difficulty of the task until the baseline learns part of it, looking only at the baseline.",
-    "evaluate()/kl_to_teacher() vs rollout(): environment info uses encode_info(q,gold) in training/eval vs strict teacher_demo info_answer=gold in Stage 1, and Stage-2 reward's teacher answer target uses teacher_probs('answer', gold) even when the retrieved info token differs: The method treats retrieval as reliable in its reward target (info_answer=gold) but the environment returns off-by-one info for q>=2, so the teacher target at the answer step is not the distribution implied by the observed context; and, more importantly, em_method and em_baseline are reported as exactly identical (same mean and every per-seed value) while kl_teacher differs only at the 6th decimal — consistent with the recorded numbers not being produced by distinct PPO runs, or with rewards() silently collapsing to baseline behavior. Fix: Verify each run actually writes its own results (print/re-record per-seed EM for both modes), and make the environment's retrieved token consistent with the teacher's info_answer (or pass the actually retrieved class as info_answer into teacher_probs) so the selective reward uses the observed retrieval content rather than gold.",
-    "rewards() (selective_reward call on decision step): decision teacher probs are [0.1,0.9], but kd cold start distills decision with mask=1 only on the demo's SEARCH token; combined with r1[i] = selective_reward(...) for the decision step regardless of correctness, the decision-step reward grants 0 whenever correct and only -beta*KL otherwise: For correct rollouts the decision-step reward is 1.0 (same as baseline), so the only difference between method and baseline is the tiny -beta*KL penalty (beta=0.05) on incorrect rollouts, which cannot plausibly produce any EM difference — matching the identical reported EM values while methodology differences are very small. Fix: Confirm the intended DGPO shaping (e.g. KL reward on all positions/incorrect trajectories with appropriate scale) and record per-seed EM so a method/baseline difference can actually be observed, or state explicitly that the comparison yields no EM effect at this beta."
+    "run_rl (experiment.py): The 'selective' reward returns 1.0 when the sampled action equals the gold action and -beta*KL otherwise, so for the vast majority of RL steps (wrong actions) the method's update is a tiny negative KL term rather than the same +1/0 signal the baseline receives; the two sides' rewards differ in scale and sign structure, not only in the selective teacher-KL term, so the comparison confounds the reward shape with teacher guidance. Fix: Use the same base signal on both sides (e.g. 0/1 or -1/+1 for wrong/correct) and add the selective teacher-KL term to the method only, so the sole difference is the presence of the KL shaped term; alternatively keep 0 on correct/negative on wrong for both and only add KL on wrong actions for the method."
    ],
    "numbers": {
-    "em_method": {
-     "mean": 0.5729166666666666,
+    "method_val_success": {
+     "mean": 0.8844444444444445,
      "values": [
-      0.5703125,
-      0.609375,
-      0.5390625
+      0.8766666666666667,
+      0.8866666666666667,
+      0.89
      ]
     },
-    "search_rate_method": {
-     "mean": 0.4505208333333333,
+    "method_test_success": {
+     "mean": 0.8711111111111111,
      "values": [
-      0.4296875,
-      0.4453125,
-      0.4765625
+      0.8533333333333334,
+      0.8933333333333333,
+      0.8666666666666667
      ]
     },
-    "kl_teacher_method": {
-     "mean": 0.9403934678935933,
+    "kd_only_test_success": {
+     "mean": 0.7377777777777778,
      "values": [
-      0.8622623125452462,
-      1.0358272603146812,
-      0.9230908308208525
+      0.6866666666666666,
+      0.8,
+      0.7266666666666667
      ]
     },
-    "em_baseline": {
-     "mean": 0.5729166666666666,
+    "baseline_val_success": {
+     "mean": 0.8833333333333333,
      "values": [
-      0.5703125,
-      0.609375,
-      0.5390625
+      0.8766666666666667,
+      0.88,
+      0.8933333333333333
      ]
     },
-    "search_rate_baseline": {
-     "mean": 0.4505208333333333,
+    "baseline_test_success": {
+     "mean": 0.8722222222222222,
      "values": [
-      0.4296875,
-      0.4453125,
-      0.4765625
-     ]
-    },
-    "kl_teacher_baseline": {
-     "mean": 0.9439463208140563,
-     "values": [
-      0.8650156610367765,
-      1.03690923136042,
-      0.9299140700449725
+      0.85,
+      0.8933333333333333,
+      0.8733333333333333
      ]
     }
    }
   },
   {
-   "passed": 17,
+   "passed": 21,
+   "failed": {},
+   "experiment": "ran",
+   "problems": [
+    "experiment.py step_reward(): The method's reward is not selective_reward with beta=0.1 as claimed: the KL term is divided by beta*log(4) and clipped to [-1,0], changing its magnitude and shape, and the scale differs between sides beyond 'the only change is the reward function'. The experiment description says method uses selective_reward(..., beta=0.1) directly. Fix: Either return selective_reward(..., beta=BETA) directly for the method and binary_reward for the baseline (and accept the scale difference), or document/parameterize the rescaling identically for both sides rather than silently altering the method's reward.",
+    "experiment.py make_data(): The KD trajectories are constructed from the first 15 training states whose sampled teacher action equals the argmax, i.e. they are selected to be always correct; that biases the distillation data and also the KD-only diagnostic, and the description of '15 correct teacher trajectories' is honest but the selection conditions on the gold, which is information about the gold action beyond 'correct trajectory'. Fix: Sample the 15 trajectories without filtering on correctness, or state clearly that KD uses an oracle-correct subset for both sides (which is fine if identical), and report that this is the same for both sides.",
+    "experiment.py run_kd(): KD_PASSES=5 is applied with the same learning rate grid as RL, but the experiment claims the same 3 candidate learning rates for KD and RL and picks best on validation; the selection loop picks a single lr used for both KD and RL, so the KD pass count/lr is not separately validated, and 'method' and 'baseline' share the same chosen lr, which is fine, but the KD itself is not verified against specification (distill_step is called with the same lr as RL). Fix: If the grid is over joint (KD lr, RL lr), say so; otherwise keep as is but note it. More importantly, ensure KD training is identical for both sides (it is).",
+    "experiment.py main() results/fairness: results.json and fairness.json are written from the same run, but the fairness.json contains only train/val/test and tried settings, not the per-seed config or beta, and does not record that the method's reward was rescaled; the fairness artifact does not fully reflect what the program really uses. Fix: Include the actual step_reward configuration (beta and rescaling) and seed in fairness.json, and ensure the reported results come from a fresh run that uses that exact reward function."
+   ],
+   "numbers": {
+    "method_val_success": {
+     "mean": 0.8933333333333332,
+     "values": [
+      0.89,
+      0.8833333333333333,
+      0.9066666666666666
+     ]
+    },
+    "method_test_success": {
+     "mean": 0.8844444444444445,
+     "values": [
+      0.86,
+      0.8966666666666666,
+      0.8966666666666666
+     ]
+    },
+    "kd_only_test_success": {
+     "mean": 0.7377777777777778,
+     "values": [
+      0.6866666666666666,
+      0.8,
+      0.7266666666666667
+     ]
+    },
+    "baseline_val_success": {
+     "mean": 0.8833333333333333,
+     "values": [
+      0.8766666666666667,
+      0.88,
+      0.8933333333333333
+     ]
+    },
+    "baseline_test_success": {
+     "mean": 0.8722222222222222,
+     "values": [
+      0.85,
+      0.8933333333333333,
+      0.8733333333333333
+     ]
+    }
+   }
+  },
+  {
+   "passed": 21,
    "failed": {},
    "experiment": "ran",
    "problems": [],
    "numbers": {
-    "em_method": {
-     "mean": 0.5994791666666667,
+    "method_val_success": {
+     "mean": 0.8844444444444445,
      "values": [
-      0.5890625,
-      0.5890625,
-      0.6203125
+      0.8766666666666667,
+      0.8866666666666667,
+      0.89
      ]
     },
-    "search_rate_method": {
-     "mean": 0.6177083333333333,
+    "method_test_success": {
+     "mean": 0.8711111111111111,
      "values": [
-      0.771875,
-      0.4453125,
-      0.6359375
+      0.8533333333333334,
+      0.8933333333333333,
+      0.8666666666666667
      ]
     },
-    "kl_teacher_method": {
-     "mean": 0.7915253899011946,
+    "kd_only_test_success": {
+     "mean": 0.7377777777777778,
      "values": [
-      0.6037946906819859,
-      0.9865991605972061,
-      0.784182318424392
+      0.6866666666666666,
+      0.8,
+      0.7266666666666667
      ]
     },
-    "em_baseline": {
-     "mean": 0.5828125000000001,
+    "baseline_val_success": {
+     "mean": 0.8833333333333333,
      "values": [
-      0.5609375,
-      0.56875,
-      0.61875
+      0.8766666666666667,
+      0.88,
+      0.8933333333333333
      ]
     },
-    "search_rate_baseline": {
-     "mean": 0.5234375,
+    "baseline_test_success": {
+     "mean": 0.8722222222222222,
      "values": [
-      0.54375,
-      0.4453125,
-      0.58125
-     ]
-    },
-    "kl_teacher_baseline": {
-     "mean": 0.8762442389248942,
-     "values": [
-      0.796264041634764,
-      1.0001763367622956,
-      0.8322923383776228
+      0.85,
+      0.8933333333333333,
+      0.8733333333333333
      ]
     }
    }
   }
  ],
- "numbers": {
-  "em_method": {
-   "mean": 0.5994791666666667,
-   "values": [
-    0.5890625,
-    0.5890625,
-    0.6203125
-   ]
-  },
-  "search_rate_method": {
-   "mean": 0.6177083333333333,
-   "values": [
-    0.771875,
-    0.4453125,
-    0.6359375
-   ]
-  },
-  "kl_teacher_method": {
-   "mean": 0.7915253899011946,
-   "values": [
-    0.6037946906819859,
-    0.9865991605972061,
-    0.784182318424392
-   ]
-  },
-  "em_baseline": {
-   "mean": 0.5828125000000001,
-   "values": [
-    0.5609375,
-    0.56875,
-    0.61875
-   ]
-  },
-  "search_rate_baseline": {
-   "mean": 0.5234375,
-   "values": [
-    0.54375,
-    0.4453125,
-    0.58125
-   ]
-  },
-  "kl_teacher_baseline": {
-   "mean": 0.8762442389248942,
-   "values": [
-    0.796264041634764,
-    1.0001763367622956,
-    0.8322923383776228
-   ]
-  }
- },
- "error": null,
- "steps": 35
+ "version": 3,
+ "steps": 18
 }

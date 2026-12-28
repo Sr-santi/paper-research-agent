@@ -1,126 +1,97 @@
-"""AdamW (decoupled weight decay) and the L2-coupled Adam baseline.
-
-Core of "Decoupled Weight Decay Regularization" (Loshchilov & Hutter).
-"""
-import math
-
+"""Core of decoupled weight decay (AdamW, Algorithm 2 of Loshchilov & Hutter)."""
 import numpy as np
 
 
-def _check(theta, grad, m, v, t):
-    for name, lst in (("grad", grad), ("m", m), ("v", v)):
-        if len(lst) != len(theta):
-            raise ValueError("theta and %s must have equal length" % name)
-    if isinstance(t, bool) or not isinstance(t, (int, np.integer)) or t < 1:
-        raise ValueError("t must be an integer >= 1")
+def _as_1d(x, name="array"):
+    arr = np.asarray(x, dtype=np.float64)
+    if arr.ndim != 1:
+        raise ValueError(f"{name} must be 1-D")
+    return arr.copy()
 
 
-def _adam_core(theta, grad, m, v, t, alpha, lambda_wd, beta1, beta2, eps, eta):
-    """Shared Adam moment update: returns (marginal step, m_new, v_new, theta_f)."""
-    bc1 = 1.0 - beta1 ** t
-    bc2 = 1.0 - beta2 ** t
-    step, m_new, v_new = [], [], []
-    for th, gr, mo, vo in zip(theta, grad, m, v):
-        th = float(th)
-        g = float(gr) + lambda_wd * th
-        mn = beta1 * float(mo) + (1.0 - beta1) * g
-        vn = beta2 * float(vo) + (1.0 - beta2) * g * g
-        mhat = mn / bc1
-        vhat = vn / bc2
-        step.append(alpha * mhat / (math.sqrt(vhat) + eps))
-        m_new.append(mn)
-        v_new.append(vn)
-    return step, m_new, v_new
+def _finite_nonneg(val, name):
+    if isinstance(val, bool) or not isinstance(val, (int, float, np.integer, np.floating)):
+        raise ValueError(f"{name} must be a finite float >= 0")
+    val = float(val)
+    if not np.isfinite(val) or val < 0.0:
+        raise ValueError(f"{name} must be a finite float >= 0")
+    return val
 
 
-def adamw_step(theta: list, grad: list, m: list, v: list, t: int, alpha: float,
-               lambda_wd: float, beta1: float, beta2: float, eps: float,
-               eta: float) -> tuple:
-    """One decoupled-AdamW step (Algorithm 2). Inputs are never mutated."""
-    _check(theta, grad, m, v, t)
-    step, m_new, v_new = _adam_core(theta, grad, m, v, t, alpha, lambda_wd,
-                                    beta1, beta2, eps, eta)
-    theta_new = [float(th) - eta * (s + lambda_wd * float(th))
-                 for th, s in zip(theta, step)]
-    return theta_new, m_new, v_new
+def adam_step(theta, grad, m, v, t, lr, beta1=0.9, beta2=0.999, eps=1e-8):
+    theta = _as_1d(theta, "theta")
+    grad = _as_1d(grad, "grad")
+    m = _as_1d(m, "m")
+    v = _as_1d(v, "v")
+    if not (theta.shape == grad.shape == m.shape == v.shape):
+        raise ValueError("theta, grad, m and v must have the same shape")
+    if isinstance(t, bool) or not isinstance(t, (int, np.integer)):
+        raise ValueError("t must be an int >= 1")
+    t = int(t)
+    if t < 1:
+        raise ValueError("t must be an int >= 1")
+    lr = float(lr)
+
+    new_m = beta1 * m + (1.0 - beta1) * grad
+    new_v = beta2 * v + (1.0 - beta2) * grad ** 2
+    mhat = new_m / (1.0 - beta1 ** t)
+    vhat = new_v / (1.0 - beta2 ** t)
+    new_theta = theta - lr * mhat / (np.sqrt(vhat) + eps)
+    return new_theta, new_m, new_v
 
 
-def adam_l2_step(theta: list, grad: list, m: list, v: list, t: int, alpha: float,
-                 lambda_wd: float, beta1: float, beta2: float, eps: float,
-                 eta: float) -> tuple:
-    """One L2-coupled Adam step: decay only inside the gradient."""
-    _check(theta, grad, m, v, t)
-    step, m_new, v_new = _adam_core(theta, grad, m, v, t, alpha, lambda_wd,
-                                    beta1, beta2, eps, eta)
-    theta_new = [float(th) - eta * s for th, s in zip(theta, step)]
-    return theta_new, m_new, v_new
+def l2_gradient(theta, data_grad, lam):
+    theta = _as_1d(theta, "theta")
+    data_grad = _as_1d(data_grad, "data_grad")
+    if theta.shape != data_grad.shape:
+        raise ValueError("theta and data_grad must have the same shape")
+    lam = _finite_nonneg(lam, "lam")
+    if lam == 0.0:
+        return data_grad.copy()
+    return data_grad + lam * theta
 
 
-def _grads(xs, ys, theta):
-    """Gradient of the MSE of y_hat = theta[0] + theta[1]*x on a minibatch."""
-    n = len(xs)
-    g0 = 0.0
-    g1 = 0.0
-    for xi, yi in zip(xs, ys):
-        r = (theta[0] + theta[1] * xi) - yi
-        g0 += r
-        g1 += r * xi
-    return [2.0 * g0 / n, 2.0 * g1 / n]
+def decoupled_decay(theta, lam, lr):
+    theta = _as_1d(theta, "theta")
+    lam = _finite_nonneg(lam, "lam")
+    lr = _finite_nonneg(lr, "lr")
+    return (1.0 - lr * lam) * theta
 
 
-def _mse(xs, ys, theta):
-    if len(xs) == 0:
-        return 0.0
-    s = 0.0
-    for xi, yi in zip(xs, ys):
-        r = (theta[0] + theta[1] * xi) - yi
-        s += r * r
-    return s / len(xs)
-
-
-def train_model(x: list, y: list, theta_init: list, steps: int, batch_size: int,
-                alpha: float, lambda_wd: float, beta1: float, beta2: float,
-                eps: float, eta: float, decoupled: bool, seed: int) -> dict:
-    """Fit y_hat = theta[0] + theta[1]*x with AdamW or L2-coupled Adam."""
-    if len(x) != len(y):
-        raise ValueError("x and y must have equal length")
-    if len(theta_init) != 2:
-        raise ValueError("theta_init must have exactly two numbers")
+def train_adam_variant(task, theta0, steps, lr, wd, use_decoupled, seed):
+    theta = _as_1d(theta0, "theta0")
+    if isinstance(steps, bool) or not isinstance(steps, (int, np.integer)):
+        raise ValueError("steps must be an int >= 0")
+    steps = int(steps)
     if steps < 0:
-        raise ValueError("steps must be >= 0")
-    if len(x) > 0 and batch_size < 1:
-        raise ValueError("batch_size must be >= 1")
+        raise ValueError("steps must be an int >= 0")
+    lr = _finite_nonneg(lr, "lr")
+    wd = _finite_nonneg(wd, "wd")
+    if not isinstance(use_decoupled, bool):
+        raise ValueError("use_decoupled must be a bool")
+    if not callable(task):
+        raise ValueError("task must be callable")
 
-    theta = [float(theta_init[0]), float(theta_init[1])]
-    m = [0.0, 0.0]
-    v = [0.0, 0.0]
-    n = len(x)
-    step_fn = adamw_step if decoupled else adam_l2_step
+    m = np.zeros_like(theta)
+    v = np.zeros_like(theta)
     rng = np.random.default_rng(seed)
-
     for t in range(1, steps + 1):
-        if n == 0:
-            break
-        if batch_size >= n:
-            idx = list(range(n))
+        _, grad = task(theta.copy(), rng)
+        grad = _as_1d(grad, "grad")
+        if grad.shape != theta.shape:
+            raise ValueError("grad must have the same shape as theta")
+        if use_decoupled:
+            theta, m, v = adam_step(theta, grad, m, v, t, lr)
+            theta = decoupled_decay(theta, wd, lr)
         else:
-            idx = [int(i) for i in rng.permutation(n)[:min(batch_size, n)]]
-        xs = [x[i] for i in idx]
-        ys = [y[i] for i in idx]
-        g = _grads(xs, ys, theta)
-        theta, m, v = step_fn(theta, g, m, v, t, alpha, lambda_wd,
-                              beta1, beta2, eps, eta)
-
-    loss = _mse(list(x), list(y), theta) if n > 0 else 0.0
-    norm = float(math.sqrt(sum(val * val for val in theta)))
-    return {"theta": [float(theta[0]), float(theta[1])],
-            "loss": float(loss), "theta_norm": norm}
+            grad = l2_gradient(theta, grad, wd)
+            theta, m, v = adam_step(theta, grad, m, v, t, lr)
+    return theta
 
 
-def cosine_eta(t: int, T_i: int, eta_min: float, eta_max: float) -> float:
-    """Cosine-annealing schedule multiplier eta_t."""
-    T_i = float(T_i)
-    if T_i <= 0:
-        raise ValueError("T_i must be > 0")
-    return float(eta_min + 0.5 * (eta_max - eta_min) *
-                 (1.0 + math.cos(math.pi * t / T_i)))
+def evaluate(task, theta):
+    theta = _as_1d(theta, "theta")
+    if not callable(task):
+        raise ValueError("task must be callable")
+    loss, _ = task(theta)
+    return float(loss)

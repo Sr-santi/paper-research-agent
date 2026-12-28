@@ -2,7 +2,7 @@
 
 **Stopped on December 27, 2026.** We measured that DeepSeek is better than the small models, and the research agent fails in other stages. This page stays as a record.
 
-**Status: plan, December 27, 2026.** Nothing here is trained yet. The measurements that support it are in [Experiments 14 to 16](EXPERIMENTS.md#experiment-14-small-model-without-training).
+**Status: plan, December 27, 2026.** Nothing here is trained yet. The measurements that support it are in [Experiments 14 to 16](small-model.md#experiment-14-small-model-without-training).
 
 **Question.** Can a small model learn to find the answer with fewer searches, without losing accuracy?
 
@@ -54,7 +54,7 @@ The small DeepSeek R1 models (1.5B to 70B) are Qwen or Llama models trained with
 
 **How we choose.** The three models marked "Compare" answer the 20 questions of Experiment 16, 2 runs each, on the same GPU (`gpu.py`), before any training. We keep those with right and wrong runs on at least 20% of the questions, and take the most accurate. If two are within 10 points, we take the smaller one. DR-Tulu2 was trained with thinking on, so we compare it with Qwen 4B, also with thinking on. The difference shows what RL gave to the same model, with our tools.
 
-**Result ([Experiment 17](EXPERIMENTS.md#experiment-17-small-models-on-a-rented-gpu)).** The rule gives Qwen 9B. Gemma E4B has the same accuracy with 3.4 times fewer searches, but misses the rule by one question. So we tested Gemma with 30 new questions and 4 runs each, as in RL ([Experiment 18](EXPERIMENTS.md#experiment-18-gemma-with-thinking-off-and-on)): 30% of them have right and wrong runs. **We train Gemma E4B.**
+**Result ([Experiment 17](small-model.md#experiment-17-small-models-on-a-rented-gpu)).** The rule gives Qwen 9B. Gemma E4B has the same accuracy with 3.4 times fewer searches, but misses the rule by one question. So we tested Gemma with 30 new questions and 4 runs each, as in RL ([Experiment 18](small-model.md#experiment-18-gemma-with-thinking-off-and-on)): 30% of them have right and wrong runs. **We train Gemma E4B.**
 
 In this plan, "Qwen" means the chosen model.
 
@@ -76,7 +76,7 @@ In this plan, "Qwen" means the chosen model.
 - **S** is the number of searches and **D** the number of different documents. S* and D* are those of the best right run of the same question. Each fraction is 1 at most.
 - Being right is worth 1, and searching less adds 0.10 at most. So a wrong answer is never better than a right one.
 - Time is not in the reward.
-- **Change to test first:** a very small model is rarely right, so "right or wrong" gives almost no signal. A [study from September 2026](https://arxiv.org/abs/2609.28765) trained Qwen 0.8B to search with GRPO and compared three rewards, 3 times each. "Right or wrong" was the worst in all of them. **Partial credit** worked better: F1, the share of words that the answer and the correct answer have in common. Our own agent found this paper ([Experiment 22](EXPERIMENTS.md#experiment-22-research-and-finance-questions)).
+- **Change to test first:** a very small model is rarely right, so "right or wrong" gives almost no signal. A [study from September 2026](https://arxiv.org/abs/2609.28765) trained Qwen 0.8B to search with GRPO and compared three rewards, 3 times each. "Right or wrong" was the worst in all of them. **Partial credit** worked better: F1, the share of words that the answer and the correct answer have in common. Our own agent found this paper ([Experiment 22](agent.md#experiment-22-research-and-finance-questions)).
 - So the first training will compare `R = F1` with `R = correct`, both with real quotes and without the bonus for fewer searches. The same study cites another one where F1 alone made larger models stop answering, so we will watch the empty answers.
 - [Harness Adapters at Scale](https://huggingface.co/blog/harness-adapters-at-scale) also uses correctness plus a tool-efficiency bonus of 0.1.
 - The algorithm is GRPO: it compares several tries of the same question. The text of the documents does not count for the training, only what Qwen writes, as in [Search-R1](https://arxiv.org/abs/2503.09516).
@@ -191,7 +191,7 @@ Each result keeps the commit, model version, settings, seed and job number, so i
 | Same search on both machines | The model must train with the tools of the test | 50 searches give the same results |
 | What counts for the training | The model must not learn to copy documents | Only text written by Qwen counts |
 | Small training, 10 runs | Finds errors for little money | It learns the 10 runs, and with the adapter off the output is the original one |
-| Runs at a time | More runs together cost less, until the cache is full | Done: 40 ([Experiment 19](EXPERIMENTS.md#experiment-19-how-many-runs-fit-on-one-gpu)). In training the same GPU may also hold the training, so we measure again |
+| Runs at a time | More runs together cost less, until the cache is full | Done: 40 ([Experiment 19](small-model.md#experiment-19-how-many-runs-fit-on-one-gpu)). In training the same GPU may also hold the training, so we measure again |
 | Speed and price | We do not know the real price of the training yet | A measured price per 100 questions, before the full training |
 
 ## Where it runs
