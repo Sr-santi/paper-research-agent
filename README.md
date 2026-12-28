@@ -212,7 +212,6 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 - **Use the single agent as the base,** and add to it one part of the team at a time, only if blind readers see better experiments.
 - **Check the program, and not only the plan:** run the baseline and a version without training, to see if the result was decided before.
 - **Run each paper several times.** Now there is one run per paper and side.
-- **Ask people who know each paper** to judge the experiments. Our blind readers are an AI model, and in 3 of the 12 experiments that two of them read, they did not agree on how fair it was.
 
 ### What we did not check
 
