@@ -239,12 +239,12 @@ The percentages are right answers. For the optimizer the number is an error, so 
 **Observations.**
 
 - **It finishes every paper, but only 1 of 4 comparisons is fair.** The code does what the plan asks: 65 of 70 hidden tests pass. The weak point is now the design of the small experiment.
-- **The main idea is harder than a side idea.** On the course paper, the agent used to implement only the vote, and it looked good (52.7% against 43.9%). Now it trains the small model with the steps of the teacher, as the paper does. This is the right task, and the tiny model does not learn it well.
+- **The main idea is harder than a side idea.** On the agent distillation paper, the agent used to implement only the vote, and it looked good (52.7% against 43.9%). Now it trains the small model with the steps of the teacher, as the paper does. This is the right task, and the tiny model does not learn it well.
 - **The agent found the problems of two papers by itself:** in 2503.09516 the questions of the test were also in the training, and the baseline learned from the right answers. Its report says that the method did not win.
 - **It did not see the problem of the optimizer.** Both sides use the same decay value, and that value is much stronger in the method. The paper searches the best value for each side. All the tests passed, so passing tests is not enough.
 - **Our tool can make the agent say something false.** It said that the code of the authors of the optimizer was not there. The file exists, but our tool did not list `.lua` files. Now it lists them, and it also says when other files exist.
 - **The comparison of two papers has one mistake.** The answer says that ignoring the retrieved text in the training is special to Search-R1. ReSearch does it too. Every quote was real, but no quote can show that something is missing in the other paper.
-- **A second correction can make the code worse.** On the course paper the method went from 31% to 10.5%. Now the agent keeps the version with the fewest failures in the checks, and never chooses by the score of the method. It also ignores "problems" that ask for no change. These two changes came after the 4 runs, so the table does not include them.
+- **A second correction can make the code worse.** On the agent distillation paper the method went from 31% to 10.5%. Now the agent keeps the version with the fewest failures in the checks, and never chooses by the score of the method. It also ignores "problems" that ask for no change. These two changes came after the 4 runs, so the table does not include them.
 - **DeepSeek sometimes thinks until its limit and says nothing.** This stopped 3 of the first 5 plans. Now it gets one more chance without thinking, and the 3 plans finished.
 - **The pictures found three errors that the tests did not see.** A report with the word `<search>` was cut, a formula with `||` broke its table, and the numbers of the table were hidden on the right. The three are corrected.
 - One run of each case shows what works, not how often.
@@ -271,14 +271,14 @@ The rule, fixed before the test: the check stays if at least 3 of the 4 comparis
 | [1711.05101](../reports/paper-1711.05101/report.md), AdamW | 14 of 14 | 18 of 18 | error 0.407 | error 0.353 | No | Yes | 0.016 |
 | [2508.20324](../reports/paper-2508.20324/report.md), DGPO | 17 of 19 | 21 of 21 | 87.1% | 87.2% | Yes | Yes | 0.030 |
 | [2503.09516](../reports/paper-2503.09516/report.md), Search-R1 | 16 of 17 | 29 of 30 | 45.0% | 50.7% | No | Yes, with a small help for the method | 0.050 |
-| 2505.17612, the course paper | 18 of 20 | 20 of 20 | 100% | 48.8% | No | No: the tool always gives the answer | 0.030 |
+| 2505.17612, agent distillation | 18 of 20 | 20 of 20 | 100% | 48.8% | No | No: the tool always gives the answer | 0.030 |
 | **Total** | **65 of 70** | **88 of 89** | | | **1 of 4** | **3 of 4** | **0.126** |
 
 For AdamW the number is an error, so lower is better. In the first three papers the difference is too small to say who wins.
 
 ![Hidden tests and fair comparisons, before and after the check](plots/fairness.png)
 
-**The course paper again.** The judge did not see that the tool gave the answer. We added a seventh question: must each side really learn something to score well? On the plan that failed, the judge found the problem 3 of 3 times. Then we ran this paper twice more:
+**The agent distillation paper again.** The judge did not see that the tool gave the answer. We added a seventh question: must each side really learn something to score well? On the plan that failed, the judge found the problem 3 of 3 times. Then we ran this paper twice more:
 
 | Version | Hidden tests | Method | Baseline | Fair, by our reading |
 |:--|--:|--:|--:|:--|
@@ -293,7 +293,7 @@ The final report of each paper, one point per seed:
 **Observations.**
 
 - **The check stays, but the result is at the limit of the rule.** We count Search-R1 as fair: both sides have the same training, their own settings and new test examples. The agent left 4 problems open. The clearest one is that both sides first learn the word "search", and only the method can use it. The method did not win, so this help does not change the conclusion.
-- **The course paper improved because we changed the check after we saw its result.** So its last two runs are not a test of the check. The other three papers did not run with the last version.
+- **The agent distillation paper improved because we changed the check after we saw its result.** So its last two runs are not a test of the check. The other three papers did not run with the last version.
 - **The judge is strict.** On DGPO it still objects that the method gets more information, but that information is what the paper studies.
 - **A fair comparison often says "we do not know".** The gains of a paper are hard to see in seconds of training. This is more honest than a large difference from an unfair experiment.
 - **Slowest run:** Search-R1, about 22 minutes. The coder had to correct a task that nobody could learn.

@@ -28,7 +28,7 @@ def bars(name, title, data, show, xlabel, top=None):
 
 def papers():
     """The bar is the average and each point is one of the 3 repeats, because 3 are too few for an average alone."""
-    P = [("2505.17612", "Course paper", "right answers", 100), ("2503.09516", "Search-R1", "right answers", 100), ("2508.20324", "DGPO", "right answers", 100), ("1711.05101", "AdamW", "error (lower is better)", 1)]
+    P = [("2505.17612", "Agent distillation", "right answers", 100), ("2503.09516", "Search-R1", "right answers", 100), ("2508.20324", "DGPO", "right answers", 100), ("1711.05101", "AdamW", "error (lower is better)", 1)]
     fig, axes = plt.subplots(1, 4, figsize=(10.5, 3.9))
     for ax, (paper, label, unit, scale) in zip(axes, P):
         d = json.loads((ROOT / "reports" / f"paper-{paper}" / "run.json").read_text()); top = 100 if scale == 100 else .6

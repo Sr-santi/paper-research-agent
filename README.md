@@ -2,7 +2,7 @@
 
 Most papers in artificial intelligence describe a method and report good numbers. Checking the idea yourself is a lot of work: you read the paper, find its code, write your own version and compare it with something simpler.
 
-We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tried it with four papers.
+We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tried it with four papers. The first one, [*Distilling LLM Agent into Small Models with Retrieval and Code Tools*](https://arxiv.org/abs/2505.17612) (2025), was given by the course. We chose the other three.
 
 **In short:**
 
@@ -46,9 +46,13 @@ Some words first:
 
 *Each bar is the average of 3 repeats, and each point is one repeat. In AdamW the number is an error, so lower is better.*
 
-### 1. Agent distillation, the paper of the course
+### 1. Agent distillation, the paper that the course gave us
 
-- **The idea:** a small model learns by copying how a large model uses tools, step by step, and not only its answers. [Paper](https://arxiv.org/abs/2505.17612).
+*Distilling LLM Agent into Small Models with Retrieval and Code Tools* ([arXiv 2505.17612](https://arxiv.org/abs/2505.17612), 2025).
+
+- **The problem:** small language models invent facts and make mistakes in calculations.
+- **The idea:** a large model solves problems with tools, such as a search engine and Python. The small model learns by copying those steps, and not only the written reasoning.
+- **What the paper reports:** its model of 7 billion parameters gets 42.7% on average in 8 benchmarks with this idea and two extra techniques, against 33.5% when it only copies the reasoning.
 - **Our small test:** questions such as "what is a × b + c?". The method learns to call a tool that multiplies and then uses its result. The baseline answers without the tool.
 - **Result:** 30.0% right answers against 15.8%. The method won the 3 repeats.
 - **What it means:** using the tool helps here. But the right tool was the same in every question, so the model did not learn *when* to use it. We call this comparison partly fair. [Read the report](reports/paper-2505.17612/report.md).
@@ -129,7 +133,7 @@ We did not guess. For each part we asked one question, fixed a rule, tried it ch
 
 ![Hidden tests and fair comparisons, before and after the check](experiments/plots/fairness.png)
 
-*First round with the check. Then we improved it once more, only for the course paper. That is why its last run has other numbers.*
+*First round with the check. Then we improved it once more, only for the agent distillation paper. That is why its last run has other numbers.*
 
 **What we tried and dropped:** planning all the searches at the start, reading fewer results, a reviewer with the same facts as the coder, and training our own small model to search. The [guide of the experiments](experiments/README.md) has the 27 experiments, with their data and the [procedure step by step](experiments/README.md#the-procedure-that-we-followed).
 
@@ -154,7 +158,7 @@ The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the P
 
 - Each paper has one run per version of the agent. With more runs, the results can change.
 - We decided ourselves which comparisons are fair. Search-R1 is the most doubtful one.
-- We improved the check after we saw the first result of the course paper, so its last run is not an independent test.
+- We improved the check after we saw the first result of the agent distillation paper, so its last run is not an independent test.
 - Everything uses one model from one provider.
 
 ## What we learned
