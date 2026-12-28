@@ -22,6 +22,29 @@ Each experiment has four parts: the question, the procedure, the results and the
 
 The pattern is always the same: find the weakest stage, change one thing there, measure, and look for the next weak stage.
 
+## Every decision and its measurement
+
+| Part | Decision | What we measured | Experiment |
+|:--|:--|:--|:-:|
+| Model | DeepSeek V4.1 Flash | 83% on 12 questions, against 58% for Qwen 9B | [14](small-model.md#experiment-14-small-model-without-training) |
+| Search | Parallel: up to 4 searches in one call | 78.3% on 100 new questions, against 67.0% one by one (ReAct) | [10](search.md#experiment-10-test-on-new-questions) |
+| Coding tool | Our own simple loop | 12 of 28 tasks. Pi 12, OpenCode 10 | [21](agent.md#experiment-21-which-coding-tool) |
+| Thinking | Only in the plan and the code | 16 of 28 tasks, against 12 without it | [21](agent.md#experiment-21-which-coding-tool) |
+| Plan judge: main idea | Yes | From 2 to 5 of 5 plans about the main idea | [25](agent.md#experiment-25-the-agent-in-different-situations) |
+| Plan judge: fair comparison | Yes | From 1 to 3 of 4 fair comparisons. Hidden tests: from 65 of 70 to 88 of 89 | [26](agent.md#experiment-26-a-fairness-check) |
+| PDF without web version | OCRia-nano, as a backup | It reads 98.6% to 100% of the numbers of the tables. Formulas can break | [24](agent.md#experiment-24-papers-that-are-only-a-pdf) |
+
+**What we tried and left out:**
+
+| Idea | Why not | Experiment |
+|:--|:--|:-:|
+| Combine several runs (AggAgent) | 85.0% on the new questions, but it costs 2.4 times more | [10](search.md#experiment-10-test-on-new-questions) |
+| Plan all the searches first (ReWOO) | 51.7%, against 75.0% for ReAct | [3](search.md#experiment-3-rewoo-react-and-react--verifier) |
+| Clue list, stop rule, fewer results | They lost accuracy or did not save enough | [11 to 13](search.md#experiment-11-clue-list) |
+| A pack of checked facts for the coder | 37 of 56 tasks with and without it. It stays as an option | [23](agent.md#experiment-23-a-context-pack-and-a-reviewer) |
+| A reviewer that reads the same facts | It found 0 of 8 errors | [23](agent.md#experiment-23-a-context-pack-and-a-reviewer) |
+| Train a small model to search | Without training the small models are worse, and search is not the weak point. Nothing was trained | [14 to 19](small-model.md) |
+
 ## 1. The research agent
 
 From a paper to a checked report. This is the work that answers the challenge: [agent.md](agent.md).
@@ -78,7 +101,7 @@ Stopped, because DeepSeek is better and the search is not the weak point. Nothin
 | [PROMPTS.md](PROMPTS.md) | The exact prompts of the search designs. The prompts of the agent are in `pipeline.py` |
 | [ADAPTER.md](ADAPTER.md) | The training plan that we stopped |
 | [`diagrams/`](diagrams) | The diagrams and their sources (`render.sh` draws them) |
-| [`plots/`](plots) | The plots. `python experiments/plots.py` draws them from the data |
+| [`plots/`](plots) | The plots. `uv run --with matplotlib==3.10.7 python experiments/plots.py` draws them from the data |
 | [`proofs/`](proofs/Rules.lean) | The rules that Lean proves |
 | [`images/`](images) | Pictures of the page and of the reports |
 | [`checks/`](checks) | The scripts of Experiment 0 |

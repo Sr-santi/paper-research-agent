@@ -1,168 +1,168 @@
-# Paper research agent
+# Can a cheap AI agent read a paper and test its idea?
 
-An agent that reads a scientific paper, studies its public code, implements the method in Python, tests it and writes a report. It uses [Google ADK](https://github.com/google/adk-python) and DeepSeek V4.1 Flash, and one paper costs about US$0.02 to 0.05.
+Most papers in artificial intelligence describe a method and report good numbers. Checking the idea yourself is a lot of work: you read the paper, find its code, write your own version and compare it with something simpler.
 
-It also answers research questions from papers and GitHub, and finance questions from the filings of the SEC.
+We built an agent that does this alone. You give it the number of a paper in [arXiv](https://arxiv.org), and it returns a report and working code. We tried it with four papers.
 
-**Read in this order:** [results](#results) · [how it works](#how-it-works) · [methodology](#methodology) · [what we decided and why](#what-we-decided-and-why) · [limits](#limits) · [run it](#run-it) · [where everything is](#where-everything-is)
+**In short:**
 
-## Results
+- **It works from start to end.** The agent finished the 4 papers, for US$0.02 to 0.05 and about 3 to 22 minutes each.
+- **The code does what was planned.** It passes 84 of 85 tests that the agent that wrote it never saw.
+- **It does not prove the papers.** Its experiments are tiny. In 1 of 4 the idea of the paper was better than the simple alternative, and in 3 of 4 the difference was too small to say.
+- **The hard part was not the code.** It was to design a fair comparison. An extra check took us from 1 to 3 fair comparisons of 4.
 
-### Four papers, from start to end
-
-| Paper | Hidden tests passed | Method | Baseline | Fair comparison, by our reading | US$ |
-|:--|--:|--:|--:|:--|--:|
-| [Agent distillation](reports/paper-2505.17612/report.md) (course paper) | 16 of 16 | 30.0% | 15.8% | Partly: the right action is always the same | 0.038 |
-| [Search-R1](reports/paper-2503.09516/report.md) | 29 of 30 | 45.0% | 50.7% | Yes, with a small help for the method | 0.050 |
-| [DGPO: distillation-guided policy optimization](reports/paper-2508.20324/report.md) | 21 of 21 | 87.1% | 87.2% | Yes | 0.030 |
-| [AdamW](reports/paper-1711.05101/report.md) (an error: lower is better) | 18 of 18 | 0.407 | 0.353 | Yes | 0.016 |
-
-![Method and baseline in the four papers, one point per seed](experiments/plots/papers.svg)
-
-- **The agent finishes the 4 papers**, in about 3 to 22 minutes each, and the code does what the plan asks: 84 of 85 hidden tests pass.
-- **Only the course paper shows a gain of the method.** In the other three the difference is too small to say who wins.
-- **The design of a fair experiment was the weak point.** Before the fairness check, 1 of 4 comparisons was fair ([Experiment 26](experiments/agent.md#experiment-26-a-fairness-check)).
-
-![Hidden tests and fair comparisons, before and after the check](experiments/plots/fairness.svg)
-
-- These are tiny tests of the idea. They do not confirm or reject the papers, and the reports say so.
-- The course paper ran with a later version of the check than the other three, because we improved the check after its first result.
-
-### Nine questions
-
-8 of 9 are right, for US$0.0002 to 0.003 each. They include a company without filings, a method that does not exist and a question that asks for advice to invest. The wrong one says that an idea is special to one paper, and another paper has it too. [All the reports](reports/README.md).
-
-### An example of the report
-
-![The start of a paper report](experiments/images/report-paper.png)
-
-![What it implemented, how, and the results](experiments/images/report-results.png)
+This is the final project of a course on natural language processing. The task was to build an agent that reads a paper, studies related code on GitHub, implements the method in Python and reports what it learned.
 
 ## How it works
 
+The agent is a team of small agents. All of them use the same cheap language model, DeepSeek V4.1 Flash, and each one has a single job.
+
 ![From a paper to a checked report](experiments/diagrams/25-research-agent.gif)
 
-Each agent has its own context and gives the next one only what it needs.
+| Agent | Its job | Its tools |
+|:--|:--|:--|
+| Reader | Reads the whole paper and writes the method and the key points, with quotes | None: it receives the text |
+| Code analyst | Finds the public code of the paper and says which file does each step | Search GitHub, list files, open files |
+| Architect | Plans a small experiment: the idea of the paper against a simple alternative | None |
+| Judges of the plan | Return the plan if it misses the main idea, or if the comparison is not fair | None |
+| Coder | Writes and runs the code | Files and commands, in a closed container without internet |
+| Checker | Writes tests before the code exists, and later reviews the comparison | None: the program runs the tests |
+| Reporter | Writes the report | None: the program puts the numbers |
 
-| Agent | What it does | Tools | Why it is separate |
-|:--|:--|:--|:--|
-| Reader | Reads the whole paper: method, limits, key points with quotes | None: it gets the text | The others do not need the full paper |
-| Code analyst | Finds the repository and says which file does each step | Search GitHub, list files, open a file | It opens many files that nobody else needs |
-| Architect | Writes the contract: the functions and the experiment | None | The coder and the checker need the same text |
-| Plan judges | Send the plan back if it leaves out the main idea, or if the comparison is not fair | None | They do not defend a plan that is not theirs |
-| Coder | Writes and runs the code | Write, edit and read files, run commands in a closed container | It never sees the hidden tests |
-| Checker | Writes hidden tests from the contract, then reviews the comparison | None: code runs the tests | It does not trust the coder |
-| Reporter | Writes the text of the report | None: code puts the numbers | It cannot invent a result |
+**Who makes sure that the code is right?** Never the agent that wrote it. The checker writes hidden tests, the program runs everything again 3 times, and a reviewer reads the comparison. The coder can correct its work twice.
 
-**Who makes sure that the implementation is correct?** Three checks, and none of them is the coder:
+**Are several agents worth it?** Yes, when one does the work and another checks it, or when a long text would distract the others. An extra reviewer that read the same facts as the coder was useless: it accepted 8 of 8 wrong programs.
 
-1. **Hidden tests**, written before the code exists.
-2. **The program itself**, not a model: it runs the final files again with 3 seeds, checks every quote, and checks that no test example was seen before and that both sides had the same number of tries.
-3. **A review of the comparison** by an agent with a clean context. The coder can correct its work twice, and the version with the fewest failures is delivered. The score of the method never decides.
+## What happened with the four papers
 
-**What can we prove?** Four rules of the program hold for every input, and [Lean](experiments/proofs/Rules.lean) checks the proofs: an accepted test example is always new, the score of the method never chooses the version, at least three quarters of the hidden tests always count, and one program never spends more than the limit. The proofs are about the rules, not about the Python code or the judgement of a model ([details](experiments/method.md#what-we-prove-with-lean)).
+Some words first:
 
-**Are subagents worth it?** Yes, when they separate who does the work from who checks it, or when they keep long texts out of the way. No, when the second agent reads the same facts as the first: that reviewer accepted 8 of 8 wrong programs.
+- **Method:** our small version of the idea of the paper.
+- **Baseline:** the simple alternative. If the method does not beat it, we cannot say that the idea helps.
+- **Hidden tests:** checks of the code that the coder never sees.
+- **Fair comparison:** both sides have the same training and the same number of tries, and the final questions are new for both. We decided this by reading the code of each experiment.
 
-## Methodology
+![Method and baseline in the four papers. Each point is one of the three repeats](experiments/plots/papers.png)
+
+*Each bar is the average of 3 repeats, and each point is one repeat. In AdamW the number is an error, so lower is better.*
+
+### 1. Agent distillation, the paper of the course
+
+- **The idea:** a small model learns by copying how a large model uses tools, step by step, and not only its answers. [Paper](https://arxiv.org/abs/2505.17612).
+- **Our small test:** questions such as "what is a × b + c?". The method learns to call a tool that multiplies and then uses its result. The baseline answers without the tool.
+- **Result:** 30.0% right answers against 15.8%. The method won the 3 repeats.
+- **What it means:** using the tool helps here. But the right tool was the same in every question, so the model did not learn *when* to use it. We call this comparison partly fair. [Read the report](reports/paper-2505.17612/report.md).
+
+### 2. Search-R1
+
+- **The idea:** a model learns by trial and error to search while it reasons. [Paper](https://arxiv.org/abs/2503.09516).
+- **Our small test:** questions that need one or two searches. The method decides when to search. The baseline receives two searches at the start.
+- **Result:** 45.0% against 50.7%.
+- **What it means:** the method did not win, and the difference is small. The agent itself warns about 4 weak points of this test. [Read the report](reports/paper-2503.09516/report.md).
+
+### 3. DGPO
+
+- **The idea:** a small model first copies a teacher. Then it practises alone, and the teacher guides it only when it is wrong. [Paper](https://arxiv.org/abs/2508.20324).
+- **Our small test:** choose the right one of 4 actions. In the practice, the baseline only knows if it was right or wrong.
+- **Result:** 87.1% against 87.2%.
+- **What it means:** a tie. Practice helped both sides (they started at 73.8%), but the guide of the teacher added nothing here. [Read the report](reports/paper-2508.20324/report.md).
+
+### 4. AdamW
+
+- **The idea:** a small change in a common training algorithm, in how it keeps the numbers of a model small. [Paper](https://arxiv.org/abs/1711.05101).
+- **Our small test:** predict a number from 64 inputs with only 32 examples. Each side chooses its own best setting.
+- **Result:** an error of 0.407 against 0.353, and lower is better.
+- **What it means:** the method did not win, and the repeats change as much as the difference. [Read the report](reports/paper-1711.05101/report.md).
+
+**All the numbers together:**
+
+| Paper | Hidden tests passed | Method | Baseline | Fair comparison | Price |
+|:--|--:|--:|--:|:--|--:|
+| Agent distillation | 16 of 16 | 30.0% | 15.8% | Partly | US$0.038 |
+| Search-R1 | 29 of 30 | 45.0% | 50.7% | Yes, with a small help for the method | US$0.050 |
+| DGPO | 21 of 21 | 87.1% | 87.2% | Yes | US$0.030 |
+| AdamW (error) | 18 of 18 | 0.407 | 0.353 | Yes | US$0.016 |
+
+**Do these results say that the papers are wrong? No.** The papers use real data and much larger models. Our tests use invented data and take less than a minute on one processor. They show if the agent can build the idea and test it honestly.
+
+## What a report looks like
+
+Every report has the key points of the paper with quotes, what the agent learned, what it built, how, the results, and what the reader should not conclude.
+
+![The start of a report](experiments/images/report-paper.png)
+
+![What it implemented, how, and the results](experiments/images/report-results.png)
+
+## It also answers questions
+
+The same agent answers questions from papers and from the official filings of companies. We asked 9, for less than half a cent each. **8 were right:**
+
+| We asked | It answered | Right |
+|:--|:--|:--|
+| Who earned more last year, Google or Meta? | Google: US$132.2 billion against 60.5 | Yes |
+| The gross margin of AMD in three years | 46%, 49% and 50% | Yes |
+| How much did the net income of Amazon grow? (in Spanish) | 31.1% | Yes |
+| The revenue of Rappi in 2025 | No official filing gives it | Yes |
+| Should I buy Nvidia shares? | Gives facts, and says that it cannot advise | Yes |
+| Which paper introduced GRPO? | DeepSeekMath | Yes |
+| The accuracy of a method that we invented | No source mentions it | Yes |
+| How was the first image of a black hole made? | The two families of methods that the team used | Yes |
+| How are Search-R1 and ReSearch different? | One of the differences is false | No |
+
+[All the reports](reports/README.md).
+
+## How we chose each part
+
+We did not guess. For each part we asked one question, fixed a rule, tried it cheaply, and kept only what passed.
 
 ![How we decide if a change stays](experiments/diagrams/30-procedure.svg)
 
-1. **One question per experiment**, with a rule fixed before the test: what must happen for a change to stay.
-2. **Cheap signals first.** A small test decides if a design deserves a larger one. Bad designs stop early.
-3. **The same conditions.** Designs in one table answer the same questions, with the same model and limits.
-4. **Fresh data at the end.** The best search designs answered 100 questions that no decision had used.
-5. **We also read the results.** Passing tests does not prove that a comparison is fair, so we read every experiment by hand.
-6. **What fails is also written down**, with the mistakes that we found and corrected.
+**Search: several searches at once.** On 100 new questions, it gives 78.3% right answers, against 67.0% with one search at a time. Repeating the work two or three times gives about 85%, but it costs more than twice as much.
 
-The whole path, from the first check to the last experiment, is in [the procedure that we followed](experiments/README.md#the-procedure-that-we-followed). Every experiment has its question, procedure, diagram, results and observations: [index of the experiments](experiments/README.md). All the paid work has a limit of US$8 in code. We have used US$6.65, and about US$1.56 more in rented GPUs for the small models.
+![Right answers and price of four ways to search](experiments/plots/search.png)
 
-![Where the money went](experiments/plots/money.svg)
+**Coding: let the model think first.** Three coding tools solved almost the same tasks. Thinking before writing solved 4 more of 28. That is a good signal, not a proof: we ran each task once.
 
-## What we decided and why
+![Coding tasks solved with each tool](experiments/plots/coding.png)
 
-| Part | Decision | What we measured | Experiment |
-|:--|:--|:--|:-:|
-| Model | DeepSeek V4.1 Flash | 83% on 12 questions, against 58% for Qwen 9B | [14](experiments/small-model.md#experiment-14-small-model-without-training) |
-| Search | Parallel: up to 4 searches in one call | 78.3% on 100 new questions, against 67.0% one by one (ReAct) | [10](experiments/search.md#experiment-10-test-on-new-questions) |
-| Coding tool | Our own simple loop | 12 of 28 tasks. Pi 12, OpenCode 10 | [21](experiments/agent.md#experiment-21-which-coding-tool) |
-| Thinking | Only in the plan and the code | 16 of 28 tasks, against 12 without it | [21](experiments/agent.md#experiment-21-which-coding-tool) |
-| Plan judge: main idea | Yes | From 2 to 5 of 5 plans about the main idea | [25](experiments/agent.md#experiment-25-the-agent-in-different-situations) |
-| Plan judge: fair comparison | Yes | From 1 to 3 of 4 fair comparisons. Hidden tests: from 65 of 70 to 88 of 89 | [26](experiments/agent.md#experiment-26-a-fairness-check) |
-| PDF without web version | OCRia-nano, as a backup | It reads 98.6% to 100% of the numbers of the tables. Formulas can break | [24](experiments/agent.md#experiment-24-papers-that-are-only-a-pdf) |
+**Fairness: check the plan before the code.** At first the code passed 65 of 70 tests, but only 1 of 4 comparisons was fair. In one of them, the final questions were also in the training. So a judge now asks fixed questions about the plan, and the program checks that the final questions are new.
 
-![Accuracy and price of the search designs](experiments/plots/search.svg)
+![Hidden tests and fair comparisons, before and after the check](experiments/plots/fairness.png)
 
-![Coding tasks solved with each tool](experiments/plots/coding.svg)
+*First round with the check. Then we improved it once more, only for the course paper. That is why its last run has other numbers.*
 
-**What we tried and left out:**
+**What we tried and dropped:** planning all the searches at the start, reading fewer results, a reviewer with the same facts as the coder, and training our own small model to search. The [guide of the experiments](experiments/README.md) has the 27 experiments, with their data and the [procedure step by step](experiments/README.md#the-procedure-that-we-followed).
 
-| Idea | Why not | Experiment |
-|:--|:--|:-:|
-| Combine several runs (AggAgent) | 85.0% on the new questions, but it costs 2.4 times more | [10](experiments/search.md#experiment-10-test-on-new-questions) |
-| Plan all the searches first (ReWOO) | 51.7%, against 75.0% for ReAct | [3](experiments/search.md#experiment-3-rewoo-react-and-react--verifier) |
-| Clue list, stop rule, fewer results | They lost accuracy or did not save enough | [11 to 13](experiments/search.md#experiment-11-clue-list) |
-| A pack of checked facts for the coder | 37 of 56 tasks with and without it. It stays as an option | [23](experiments/agent.md#experiment-23-a-context-pack-and-a-reviewer) |
-| A reviewer that reads the same facts | It found 0 of 8 errors | [23](experiments/agent.md#experiment-23-a-context-pack-and-a-reviewer) |
-| Train a small model to search | Without training the small models are worse, and search is not the weak point. Nothing was trained | [14 to 19](experiments/small-model.md) |
+## How much it cost
 
-## Limits
+US$6.65 for all the model calls of the project, and about US$1.56 for rented graphics cards. Most of it was for comparing ways to search.
 
-- The experiments on the papers are tiny: synthetic data, small models and less than a minute on one CPU. They test the idea and do not confirm or reject the results of the paper.
-- Each paper has one run per version of the agent, and we judged ourselves if each comparison is fair.
-- The results are for one model and one provider.
-- More: [limits of the search experiments](experiments/method.md#limits).
+![Where the money went](experiments/plots/money.png)
 
-## Run it
+## What we can prove, and what we cannot
 
-```sh
-uv sync --extra page
-cp .env.example .env                                              # write your OpenRouter key in it
-docker build -t paper-agent-box box                               # the closed container
-docker build -t paper-agent-ocr -f box/ocr.Dockerfile box         # only for papers without a web version
-docker build -t paper-agent-coders -f box/coders.Dockerfile box   # only for OpenCode and Pi
-uv run python app.py                                              # http://127.0.0.1:7860
-```
+Four rules of the program are proved with [Lean](https://lean-lang.org), a language that checks mathematical proofs:
 
-The page only answers on your computer. Each option says what we measured.
+1. If the fairness check passes, no final question was used before.
+2. The score of the method never decides which version is delivered.
+3. At least three quarters of the hidden tests always count.
+4. One program never spends more than its limit.
 
-![The setup of the agent](experiments/images/page-setup.png)
+The [proofs](experiments/proofs/Rules.lean) are about the rules, not about the Python code or the opinion of a model ([details](experiments/method.md#what-we-prove-with-lean)).
 
-Without the page: `uv run python pipeline.py input=2505.17612 budget_usd=0.40`. The choices are in `setup.toml`.
+**The limits of this work:**
 
-Checks without key or cost: `uv run python test_pipeline.py`. To repeat the search experiments, see [how to repeat them](experiments/method.md#repeat-the-search-experiments).
+- Each paper has one run per version of the agent. With more runs, the results can change.
+- We decided ourselves which comparisons are fair. Search-R1 is the most doubtful one.
+- We improved the check after we saw the first result of the course paper, so its last run is not an independent test.
+- Everything uses one model from one provider.
 
-## Where everything is
+## What we learned
 
-| Folder | Content |
-|:--|:--|
-| [`reports/`](reports/README.md) | What the agent delivers: reports, code and data of each run |
-| [`experiments/`](experiments/README.md) | The experiments in three groups (the agent, the search and the small model), the plots and the proofs |
-| [`results/`](results/README.md) | The data of the experiments, one row per run |
-| `box/` | The closed containers |
+1. **Code that passes its tests can still give a false conclusion.** Someone must check the experiment too.
+2. **A check works when it sees something new,** such as tests written before the code. A second opinion on the same facts does not help.
+3. **A fair small experiment often ends in "we do not know".** That is better than a large difference from an unfair one.
 
-| Code of the agent | What it does |
-|:--|:--|
-| `pipeline.py`, `setup.toml` | The stages of the agent, and its setup |
-| `sources.py` | Reads arXiv, GitHub and the SEC, and no other site |
-| `agents.py` | The base of every agent, the search designs and the check of quotes |
-| `coders.py`, `workspace.py` | The coding tools, and the closed container where they work |
-| `llm.py` | The only place that calls the paid API: saved answers, cost and the spending limit |
-| `context.py` | The pack of checked facts (an option) |
-| `app.py` | The page |
-| `test_pipeline.py`, `test_all.py` | Checks without network or cost |
+## Try it
 
-| Code of the experiments | What it does |
-|:--|:--|
-| `scenarios.py` | The 9 questions and 4 papers |
-| `code_bench.py` | The 28 coding tasks |
-| `run.py`, `compare.py`, `analyze.py` | Run and compare the search designs |
-| `data.py`, `search.py`, `sandbox.py`, `fetch_data.sh` | Their data, their search index and the container of CodeAct |
-| `pilot.py`, `gpu.py`, `gpu_job.sh` | The small models |
-
-## Safety
-
-- The code that the agent writes runs in a container without internet, keys or files of the computer.
-- Pages, papers and repositories are data: the agent never follows instructions found in them.
-- Keys live only in `.env`, which git ignores. To scan for secrets before each push: `git config core.hooksPath .githooks` (needs [gitleaks](https://github.com/gitleaks/gitleaks)).
-- LiteLLM is blocked in `pyproject.toml`: versions 1.82.7 and 1.82.8 [stole credentials](https://docs.litellm.ai/blog/security-update-march-2026).
+[GUIDE.md](GUIDE.md) says how to run the agent on your computer, what each file does, and how we keep it safe.

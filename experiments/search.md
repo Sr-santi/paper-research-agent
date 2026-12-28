@@ -307,7 +307,7 @@ Questions with a needed document in the first 3 results:
 | Parallel search | 78.3% | 71.1% | 93.3% | 85.0% | 23.2 | 2.34 |
 | ReAct | 67.0% | 50.0% | 95.0% | 90.0% | 10.0 | 1.42 |
 
-![Accuracy and price of the search designs](plots/search.svg)
+![Accuracy and price of the search designs](plots/search.png)
 
 **Observations.**
 

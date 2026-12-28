@@ -89,7 +89,7 @@ Each tool gets the file, the paper and the same instruction, in its own containe
 | Thinking off | 12 of 28 | 57% | 13.2 | 0.0017 | 24 |
 | **Thinking on** | 16 of 28 | 68% | 10.1 | 0.0042 | 56 |
 
-![Coding tasks solved with each tool](plots/coding.svg)
+![Coding tasks solved with each tool](plots/coding.png)
 
 **Observations.**
 
@@ -276,7 +276,7 @@ The rule, fixed before the test: the check stays if at least 3 of the 4 comparis
 
 For AdamW the number is an error, so lower is better. In the first three papers the difference is too small to say who wins.
 
-![Hidden tests and fair comparisons, before and after the check](plots/fairness.svg)
+![Hidden tests and fair comparisons, before and after the check](plots/fairness.png)
 
 **The course paper again.** The judge did not see that the tool gave the answer. We added a seventh question: must each side really learn something to score well? On the plan that failed, the judge found the problem 3 of 3 times. Then we ran this paper twice more:
 
@@ -288,7 +288,7 @@ For AdamW the number is an error, so lower is better. In the first three papers 
 
 The final report of each paper, one point per seed:
 
-![Method and baseline in the four papers](plots/papers.svg)
+![Method and baseline in the four papers](plots/papers.png)
 
 **Observations.**
 

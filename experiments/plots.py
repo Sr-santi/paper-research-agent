@@ -1,83 +1,73 @@
-"""Draws the plots of the README and the experiments from results/ and reports/, as SVG files. No package needed.
+"""Draws the plots with matplotlib, from results/ and reports/.
 
-python experiments/plots.py
+uv run --with matplotlib==3.10.7 python experiments/plots.py
 """
 import csv, json
-from html import escape
 from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "experiments" / "plots"
 BLUE, ORANGE, GREY, INK, SOFT, GRID = "#257de0", "#f47230", "#b4b4b4", "#191919", "#666666", "#e4e4e4"
+plt.rcParams.update({"font.size": 11, "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": SOFT, "axes.labelcolor": SOFT, "text.color": INK,
+                     "xtick.color": SOFT, "ytick.color": INK, "axes.titlelocation": "left", "axes.titlesize": 12, "axes.titleweight": "bold", "grid.color": GRID, "axes.axisbelow": True, "figure.constrained_layout.use": True})
 rows = lambda name: list(csv.DictReader((ROOT / "results" / name).open()))
 
 
-def text(x, y, s, size=15, fill=INK, anchor="start", bold=False): return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{" font-weight=\"600\"" if bold else ""}>{escape(str(s))}</text>'
-def line(x1, y1, x2, y2, c=GRID, w=1): return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}"/>'
-def dot(x, y, c, r=6): return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}" stroke="#ffffff" stroke-width="2"/>'
-def bar(x, y, w, h, c): return f'<path d="M{x:.1f} {y}h{max(w - 4, 0):.1f}q4 0 4 4v{h - 8}q0 4 -4 4h-{max(w - 4, 0):.1f}z" fill="{c}"/>'
+def save(fig, name): OUT.mkdir(exist_ok=True); fig.savefig(OUT / f"{name}.png", dpi=160, metadata={"Software": None}); plt.close(fig)
 
 
-def save(name, w, h, title, sub, parts):
-    OUT.mkdir(exist_ok=True)
-    (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" role="img" aria-label="{escape(title)}" font-family="Inter,Helvetica,Arial,sans-serif"><rect width="{w}" height="{h}" fill="#ffffff"/>{text(24, 34, title, 20, bold=True)}{text(24, 58, sub, 14, SOFT)}{"".join(parts)}</svg>\n')
-
-
-def bars(name, title, sub, data, top, show, left=250):
-    """One bar per row: (label, value, colour)."""
-    p, w = [], 860
-    for i, (label, v, c) in enumerate(data):
-        y = 84 + i * 36; size = (w - left - 130) * v / top
-        p += [text(left - 12, y + 16, label, anchor="end"), bar(left, y, size, 22, c), text(left + size + 8, y + 16, show(v))]
-    save(name, w, 100 + 36 * len(data), title, sub, p + [line(left, 78, left, 84 + 36 * len(data) - 8, SOFT)])
+def bars(name, title, data, show, xlabel, top=None):
+    """One horizontal bar per row: (label, value, colour)."""
+    fig, ax = plt.subplots(figsize=(8.6, .5 * len(data) + 1.3)); labels, values, colours = zip(*data)
+    drawn = ax.barh(labels, values, color=colours, height=.6); ax.bar_label(drawn, [show(v) for v in values], padding=5); ax.invert_yaxis()
+    ax.set(title=title, xlabel=xlabel, xlim=(0, top or max(values) * 1.15)); ax.grid(axis="x"); ax.tick_params(length=0); ax.spines["bottom"].set_visible(False); save(fig, name)
 
 
 def papers():
-    """Each point is one seed, because three seeds are too few for an average alone."""
-    P = [("2505.17612", "Course paper", "right answers", 1), ("2503.09516", "Search-R1", "right answers", 1), ("2508.20324", "DGPO", "right answers", 1), ("1711.05101", "AdamW", "error, lower is better", .6)]
-    p, left, w = [dot(560, 53, BLUE), text(572, 58, "Method", 14), dot(650, 53, ORANGE), text(662, 58, "Baseline", 14)], 230, 860
-    for i, (paper, label, unit, top) in enumerate(P):
-        d = json.loads((ROOT / "reports" / f"paper-{paper}" / "run.json").read_text()); m, b = (d["numbers"][k] for k in d["spec"]["compare"][:2]); y = 100 + i * 92; X = lambda v: left + (w - left - 60) * v / top
-        p += [text(left - 20, y + 18, label, 16, anchor="end", bold=True), text(left - 20, y + 38, unit, 13, SOFT, "end")]
-        for t in range(5): v = top * t / 4; p += [line(X(v), y - 8, X(v), y + 42), text(X(v), y + 58, f"{v:.0%}" if top == 1 else f"{v:.2f}", 12, SOFT, "middle")]
-        for row, c, r in ((y + 5, BLUE, m), (y + 29, ORANGE, b)):
-            p += [line(X(min(r["values"])), row, X(max(r["values"])), row, c, 2), *(dot(X(v), row, c) for v in r["values"])]
-    save("papers", w, 100 + 92 * 4, "Four papers: only the course paper shows a gain", "One point per seed, 3 seeds. Tiny synthetic experiments.", p)
+    """The bar is the average and each point is one of the 3 repeats, because 3 are too few for an average alone."""
+    P = [("2505.17612", "Course paper", "right answers", 100), ("2503.09516", "Search-R1", "right answers", 100), ("2508.20324", "DGPO", "right answers", 100), ("1711.05101", "AdamW", "error (lower is better)", 1)]
+    fig, axes = plt.subplots(1, 4, figsize=(10.5, 3.9))
+    for ax, (paper, label, unit, scale) in zip(axes, P):
+        d = json.loads((ROOT / "reports" / f"paper-{paper}" / "run.json").read_text()); top = 100 if scale == 100 else .6
+        for x, (key, c) in enumerate(zip(d["spec"]["compare"][:2], (BLUE, ORANGE))):
+            v = d["numbers"][key]; points = [scale * n for n in v["values"]]; mean = scale * v["mean"]
+            ax.bar(x, mean, color=c, width=.62, alpha=.85); ax.scatter([x - .12, x, x + .12], points, color=INK, s=22, zorder=3, edgecolor="white", linewidth=.8)
+            ax.text(x, max(points) + top * .03, f"{mean:.1f}%" if scale == 100 else f"{mean:.3f}", ha="center", weight="bold")
+        ax.set(title=label, xticks=(0, 1), ylim=(0, top), ylabel=unit); ax.set_xticklabels(("Method", "Baseline")); ax.grid(axis="y"); ax.tick_params(length=0)
+        if scale == 100: ax.yaxis.set_major_formatter("{x:.0f}%")
+    save(fig, "papers")
 
 
 def fairness():
-    """Hidden tests that fail and fair comparisons, before and after the check."""
-    p, w = [], 860
-    for x, title, data in ((24, "Hidden tests passed", (("Before", 65, 70), ("After", 88, 89))), (454, "Fair comparisons, by our reading", (("Before", 1, 4), ("After", 3, 4)))):
-        p.append(text(x, 96, title, 16, bold=True))
-        for i, (label, v, n) in enumerate(data):
-            y = 114 + i * 40; full = 230
-            p += [text(x, y + 16, label, 15), f'<rect x="{x + 62}" y="{y}" width="{full}" height="22" rx="4" fill="{GRID}"/>', bar(x + 62, y, full * v / n, 22, BLUE if i else GREY), text(x + 62 + full + 10, y + 16, f"{v} of {n}")]
-    save("fairness", w, 214, "The fairness check: from 1 to 3 fair comparisons", "The same 4 papers, one run each. First round of Experiment 26.", p)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 2.3))
+    for ax, title, data in zip(axes, ("Hidden tests passed", "Fair comparisons, by our reading"), (((65, 70), (88, 89)), ((1, 4), (3, 4)))):
+        for y, ((v, n), c, label) in enumerate(zip(data, (GREY, BLUE), ("Before", "After"))):
+            ax.barh(label, 100, color=GRID, height=.55); ax.barh(label, 100 * v / n, color=c, height=.55); ax.text(103, y, f"{v} of {n}", va="center")
+        ax.invert_yaxis(); ax.set(title=title, xlim=(0, 125), xticks=()); ax.tick_params(length=0); ax.spines[["bottom", "left"]].set_visible(False)
+    save(fig, "fairness")
 
 
 def search():
-    """Accuracy against price: a better design is higher and further to the left."""
-    R = rows("comparison-confirm.csv"); w, h, l, b = 860, 470, 80, 400; X = lambda u: l + (w - l - 60) * u / 8; Y = lambda v: b - (b - 90) * (v - .5) / .5; p = []
-    for v in (.5, .6, .7, .8, .9, 1): p += [line(l, Y(v), w - 60, Y(v)), text(l - 10, Y(v) + 5, f"{v:.0%}", 13, SOFT, "end")]
-    for u in range(0, 9, 2): p.append(text(X(u), b + 22, f"${u}", 13, SOFT, "middle"))
-    p.append(text((l + w - 60) / 2, b + 48, "Price of 1,000 questions", 14, SOFT, "middle"))
-    for r in R:
-        x, y, main = X(1000 * float(r["usd"])), Y(float(r["correct"])), r["name"] == "Parallel search"; label = {"Parallel: 2 runs, AggAgent if they differ": "2 runs, AggAgent if they differ", "AggAgent, 3 parallel runs": "AggAgent, 3 runs"}.get(r["name"], r["name"])
-        below = r["name"].startswith("AggAgent"); p += [dot(x, y, BLUE if main else GREY, 8), text(x, y + (30 if below else -16), f"{label}: {float(r['correct']):.1%}", 14, anchor="middle", bold=main)]
-    save("search", w, h, "Search: the agent uses parallel search", "100 new questions. Higher is better, and further left is cheaper.", p)
+    """A better design is higher and further to the left."""
+    fig, ax = plt.subplots(figsize=(8.6, 4.4)); short = {"Parallel: 2 runs, AggAgent if they differ": "Two runs, and a judge if they differ", "AggAgent, 3 parallel runs": "Three runs and a judge", "ReAct": "One search at a time (ReAct)", "Parallel search": "Several searches at once (our choice)"}
+    for r in rows("comparison-confirm.csv"):
+        x, y, main = 1000 * float(r["usd"]), 100 * float(r["correct"]), r["name"] == "Parallel search"; below = r["name"].startswith("AggAgent")
+        ax.scatter(x, y, s=110, color=BLUE if main else GREY, zorder=3); ax.annotate(f"{short[r['name']]}\n{y:.1f}%", (x, y), (0, -12 if below else 12), textcoords="offset points", ha="center", va="top" if below else "bottom", weight="bold" if main else "normal")
+    ax.set(xlim=(0, 9), ylim=(50, 100), xlabel="Price of 1,000 questions", ylabel="Right answers"); ax.xaxis.set_major_formatter("US${x:.0f}"); ax.yaxis.set_major_formatter("{x:.0f}%"); ax.grid(axis="y"); save(fig, "search")
 
 
 def coding():
-    R = [r for r in rows("code-bench.csv")]; n = lambda tool, attempt: sum(int(r["right"]) for r in R if r["tool"] == tool and r["attempt"] == attempt)
-    data = [("OpenCode", n("opencode", "2"), GREY), ("Pi", n("pi", "2"), GREY), ("Our loop", n("loop", "2"), GREY), ("Our loop, thinking", n("loop+thinking", "2"), BLUE)]
-    bars("coding", "Writing code: thinking helps more than the tool", "Tasks right, out of the same 28. One run each, so 4 tasks more can still be luck (p = 0.125).", data, 28, lambda v: f"{v} of 28")
+    R = rows("code-bench.csv"); n = lambda tool: sum(int(r["right"]) for r in R if r["tool"] == tool and r["attempt"] == "2")
+    bars("coding", "", [("OpenCode", n("opencode"), GREY), ("Pi", n("pi"), GREY), ("Our simple tool", n("loop"), GREY), ("Our simple tool,\nand the model thinks first", n("loop+thinking"), BLUE)], lambda v: f"{v} of 28", "Coding tasks solved, out of the same 28", 28)
 
 
 def money():
-    S = {r["item"]: float(r["usd"]) for r in rows("spending.csv") if r["item"] != "total"}
-    agent, coding_, small = (sum(v for k, v in S.items() if test(k)) for test in (lambda k: k.startswith("agent:"), lambda k: k.startswith("coding tool"), lambda k: "training questions" in k or k.startswith("small_")))
-    total = next(float(r["usd"]) for r in rows("spending.csv") if r["item"] == "total"); data = sorted([("Search designs", total - agent - coding_ - small, BLUE), ("Small model and training data", small, BLUE), ("Coding tools", coding_, BLUE), ("The agent on papers and questions", agent, BLUE)], key=lambda r: -r[1])
-    bars("money", f"Where the money went: US${total:.2f} of 8", "Paid calls to the models. The rented GPU is not included.", data, data[0][1], lambda v: f"US${v:.2f}", 290)
+    S = {r["item"]: float(r["usd"]) for r in rows("spending.csv")}; total = S.pop("total")
+    agent, tools, small = (sum(v for k, v in S.items() if test(k)) for test in (lambda k: k.startswith("agent:"), lambda k: k.startswith("coding tool"), lambda k: "training questions" in k or k.startswith("small_")))
+    bars("money", "", sorted([("Comparing search designs", total - agent - tools - small, BLUE), ("Studying a small model", small, BLUE), ("Comparing coding tools", tools, BLUE), ("The agent on papers\nand questions", agent, BLUE)], key=lambda r: -r[1]), lambda v: f"US${v:.2f}", f"US$ paid for the models: {total:.2f} in total")
 
 
 if __name__ == "__main__":
