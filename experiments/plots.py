@@ -42,12 +42,19 @@ def papers():
 
 
 def fairness():
-    fig, axes = plt.subplots(1, 2, figsize=(9, 2.3))
-    for ax, title, data in zip(axes, ("Hidden tests passed", "Fair comparisons, by our reading"), (((65, 70), (88, 89)), ((1, 4), (3, 4)))):
-        for y, ((v, n), c, label) in enumerate(zip(data, (GREY, BLUE), ("Before", "After"))):
-            ax.barh(label, 100, color=GRID, height=.55); ax.barh(label, 100 * v / n, color=c, height=.55); ax.text(103, y, f"{v} of {n}", va="center")
-        ax.invert_yaxis(); ax.set(title=title, xlim=(0, 125), xticks=()); ax.tick_params(length=0); ax.spines[["bottom", "left"]].set_visible(False)
-    save(fig, "fairness")
+    """One row per paper, so the reader sees which comparison changed and why. The labels are our reading, in experiments/agent.md."""
+    R = [("Search-R1", (0, "The final questions were\nalso in the training"), (1, "The final questions are new")),
+         ("AdamW", (0, "Both sides had to use the same\nsetting, a bad one for the method"), (1, "Each side chooses\nits own best setting")),
+         ("DGPO", (1, "Same training and new questions"), (1, "Same training and new questions")),
+         ("Agent distillation", (0, "The baseline had\nan easier task"), (0, "The tool gave the answer\nto the method"))]
+    fig, ax = plt.subplots(figsize=(9.6, 4.6))
+    for y, (paper, *cells) in enumerate(R):
+        ax.text(-.04, y, paper, ha="right", va="center", weight="bold")
+        for x, (fair, why) in enumerate(cells):
+            ax.barh(y, .97, left=x, height=.86, color="#cfe2fa" if fair else "#e6e6e6")
+            ax.text(x + .04, y - .2, "✓ Fair" if fair else "✗ Not fair", va="center", weight="bold"); ax.text(x + .04, y + .15, why, va="center", fontsize=10)
+    for x, title in enumerate(("Before the check: 1 of 4 fair", "With the check: 3 of 4 fair")): ax.text(x, -.62, title, weight="bold", fontsize=12)
+    ax.set(xlim=(-.42, 2), ylim=(3.5, -.85)); ax.axis("off"); save(fig, "fairness")
 
 
 def search():

@@ -276,7 +276,7 @@ The rule, fixed before the test: the check stays if at least 3 of the 4 comparis
 
 For AdamW the number is an error, so lower is better. In the first three papers the difference is too small to say who wins.
 
-![Hidden tests and fair comparisons, before and after the check](plots/fairness.png)
+![For each paper, if the comparison was fair before and with the check, and why](plots/fairness.png)
 
 **The agent distillation paper again.** The judge did not see that the tool gave the answer. We added a seventh question: must each side really learn something to score well? On the plan that failed, the judge found the problem 3 of 3 times. Then we ran this paper twice more:
 

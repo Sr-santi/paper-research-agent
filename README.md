@@ -127,11 +127,15 @@ We did not guess. For each part we asked one question, fixed a rule, tried it ch
 
 ![Coding tasks solved with each tool](experiments/plots/coding.png)
 
-**Fairness: check the plan before the code.** At first the code passed 65 of 70 tests, but only 1 of 4 comparisons was fair. In one of them, the final questions were also in the training. So a judge now asks fixed questions about the plan, and the program checks that the final questions are new.
+**Fairness: check the plan before the code.** Code can pass its tests and still compare two things in an unfair way. This happened in 3 of our first 4 experiments. So now a judge asks fixed questions about the plan before any code exists, and the program checks that the final questions are new. We ran the same 4 papers again:
 
-![Hidden tests and fair comparisons, before and after the check](experiments/plots/fairness.png)
+![For each paper, if the comparison was fair before and with the check, and why](experiments/plots/fairness.png)
 
-*First round with the check. Then we improved it once more, only for the agent distillation paper. That is why its last run has other numbers.*
+*We decided what is fair by reading the code of each experiment. One run per paper.*
+
+- **Two comparisons became fair:** Search-R1 and AdamW.
+- **One was still not fair:** agent distillation. We added one more question for the judge and ran this paper again. That last run is partly fair, and it is the one in the results above.
+- **The code did not get worse:** it passed 88 of 89 hidden tests, against 65 of 70 before.
 
 **What we tried and dropped:** planning all the searches at the start, reading fewer results, a reviewer with the same facts as the coder, and training our own small model to search. The [guide of the experiments](experiments/README.md) has the 27 experiments, with their data and the [procedure step by step](experiments/README.md#the-procedure-that-we-followed).
 
