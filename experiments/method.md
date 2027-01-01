@@ -86,6 +86,28 @@ A test checks some cases. [Lean](https://lean-lang.org) checks a proof that cove
 - The limit of money assumes that a call never costs more than its worst case. It also covers only one program at a time: writing the proof showed us that two programs together could pass the limit, because each one reads the spending when it starts. We ran two at a time in Experiment 26, far from the limit (US$6.65 of 8).
 - A plan that is fair, or a report that is right, cannot be proved. We measure that and read it.
 
+## Can a run be recovered from what it saved?
+
+The idea comes from the [recovery theorem](https://github.com/LispMachineLab/harness-conjugacy/blob/main/RECOVERY.md) of Ryan Kung (December 2026). It asks what must survive between two calls to recover the exact input and state. We use only the question. The theorem is about ideal machines without limits of memory or time, so it proves nothing about our agent.
+
+`uv run python experiments/recover.py` reads the 16 saved runs (8 papers, team and single agent). It runs no experiment and calls no model.
+
+| What we checked | Result |
+|:--|--:|
+| The coder's container and a new one gave exactly the same numbers, for one seed | 16 of 16 |
+| The saved history leads to the same chosen version | 8 of 8 (only the team has versions) |
+| The table of the report has the saved numbers | 8 of 8 (only the team writes a report) |
+| `fairness.json` was saved, and passes the check again | 13 of 16 |
+| Versions of the team that still have their files | 8 of 19 |
+
+**What is lost:**
+
+- The files of the 11 versions that were not chosen. Their numbers and problems are saved, but nobody can run them again.
+- `fairness.json` in 3 runs (AdamW on both sides, and DGPO of the team). The most likely cause is that `files` in `workspace.py` skips files over 200 KB.
+- The version of our own code, in all the runs. `run.json` does not say it.
+
+Recovering a run does not say that its experiment is good: a bad experiment also gives the same numbers again.
+
 ## Mistakes found and corrected
 
 | Mistake | Effect | Correction |

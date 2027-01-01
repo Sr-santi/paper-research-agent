@@ -106,6 +106,7 @@ Stopped, because DeepSeek is better and the search is not the weak point. Nothin
 | [`diagrams/`](diagrams) | The diagrams and their sources (`render.sh` draws them) |
 | [`plots/`](plots) | The plots. `uv run --with matplotlib==3.10.7 python experiments/plots.py` draws them from the data |
 | [`proofs/`](proofs/Rules.lean) | The rules that Lean proves |
+| [`recover.py`](recover.py) | Checks, from the saved data only, [what can be recovered from a run](method.md#can-a-run-be-recovered-from-what-it-saved) |
 | [`images/`](images) | Pictures of the page and of the reports |
 | [`checks/`](checks) | The scripts of Experiment 0 |
 | [`../results/`](../results/README.md) | The data: one row per run, summaries and spending |
